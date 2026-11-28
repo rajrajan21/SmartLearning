@@ -5,6 +5,7 @@ import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
 import { useBoard } from "../lib/curriculum";
 import { useId, useState } from "react";
+import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 
 const NAMES: Record<string, string> = { maths: "➗", evs: "🌱", english: "📖", tamil: "🔤", science: "🔬", "social-science": "🌍" };
 
@@ -15,6 +16,7 @@ export function BoardRail() {
   const [expanded, setExpanded] = useState(false);
   const [loc] = useLocation();
   const board = useActiveBoard().toLowerCase();
+  const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
   const open = new Set(s.get<number[]>("catalog.openClasses"));
   const state = useBoard(board);
   const parts = loc.split("/").filter(Boolean);
@@ -33,7 +35,7 @@ export function BoardRail() {
         <BoardRailList />
         <h2 className="rail-h">{ui("classWord", s.lang)}</h2>
         <ul className="rail-classes">
-          {Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => n <= 7 || open.has(n)).map((n) => {
+          {Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => (n <= 7 || open.has(n)) && !catalogIsHidden(hidden, catalogKey(board, n))).map((n) => {
             const ok = open.has(n) && !!data?.classes.some((c) => c.classLevel === n && c.subjects.length > 0);
             return <li key={n}>{ok
               ? <Link href={`/${board}/${n}`} className={`rail-class${curCls === n ? " cur" : ""}`} aria-current={curCls === n ? "page" : undefined}><b>{n}</b></Link>

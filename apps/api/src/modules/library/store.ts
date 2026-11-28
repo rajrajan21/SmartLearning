@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
-import { join, resolve, sep } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 
 /**
  * The E-Library. The collector (tools/library) saves each book as <filesDir>/pdf/<id>.pdf and a small picture
@@ -94,6 +94,7 @@ export function createLibraryStore(catalogPath: string, filesDir: string, contri
   const coverRoot = resolve(filesDir, "cover");
   const collectedPath = collector && join(collector, "catalog.json");
   const moderationPath = collector && join(collector, "moderation.json");
+  const blockPath = join(dirname(catalogPath), "blocklist.json");
   let cache: { key: string; list: LibraryList; visible: Set<string> } | null = null;
 
   function safe(root: string, name: string): string | null {
@@ -112,7 +113,7 @@ export function createLibraryStore(catalogPath: string, filesDir: string, contri
     // the number of files changes the answer too, so key on the folder time as well
     try { key += `:${statSync(join(pdfRoot)).mtimeMs}`; } catch { /* no files yet */ }
     if (contributedPath) { try { const st = statSync(contributedPath); key += `:c${st.mtimeMs}:${st.size}`; } catch { /* none yet */ } }
-    for (const p of [collectedPath, moderationPath]) if (p) {
+    for (const p of [collectedPath, moderationPath, blockPath]) if (p) {
       try { const st = statSync(p); key += `:${st.mtimeMs}:${st.size}`; } catch { /* no collector data yet */ }
     }
     if (cache && cache.key === key) return cache.list;
@@ -132,6 +133,10 @@ export function createLibraryStore(catalogPath: string, filesDir: string, contri
     }
     const books: LibraryBook[] = [];
     const hidden = new Set<string>();
+    try {
+      const block = JSON.parse(readFileSync(blockPath, "utf8"));
+      for (const id of block.ids ?? []) if (typeof id === "string") hidden.add(id);
+    } catch { /* no local blocklist yet */ }
     if (moderationPath) {
       try {
         const m = JSON.parse(readFileSync(moderationPath, "utf8"));

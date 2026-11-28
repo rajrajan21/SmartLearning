@@ -1,3 +1,11 @@
+/** Bound public catalogue reads so a slow or interrupted response can be retried without reloading the page. */
+export async function readPublicJson<T>(url: string): Promise<T> {
+  const signal = AbortSignal.timeout(12_000);
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(String(response.status));
+  return response.json() as Promise<T>;
+}
+
 /** Share validated public reads between mounted pages and keep a short in-memory window for back navigation. */
 export function publicResource<T>(freshFor = 30_000) {
   const saved = new Map<string, { data: T; at: number }>();

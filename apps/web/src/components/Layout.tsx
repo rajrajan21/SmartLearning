@@ -35,7 +35,7 @@ function ScrollToTop() {
   return null;
 }
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children, onPageIntent }: { children: ReactNode; onPageIntent?: (path: string) => void }) {
   const s = useSettings();
   const activeBoard = useActiveBoard();
   const { lang } = s;
@@ -60,10 +60,16 @@ export function Layout({ children }: { children: ReactNode }) {
   const libraryReader = /^\/library\/(?!contribute(?:\/|$)|my-contributions(?:\/|$))[^/]+\/?$/.test(loc);
   const onLesson = loc.startsWith("/virtual-lab/") || libraryReader || classroomLesson || loc.endsWith("/learn") || loc.startsWith("/books/") || loc.startsWith("/play/");
   const banner = s.get("home.announcement.show") && s.text("home.announcement.text");
+  const prepareLink = (event: { target: EventTarget | null }) => {
+    if (maintenance || !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>("a[href]");
+    if (!link || link.origin !== window.location.origin || link.pathname === loc || link.target || link.hasAttribute("download")) return;
+    onPageIntent?.(link.pathname);
+  };
   return (
     <PresetContext.Provider value={preset}>
     <SpotlightProvider>
-    <div className="shell" data-site-preset={preset} data-classroom-lesson={classroomLesson || undefined} data-classroom-fit={classroomLesson && s.get("classroom.fitViewport") !== false ? "true" : undefined} data-route={loc.endsWith("/learn") || (preset !== "classic" && loc.startsWith("/classroom/")) ? "lesson" : preset !== "classic" && /^\/[^/]+\/\d+\/[^/]+$/.test(loc) ? "subject" : undefined}>
+    <div className="shell" onPointerOver={prepareLink} onPointerDown={prepareLink} onFocus={prepareLink} data-site-preset={preset} data-classroom-lesson={classroomLesson || undefined} data-classroom-fit={classroomLesson && s.get("classroom.fitViewport") !== false ? "true" : undefined} data-route={loc.endsWith("/learn") || (preset !== "classic" && loc.startsWith("/classroom/")) ? "lesson" : preset !== "classic" && /^\/[^/]+\/\d+\/[^/]+$/.test(loc) ? "subject" : undefined}>
       <ScrollToTop />
       <ScrollAids />
       <InstallPopup />

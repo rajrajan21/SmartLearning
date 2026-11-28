@@ -5,6 +5,7 @@ import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
 import { gt } from "../lib/gk";
 import { lt } from "../lib/library";
+import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 
 /** Clear top menu for wide screens. On phones the bottom tab bar does this job. */
 export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; extrasOnly?: boolean }) {
@@ -12,7 +13,8 @@ export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; 
   const preset = usePreset();
   const [loc] = useLocation();
   const board = useActiveBoard().toLowerCase();
-  const open = s.get<number[]>("catalog.openClasses");
+  const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
+  const open = s.get<number[]>("catalog.openClasses").filter(cls => !catalogIsHidden(hidden, catalogKey(board, cls)));
   const cls = open.length ? Math.min(...open) : 3;
   const mastery = s.get("feature.mastery") === true;
   const items: { href: string; label: string; on: boolean }[] = [{ href: "/", label: ui("home", s.lang), on: loc === "/" }, { href: `/${board}/${cls}`, label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) }];
@@ -36,7 +38,7 @@ export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; 
   const rank = (href: string) => priorities.includes(href) ? priorities.indexOf(href) : priorities.length;
   const nav = (
     <nav className={bare ? "main-nav preset-nav bare-nav" : preset === "classic" ? "main-nav hide-sm" : "main-nav preset-nav"} aria-label={ui("navTop", s.lang)}>
-      {items.filter((item) => !extrasOnly || !["/", items[1]!.href, "/revise", "/progress"].includes(item.href)).sort((a, b) => rank(a.href) - rank(b.href)).map((i) => <Link key={i.href} href={i.href} className={i.on ? "on" : ""} aria-current={i.on ? "page" : undefined}
+      {items.filter((item) => item.href !== items[1]!.href || !catalogIsHidden(hidden, catalogKey(board, cls))).filter((item) => !extrasOnly || !["/", items[1]!.href, "/revise", "/progress"].includes(item.href)).sort((a, b) => rank(a.href) - rank(b.href)).map((i) => <Link key={i.href} href={i.href} className={i.on ? "on" : ""} aria-current={i.on ? "page" : undefined}
         onClick={(event) => {
           if (typeof matchMedia === "function" && matchMedia("(max-width: 849px)").matches) event.currentTarget.closest("details")?.removeAttribute("open");
         }}>{i.label}</Link>)}

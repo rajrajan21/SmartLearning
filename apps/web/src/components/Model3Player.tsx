@@ -101,11 +101,15 @@ export function Model3Player({
   topic,
   back,
   onSwitchModel1,
+  showTextbook = true,
+  showSharp = true,
 }: {
   lesson: Model3Lesson;
   topic?: string;
   back: string;
-  onSwitchModel1: () => void;
+  onSwitchModel1?: () => void;
+  showTextbook?: boolean;
+  showSharp?: boolean;
 }) {
   const s = useSettings();
   const [level, setLevel] = useState<LevelKey>("1");
@@ -115,7 +119,8 @@ export function Model3Player({
   const [playing, setPlaying] = useState(false);
   const [done, setDone] = useState(false);
   const [lightBoard, setLightBoard] = useState(s.get("classroom.model3.darkBoard") === false);
-  const [edition, setEdition] = useState<BoardEdition>("3.0");
+  const [selectedEdition, setEdition] = useState<BoardEdition>(showSharp ? "3.0" : "2.0");
+  const edition = !showSharp ? "2.0" : !showTextbook ? "3.0" : selectedEdition;
   const [wide, setWide] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const [tourIdx, setTourIdx] = useState(0);
@@ -284,9 +289,9 @@ export function Model3Player({
           <Link href={back} className="m3-back">← Topic</Link>
           <span className="m3-crumb">{lesson.board.toUpperCase()} Class {lesson.classLevel} · {lesson.subject}</span>
           <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
-            <button type="button" className="m3-mode-btn" onClick={() => { stopSpeech(); onSwitchModel1(); }}>📚 Foundation</button>
-            <button type="button" className={`m3-mode-btn${edition === "2.0" ? " active" : ""}`} aria-current={edition === "2.0" ? "true" : undefined} onClick={() => setEdition("2.0")}>📖 Model 2.0 · Textbook</button>
-            <button type="button" className={`m3-mode-btn${edition === "3.0" ? " active" : ""}`} aria-current={edition === "3.0" ? "true" : undefined} onClick={() => setEdition("3.0")}>🎓 Model 3.0 · Sharp</button>
+            {onSwitchModel1 && <button type="button" className="m3-mode-btn" onClick={() => { stopSpeech(); onSwitchModel1(); }}>📚 Foundation</button>}
+            {showTextbook && <button type="button" className={`m3-mode-btn${edition === "2.0" ? " active" : ""}`} aria-current={edition === "2.0" ? "true" : undefined} onClick={() => setEdition("2.0")}>📖 Model 2.0 · Textbook</button>}
+            {showSharp && <button type="button" className={`m3-mode-btn${edition === "3.0" ? " active" : ""}`} aria-current={edition === "3.0" ? "true" : undefined} onClick={() => setEdition("3.0")}>🎓 Model 3.0 · Sharp</button>}
           </div>
         </div>
         <div className="m3-level-bar" role="group" aria-label="Lesson Level">
