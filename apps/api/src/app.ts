@@ -4,6 +4,8 @@ import { join } from "node:path";
 import express, { type NextFunction, type Request, type Response } from "express";
 import type { CurriculumRepository } from "./modules/curriculum/repository.js";
 import { curriculumRoutes } from "./modules/curriculum/routes.js";
+import { visibleCurriculum, visibilityRules } from "./modules/curriculum/visibility.js";
+import { requireAdmin } from "./modules/settings/admin-auth.js";
 import { practiceRoutes } from "./modules/practice/routes.js";
 import type { PracticeService } from "./modules/practice/service.js";
 import { adminAudioCoverageRoutes } from "./modules/audio/coverage.js";
@@ -111,6 +113,9 @@ export interface AppDeps {
 
 export function createApp(deps: AppDeps) {
   const app = express();
+  const rules = () => visibilityRules(deps.settings);
+  const curriculum = visibleCurriculum(deps.curriculum, deps.settings);
+  const catalogueAge = async () => (await rules()).size ? 0 : Number((await deps.settings.all())["site.cache.maxAgeSeconds"]);
   app.disable("x-powered-by");
   app.set("trust proxy", 1); // behind Caddy / Cloudflare: use the real client IP for rate limits
   app.use(express.json({ limit: "200kb" }));
@@ -189,6 +194,11 @@ export function createApp(deps: AppDeps) {
     }
   }));
   app.use("/api/v1/admin/perf", adminPerfRoutes({ classroom: deps.classroom, curriculum: deps.curriculum, seedStateFile: deps.perf?.seedStateFile }, deps.adminKey, deps.adminUserId));
+  app.get("/api/v1/admin/catalog-content", requireAdmin(deps.adminKey, deps.adminUserId), async (_req, res) => {
+    const boards = await deps.curriculum.listBoards();
+    const content = await Promise.all(boards.map(board => deps.curriculum.getBoard(board.boardCode)));
+    res.set("Cache-Control", "no-store").json({ boards: content.filter(Boolean) });
+  });
   app.use("/api/v1/admin", adminSettingsRoutes(deps.settings, deps.adminKey, deps.adminUserId));
 
   // Maintenance mode: public data routes answer 503 with a clear message (admin and settings stay available).
@@ -199,11 +209,11 @@ export function createApp(deps: AppDeps) {
     }
     next();
   });
-  app.use("/api/v1/curriculum", curriculumRoutes(deps.curriculum, async () => Number((await deps.settings.all())["site.cache.maxAgeSeconds"])));
+  app.use("/api/v1/curriculum", curriculumRoutes(curriculum, catalogueAge));
 
-  app.use("/api/v1/lessons", lessonRoutes(deps.lessons, async () => Number((await deps.settings.all())["site.cache.maxAgeSeconds"])));
+  app.use("/api/v1/lessons", lessonRoutes(deps.lessons, catalogueAge, rules));
 
-  if (deps.classroom) app.use("/api/v1/classroom", classroomRoutes(deps.classroom, async () => (await deps.settings.all())["feature.classroom"] === true, async () => Number((await deps.settings.all())["site.cache.maxAgeSeconds"]), deps.curriculum));
+  if (deps.classroom) app.use("/api/v1/classroom", classroomRoutes(deps.classroom, async () => (await deps.settings.all())["feature.classroom"] === true, catalogueAge, curriculum, rules));
 
   app.use("/api/v1/practice", practiceRoutes(deps.practice, async () => Number((await deps.settings.all())["site.cache.maxAgeSeconds"]), async (req) => (deps.accounts ? (await deps.accounts.session(readCookie(req)))?.studentId ?? null : null), async (req) => {
     if (!deps.accounts) return false;
@@ -231,7 +241,11 @@ export function createApp(deps: AppDeps) {
     app.use("/api/v1/admin/contrib", contribAdminRoutes({ svc: deps.contrib.svc, store: deps.contrib.store, session }, deps.adminKey, deps.adminUserId));
     app.use("/api/v1/library", contribPublicRoutes({ svc: deps.contrib.svc, store: deps.contrib.store, session }));
   }
-  if (deps.library) app.use("/api/v1/admin/library", libraryAdminRoutes(deps.library, deps.settings, deps.adminKey, deps.adminUserId, deps.libraryPages));
+  if (deps.library) app.use("/api/v1/admin/library", libraryAdminRoutes(deps.library, deps.settings, deps.adminKey, deps.adminUserId, deps.libraryPages, deps.contrib && {
+    rows: () => deps.contrib!.store.db.books,
+    removeBook: deps.contrib.svc.removeBook,
+    setHidden: deps.contrib.svc.setHidden,
+  }));
   if (deps.library) app.use("/api/v1/library", libraryRoutes(deps.library, async () => (await deps.settings.all())["feature.library"] === true, deps.libraryPages, () => deps.settings.all() as Promise<Record<string, unknown>>));
   if (deps.books) app.use("/api/books", bookRoutes(deps.books, async () => (await deps.settings.all())["feature.textbooks"] === true));
 
@@ -246,6 +260,7 @@ export function createApp(deps: AppDeps) {
         res.setHeader("Cache-Control", /\/assets\//.test(file.replace(/\\/g, "/")) ? "public, max-age=31536000, immutable" : "no-cache");
       },
     }));
+    app.use("/assets", (_req, res) => void res.set("Cache-Control", "no-store").sendStatus(404));
     app.get(/^\/(?!api\/|health).*/, (_req, res) => void res.set("Cache-Control", "no-cache").sendFile(join(dir, "index.html")));
   }
 

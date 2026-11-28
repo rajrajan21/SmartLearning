@@ -7,6 +7,8 @@ export const packs = {
   3: "/virtual-lab-files/sharpstudy-virtual-lab-pack3.html",
   4: "/virtual-lab-files/sharpstudy-virtual-lab-pack4.html",
   maths: "/virtual-lab-files/sharpstudy-math-lab-12.html",
+  senior: "/virtual-lab-files/sharpstudy-senior-lab-10-12.html",
+  senior2: "/virtual-lab-files/sharpstudy-senior-lab-pack2.html",
 };
 
 export const labSubjects = [
@@ -23,12 +25,16 @@ export const mathsTopics = [
 ] as const;
 type Subject = typeof labSubjects[number]["id"];
 type MathsTopic = typeof mathsTopics[number]["id"];
+type SeniorPack = "senior" | "senior2";
 type Entry = { id: string; simulation: string; title: string } & (
-  { subject: "maths"; pack: "maths"; topic: MathsTopic } |
-  { subject: Exclude<Subject, "maths">; pack: Exclude<keyof typeof packs, "maths">; topic?: never }
+  { subject: "maths"; pack: "maths"; topic: MathsTopic; grades?: never } |
+  { subject: Exclude<Subject, "maths">; pack: 1 | 2 | 3 | 4; topic?: never; grades?: never } |
+  { subject: Exclude<Subject, "maths">; pack: SeniorPack; topic?: never; grades: readonly number[] }
 );
 export function packLabel(pack: keyof typeof packs) {
-  return pack === "maths" ? "Maths Playground" : `Science Pack ${pack}`;
+  if (pack === "maths") return "Maths Playground";
+  if (pack === "senior" || pack === "senior2") return `Senior Pack ${pack === "senior" ? 1 : 2}`;
+  return `Science Pack ${pack}`;
 }
 export const workbenches: Entry[] = [
   { id: "transformer", simulation: "transformer", title: "Transformer Playground", subject: "physics", pack: 1 },
@@ -85,6 +91,30 @@ export const workbenches: Entry[] = [
   { id: "trig-lighthouse", simulation: "trig", title: "Trigonometry Wave and Unit Circle", subject: "maths", pack: "maths", topic: "trig3d" },
   { id: "probability-spinner", simulation: "prob", title: "Carnival Probability Spinner", subject: "maths", pack: "maths", topic: "trig3d" },
   { id: "volume-nets", simulation: "volume3d", title: "3D Volume and Net Folder Factory", subject: "maths", pack: "maths", topic: "trig3d" },
+  { id: "meter-bridge", simulation: "meterbridge", title: "Meter Bridge and Wheatstone Null Point", subject: "physics", pack: "senior", grades: [12] },
+  { id: "pn-junction", simulation: "diode", title: "P–N Junction Diode", subject: "physics", pack: "senior", grades: [12] },
+  { id: "photoelectric-effect", simulation: "photoelectric", title: "Photoelectric Effect", subject: "physics", pack: "senior", grades: [12] },
+  { id: "resonance-column", simulation: "resonance", title: "Resonance Column and Speed of Sound", subject: "physics", pack: "senior", grades: [11] },
+  { id: "galvanic-cell", simulation: "galvanic", title: "Daniell Cell and the Nernst Equation", subject: "chemistry", pack: "senior", grades: [12] },
+  { id: "chemical-equilibrium", simulation: "equilibrium", title: "Chemical Equilibrium and Le Chatelier’s Principle", subject: "chemistry", pack: "senior", grades: [11] },
+  { id: "salt-analysis", simulation: "saltanalysis", title: "Qualitative Salt Analysis", subject: "chemistry", pack: "senior", grades: [11, 12] },
+  { id: "organic-functional-groups", simulation: "organic", title: "Organic Functional Group Tests", subject: "chemistry", pack: "senior", grades: [12] },
+  { id: "mitosis", simulation: "mitosis", title: "Mitosis in Onion Root Tips", subject: "biology", pack: "senior", grades: [11, 12] },
+  { id: "gel-electrophoresis", simulation: "electrophoresis", title: "DNA Gel Electrophoresis and Fingerprinting", subject: "biology", pack: "senior", grades: [12] },
+  { id: "mendelian-genetics", simulation: "genetics", title: "Mendelian Genetics and Punnett Squares", subject: "biology", pack: "senior", grades: [12] },
+  { id: "human-nephron", simulation: "nephron", title: "Human Nephron and Urine Formation", subject: "biology", pack: "senior", grades: [11] },
+  { id: "potentiometer", simulation: "potentiometer", title: "Potentiometer and Comparing EMFs", subject: "physics", pack: "senior2", grades: [12] },
+  { id: "screw-gauge", simulation: "screwgauge", title: "Screw Gauge Micrometer", subject: "physics", pack: "senior2", grades: [11, 12] },
+  { id: "ac-generator", simulation: "acgen", title: "AC Generator and Fleming’s Right-Hand Rule", subject: "physics", pack: "senior2", grades: [10, 11, 12] },
+  { id: "double-slit-interference", simulation: "ydse", title: "Young’s Double-Slit Interference", subject: "physics", pack: "senior2", grades: [12] },
+  { id: "redox-titration", simulation: "titration", title: "Redox Titration", subject: "chemistry", pack: "senior2", grades: [12] },
+  { id: "paper-chromatography", simulation: "chromatography", title: "Paper Chromatography", subject: "chemistry", pack: "senior2", grades: [11, 12] },
+  { id: "colligative-properties", simulation: "colligative", title: "Colligative Properties", subject: "chemistry", pack: "senior2", grades: [12] },
+  { id: "food-biomolecules", simulation: "biomolecules", title: "Food Biomolecules Tests", subject: "chemistry", pack: "senior2", grades: [10, 11, 12] },
+  { id: "stomata-transpiration", simulation: "stomata", title: "Stomata and Transpiration", subject: "biology", pack: "senior2", grades: [10, 11, 12] },
+  { id: "pollen-germination", simulation: "pollen", title: "Pollen Germination", subject: "biology", pack: "senior2", grades: [12] },
+  { id: "salivary-amylase", simulation: "amylase", title: "Salivary Amylase and Starch", subject: "biology", pack: "senior2", grades: [12] },
+  { id: "blood-group-testing", simulation: "bloodgroup", title: "ABO and Rh Blood Group Testing", subject: "biology", pack: "senior2", grades: [11, 12] },
 ];
 
 export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: string }) {
@@ -95,6 +125,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   const params = new URLSearchParams(query);
   const subject = params.get("subject");
   const topic = params.get("topic");
+  const grade = Number(params.get("grade"));
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow || event.data?.source !== "sharpstudy-lab") return;
@@ -102,22 +133,23 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
       if (typeof measured === "number" && Number.isInteger(measured) && measured >= 300 && measured <= 5000) setHeight(measured);
       const target = workbenches.find(candidate => candidate.pack === entry.pack && candidate.simulation === event.data.lab);
       if (target && target.id !== entry.id) {
-        const selected = target.topic
-          ? event.data.topic === target.topic ? "topic=" + target.topic : ""
-          : event.data.subject === target.subject ? "subject=" + target.subject : "";
-        navigate("/virtual-lab/" + target.id + (selected ? "?" + selected : ""));
+        const selected = new URLSearchParams();
+        if (target.topic && event.data.topic === target.topic) selected.set("topic", target.topic);
+        else if (event.data.subject === target.subject) selected.set("subject", target.subject);
+        if (target.grades?.includes(grade)) selected.set("grade", String(grade));
+        navigate("/virtual-lab/" + target.id + (selected.size ? "?" + selected : ""));
       }
     };
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
-  }, [entry, navigate]);
+  }, [entry, grade, navigate]);
   const filter = entry.topic
     ? (topic === entry.topic ? "&topic=" + entry.topic : "")
     : (subject === entry.subject ? "&subject=" + entry.subject : "");
   const url = packs[entry.pack] + "?lab=" + entry.simulation + filter;
   return <section className="vl-workbench-page">
     <div className="vl-workbench-nav">
-      <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "")}>← {back}</Link>
+      <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "")}>← {back}</Link>
       <a href={url} target="_blank" rel="noopener">Open workbench in a new tab ↗</a>
     </div>
     <h1 className="sr">{entry.title}</h1>

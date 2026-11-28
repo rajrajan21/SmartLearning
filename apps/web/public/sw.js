@@ -1,27 +1,52 @@
-// SharpStudy service worker (never caches admin or account/child data): app shell + curriculum data work offline after the first visit.
-const VERSION = "v5";
+// Cache public data and static responses for offline reading.
+const VERSION = "v6";
 const SHELL = `ss-shell-${VERSION}`;
 const DATA = `ss-data-${VERSION}`;
 
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/manifest.webmanifest", "/icon.svg"])).then(() => self.skipWaiting())); });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => ![SHELL, DATA].includes(k)).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(["/manifest.webmanifest", "/icon.svg"])).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => /^ss-(shell|data)-/.test(key) && key !== SHELL && key !== DATA).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET" || req.headers.has("range")) return; // never touch audio range requests
-  const url = new URL(req.url);
-  if (url.origin !== location.origin || url.pathname.startsWith("/api/v1/admin") || url.pathname.startsWith("/api/v1/account") || url.pathname.startsWith("/api/books/file/")) return; // textbook PDFs are large: never copied into the offline cache
-  if (url.pathname.startsWith("/api/")) {
-    // data: network first, fall back to the last good copy
-    e.respondWith(fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(DATA).then((c) => c.put(req, copy)); } return r; }).catch(() => caches.match(req).then((m) => m || new Response("{}", { status: 503, headers: { "content-type": "application/json" } }))));
+function canCache(response) {
+  return response.ok && !/(?:private|no-store)/i.test(response.headers.get("cache-control") ?? "");
+}
+
+function remember(event, cacheName, key, response) {
+  const copy = response.clone();
+  event.waitUntil(caches.open(cacheName).then(cache => cache.put(key, copy)).catch(() => {}));
+  return response;
+}
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  const path = url.pathname;
+  if (request.method !== "GET" || request.headers.has("range") || url.origin !== location.origin) return;
+  if (/^\/(?:admin(?:\/|$)|api\/(?:access(?:\/|$)|books\/file\/|v1\/(?:admin|account|library)(?:\/|$)))/.test(path)) return;
+  if (path.startsWith("/api/")) {
+    event.respondWith(fetch(request).then(response => canCache(response) && response.headers.get("content-type")?.includes("application/json")
+      ? remember(event, DATA, request, response) : response).catch(async error => {
+      const saved = await caches.match(request);
+      if (saved) return saved;
+      throw error;
+    }));
     return;
   }
-  if (req.mode === "navigate") {
-    e.respondWith(fetch(req).catch(() => caches.match("/")));
+  if (request.mode === "navigate") {
+    const key = /\.[^/]+$/.test(path) ? request : "/";
+    event.respondWith(fetch(request).then(response => canCache(response) && response.headers.get("content-type")?.includes("text/html")
+      ? remember(event, SHELL, key, response) : response).catch(async error => {
+      const saved = await caches.match(key);
+      if (saved) return saved;
+      throw error;
+    }));
     return;
   }
-  // static assets: cache first (filenames are hashed by the build)
-  e.respondWith(caches.match(req).then((m) => m || fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(SHELL).then((c) => c.put(req, copy)); } return r; })));
+  if (path.startsWith("/assets/")) {
+    event.respondWith(caches.match(request).then(saved => saved || fetch(request).then(response => canCache(response) &&
+      !response.headers.get("content-type")?.includes("text/html") ? remember(event, SHELL, request, response) : response)));
+  }
 });

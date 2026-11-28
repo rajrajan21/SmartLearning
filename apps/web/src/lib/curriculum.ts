@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { BoardCurriculum, TopicDetail, SearchHit, TopicLesson } from "@studysmart/shared";
 import { store } from "./storage";
 
-import { publicResource } from "./publicResource";
+import { publicResource, readPublicJson } from "./publicResource";
 
 const boards = publicResource<BoardCurriculum>();
 const lessonIds = publicResource<string[]>();
@@ -15,8 +15,7 @@ export function useBoard(board: string, attempt = 0): Load<BoardCurriculum> {
   const [response, setResponse] = useState<{ key: string; state: Load<BoardCurriculum> }>();
   useEffect(() => {
     let alive = true;
-    boards.read(key, () => fetch(`/api/v1/curriculum/boards/${encodeURIComponent(board)}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    boards.read(key, () => readPublicJson<unknown>(`/api/v1/curriculum/boards/${encodeURIComponent(board)}`)
       .then((raw) => {
         const tree = BoardCurriculum.parse(raw);
         store.setJson(`ss_tree_${key}`, tree);
@@ -81,7 +80,7 @@ export function useLessonRequest<T>(url: string, parse: (raw: unknown) => T, ena
   useEffect(() => {
     if (!enabled) { setResponse(null); return; }
     let alive = true;
-    fetch(url)
+    fetch(url, { signal: AbortSignal.timeout(12_000) })
       .then((r) => r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
       .then((raw) => { if (alive) setResponse({ url, attempt, state: { status: "ready", data: raw === null ? null : parse(raw) } }); })
       .catch(() => { if (alive) setResponse({ url, attempt, state: { status: "error" } }); });

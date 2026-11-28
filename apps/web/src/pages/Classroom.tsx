@@ -1,6 +1,4 @@
 import { AskTeacher } from "../components/AskTeacher";
-import { matches as matchSearch } from "../components/SearchBox";
-import { VoiceSearchInput } from "../components/VoiceSearchInput";
 import { LessonCompletionHub, Timeline } from "../components/LessonFlow";
 import { usePageTour } from "../components/SpotlightTour";
 import { setClassroomAudioPlaying, type HelpQuickJump } from "../lib/spotlightTour";
@@ -11,7 +9,7 @@ import { getProgress, saveProgress } from "../lib/progress";
 import { dayNumber } from "../lib/streak";
 import { recordLessonOpened } from "../lib/lesson-guide";
 import { Link, useParams } from "wouter";
-import { estimateDurationMs, sceneAt, type Model3Lesson, type PublicClassroom, type VoiceInfo } from "@studysmart/shared";
+import { catalogIsHidden, catalogKey, catalogVisibilityKey, estimateDurationMs, hiddenCatalogKeys, sceneAt, type Model3Lesson, type PublicClassroom, type VoiceInfo } from "@studysmart/shared";
 import { Model3Player } from "../components/Model3Player";
 import { useSettings } from "../lib/settings";
 import { visualsPolicy, withoutGeneratedSteps, withoutVisualSteps } from "../lib/visuals";
@@ -30,136 +28,51 @@ type Phase = "idle" | "playing" | "paused" | "gap" | "check" | "feedback" | "don
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasSpeech = () => typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
 
-function ClassroomGroup({ label, count, initiallyOpen, children }: { label: string; count: number; initiallyOpen: boolean; children: ReactNode }) {
-  const [open, setOpen] = useState(initiallyOpen);
-  return <details className="classroom-group" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-    <summary>{label}<span className="small">({count})</span></summary>
-    {open && children}
-  </details>;
-}
-
-function classroomGroups<T, K>(items: T[], key: (item: T) => K) {
-  const result = new Map<K, T[]>();
-  for (const item of items) {
-    const name = key(item);
-    const group = result.get(name);
-    if (group) group.push(item);
-    else result.set(name, [item]);
-  }
-  return [...result.entries()];
-}
-const classroomLabel = (slug: string) => slug.replace(/-/g, " ").replace(/(^|\s)\p{L}/gu, (letter) => letter.toUpperCase());
-
-export function ClassroomHub() {
-  const s = useSettings();
-  const on = s.get("feature.classroom") === true;
-  const [attempt, retry] = useRetry();
-  const idx = useClassroomIndex(on, attempt);
-  const [query, setQuery] = useState("");
-  const [board, setBoard] = useState("");
-  const [grade, setGrade] = useState("");
-  const [subject, setSubject] = useState("");
-  if (!on) return <NotFound />;
-  if (idx.status === "loading") return <Loading />;
-  if (idx.status === "error") return <ErrorBox onRetry={retry} />;
-  const ta = s.lang === "ta";
-  const items = idx.data.items;
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const matches = items.filter((item) => {
-    const text = [item.title.en, item.title.ta, item.chapter, item.topic, item.board, item.classLevel, item.subject].join(" ");
-    return (!board || item.board === board) && (!grade || String(item.classLevel) === grade)
-      && (!subject || item.subject === subject) && matchSearch(query, text);
-  });
-  const classes = classroomGroups(matches, (item) => item.classLevel).sort(([a], [b]) => a - b);
-  const openMatches = words.length > 0 || Boolean(grade);
-  const filterKey = [query, board, grade, subject].join("|");
-  const boards = [...new Set(items.map((item) => item.board))].sort();
-  const grades = [...new Set(items.map((item) => item.classLevel))].sort((a, b) => a - b);
-  const subjects = [...new Set(items.map((item) => item.subject))].sort();
-  return (
-    <div className="paper">
-      <h1>{ui("classroomTitle", s.lang)}</h1>
-      <p className="lead">{ui("classroomIntro", s.lang)}</p>
-      {items.length > 0 && <>
-        <div className="classroom-filters" role="group" aria-label={ta ? "பாட வடிகட்டிகள்" : "Lesson filters"}>
-          <label className="classroom-query">{ta ? "வகுப்பறைப் பாடத்தைத் தேடுங்கள்" : "Find a Classroom lesson"}<VoiceSearchInput onVoice={setQuery} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ta ? "பாடம் அல்லது தலைப்பு" : "Try magnets, fractions, or English"} /></label>
-          <label>{ta ? "பாடத்திட்டம்" : "Board"}<select value={board} onChange={(event) => setBoard(event.target.value)}><option value="">{ta ? "அனைத்தும்" : "All boards"}</option>{boards.map((value) => <option key={value}>{value}</option>)}</select></label>
-          <label>{ta ? "வகுப்பு" : "Class"}<select value={grade} onChange={(event) => setGrade(event.target.value)}><option value="">{ta ? "அனைத்தும்" : "All classes"}</option>{grades.map((value) => <option key={value} value={value}>{ui("classWord", s.lang)} {value}</option>)}</select></label>
-          <label>{ta ? "பாடம்" : "Subject"}<select value={subject} onChange={(event) => setSubject(event.target.value)}><option value="">{ta ? "அனைத்தும்" : "All subjects"}</option>{subjects.map((value) => <option key={value} value={value}>{value.replace(/-/g, " ")}</option>)}</select></label>
-          <button type="button" className="btn ghost" onClick={() => { setQuery(""); setBoard(""); setGrade(""); setSubject(""); }}>{ta ? "அழி" : "Clear filters"}</button>
-        </div>
-        <p className="small" role="status">{matches.length} {ta ? "பாடங்கள்" : matches.length === 1 ? "lesson" : "lessons"}</p>
-      </>}
-      {items.length === 0 ? <p>{ui("classroomNone", s.lang)}</p> : matches.length === 0 ? <p>{ta ? "பொருந்தும் பாடங்கள் இல்லை." : "No matching lessons. Try another search or clear the filters."}</p> : (
-        <div className="classroom-groups" key={filterKey}>
-          {classes.map(([level, lessons]) => {
-            const groups = classroomGroups(lessons, (item) => item.subject).sort(([a], [b]) => a.localeCompare(b));
-            return <ClassroomGroup key={level} label={ui("classWord", s.lang) + " " + level} count={lessons.length} initiallyOpen={openMatches || classes.length === 1}>
-              <div className="classroom-groups">
-                {groups.map(([name, subjectLessons]) => {
-                  const chapters = classroomGroups(subjectLessons, (item) => item.chapter).sort(([a], [b]) => a.localeCompare(b));
-                  return <ClassroomGroup key={name} label={classroomLabel(name)} count={subjectLessons.length} initiallyOpen={words.length > 0 || groups.length === 1}>
-                    <div className="classroom-groups">
-                      {chapters.map(([chapter, chapterLessons]) => (
-                        <ClassroomGroup key={chapter} label={classroomLabel(chapter)} count={chapterLessons.length} initiallyOpen={words.length > 0 || chapters.length === 1}>
-                          <ul className="class-list">
-                            {[...chapterLessons].sort((a, b) => s.name(a.title).localeCompare(s.name(b.title), s.lang)).map((i) => (
-                              <li key={[i.board, i.classLevel, i.subject, i.chapter, i.topic].join("/")}>
-                                <Link className="class-card" href={["", "classroom", i.board.toLowerCase(), i.classLevel, i.subject, i.chapter, i.topic].join("/")}>
-                                  <b>{s.name(i.title)}</b><span>{i.board} · {i.steps} {ui("classroomSteps", s.lang)}</span>
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </ClassroomGroup>
-                      ))}
-                    </div>
-                  </ClassroomGroup>;
-                })}
-              </div>
-            </ClassroomGroup>;
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
+export { ClassroomHub } from "./ClassroomHub";
 
 export function ClassroomPage() {
   const s = useSettings();
   const profile = useAccountOptional()?.me?.activeProfileId ?? "guest";
   const { board = "", cls = "", subject = "", chapter = "", topic = "" } = useParams<{ board: string; cls: string; subject: string; chapter: string; topic: string }>();
   const on = s.get("feature.classroom") === true;
+  const key = catalogKey(board, cls, subject, chapter, topic);
+  const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
+  const foundation = !catalogIsHidden(hidden, key, "1");
+  const advanced = s.get("classroom.model3.enabled") !== false;
+  const textbook = advanced && !catalogIsHidden(hidden, key, "2");
+  const sharp = advanced && !catalogIsHidden(hidden, key, "3");
   const [attempt, retry] = useRetry();
   const idx = useClassroomIndex(on);
   const voices = idx.status === "ready" ? idx.data.voices : [];
   const demo = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sample")
     && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
   const [voice, setVoice] = useState(() => demo ? "kani" : store.get("ss_class_voice") ?? "");
-  const chosen = voices.some((v) => v.id === voice && v.ready) ? voice : "";
-  const st = useClassroom(board, cls, subject, chapter, topic, on && idx.status !== "loading", attempt, chosen);
-  const [m3, setM3] = useState<Model3Lesson | null>(null);
-  const [preferM1, setPreferM1] = useState(false);
-  const m3On = s.get("classroom.model3.enabled") !== false && s.get<string>("classroom.model3.defaultMode") !== "model1";
+  const chosen = idx.status === "ready" && !voices.some(v => v.id === voice && v.ready) ? "" : voice;
+  const st = useClassroom(board, cls, subject, chapter, topic, on && foundation, attempt, chosen);
+  const [model, setModel] = useState<{ key: string; data: Model3Lesson | null }>();
+  const [mode, setMode] = useState<"foundation" | "advanced">();
+  const modelKey = JSON.stringify([board, cls, subject, chapter, topic, textbook, sharp, attempt]);
+  const modelRequested = on && (textbook || sharp) && (!demo || !foundation);
+  const m3 = modelRequested && model?.key === modelKey ? model.data : null;
   useEffect(() => {
-    setM3(null);
-    if (!on || s.get("classroom.model3.enabled") === false || demo) return;
+    if (!modelRequested) return;
     let alive = true;
-    fetch(`/api/v1/classroom/model3/${board}/${cls}/${subject}/${chapter}`)
+    fetch(`/api/v1/classroom/model3/${board}/${cls}/${subject}/${chapter}?topic=${encodeURIComponent(topic)}`, { signal: AbortSignal.timeout(12_000) })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: Model3Lesson | null) => { if (alive && d?.model === "3.0") setM3(d); })
-      .catch(() => {});
+      .then((d: Model3Lesson | null) => { if (alive) setModel({ key: modelKey, data: d?.model === "3.0" ? d : null }); })
+      .catch(() => { if (alive) setModel({ key: modelKey, data: null }); });
     return () => { alive = false; };
-  }, [on, board, cls, subject, chapter, demo, s]);
+  }, [modelRequested, modelKey, board, cls, subject, chapter, topic]);
   if (!on) return <NotFound />;
   const currentLesson = st.status === "ready" ? st.data : null;
   const teacher = currentLesson?.topicId && s.get("feature.aiTutor") === true && s.get("tutor.inLessons") === true
     ? <AskTeacher key={currentLesson.topicId} topicId={currentLesson.topicId} about={s.name(currentLesson.title)} />
     : null;
-  if (m3 && m3On && !preferM1) {
-    return <><Model3Player lesson={m3} topic={topic} back={`/${board}/${cls}/${subject}/${chapter}/${topic}`} onSwitchModel1={() => setPreferM1(true)} />{teacher}</>;
+  const chosenMode = mode ?? (s.get<string>("classroom.model3.defaultMode") === "model1" ? "foundation" : "advanced");
+  if (m3 && (!foundation || chosenMode === "advanced")) {
+    return <><Model3Player lesson={m3} topic={topic} back={`/${board}/${cls}/${subject}/${chapter}/${topic}`} showTextbook={textbook} showSharp={sharp} onSwitchModel1={foundation ? () => setMode("foundation") : undefined} />{teacher}</>;
   }
-  if (idx.status === "loading" || st.status === "loading") return <Loading />;
+  if ((!foundation && modelRequested && model?.key !== modelKey) || st.status === "loading") return <Loading />;
   if (st.status === "error") return <ErrorBox onRetry={retry} />;
   if (!st.data) return <NotFound />;
   const sameSubject = idx.status === "ready"
@@ -169,7 +82,7 @@ export function ClassroomPage() {
   const nextItem = curIdx >= 0 ? sameSubject[curIdx + 1] : undefined;
   const nextHref = nextItem ? `/classroom/${nextItem.board.toLowerCase()}/${nextItem.classLevel}/${nextItem.subject}/${nextItem.chapter}/${nextItem.topic}` : null;
   const nextLabel = nextItem ? s.name(nextItem.title) : null;
-  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={st.data} voices={voices} voice={chosen} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={`/${board}/${cls}/${subject}/${chapter}/${topic}`} nextHref={nextHref} nextLabel={nextLabel} hasModel3={!!m3} onSwitchModel3={() => setPreferM1(false)} />{teacher}</>;
+  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={st.data} voices={voices} voice={chosen} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={`/${board}/${cls}/${subject}/${chapter}/${topic}`} nextHref={nextHref} nextLabel={nextLabel} hasModel3={!!m3} modelLabel={textbook ? "📖 Model 2.0 · Textbook" : "🎓 Model 3.0 · Sharp"} onSwitchModel3={() => setMode("advanced")} />{teacher}</>;
 }
 
 const recording = (step: PublicClassroom["steps"][number], lang: "en" | "ta" | "hi", mute: boolean) => mute ? undefined : step.audio?.[lang] ?? step.audio?.en;
@@ -179,7 +92,7 @@ function timeIndex<T>(entries: readonly T[], at: number, start: (entry: T) => nu
 }
 const timelineTime = (ms: number) => { const seconds = Math.floor(ms / 1000); return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`; };
 
-function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profile, nextHref, nextLabel, hasModel3, onSwitchModel3 }: { profile: string; lesson: PublicClassroom; back: string; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasModel3?: boolean; onSwitchModel3?: () => void }) {
+function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profile, nextHref, nextLabel, hasModel3, modelLabel, onSwitchModel3 }: { profile: string; lesson: PublicClassroom; back: string; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasModel3?: boolean; modelLabel?: string; onSwitchModel3?: () => void }) {
   const s = useSettings();
   const { lang } = s;
   const L = (k: Parameters<typeof ui>[0]) => ui(k, lang);
@@ -488,7 +401,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
         {hasModel3 && s.get("classroom.model3.enabled") !== false && !related && onSwitchModel3 && (
           <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
             <button type="button" className="m3-mode-btn active" aria-current="true">📚 Foundation</button>
-            <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchModel3(); }}>📖 Model 2.0 · Textbook</button>
+            <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchModel3(); }}>{modelLabel}</button>
           </div>
         )}
         {!related && s.get("feature.practice") === true && (
@@ -548,7 +461,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
               {hasModel3 && s.get("classroom.model3.enabled") !== false && !related && onSwitchModel3 && (
                 <div className="m3-mode-switch" role="group" aria-label="Choose teaching mode before starting">
                   <button type="button" className="m3-mode-btn active" aria-current="true">📚 Foundation</button>
-                  <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchModel3(); }}>📖 Model 2.0 · Textbook</button>
+                  <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchModel3(); }}>{modelLabel}</button>
                 </div>
               )}
             </div>

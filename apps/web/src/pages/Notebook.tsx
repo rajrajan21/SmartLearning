@@ -22,8 +22,8 @@ export function NotebookPage() {
   const notes = useNotebook();
   const progress = useAllProgress(), results = useAllResults();
   const acct = useAccountOptional();
-  if (s.get("notebook.enabled") !== true || s.get("feature.lessons") !== true) return <NotFound />;
   const [nq, setNq] = useState("");
+  if (s.get("notebook.enabled") !== true || s.get("feature.lessons") !== true) return <NotFound />;
   const savedAll = Object.values(notes).sort((a, b) => b.savedAt - a.savedAt);
   const saved = savedAll.filter((n) => matches(nq, s.name(n.title), s.name(n.subject)));
   const finished = state.status === "ready" ? flatTopics(state.data as never, board).filter((f) => progress[f.id]?.done) : [];

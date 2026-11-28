@@ -65,7 +65,7 @@ describe("classroom", () => {
     const path = "/classroom/cbse/3/maths/fair-share/halves-and-quarters";
     mount(path);
     await screen.findByText("Halves and quarters", {}, { timeout: 3000 });
-    expect(fetch).toHaveBeenCalledWith(`/api/v1${path}`);
+    expect(fetch).toHaveBeenCalledWith(`/api/v1${path}`, expect.objectContaining({ signal: expect.anything() }));
   });
   it("lists the lessons on the hub", async () => {
     mount("/classroom");

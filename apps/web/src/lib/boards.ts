@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSettings } from "./settings";
 import { store } from "./storage";
+import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 
 export interface BoardInfo { code: string; name: string; lessons: number; topics: number; classes: { classLevel: number; lessons: number }[] }
 export interface BoardOption { code: string; label: string; lessons: number; classes: { classLevel: number; lessons: number }[] }
@@ -44,13 +45,17 @@ export function chooseBoards(o: {
   text: (key: string) => string;
 }): { ready: BoardOption[]; soon: BoardOption[] } {
   const def = String(o.get("catalog.defaultBoard") || "CBSE").toUpperCase();
+  const hidden = hiddenCatalogKeys(o.get(catalogVisibilityKey));
+  const allowed = (code: string) => !catalogIsHidden(hidden, catalogKey(code));
   const label = (code: string, apiName?: string) => {
     const c = code.toUpperCase();
     return (KNOWN_BOARDS as readonly string[]).includes(c) ? (o.text(`catalog.board.${c.toLowerCase()}.label`) || boardLabelFor(c)) : (apiName || c);
   };
   const only = (): { ready: BoardOption[]; soon: BoardOption[] } => {
-    const b = o.info?.find((x) => x.code.toUpperCase() === def);
-    return { ready: [{ code: def, label: label(def, b?.name), lessons: b?.lessons ?? 0, classes: b?.classes ?? [] }], soon: [] };
+    const code = allowed(def) ? def : o.info?.find(x => allowed(x.code))?.code.toUpperCase();
+    if (!code) return { ready: [], soon: [] };
+    const b = o.info?.find((x) => x.code.toUpperCase() === code);
+    return { ready: [{ code, label: label(code, b?.name), lessons: b?.lessons ?? 0, classes: b?.classes.filter(cls => !catalogIsHidden(hidden, catalogKey(code, cls.classLevel))) ?? [] }], soon: [] };
   };
   if (o.get("catalog.boards.showAll") === false || !o.info) return only();
   const hideEmpty = o.get("catalog.boards.hideEmpty") !== false;
@@ -58,10 +63,11 @@ export function chooseBoards(o: {
   const codes = new Set<string>([...KNOWN_BOARDS, ...o.info.map((b) => b.code.toUpperCase())]);
   const ready: BoardOption[] = [], soon: BoardOption[] = [];
   for (const code of codes) {
+    if (!allowed(code)) continue;
     const known = (KNOWN_BOARDS as readonly string[]).includes(code);
     if (known ? o.get(`catalog.board.${code.toLowerCase()}.show`) === false : !others) continue;
     const b = o.info.find((x) => x.code.toUpperCase() === code);
-    const opt: BoardOption = { code, label: label(code, b?.name), lessons: b?.lessons ?? 0, classes: b?.classes ?? [] };
+    const opt: BoardOption = { code, label: label(code, b?.name), lessons: b?.lessons ?? 0, classes: b?.classes.filter(cls => !catalogIsHidden(hidden, catalogKey(code, cls.classLevel))) ?? [] };
     if (b && (opt.lessons > 0 || !hideEmpty)) ready.push(opt);
     else if (known && o.get("catalog.showComingSoon") !== false) soon.push(opt);
   }

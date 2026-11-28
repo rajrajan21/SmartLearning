@@ -19,6 +19,7 @@ export function VirtualLabHub() {
   const subject = params.get("subject");
   const [filter, setFilter] = useState(subject ?? "all");
   const [topic, setTopic] = useState(params.get("topic") ?? "all");
+  const [grade, setGrade] = useState(params.get("grade") ?? "all");
   const [query, setQuery] = useState("");
   const [pack, setPack] = useState("all");
   if (s.get("feature.virtualLab") !== true) return <NotFound />;
@@ -27,17 +28,19 @@ export function VirtualLabHub() {
     (!active || entry.subject === active.id) &&
     (active?.id !== "maths" || topic === "all" || entry.topic === topic) &&
     (pack === "all" || String(entry.pack) === pack) &&
+    (grade === "all" || entry.grades?.includes(Number(grade))) &&
     entry.title.toLowerCase().includes(query.trim().toLowerCase()));
   function chooseSubject(next: string) {
     setFilter(next);
     setTopic("all");
     setPack("all");
+    if (next === "maths") setGrade("all");
   }
   function cards(entries: typeof workbenches) {
     return <div className="vl-cards">
       {entries.map(entry => (
-        <Link className="vl-card" href={"/virtual-lab/" + entry.id} key={entry.id}>
-          <span className="vl-meta">{packLabel(entry.pack)}</span>
+        <Link className="vl-card" href={"/virtual-lab/" + entry.id + (grade === "all" ? "" : "?grade=" + grade)} key={entry.id}>
+          <span className="vl-meta">{entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
           <h3>{entry.title}</h3>
           <span className="vl-open">Open lab <span aria-hidden="true">↗</span></span>
         </Link>
@@ -68,7 +71,14 @@ export function VirtualLabHub() {
         {mathsTopics.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}
       </select></label> : <label>Pack <select value={pack} onChange={event => setPack(event.target.value)}>
         <option value="all">All packs</option>
-        {([1, 2, 3, 4] as const).map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
+        {([1, 2, 3, 4, "senior", "senior2"] as const).map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
+      </select></label>}
+      {active?.id !== "maths" && <label>Board-exam class <select value={grade} onChange={event => {
+        setGrade(event.target.value);
+        if (event.target.value !== "all" && pack !== "senior" && pack !== "senior2") setPack("all");
+      }}>
+        <option value="all">All classes</option>
+        {[10, 11, 12].map(value => <option key={value} value={value}>Class {value}</option>)}
       </select></label>}
       <span className="vl-result" role="status">{matching.length} {matching.length === 1 ? "lab" : "labs"}</span>
     </div>
@@ -87,7 +97,7 @@ export function VirtualLabHub() {
     {s.get("virtualLab.showPackDownloads") === true && <details className="vl-downloads">
       <summary>Download a pack for offline use</summary>
       <div className="vl-catalog-downloads">
-        {([1, 2, 3, 4, "maths"] as const).map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
+        {([1, 2, 3, 4, "maths", "senior", "senior2"] as const).map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
       </div>
     </details>}
   </div>;

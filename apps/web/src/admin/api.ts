@@ -1,4 +1,4 @@
-import type { PanelId, SettingDef, SettingValue, ThemePreset } from "@studysmart/shared";
+import type { BoardCurriculum, PanelId, SettingDef, SettingValue, ThemePreset } from "@studysmart/shared";
 
 export type Values = Record<string, SettingValue>;
 export interface AdminData { panels: { id: PanelId; label: string; help: string }[]; definitions: SettingDef[]; presets: ThemePreset[]; values: Values; overridden: string[] }
@@ -38,6 +38,7 @@ export const admin = {
   jobs: () => call<{ oracle: JobUpdate | null; windows: JobUpdate | null; inventory?: OracleJobInventory | null }>("GET", "/monitor/jobs"),
   session: () => call<{ ok: true }>("GET", "/session"),
   load: () => call<AdminData>("GET", "/settings"),
+  catalogContent: () => call<{ boards: BoardCurriculum[] }>("GET", "/catalog-content"),
   save: (changes: Values) => call<{ values: Values; overridden: string[] }>("PUT", "/settings", { changes }),
   reset: (keys: string[]) => call<{ values: Values; overridden: string[] }>("POST", "/settings/reset", { keys }),
   exportAll: () => call<{ exportedAt: string; values: Values }>("GET", "/settings/export"),

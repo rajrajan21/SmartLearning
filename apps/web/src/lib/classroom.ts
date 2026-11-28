@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { ClassroomIndex, PublicClassroom } from "@studysmart/shared";
 import { useLessonRequest, type Load } from "./curriculum";
-import { publicResource } from "./publicResource";
+import { publicResource, readPublicJson } from "./publicResource";
 
 const index = publicResource<ClassroomIndex>();
+export function readClassroomIndex(retry = false) {
+  return index.read("index", () => readPublicJson<unknown>("/api/v1/classroom/index").then(raw => ClassroomIndex.parse(raw)), retry);
+}
 
 export function useClassroom(board: string, cls: string, subject: string, chapter: string, topic: string, enabled: boolean, attempt = 0, voice = ""): Load<PublicClassroom | null> {
   const url = `/api/v1/classroom/${board}/${cls}/${subject}/${chapter}/${topic}${voice ? `?voice=${encodeURIComponent(voice)}` : ""}`;
@@ -18,9 +21,7 @@ export function useClassroomIndex(enabled: boolean, attempt = 0): Load<Classroom
   useEffect(() => {
     if (!enabled) { setState({ status: "ready", data: { items: [], voices: [], defaultVoice: "malar" } }); return; }
     let alive = true;
-    index.read("index", () => fetch("/api/v1/classroom/index")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(raw => ClassroomIndex.parse(raw)), attempt > 0)
+    readClassroomIndex(attempt > 0)
       .then((data) => { if (alive) setState({ status: "ready", data }); })
       .catch(() => {
         if (!alive) return;

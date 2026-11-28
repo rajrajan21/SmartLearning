@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharpStudy Senior Virtual Lab — Pack 2 (12 Board-Exam Practicals | Classes 10–12 CBSE &amp; TN Matric)</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & SHARPSTUDY CLEAN LIGHT THEME (ZERO DEPENDENCIES)
+    ===================================================================== */
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --indigo: #4f46e5;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* ==================== STICKY TOPBAR ==================== */
+    .topbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0f172a, #2563eb 58%, #4f46e5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.26);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #eff6ff, #eef2ff);
+      color: #4338ca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+    }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8fafc; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-voice.active { background: #ecfdf5; border-color: #86efac; color: #15803d; }
+    .btn-save {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: #6d28d9;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+    .btn-save:hover { filter: brightness(1.08); background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+    /* Subject Filter Pills */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .subj-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .subj-btn:hover { border-color: #93c5fd; color: var(--primary); }
+    .subj-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Horizontal 12-Lab Ribbon */
+    .lab-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: thin;
+    }
+    .lab-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .lab-tab:hover { border-color: #93c5fd; background: var(--primary-soft); }
+    .lab-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .cls-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .lab-tab.active .cls-tag { background: rgba(255, 255, 255, 0.22); color: #fff; }
+    .done-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    /* ==================== MAIN 2-COLUMN WORKSPACE ==================== */
+    .workspace {
+      max-width: 1480px;
+      margin: 14px auto;
+      padding: 0 16px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lab-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lab-title-group h2 { font-size: 15.5px; font-weight: 800; }
+    .board-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+    }
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .status-badge.good { background: #dcfce7; color: #15803d; }
+    .status-badge.warn { background: #fef3c7; color: #b45309; }
+    .status-badge.danger { background: #fee2e2; color: #dc2626; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #0f172a; color: #fff; }
+
+    /* Missions Bar */
+    .missions-bar {
+      padding: 9px 18px;
+      background: #fbfdff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .missions-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .mission-chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mission-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .mission-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .mission-chip.done { border-color: #86efac; background: #f0fdf4; color: #15803d; font-weight: 700; }
+
+    /* 60fps Canvas Stage */
+    .stage-wrap {
+      position: relative;
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+    }
+    .formula-pill {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 15px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      z-index: 4;
+      white-space: nowrap;
+      max-width: 94%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none;
+    }
+    .formula-pill.show { display: block; }
+
+    canvas.lab-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 900 / 340;
+      max-height: 360px;
+      display: block;
+      border-radius: 12px;
+    }
+
+    /* Dedicated Inline Live Coach & Explanation Bar (Zero Overlap!) */
+    .coach-bar {
+      padding: 12px 18px;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 72px;
+      transition: background 0.25s ease;
+    }
+    .coach-bar.state-info { background: #eff6ff; border-bottom-color: #bfdbfe; }
+    .coach-bar.state-success { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+    .coach-bar.state-warn { background: #fffbeb; border-bottom-color: #fde68a; }
+    .coach-bar.state-danger { background: #fef2f2; border-bottom-color: #fecaca; }
+    .coach-bar.state-solving { background: #f5f3ff; border-bottom-color: #ddd6fe; }
+
+    .coach-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .coach-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .coach-title { font-size: 13.5px; font-weight: 800; margin-bottom: 2px; }
+    .coach-text { font-size: 12.5px; color: #334155; }
+    .coach-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-solve {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.30);
+      animation: softPulse 2s infinite;
+    }
+    .btn-solve:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-solve:disabled { opacity: 0.6; cursor: not-allowed; animation: none; }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); }
+    }
+
+    /* 3-Column Structured Controls Deck */
+    .controls-deck {
+      padding: 14px 18px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .control-box {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: #fcfdff;
+      transition: all 0.2s ease;
+    }
+    .control-box.span-2 { grid-column: span 2; }
+    .control-box.span-3 { grid-column: span 3; }
+
+    .pulse-target {
+      border-color: #7c3aed !important;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.34) !important;
+      background: #faf5ff !important;
+      transform: scale(1.015);
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .control-head .badge {
+      color: var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      gap: 7px;
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .choice-card:hover { border-color: #93c5fd; transform: translateY(-1px); }
+    .choice-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-card.cta-go {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .choice-card.cta-go strong, .choice-card.cta-go small { color: #fff; }
+    .choice-card.cta-green {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      border-color: #16a34a;
+      color: #fff;
+    }
+    .choice-card.cta-green strong, .choice-card.cta-green small { color: #fff; }
+    .choice-card.cta-warn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #ea580c;
+      color: #fff;
+    }
+    .choice-card.cta-warn strong, .choice-card.cta-warn small { color: #fff; }
+    .choice-card:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .choice-card strong { display: block; font-size: 11.8px; margin-top: 2px; color: var(--text); }
+    .choice-card small { display: block; font-size: 10px; color: var(--muted); }
+
+    .fine-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .fine-btn {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 4px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .fine-btn:hover { background: #e2e8f0; }
+
+    input[type="range"].lab-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 5px 0 3px;
+    }
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* ==================== RIGHT GEMINI AI VIVA & LAB TUTOR ==================== */
+    .tutor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 140px);
+      max-height: 760px;
+      min-height: 520px;
+      position: sticky;
+      top: 124px;
+      overflow: hidden;
+    }
+    .tutor-header {
+      padding: 13px 15px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8 65%, #4f46e5);
+      color: #fff;
+    }
+    .tutor-header h3 { font-size: 14px; font-weight: 800; }
+    .tutor-header p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+    .live-state-pill {
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: #334155;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      flex-shrink: 0;
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #fcfdff;
+    }
+    .msg {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .msg.bot { align-self: flex-start; background: #f1f5f9; color: #0f172a; border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+    .msg-speak {
+      margin-top: 6px;
+      border: none;
+      background: #fff;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .quick-chips {
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .chat-input-row {
+      padding: 9px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      background: #fff;
+    }
+    .chat-input-row input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--primary); }
+
+    /* ==================== LEARN FIRST MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+    }
+    .modal-top {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #eff6ff, #eef2ff);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-top h3 { font-size: 16px; font-weight: 800; }
+    .modal-body { padding: 18px 20px; }
+    .step-dots { display: flex; gap: 6px; margin-bottom: 12px; }
+    .step-dot { height: 6px; flex: 1; border-radius: 999px; background: #e2e8f0; }
+    .step-dot.active { background: var(--primary); }
+    .mini-visual {
+      width: 100%;
+      height: 134px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .modal-body h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; }
+    .modal-body p { font-size: 13px; color: #334155; }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fcfdff;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .tutor-panel { position: static; height: 460px; min-height: 420px; }
+      .controls-deck { grid-template-columns: 1fr; }
+      .control-box.span-2, .control-box.span-3 { grid-column: span 1; }
+    }
+    html[data-embedded] .modal-backdrop {
+      align-items: flex-start;
+      padding-top: clamp(16px, 7vw, 92px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY HEADER -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <div class="brand-icon">🧪</div>
+        <div>
+          <h1>SharpStudy Senior Lab — Pack 2 <span class="pill-tag">CBSE &amp; TN Matric • Classes 10–12</span></h1>
+          <p>12 Mandatory Board-Exam Practicals • Learn concepts first, experiment live &amp; ace Viva Voce</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
+        <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
+        <button class="btn btn-save" onclick="saveHtmlFile()" title="Download complete Pack 2 Senior Lab HTML">⬇️ Save HTML</button>
+      </div>
+    </div>
+
+    <!-- Subject Filter Pills -->
+    <div class="filter-row" id="subjectFilters">
+      <button class="subj-btn active" onclick="filterSubject('all')">All (12)</button>
+      <button class="subj-btn" onclick="filterSubject('physics')">⚡ Physics (4)</button>
+      <button class="subj-btn" onclick="filterSubject('chemistry')">🧪 Chemistry (4)</button>
+      <button class="subj-btn" onclick="filterSubject('biology')">🧬 Biology (4)</button>
+    </div>
+
+    <!-- Scrollable Horizontal 12-Lab Selector Ribbon -->
+    <nav class="lab-strip" id="labStrip" aria-label="Select Senior Pack 2 Practical Lab"></nav>
+  </header>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: ACTIVE PRACTICAL LAB -->
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <h2 id="labTitle">🔌 Potentiometer — Compare EMFs of Two Cells</h2>
+          <span class="board-badge" id="labClassBadge">Class 12 Physics</span>
+          <span class="status-badge" id="labBadge">Ready</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="conceptModeBtn" onclick="setDisplayMode('concept')">💡 Concept Mode</button>
+            <button class="mode-btn" id="formulaModeBtn" onclick="setDisplayMode('formula')">🎓 Board Formula Mode</button>
+          </div>
+          <button class="btn" onclick="resetCurrentLab()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Board Practical Missions Bar -->
+      <div class="missions-bar" id="missionsBar"></div>
+
+      <!-- Canvas Stage -->
+      <div class="stage-wrap">
+        <div class="formula-pill" id="formulaPill">Formula</div>
+        <canvas id="labCanvas" role="img" aria-label="Animated simulation. Read the Live Coach for the current result." class="lab-canvas" width="900" height="340"></canvas>
+      </div>
+
+      <!-- Dedicated Inline Live Coach & Explanation Bar (Zero Overlap!) -->
+      <div class="coach-bar state-info" id="coachBar">
+        <div class="coach-left">
+          <div class="coach-icon" id="coachIcon">💡</div>
+          <div>
+            <div class="coach-title" id="coachTitle">Welcome to SharpStudy Senior Lab — Pack 2!</div>
+            <div class="coach-text" aria-live="polite" id="coachText">Operate the apparatus below or click Show Me How for a slow guided board-exam walkthrough.</div>
+          </div>
+        </div>
+        <div class="coach-actions">
+          <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
+          <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
+        </div>
+      </div>
+
+      <!-- 3 Structured Control Boxes -->
+      <div class="controls-deck" id="controlsDeck"></div>
+    </section>
+
+    <!-- RIGHT COLUMN: DOCKED GEMINI AI VIVA & LAB TUTOR -->
+    <aside class="tutor-panel">
+      <div class="tutor-header">
+        <h3>✨ Sharp Teacher AI</h3>
+        <p>Ask Board Viva Voce &amp; calculation questions</p>
+      </div>
+      <div class="live-state-pill">
+        <span class="live-dot"></span>
+        <span id="liveStateSummary">Live Lab: Ready</span>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">
+          Hello! I am your SharpStudy AI Viva &amp; Lab Tutor. Try any of these 12 CBSE &amp; TN Matric practicals and ask me about readings, precautions, or formulas!
+          <br />
+          <button class="msg-speak" onclick="VoiceEngine.speak('Hello! I am your SharpStudy AI Viva and Lab Tutor. Try any of these 12 CBSE and Tamil Nadu Matric practicals and ask me about readings, precautions, or formulas!')">🔊 Read Answer</button>
+        </div>
+      </div>
+      <div class="quick-chips" id="quickChips"></div>
+      <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+        <input type="text" maxlength="240" aria-label="Ask the lab tutor" id="chatInput" placeholder="Ask a Board Viva question..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- LEARN FIRST 3-STEP CONCEPT BRIEFING MODAL -->
+  <div class="modal-backdrop open" id="conceptModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalHeaderTitle">
+      <div class="modal-top">
+        <h3 id="modalHeaderTitle">📖 Learn First</h3>
+        <button class="btn" onclick="closeConceptModal()">Skip ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots" id="modalDots"></div>
+        <canvas id="miniConceptCanvas" class="mini-visual" width="560" height="134"></canvas>
+        <h4 id="modalStepTitle">Step 1</h4>
+        <p id="modalStepText"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="modalPrevBtn" onclick="stepConcept(-1)">← Back</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="conceptPlay" onclick="speakCurrentConcept()">🔊 Play step 1</button>
+          <button class="btn btn-primary" id="modalNextBtn" onclick="stepConcept(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION & SITE INTEGRATION HOOKS
+    ===================================================================== */
+    const LAB_CONFIG = {
+      CUSTOM_TTS_ENDPOINT: "",
+      GEMINI_PROXY_ENDPOINT: "",
+      NORMAL_SPEECH_RATE: 0.92,
+      SOLVE_SPEECH_RATE: 0.80,
+      SOLVE_STEP_DELAY_MS: 2400
+    };
+
+    /* =====================================================================
+       2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
+    ===================================================================== */
+    const VoiceEngine = {
+      enabled: true,
+      selectedVoice: null,
+      currentAudio: null,
+
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices.length) return;
+          const preferred = [
+            'microsoft neerja online (natural)',
+            'neerja',
+            'veena',
+            'heera',
+            'kavya',
+            'ananya',
+            'priya',
+            'google english (india)',
+            'samantha',
+            'aria online (natural)'
+          ];
+          let best = null, bestScore = -1;
+          for (const v of voices) {
+            const name = v.name.toLowerCase();
+            const lang = (v.lang || '').toLowerCase();
+            let score = lang.includes('en-in') ? 70 : (lang.startsWith('en') ? 20 : 0);
+            preferred.forEach((p, idx) => {
+              if (name.includes(p)) score += (110 - idx * 9);
+            });
+            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
+            if (name.includes('female') || name.includes('woman')) score += 12;
+            if (/(male|ravi|prabhat|david|mark|daniel|george|alex|guy|richard)/i.test(name)) score -= 95;
+            if (score > bestScore) { bestScore = score; best = v; }
+          }
+          this.selectedVoice = best;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+
+      stop() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (this.currentAudio) {
+          this.currentAudio.pause();
+          this.currentAudio = null;
+        }
+      },
+
+      async speak(text, { slow = false } = {}) {
+        if (!this.enabled || !text) return;
+        this.stop();
+        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
+
+        if (LAB_CONFIG.CUSTOM_TTS_ENDPOINT) {
+          try {
+            const res = await fetch(LAB_CONFIG.CUSTOM_TTS_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text, rate, voice: 'en-IN-female-teacher' })
+            });
+            if (res.ok) {
+              const url = URL.createObjectURL(await res.blob());
+              this.currentAudio = new Audio(url);
+              this.currentAudio.playbackRate = slow ? 0.90 : 1.0;
+              await new Promise(r => {
+                this.currentAudio.onended = r;
+                this.currentAudio.onerror = r;
+                this.currentAudio.play().catch(r);
+              });
+              return;
+            }
+          } catch (_) {}
+        }
+
+        if (!('speechSynthesis' in window)) return;
+        return new Promise(resolve => {
+          const u = new SpeechSynthesisUtterance(text);
+          if (this.selectedVoice) u.voice = this.selectedVoice;
+          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
+          u.rate = rate;
+          u.pitch = 1.02;
+          u.onend = resolve;
+          u.onerror = resolve;
+          window.speechSynthesis.speak(u);
+        });
+      }
+    };
+    VoiceEngine.init();
+
+    function toggleVoice() {
+      VoiceEngine.enabled = !VoiceEngine.enabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      btn.classList.toggle('active', VoiceEngine.enabled);
+      btn.textContent = VoiceEngine.enabled ? '🔊 Voice On' : '🔇 Voice Off';
+      if (!VoiceEngine.enabled) VoiceEngine.stop();
+    }
+
+    function saveHtmlFile() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sharpstudy-senior-lab-pack2.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       3. ALL 12 SENIOR PACK 2 BOARD-EXAM PRACTICAL LABS
+    ===================================================================== */
+    const LABS = [
+      // PHYSICS (4)
+      {
+        id: 'potentiometer', subject: 'physics', cls: 'Class 12 Physics', shortCls: 'Cl 12', icon: '🔌', short: 'Potentiometer',
+        title: '🔌 Potentiometer — Compare EMFs of Two Cells',
+        missions: [
+          { id: 1, label: '⚖️ Find Null Point l₁ for Cell E₁ (300 cm)' },
+          { id: 2, label: '📊 Find Null Point l₂ (216 cm) & compute E₁/E₂' }
+        ],
+        chips: ['Why is a Potentiometer better than a Voltmeter?', 'What is Potential Gradient (k = V/L)?', 'Why must driver battery EMF be greater than E₁ & E₂?'],
+        concepts: [
+          { t: '1. Principle of a Potentiometer (V = k·l)', d: 'When steady current flows through a 400 cm uniform wire, the potential drop across any length l is directly proportional to that length: V = k·l!' },
+          { t: '2. Finding Zero-Deflection Null Points', d: 'Use the two-way key to connect Leclanché Cell E₁ (1.50V) and slide the jockey until the galvanometer reads 0 (l₁ = 300 cm). Then switch to Daniell Cell E₂ (1.08V) to find l₂ = 216 cm!' },
+          { t: '3. Comparing EMFs Without Drawing Current', d: 'Because zero current is drawn at null balance, a potentiometer measures true EMF! The ratio is simply E₁ / E₂ = l₁ / l₂ = 300 / 216 = 1.39!' }
+        ]
+      },
+      {
+        id: 'screwgauge', subject: 'physics', cls: 'Class 11–12 Physics', shortCls: 'Cl 11–12', icon: '🔩', short: 'Screw Gauge',
+        title: '🔩 Screw Gauge Micrometer Lab',
+        missions: [
+          { id: 1, label: '🧵 Clamp Copper Wire & read 1.42 mm' },
+          { id: 2, label: '🔮 Measure Glass Bead with +0.03 mm Zero Error' }
+        ],
+        chips: ['How do we calculate Least Count (LC = 0.01 mm)?', 'How do you apply Positive vs Negative Zero Error?', 'What is Backlash Error in a Screw Gauge?'],
+        concepts: [
+          { t: '1. Pitch & Least Count (0.01 mm)', d: 'One full turn of the circular thimble moves the spindle by 1.00 mm (Pitch). Divided into 100 circular divisions, the Least Count is 1/100 = 0.01 mm!' },
+          { t: '2. Reading MSR + (CSR × LC)', d: 'Clamp the object gently between anvil and spindle. Read the Main Scale Reading (MSR) in mm, then add the Circular Scale division aligned with the reference line × 0.01 mm!' },
+          { t: '3. Correcting Zero Error', d: 'Always subtract Zero Error: Corrected Reading = Observed Reading − (Zero Error). Positive error (+0.03 mm) is subtracted; negative error (−0.02 mm) is added!' }
+        ]
+      },
+      {
+        id: 'acgen', subject: 'physics', cls: 'Class 10–12 Physics', shortCls: 'Cl 10–12', icon: '⚡', short: 'AC Generator',
+        title: "⚡ AC Generator & Fleming's Right-Hand Rule",
+        missions: [
+          { id: 1, label: '💡 Generate Maximum Peak EMF (Strong B + High RPM)' },
+          { id: 2, label: '📐 Inspect 90° Horizontal vs 0° Vertical Coil Positions' }
+        ],
+        chips: ['State Fleming’s Right-Hand Rule', 'Why do we use Slip Rings instead of Split Rings?', 'At which coil angle is induced EMF maximum?'],
+        concepts: [
+          { t: '1. Electromagnetic Induction (Faraday’s Law)', d: 'Spinning a copper armature coil inside a strong N–S magnetic field continuously changes magnetic flux, inducing alternating EMF: e = E₀ sin(ωt)!' },
+          { t: '2. Slip Rings & Carbon Brushes', d: 'Two full brass Slip Rings rotate with the coil while stationary Carbon Brushes collect alternating current that reverses direction every half-turn!' },
+          { t: '3. Peak vs. Zero EMF Positions', d: 'When the coil plane is vertical (0°, 180°), arms move parallel to B so EMF = 0. When horizontal (90°, 270°), arms cut magnetic lines at maximum rate — Peak EMF!' }
+        ]
+      },
+      {
+        id: 'ydse', subject: 'physics', cls: 'Class 12 Wave Optics', shortCls: 'Cl 12', icon: '🌈', short: 'Double-Slit YDSE',
+        title: "🌈 Young's Double-Slit Interference (YDSE)",
+        missions: [
+          { id: 1, label: '🔴 Create wide Red fringes (β ≥ 2.5 mm)' },
+          { id: 2, label: '🟣 Switch to Violet light to observe narrower fringes' }
+        ],
+        chips: ['Write the Fringe Width formula β = λD/d', 'Condition for Constructive vs Destructive interference?', 'Why must the two slits be coherent sources?'],
+        concepts: [
+          { t: '1. Coherent Waves & Superposition', d: 'A single laser illuminates two narrow slits S₁ and S₂, producing coherent circular waves that overlap and interfere on the distant screen!' },
+          { t: '2. Bright & Dark Interference Fringes', d: 'Where crest meets crest (path difference = nλ), Constructive Interference creates a bright fringe. Where crest meets trough, Destructive Interference creates a dark band!' },
+          { t: '3. Fringe Width β = λD / d', d: 'Longer wavelength (Red 700 nm), larger screen distance (D), or smaller slit spacing (d) makes the bright fringes wider and easier to measure!' }
+        ]
+      },
+      // CHEMISTRY (4)
+      {
+        id: 'titration', subject: 'chemistry', cls: 'Class 12 Chemistry', shortCls: 'Cl 12', icon: '🧪', short: 'Redox Titration',
+        title: "🧪 Redox Titration (KMnO₄ vs. Mohr's Salt / Oxalic Acid)",
+        missions: [
+          { id: 1, label: "💗 Hit exact pale pink endpoint for Mohr's Salt (20.0 mL)" },
+          { id: 2, label: '🔥 Heat Oxalic Acid to 60°C & titrate to 16.0 mL' }
+        ],
+        chips: ['Why is KMnO₄ called a Self-Indicator?', 'Why do we add dilute H₂SO₄ (not HCl or HNO₃)?', 'Why must Oxalic Acid be heated to 60°C?'],
+        concepts: [
+          { t: '1. KMnO₄ is a Self-Indicator!', d: 'Deep purple MnO₄⁻ ions reduce to colorless Mn²⁺ while reacting with Mohr’s Salt or Oxalic Acid. The very first extra drop at the endpoint turns the flask permanent pale pink!' },
+          { t: '2. Role of Dilute H₂SO₄', d: 'Acidic medium provides H⁺ ions for complete reduction of MnO₄⁻ to Mn²⁺. We never use HCl (it gets oxidized to Cl₂) or HNO₃ (it is itself an oxidizing agent)!' },
+          { t: '3. Heating Oxalic Acid to 60°C', d: 'Mohr’s Salt (Fe²⁺) reacts instantly at room temperature, but Oxalic Acid reacts slowly at 25°C — so we warm it to 60°C before titrating!' }
+        ]
+      },
+      {
+        id: 'chromatography', subject: 'chemistry', cls: 'Class 11–12 Chemistry', shortCls: 'Cl 11–12', icon: '🎨', short: 'Chromatography',
+        title: '🎨 Paper Chromatography (Rf Value Lab)',
+        missions: [
+          { id: 1, label: '🖤 Separate Black Ink into Cyan, Magenta & Yellow' },
+          { id: 2, label: '🌿 Extract Spinach Chlorophyll & measure Rf values' }
+        ],
+        chips: ['Define Retention Factor (Rf) & why is Rf < 1?', 'Why is the baseline drawn in pencil, not ink?', 'Which pigment travels farthest on the strip?'],
+        concepts: [
+          { t: '1. Partition Chromatography Principle', d: 'As solvent rises up filter paper by capillary action, pigments separate based on their solubility in the mobile solvent vs. attraction to the stationary paper!' },
+          { t: '2. Pencil Baseline Above Solvent', d: 'Always draw the origin line in graphite pencil (insoluble!) and keep the sample spot ABOVE the liquid solvent so it rises instead of dissolving into the jar!' },
+          { t: '3. Calculating Rf Value', d: 'Rf = (Distance travelled by Pigment) ÷ (Distance travelled by Solvent Front). Because no pigment outruns the solvent front, Rf is always less than 1!' }
+        ]
+      },
+      {
+        id: 'colligative', subject: 'chemistry', cls: 'Class 12 Chemistry', shortCls: 'Cl 12', icon: '❄️', short: 'Colligative Props',
+        title: '❄️ Colligative Properties — Boiling & Freezing Point',
+        missions: [
+          { id: 1, label: "🔥 Compare 2m Urea vs 2m CaCl₂ Boiling Point (i=3)" },
+          { id: 2, label: '🧊 Depress Freezing Point below −10°C using CaCl₂' }
+        ],
+        chips: ['What is the van ’t Hoff factor (i)?', 'Why does adding solute elevate Boiling Point?', 'Why is salt/CaCl₂ spread on icy roads?'],
+        concepts: [
+          { t: '1. Solute Particles Block the Surface', d: 'Non-volatile solute particles sit at the liquid surface, blocking water molecules from escaping as vapor — lowering vapor pressure!' },
+          { t: '2. Boiling Elevation & Freezing Depression', d: 'Lower vapor pressure means you must heat HIGHER than 100°C to boil (ΔTb = i·Kb·m) and cool LOWER than 0°C to freeze (ΔTf = i·Kf·m)!' },
+          { t: '3. van ’t Hoff Factor (i) Multiplies the Effect!', d: 'Urea does not dissociate (i=1), NaCl splits into 2 ions (i=2), and CaCl₂ splits into 3 ions (i=3) — tripling the boiling/freezing shift!' }
+        ]
+      },
+      {
+        id: 'biomolecules', subject: 'chemistry', cls: 'Class 10–12 Chem/Bio', shortCls: 'Cl 10–12', icon: '🥔', short: 'Food Biomolecules',
+        title: '🥔 Food Biomolecules Qualitative Tests',
+        missions: [
+          { id: 1, label: '💙 Confirm Starch in Potato (Blue-Black with Iodine)' },
+          { id: 2, label: "🧱 Confirm Glucose with Benedict's + Heat (Brick-Red)" },
+          { id: 3, label: '💜 Confirm Protein in Egg White (Violet Biuret)' }
+        ],
+        chips: ['Why does Starch turn Blue-Black with Iodine?', 'Why does Benedict’s test require heating?', 'What bond does the Biuret test detect?'],
+        concepts: [
+          { t: '1. Iodine Test for Starch (Polysaccharide)', d: 'Iodine molecules slip neatly inside helical amylose chains of Potato starch, forming a deep Blue-Black complex instantly at room temperature!' },
+          { t: '2. Benedict’s Test for Reducing Sugars', d: 'Heating Glucose with blue Benedict’s reagent reduces Cu²⁺ to insoluble Brick-Red Cu₂O precipitate!' },
+          { t: '3. Biuret (Protein) & Sudan III (Fats)', d: 'Biuret reagent turns rich Violet when reacting with peptide bonds in Egg Albumin. Sudan III stains Groundnut Oil lipids into a glowing red upper layer!' }
+        ]
+      },
+      // BIOLOGY (4)
+      {
+        id: 'stomata', subject: 'biology', cls: 'Class 10–12 Biology', shortCls: 'Cl 10–12', icon: '🌿', short: 'Leaf Stomata',
+        title: '🌿 Leaf Stomata Microscope & Transpiration Lab',
+        missions: [
+          { id: 1, label: '☀️ Open Stomata Maximally (Sunlight + Water + Dry Air)' },
+          { id: 2, label: '🌙 Close Stomata to Conserve Water (Dark or Drought)' }
+        ],
+        chips: ['How do Guard Cells open and close the stomatal pore?', 'Why does Dry air increase transpiration rate?', 'What is the role of Potassium (K⁺) ions in guard cells?'],
+        concepts: [
+          { t: '1. Kidney-Shaped Guard Cells', d: 'Each microscopic stomatal pore is framed by two kidney-shaped Guard Cells with thick inner walls and green chloroplasts!' },
+          { t: '2. Turgid = Open, Flaccid = Closed', d: 'In Sunlight with water, K⁺ ions enter guard cells, water follows by osmosis, and the swollen turgid guard cells bow outward — opening the pore wide!' },
+          { t: '3. Transpiration & Drought Defense', d: 'Open stomata let CO₂ in and water vapor out (faster in dry air). During Darkness or Drought, guard cells lose water, go flaccid, and seal the pore shut!' }
+        ]
+      },
+      {
+        id: 'pollen', subject: 'biology', cls: 'Class 12 Biology', shortCls: 'Cl 12', icon: '🌼', short: 'Pollen Germination',
+        title: '🌼 Pollen Germination on Slide (Sucrose Medium)',
+        missions: [
+          { id: 1, label: '🌱 Germinate long Pollen Tubes in 10% Sucrose + Boric Acid' },
+          { id: 2, label: '🔬 Observe why Plain Water or 40% Sugar fails' }
+        ],
+        chips: ['Why is Boric Acid added to the 10% Sucrose medium?', 'What emerges from the germ pore of a pollen grain?', 'Why does 40% concentrated sugar prevent germination?'],
+        concepts: [
+          { t: '1. Structure of a Pollen Grain', d: 'Pollen has a tough spiky outer wall (Exine) with thin openings called Germ Pores, and a soft inner wall (Intine) enclosing vegetative and generative cells.' },
+          { t: '2. Optimal 10% Sucrose + Boric Acid Medium', d: '10% Sucrose mimics sugary stigma nectar, and Boric Acid stimulates rapid pollen tube elongation through the germ pore!' },
+          { t: '3. Male Gametes Travel Down the Tube', d: 'As the pollen tube grows, the vegetative nucleus leads the tip while the generative cell divides into two Male Gametes for double fertilization!' }
+        ]
+      },
+      {
+        id: 'amylase', subject: 'biology', cls: 'Class 12 Biology', shortCls: 'Cl 12', icon: '🧬', short: 'Salivary Amylase',
+        title: '🧬 Enzyme Activity — Salivary Amylase on Starch',
+        missions: [
+          { id: 1, label: '🟡 Reach Yellow-Brown Achromic Point (37°C, pH 6.8)' },
+          { id: 2, label: '🔥 Observe Enzyme Denaturation at 75°C' }
+        ],
+        chips: ['What is the Achromic Point?', 'Why does Amylase stop working at 75°C?', 'Why is 37°C and pH 6.8 optimal for Salivary Amylase?'],
+        concepts: [
+          { t: '1. Amylase Digests Starch into Maltose', d: 'Salivary Amylase is a biological catalyst in human saliva that chops long blue-staining starch chains into simple maltose sugar!' },
+          { t: '2. Tracking Digestion on an Iodine Tile', d: 'Drop samples onto iodine every 2 minutes: Blue-Black → Purple → Red-Brown → Yellow-Brown. The moment iodine stops turning blue is the Achromic Point!' },
+          { t: '3. Temperature & pH Sensitivity', d: 'Human body temperature (37°C) and neutral saliva (pH 6.8) are optimal. Cold (5°C) makes it sluggish, while boiling (75°C) permanently denatures the enzyme!' }
+        ]
+      },
+      {
+        id: 'bloodgroup', subject: 'biology', cls: 'Class 11–12 Biology', shortCls: 'Cl 11–12', icon: '🩸', short: 'Blood Grouping',
+        title: '🩸 Human Blood Group Testing (ABO & Rh Agglutination)',
+        missions: [
+          { id: 1, label: '🧪 Test Sample 1 & diagnose AB+ (Universal Recipient)' },
+          { id: 2, label: '🧪 Test Sample 4 & diagnose O− (Universal Donor)' }
+        ],
+        chips: ['What is Agglutination (Clumping)?', 'Why is O− called the Universal Donor?', 'What does the Anti-D serum test for?'],
+        concepts: [
+          { t: '1. Antigens on Red Blood Cells', d: 'Your ABO blood group depends on surface Antigens A and B on your Red Blood Cells, while Rh(+/−) depends on the presence of Antigen D!' },
+          { t: '2. Reading Clumping (Agglutination)', d: 'Drop Anti-A, Anti-B, and Anti-D sera onto 3 blood drops. If matching antigen is present, antibodies link RBCs into visible clumps (Agglutination)!' },
+          { t: '3. Diagnosing the Exact Group', d: 'Clumping in all 3 wells = AB+ (Universal Recipient). Clumping in NONE = O− (Universal Donor, safe for emergency transfusions)!' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       4. GLOBAL & PER-LAB INTERACTIVE STATE
+    ===================================================================== */
+    let activeSubject = 'all';
+    let activeLabId = 'potentiometer';
+    let displayMode = 'concept';
+    let isAutoSolving = false;
+    let solveRunId = 0;
+    let animSpeed = 1.0;
+    let animT = 0;
+    let lastCoachSpeech = '';
+    const activeMissionByLab = {};
+    const completedMissions = {};
+    const seenBriefings = new Set(['potentiometer']);
+    let confetti = [];
+
+    const SG_OBJECTS = {
+      Wire: { name: 'Copper Wire', trueD: 1.42, col: '#d97706' },
+      Bead: { name: 'Glass Bead',  trueD: 3.78, col: '#38bdf8' },
+      Shot: { name: 'Lead Shot',   trueD: 2.65, col: '#64748b' }
+    };
+
+    const CHROM_SAMPLES = {
+      Ink: {
+        name: 'Black Ink',
+        bands: [
+          { name: 'Yellow',  rf: 0.86, col: '#eab308' },
+          { name: 'Magenta', rf: 0.62, col: '#ec4899' },
+          { name: 'Cyan',    rf: 0.38, col: '#06b6d4' }
+        ]
+      },
+      Spinach: {
+        name: 'Spinach Leaf Extract',
+        bands: [
+          { name: 'Carotene',      rf: 0.92, col: '#f97316' },
+          { name: 'Xanthophyll',   rf: 0.72, col: '#facc15' },
+          { name: 'Chlorophyll a', rf: 0.48, col: '#15803d' },
+          { name: 'Chlorophyll b', rf: 0.30, col: '#84cc16' }
+        ]
+      },
+      FoodDye: {
+        name: 'Green Food Dye',
+        bands: [
+          { name: 'Tartrazine Yellow', rf: 0.78, col: '#facc15' },
+          { name: 'Brilliant Blue',    rf: 0.42, col: '#2563eb' }
+        ]
+      }
+    };
+
+    const BLOOD_PATIENTS = {
+      1: { group: 'AB+', antiA: true,  antiB: true,  antiD: true,  note: 'Universal Recipient' },
+      2: { group: 'A+',  antiA: true,  antiB: false, antiD: true,  note: 'Antigen A & D present' },
+      3: { group: 'B-',  antiA: false, antiB: true,  antiD: false, note: 'Antigen B only (Rh negative)' },
+      4: { group: 'O-',  antiA: false, antiB: false, antiD: false, note: 'Universal Donor (No A, B, or D)' }
+    };
+
+    function makeInitialStates() {
+      const vaporPts = Array.from({ length: 18 }, () => ({
+        x: 100 + Math.random() * 190,
+        y: 120 + Math.random() * 120,
+        vy: 0.8 + Math.random() * 1.4
+      }));
+      const transPts = Array.from({ length: 16 }, () => ({
+        x: 420 + (Math.random() - 0.5) * 60,
+        y: 170 + (Math.random() - 0.5) * 40,
+        vy: 1.0 + Math.random() * 1.2
+      }));
+      return {
+        potentiometer: {
+          cell: 'E1', jockey: 180, needle: 0, recL1: null, recL2: null
+        },
+        screwgauge: {
+          obj: 'Wire', reading: 2.20, zeroError: 0.00
+        },
+        acgen: {
+          rpm: 24, field: 'Medium', paused: false, angle: 0, wavePts: []
+        },
+        ydse: {
+          lambda: 640, d: 0.4, D: 1.4
+        },
+        titration: {
+          analyte: 'Mohr', vol: 0.0, heated: false, drops: [], swirl: 0
+        },
+        chromatography: {
+          sample: 'Ink', running: false, front: 0, showRf: false
+        },
+        colligative: {
+          solute: 'Pure', m: 2, mode: 'Boiling', vapors: vaporPts
+        },
+        biomolecules: {
+          sample: 'Potato', reagent: 'None', heated: false, prog: 0
+        },
+        stomata: {
+          light: 'Sunlight', humidity: 'Dry', water: 'Well-Watered', openAmt: 0.8, vapors: transPts
+        },
+        pollen: {
+          medium: 'Sucrose10', time: 0, playing: false
+        },
+        amylase: {
+          temp: 37, ph: 6.8, step: 0, running: false
+        },
+        bloodgroup: {
+          sample: 1, droppedA: false, droppedB: false, droppedD: false, diagnosis: null, clumpProg: 0
+        }
+      };
+    }
+
+    let S = makeInitialStates();
+
+    /* =====================================================================
+       5. NAVIGATION, FILTERING, MISSIONS & CONFETTI
+    ===================================================================== */
+    function spawnConfetti(cx = 450, cy = 140) {
+      for (let i = 0; i < 34; i++) {
+        confetti.push({
+          x: cx + (Math.random() - 0.5) * 110,
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: (Math.random() - 0.5) * 6.5,
+          vy: -Math.random() * 5.2 - 1.5,
+          color: ['#22c55e', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'][i % 5],
+          life: 68
+        });
+      }
+    }
+
+    function cancelAutoSolve() {
+      solveRunId++;
+      isAutoSolving = false;
+      animSpeed = 1.0;
+      const btn = document.getElementById('solveBtn');
+      if (btn) btn.disabled = false;
+      document.querySelectorAll('.pulse-target').forEach(el => el.classList.remove('pulse-target'));
+      VoiceEngine.stop();
+    }
+
+    function filterSubject(subj) {
+      activeSubject = subj;
+      document.querySelectorAll('.subj-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderLabStrip();
+      const visible = LABS.filter(l => subj === 'all' || l.subject === subj);
+      if (!visible.some(l => l.id === activeLabId)) selectLab(visible[0].id);
+    }
+
+    function renderLabStrip() {
+      const strip = document.getElementById('labStrip');
+      const visible = LABS.filter(l => activeSubject === 'all' || l.subject === activeSubject);
+      strip.innerHTML = visible.map(l => {
+        const hasDone = completedMissions[l.id] && completedMissions[l.id].size > 0;
+        return `
+          <button class="lab-tab ${l.id === activeLabId ? 'active' : ''}" onclick="selectLab('${l.id}')">
+            <span>${l.icon}</span>
+            <span>${l.short}</span>
+            <span class="cls-tag">${l.shortCls}</span>
+            ${hasDone ? '<span class="done-dot">✓</span>' : ''}
+          </button>`;
+      }).join('');
+    }
+
+    function selectLab(id) {
+      cancelAutoSolve();
+      activeLabId = id;
+      renderLabStrip();
+      renderMissions();
+      renderControls();
+      updateQuickChips();
+      updateLabState(false);
+      if (!seenBriefings.has(id)) {
+        seenBriefings.add(id);
+        openConceptModal();
+      }
+    }
+
+    function setDisplayMode(mode) {
+      displayMode = mode;
+      document.getElementById('conceptModeBtn').classList.toggle('active', mode === 'concept');
+      document.getElementById('formulaModeBtn').classList.toggle('active', mode === 'formula');
+      document.getElementById('formulaPill').classList.toggle('show', mode === 'formula');
+      updateLabState(false);
+    }
+
+    function markMissionDone(labId, mId) {
+      if (!completedMissions[labId]) completedMissions[labId] = new Set();
+      if (!completedMissions[labId].has(mId)) {
+        completedMissions[labId].add(mId);
+        renderMissions();
+        renderLabStrip();
+        spawnConfetti(450, 145);
+      }
+    }
+
+    function renderMissions() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      const doneSet = completedMissions[activeLabId] || new Set();
+      const curM = activeMissionByLab[activeLabId] || 1;
+      document.getElementById('missionsBar').innerHTML =
+        `<span class="missions-label">🎯 Board Practical Missions:</span>` +
+        lab.missions.map(m => `
+          <button class="mission-chip ${curM === m.id ? 'active' : ''} ${doneSet.has(m.id) ? 'done' : ''}" onclick="selectMission(${m.id})">
+            ${doneSet.has(m.id) ? '✅ ' : ''}${m.label}
+          </button>
+        `).join('');
+    }
+
+    function selectMission(mId) {
+      cancelAutoSolve();
+      activeMissionByLab[activeLabId] = mId;
+      renderMissions();
+      const lab = LABS.find(l => l.id === activeLabId);
+      const m = lab.missions.find(x => x.id === mId);
+      setCoach('🎯', `Practical Mission ${mId}: ${m.label}`, 'Perform the experiment using the controls below, or click "✨ Show Me How (Auto-Solve)"!', 'state-info', true);
+    }
+
+    function setCoach(icon, title, text, stateClass = 'state-info', speak = false) {
+      document.getElementById('coachBar').className = `coach-bar ${stateClass}`;
+      document.getElementById('coachIcon').textContent = icon;
+      document.getElementById('coachTitle').textContent = title;
+      document.getElementById('coachText').textContent = text;
+      lastCoachSpeech = `${title}. ${text}`;
+      if (speak && !isAutoSolving) VoiceEngine.speak(lastCoachSpeech);
+    }
+
+    function replayCoachAudio() {
+      VoiceEngine.speak(lastCoachSpeech, { slow: false });
+    }
+
+    function resetCurrentLab() {
+      cancelAutoSolve();
+      const fresh = makeInitialStates();
+      S[activeLabId] = fresh[activeLabId];
+      activeMissionByLab[activeLabId] = 1;
+      renderMissions();
+      renderControls();
+      updateLabState(true);
+    }
+
+    /* =====================================================================
+       6. SCIENTIFIC CALCULATION HELPERS
+    ===================================================================== */
+    function wavelengthToHex(nm) {
+      if (nm < 440) return '#7c3aed';
+      if (nm < 485) return '#2563eb';
+      if (nm < 510) return '#06b6d4';
+      if (nm < 565) return '#22c55e';
+      if (nm < 595) return '#eab308';
+      if (nm < 625) return '#f97316';
+      return '#ef4444';
+    }
+
+    function getPotMetrics() {
+      const p = S.potentiometer;
+      const targetL = p.cell === 'E1' ? 300 : 216;
+      const diff = p.jockey - targetL;
+      const isNull = Math.abs(diff) <= 1.5;
+      return { targetL, diff, isNull };
+    }
+
+    function getScrewGaugeMetrics() {
+      const sg = S.screwgauge;
+      const trueD = SG_OBJECTS[sg.obj].trueD;
+      const obsD = +(trueD + sg.zeroError).toFixed(2);
+      const clamped = Math.abs(sg.reading - obsD) <= 0.015;
+      const msr = Math.floor(sg.reading + 0.0001);
+      const csr = Math.round((sg.reading - msr) * 100) % 100;
+      const corrected = +(sg.reading - sg.zeroError).toFixed(2);
+      return { trueD, obsD, clamped, msr, csr, corrected };
+    }
+
+    function getYdseBeta() {
+      const y = S.ydse;
+      // lambda (nm) * 1e-6 mm * D (m) * 1e3 mm / d (mm) => lambda * D / (d * 1000) in mm
+      return +((y.lambda * y.D) / (y.d * 1000)).toFixed(2);
+    }
+
+    function getColligativeMetrics() {
+      const c = S.colligative;
+      const iMap = { Pure: 0, Urea: 1, NaCl: 2, CaCl2: 3 };
+      const i = iMap[c.solute];
+      const dTb = +(i * 0.52 * c.m).toFixed(2);
+      const dTf = +(i * 1.86 * c.m).toFixed(2);
+      const bp = +(100 + dTb).toFixed(2);
+      const fp = +(0 - dTf).toFixed(2);
+      return { i, dTb, dTf, bp, fp };
+    }
+
+    function getStomataTargetOpen() {
+      const st = S.stomata;
+      if (st.light === 'Dark' || st.water === 'Drought') return 0.08;
+      return st.humidity === 'Dry' ? 0.96 : 0.65;
+    }
+
+    /* =====================================================================
+       7. DYNAMIC 3-BOX CONTROLS DECK FOR ALL 12 LABS
+    ===================================================================== */
+    function renderControls() {
+      const deck = document.getElementById('controlsDeck');
+
+      if (activeLabId === 'potentiometer') {
+        const p = S.potentiometer;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlPotCell">
+            <div class="control-head"><span>1. Two-Way Key Cell</span><span class="badge">${p.cell === 'E1' ? '1.50 V' : '1.08 V'}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${p.cell==='E1'?'active':''}" id="btnPotE1" onclick="S.potentiometer.cell='E1'; renderControls(); updateLabState(true);"><strong>Cell E₁</strong><small>Leclanché 1.50V</small></button>
+              <button class="choice-card ${p.cell==='E2'?'active':''}" id="btnPotE2" onclick="S.potentiometer.cell='E2'; renderControls(); updateLabState(true);"><strong>Cell E₂</strong><small>Daniell 1.08V</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlPotJockey">
+            <div class="control-head"><span>2. Jockey Position (0–400 cm)</span><span class="badge">${p.jockey} cm</span></div>
+            <input type="range" class="lab-slider" min="0" max="400" step="1" value="${p.jockey}"
+              oninput="S.potentiometer.jockey=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="fine-row">
+              <button class="fine-btn" onclick="S.potentiometer.jockey=Math.max(0,S.potentiometer.jockey-1); renderControls(); updateLabState(true);">−1 cm</button>
+              <button class="fine-btn" onclick="S.potentiometer.jockey=Math.min(400,S.potentiometer.jockey+1); renderControls(); updateLabState(true);">+1 cm</button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlPotRec">
+            <div class="control-head"><span>3. Record &amp; Ratio</span><span class="badge">${p.recL1&&p.recL2 ? (p.recL1/p.recL2).toFixed(2) : '—'}</span></div>
+            <button class="choice-card cta-go" id="btnPotRecord" style="width:100%;padding:9px;" onclick="recordPotReading()">
+              <strong>📝 Record ${p.cell} Reading</strong>
+              <small>l₁: ${p.recL1 ?? '—'} cm | l₂: ${p.recL2 ?? '—'} cm</small>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'screwgauge') {
+        const sg = S.screwgauge;
+        const m = getScrewGaugeMetrics();
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlSgObj">
+            <div class="control-head"><span>1. Test Object</span><span class="badge">${SG_OBJECTS[sg.obj].name}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${sg.obj==='Wire'?'active':''}" id="btnSgWire" onclick="S.screwgauge.obj='Wire'; S.screwgauge.reading=2.20; renderControls(); updateLabState(true);"><strong>🧵 Wire</strong><small>~1.4mm</small></button>
+              <button class="choice-card ${sg.obj==='Bead'?'active':''}" id="btnSgBead" onclick="S.screwgauge.obj='Bead'; S.screwgauge.reading=4.40; renderControls(); updateLabState(true);"><strong>🔮 Bead</strong><small>~3.8mm</small></button>
+              <button class="choice-card ${sg.obj==='Shot'?'active':''}" id="btnSgShot" onclick="S.screwgauge.obj='Shot'; S.screwgauge.reading=3.30; renderControls(); updateLabState(true);"><strong>⚫ Shot</strong><small>~2.6mm</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlSgThimble">
+            <div class="control-head"><span>2. Rotate Thimble (LC 0.01mm)</span><span class="badge">${sg.reading.toFixed(2)} mm</span></div>
+            <input type="range" class="lab-slider" min="${m.obsD}" max="5.00" step="0.01" value="${Math.max(m.obsD, sg.reading)}"
+              oninput="S.screwgauge.reading=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="fine-row">
+              <button class="fine-btn" onclick="S.screwgauge.reading=Math.max(getScrewGaugeMetrics().obsD, +(S.screwgauge.reading-0.01).toFixed(2)); renderControls(); updateLabState(true);">−0.01 mm</button>
+              <button class="fine-btn" onclick="S.screwgauge.reading=Math.min(5.0, +(S.screwgauge.reading+0.01).toFixed(2)); renderControls(); updateLabState(true);">+0.01 mm</button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlSgZero">
+            <div class="control-head"><span>3. Zero Error Setting</span><span class="badge">${sg.zeroError >= 0 ? '+' : ''}${sg.zeroError.toFixed(2)} mm</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${sg.zeroError===0?'active':''}" id="btnSgZ0" onclick="S.screwgauge.zeroError=0; renderControls(); updateLabState(true);"><strong>0.00</strong><small>Nil</small></button>
+              <button class="choice-card ${sg.zeroError===0.03?'active':''}" id="btnSgZp" onclick="S.screwgauge.zeroError=0.03; S.screwgauge.reading=Math.max(getScrewGaugeMetrics().obsD,S.screwgauge.reading); renderControls(); updateLabState(true);"><strong>+0.03</strong><small>+Error</small></button>
+              <button class="choice-card ${sg.zeroError===-0.02?'active':''}" id="btnSgZn" onclick="S.screwgauge.zeroError=-0.02; renderControls(); updateLabState(true);"><strong>−0.02</strong><small>−Error</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'acgen') {
+        const g = S.acgen;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlAcRpm">
+            <div class="control-head"><span>1. Rotation Speed (RPM)</span><span class="badge">${g.rpm} RPM</span></div>
+            <input type="range" class="lab-slider" min="0" max="60" step="2" value="${g.rpm}"
+              oninput="S.acgen.rpm=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0 (Stop)</span><span>30</span><span>60 (Fast)</span></div>
+          </div>
+          <div class="control-box" id="ctrlAcField">
+            <div class="control-head"><span>2. Magnetic Field (B)</span><span class="badge">${g.field.toUpperCase()}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${g.field==='Weak'?'active':''}" onclick="S.acgen.field='Weak'; renderControls(); updateLabState(true);"><strong>Weak</strong><small>0.4 T</small></button>
+              <button class="choice-card ${g.field==='Medium'?'active':''}" onclick="S.acgen.field='Medium'; renderControls(); updateLabState(true);"><strong>Medium</strong><small>0.8 T</small></button>
+              <button class="choice-card ${g.field==='Strong'?'active':''}" id="btnAcStrong" onclick="S.acgen.field='Strong'; renderControls(); updateLabState(true);"><strong>Strong</strong><small>1.2 T</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlAcStep">
+            <div class="control-head"><span>3. Inspect Coil Angle</span><span class="badge">${Math.round((g.angle*180/Math.PI)%360)}°</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${g.paused?'active':''}" id="btnAcPause" onclick="S.acgen.paused=!S.acgen.paused; renderControls(); updateLabState(true);"><strong>${g.paused?'▶️ Play':'⏸️ Pause'}</strong></button>
+              <button class="choice-card cta-go" id="btnAcStep90" onclick="stepAc90()"><strong>📐 Step 90°</strong><small>0° / 90°</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'ydse') {
+        const y = S.ydse;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlYdLam">
+            <div class="control-head"><span>1. Laser Wavelength (λ)</span><span class="badge" style="color:${wavelengthToHex(y.lambda)}">${y.lambda} nm</span></div>
+            <input type="range" class="lab-slider" min="400" max="700" step="10" value="${y.lambda}"
+              oninput="S.ydse.lambda=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>400nm (Violet)</span><span>550nm (Green)</span><span>700nm (Red)</span></div>
+          </div>
+          <div class="control-box" id="ctrlYdD">
+            <div class="control-head"><span>2. Slit Separation (d)</span><span class="badge">${y.d.toFixed(2)} mm</span></div>
+            <input type="range" class="lab-slider" min="0.2" max="1.0" step="0.05" value="${y.d}"
+              oninput="S.ydse.d=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0.2 mm (Wide β)</span><span>0.6 mm</span><span>1.0 mm</span></div>
+          </div>
+          <div class="control-box" id="ctrlYdDist">
+            <div class="control-head"><span>3. Screen Distance (D)</span><span class="badge">${y.D.toFixed(1)} m</span></div>
+            <input type="range" class="lab-slider" min="0.5" max="2.0" step="0.1" value="${y.D}"
+              oninput="S.ydse.D=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0.5 m</span><span>1.2 m</span><span>2.0 m</span></div>
+          </div>`;
+      } else if (activeLabId === 'titration') {
+        const t = S.titration;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlTitAna">
+            <div class="control-head"><span>1. Flask Analyte + dil. H₂SO₄</span><span class="badge">${t.analyte}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${t.analyte==='Mohr'?'active':''}" id="btnTitMohr" onclick="S.titration={analyte:'Mohr',vol:0,heated:false,drops:[],swirl:0}; renderControls(); updateLabState(true);"><strong>Mohr's Salt</strong><small>End: 20.0 mL</small></button>
+              <button class="choice-card ${t.analyte==='Oxalic'?'active':''}" id="btnTitOxalic" onclick="S.titration={analyte:'Oxalic',vol:0,heated:false,drops:[],swirl:0}; renderControls(); updateLabState(true);"><strong>Oxalic Acid</strong><small>60°C • 16.0 mL</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlTitAdd">
+            <div class="control-head"><span>2. Burette KMnO₄ Added</span><span class="badge">${t.vol.toFixed(1)} mL</span></div>
+            <div class="choice-grid">
+              <button class="choice-card" id="btnTit5" onclick="addTitrationVol(5.0)"><strong>+5 mL</strong><small>Fast</small></button>
+              <button class="choice-card" id="btnTit1" onclick="addTitrationVol(1.0)"><strong>+1 mL</strong><small>Steady</small></button>
+              <button class="choice-card cta-go" id="btnTit02" onclick="addTitrationVol(0.2)"><strong>+0.2 mL</strong><small>Dropwise</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlTitHeat">
+            <div class="control-head"><span>3. Water Bath Heater</span><span class="badge">${t.heated ? '60°C WARM' : '25°C ROOM'}</span></div>
+            <button class="choice-card ${t.heated?'cta-warn':''}" id="btnTitHeat" style="width:100%;padding:9px;" onclick="S.titration.heated=!S.titration.heated; renderControls(); updateLabState(true);">
+              <div>🔥</div><strong>${t.heated ? 'Flask Warmed (60°C)' : 'Heat Flask to 60°C'}</strong>
+              <small>Required for Oxalic Acid</small>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'chromatography') {
+        const ch = S.chromatography;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlChrSamp">
+            <div class="control-head"><span>1. Sample Spot</span><span class="badge">${CHROM_SAMPLES[ch.sample].name}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${ch.sample==='Ink'?'active':''}" id="btnChrInk" onclick="S.chromatography={sample:'Ink',running:false,front:0,showRf:false}; renderControls(); updateLabState(true);"><strong>🖤 Black Ink</strong></button>
+              <button class="choice-card ${ch.sample==='Spinach'?'active':''}" id="btnChrSpin" onclick="S.chromatography={sample:'Spinach',running:false,front:0,showRf:false}; renderControls(); updateLabState(true);"><strong>🌿 Spinach</strong></button>
+              <button class="choice-card ${ch.sample==='FoodDye'?'active':''}" onclick="S.chromatography={sample:'FoodDye',running:false,front:0,showRf:false}; renderControls(); updateLabState(true);"><strong>🟢 Dye</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlChrRun">
+            <div class="control-head"><span>2. Capillary Solvent Run</span><span class="badge">${(ch.front * 10).toFixed(1)} cm</span></div>
+            <button class="choice-card ${ch.running?'cta-warn':'cta-go'}" id="btnChrGo" style="width:100%;padding:10px;" onclick="S.chromatography.running=!S.chromatography.running; renderControls(); updateLabState(true);">
+              <strong>${ch.running ? '⏸️ Pause Solvent Run' : '▶️ Start Solvent Run'}</strong>
+            </button>
+          </div>
+          <div class="control-box" id="ctrlChrRf">
+            <div class="control-head"><span>3. Measure Rf Values</span><span class="badge">Rf = d_p / d_s</span></div>
+            <button class="choice-card ${ch.showRf?'cta-green':''}" id="btnChrMeasure" style="width:100%;padding:10px;" onclick="S.chromatography.showRf=true; renderControls(); updateLabState(true);">
+              <strong>📏 Measure Rf Values</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'colligative') {
+        const co = S.colligative;
+        const m = getColligativeMetrics();
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlColSol">
+            <div class="control-head"><span>1. Solute (van 't Hoff i)</span><span class="badge">i = ${m.i}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${co.solute==='Pure'?'active':''}" onclick="S.colligative.solute='Pure'; renderControls(); updateLabState(true);"><strong>Water</strong><small>i=0</small></button>
+              <button class="choice-card ${co.solute==='Urea'?'active':''}" id="btnColUrea" onclick="S.colligative.solute='Urea'; renderControls(); updateLabState(true);"><strong>Urea</strong><small>i=1</small></button>
+              <button class="choice-card ${co.solute==='NaCl'?'active':''}" onclick="S.colligative.solute='NaCl'; renderControls(); updateLabState(true);"><strong>NaCl</strong><small>i=2</small></button>
+              <button class="choice-card ${co.solute==='CaCl2'?'active':''}" id="btnColCaCl2" onclick="S.colligative.solute='CaCl2'; renderControls(); updateLabState(true);"><strong>CaCl₂</strong><small>i=3</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlColM">
+            <div class="control-head"><span>2. Molality (m = mol/kg)</span><span class="badge">${co.m} m</span></div>
+            <div class="choice-grid">
+              ${[0, 1, 2, 3].map(v => `<button class="choice-card ${co.m===v?'active':''}" id="btnColM${v}" onclick="S.colligative.m=${v}; renderControls(); updateLabState(true);"><strong>${v} m</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlColMode">
+            <div class="control-head"><span>3. Property Mode</span><span class="badge">${co.mode==='Boiling' ? m.bp+'°C' : m.fp+'°C'}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${co.mode==='Boiling'?'active':''}" id="btnColBoil" onclick="S.colligative.mode='Boiling'; renderControls(); updateLabState(true);"><strong>🔥 Boiling</strong><small>ΔTb</small></button>
+              <button class="choice-card ${co.mode==='Freezing'?'active':''}" id="btnColFreeze" onclick="S.colligative.mode='Freezing'; renderControls(); updateLabState(true);"><strong>❄️ Freezing</strong><small>ΔTf</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'biomolecules') {
+        const b = S.biomolecules;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlBioSamp">
+            <div class="control-head"><span>1. Food Sample</span><span class="badge">${b.sample}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${b.sample==='Potato'?'active':''}" id="btnBioPotato" onclick="S.biomolecules={sample:'Potato',reagent:'None',heated:false,prog:0}; renderControls(); updateLabState(true);"><strong>🥔 Potato</strong></button>
+              <button class="choice-card ${b.sample==='Glucose'?'active':''}" id="btnBioGlucose" onclick="S.biomolecules={sample:'Glucose',reagent:'None',heated:false,prog:0}; renderControls(); updateLabState(true);"><strong>🍬 Glucose</strong></button>
+              <button class="choice-card ${b.sample==='EggWhite'?'active':''}" id="btnBioEgg" onclick="S.biomolecules={sample:'EggWhite',reagent:'None',heated:false,prog:0}; renderControls(); updateLabState(true);"><strong>🥚 Egg</strong></button>
+              <button class="choice-card ${b.sample==='Oil'?'active':''}" onclick="S.biomolecules={sample:'Oil',reagent:'None',heated:false,prog:0}; renderControls(); updateLabState(true);"><strong>🥜 Oil</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlBioReag">
+            <div class="control-head"><span>2. Add Test Reagent</span><span class="badge">${b.reagent}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${b.reagent==='Iodine'?'active':''}" id="btnBioIodine" onclick="S.biomolecules.reagent='Iodine'; S.biomolecules.prog=0; renderControls(); updateLabState(true);"><strong>Iodine</strong></button>
+              <button class="choice-card ${b.reagent==='Benedict'?'active':''}" id="btnBioBen" onclick="S.biomolecules.reagent='Benedict'; S.biomolecules.prog=0; renderControls(); updateLabState(true);"><strong>Benedict's</strong></button>
+              <button class="choice-card ${b.reagent==='Biuret'?'active':''}" id="btnBioBiuret" onclick="S.biomolecules.reagent='Biuret'; S.biomolecules.prog=0; renderControls(); updateLabState(true);"><strong>Biuret</strong></button>
+              <button class="choice-card ${b.reagent==='Sudan'?'active':''}" onclick="S.biomolecules.reagent='Sudan'; S.biomolecules.prog=0; renderControls(); updateLabState(true);"><strong>Sudan III</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlBioHeat">
+            <div class="control-head"><span>3. Water Bath</span><span class="badge">${b.heated?'BOILING':'ROOM'}</span></div>
+            <button class="choice-card ${b.heated?'cta-warn':'cta-go'}" id="btnBioHeat" style="width:100%;padding:9px;" onclick="S.biomolecules.heated=!S.biomolecules.heated; renderControls(); updateLabState(true);">
+              <div>🔥</div><strong>${b.heated ? 'Water Bath ON' : 'Heat in Water Bath'}</strong>
+              <small>Needed for Benedict's test</small>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'stomata') {
+        const st = S.stomata;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlStoLight">
+            <div class="control-head"><span>1. Light Intensity</span><span class="badge">${st.light}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${st.light==='Sunlight'?'active':''}" id="btnStoSun" onclick="S.stomata.light='Sunlight'; renderControls(); updateLabState(true);"><strong>☀️ Sunlight</strong></button>
+              <button class="choice-card ${st.light==='Dark'?'active':''}" id="btnStoDark" onclick="S.stomata.light='Dark'; renderControls(); updateLabState(true);"><strong>🌙 Dark</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlStoHum">
+            <div class="control-head"><span>2. Air Humidity</span><span class="badge">${st.humidity}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${st.humidity==='Dry'?'active':''}" id="btnStoDry" onclick="S.stomata.humidity='Dry'; renderControls(); updateLabState(true);"><strong>🌬️ Dry Air</strong></button>
+              <button class="choice-card ${st.humidity==='Humid'?'active':''}" onclick="S.stomata.humidity='Humid'; renderControls(); updateLabState(true);"><strong>💦 Humid</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlStoWat">
+            <div class="control-head"><span>3. Soil Water Supply</span><span class="badge">${st.water}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${st.water==='Well-Watered'?'active':''}" id="btnStoWater" onclick="S.stomata.water='Well-Watered'; renderControls(); updateLabState(true);"><strong>💧 Watered</strong></button>
+              <button class="choice-card ${st.water==='Drought'?'active':''}" id="btnStoDrought" onclick="S.stomata.water='Drought'; renderControls(); updateLabState(true);"><strong>🏜️ Drought</strong></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'pollen') {
+        const pl = S.pollen;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlPolMed">
+            <div class="control-head"><span>1. Cavity Slide Nutrient Medium</span><span class="badge">${pl.medium}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${pl.medium==='Water'?'active':''}" id="btnPolWater" onclick="S.pollen={medium:'Water',time:0,playing:false}; renderControls(); updateLabState(true);"><strong>💧 Plain Water</strong><small>No nutrients</small></button>
+              <button class="choice-card ${pl.medium==='Sucrose10'?'active':''}" id="btnPolSuc10" onclick="S.pollen={medium:'Sucrose10',time:0,playing:false}; renderControls(); updateLabState(true);"><strong>🌼 10% Sucrose + Boric</strong><small>Optimal!</small></button>
+              <button class="choice-card ${pl.medium==='Sugar40'?'active':''}" id="btnPolSug40" onclick="S.pollen={medium:'Sugar40',time:0,playing:false}; renderControls(); updateLabState(true);"><strong>🍯 40% Conc. Sugar</strong><small>Hypertonic</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlPolTime">
+            <div class="control-head"><span>2. Incubation Time</span><span class="badge">${Math.round(pl.time)} min</span></div>
+            <input type="range" class="lab-slider" min="0" max="45" step="1" value="${Math.round(pl.time)}"
+              oninput="S.pollen.time=+this.value; S.pollen.playing=false; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <button class="choice-card cta-go" id="btnPolPlay" style="width:100%;padding:5px;margin-top:4px;" onclick="S.pollen.playing=!S.pollen.playing; renderControls();">
+              <strong>${pl.playing ? '⏸️ Pause' : '▶️ Play Growth'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'amylase') {
+        const am = S.amylase;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlAmyTemp">
+            <div class="control-head"><span>1. Water Bath Temp</span><span class="badge">${am.temp}°C</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${am.temp===5?'active':''}" onclick="S.amylase.temp=5; S.amylase.step=0; renderControls(); updateLabState(true);"><strong>5°C</strong><small>Cold</small></button>
+              <button class="choice-card ${am.temp===37?'active':''}" id="btnAmy37" onclick="S.amylase.temp=37; S.amylase.step=0; renderControls(); updateLabState(true);"><strong>37°C</strong><small>Optimal</small></button>
+              <button class="choice-card ${am.temp===75?'active':''}" id="btnAmy75" onclick="S.amylase.temp=75; S.amylase.step=0; renderControls(); updateLabState(true);"><strong>75°C</strong><small>Boiled</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlAmyPh">
+            <div class="control-head"><span>2. Solution pH</span><span class="badge">pH ${am.ph}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${am.ph===2?'active':''}" onclick="S.amylase.ph=2; S.amylase.step=0; renderControls(); updateLabState(true);"><strong>pH 2</strong><small>Acidic</small></button>
+              <button class="choice-card ${am.ph===6.8?'active':''}" id="btnAmyPh68" onclick="S.amylase.ph=6.8; S.amylase.step=0; renderControls(); updateLabState(true);"><strong>pH 6.8</strong><small>Optimal</small></button>
+              <button class="choice-card ${am.ph===10?'active':''}" onclick="S.amylase.ph=10; S.amylase.step=0; renderControls(); updateLabState(true);"><strong>pH 10</strong><small>Alkaline</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlAmyRun">
+            <div class="control-head"><span>3. Spotting Tile Test</span><span class="badge">${am.step}/6 Wells</span></div>
+            <button class="choice-card cta-go" id="btnAmyDrop" style="width:100%;padding:9px;" onclick="runAmylaseTest()">
+              <div>🧪</div><strong>${am.step >= 6 ? 'Run Again (0–10 min)' : 'Drop Iodine (+2 min)'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'bloodgroup') {
+        const bg = S.bloodgroup;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlBgSamp">
+            <div class="control-head"><span>1. Patient Sample</span><span class="badge">Sample ${bg.sample}</span></div>
+            <div class="choice-grid">
+              ${[1, 2, 3, 4].map(n => `<button class="choice-card ${bg.sample===n?'active':''}" id="btnBgS${n}" onclick="S.bloodgroup={sample:${n},droppedA:false,droppedB:false,droppedD:false,diagnosis:null,clumpProg:0}; renderControls(); updateLabState(true);"><strong>Sample ${n}</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlBgSera">
+            <div class="control-head"><span>2. Drop Antisera</span><span class="badge">TEST WELLS</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${bg.droppedA?'active':''}" id="btnBgA" onclick="S.bloodgroup.droppedA=true; renderControls(); updateLabState(true);"><strong>Anti-A</strong><small>Blue</small></button>
+              <button class="choice-card ${bg.droppedB?'active':''}" id="btnBgB" onclick="S.bloodgroup.droppedB=true; renderControls(); updateLabState(true);"><strong>Anti-B</strong><small>Yellow</small></button>
+              <button class="choice-card ${bg.droppedD?'active':''}" id="btnBgD" onclick="S.bloodgroup.droppedD=true; renderControls(); updateLabState(true);"><strong>Anti-D</strong><small>Rh</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlBgDiag">
+            <div class="control-head"><span>3. Diagnose Group</span><span class="badge">${bg.diagnosis ?? '?'}</span></div>
+            <div class="choice-grid">
+              ${['A+', 'B-', 'AB+', 'O-'].map(g => `<button class="choice-card cta-go" id="btnDiag${g.replace('+','p').replace('-','m')}" onclick="diagnoseBlood('${g}')"><strong>${g}</strong></button>`).join('')}
+            </div>
+          </div>`;
+      }
+    }
+
+    /* ==================== INTERACTIVE ACTION HANDLERS ==================== */
+    function recordPotReading() {
+      const p = S.potentiometer;
+      const m = getPotMetrics();
+      if (!m.isNull) {
+        setCoach('⚠️', 'Galvanometer Not at Zero Yet!', `Slide the jockey to ${m.targetL} cm until the needle hits 0 before recording!`, 'state-warn', !isAutoSolving);
+        return;
+      }
+      if (p.cell === 'E1') {
+        p.recL1 = p.jockey;
+        markMissionDone('potentiometer', 1);
+      } else {
+        p.recL2 = p.jockey;
+      }
+      if (p.recL1 && p.recL2) markMissionDone('potentiometer', 2);
+      renderControls();
+      updateLabState(true);
+    }
+
+    function stepAc90() {
+      S.acgen.paused = true;
+      const curDeg = Math.round(((S.acgen.angle * 180 / Math.PI) % 360 + 360) % 360);
+      const nextDeg = (Math.floor(curDeg / 90) + 1) * 90 % 360;
+      S.acgen.angle = nextDeg * Math.PI / 180;
+      markMissionDone('acgen', 2);
+      renderControls();
+      updateLabState(true);
+    }
+
+    function addTitrationVol(dv) {
+      const t = S.titration;
+      t.vol = Math.min(30, +(t.vol + dv).toFixed(1));
+      t.swirl = 18;
+      for (let i = 0; i < 4; i++) t.drops.push({ y: 155 + i * 10 });
+      renderControls();
+      updateLabState(true);
+    }
+
+    function runAmylaseTest() {
+      const am = S.amylase;
+      if (am.step >= 6) am.step = 1;
+      else am.step++;
+      renderControls();
+      updateLabState(true);
+    }
+
+    function diagnoseBlood(guess) {
+      const bg = S.bloodgroup;
+      const pat = BLOOD_PATIENTS[bg.sample];
+      bg.diagnosis = guess;
+      if (!bg.droppedA || !bg.droppedB || !bg.droppedD) {
+        setCoach('🧪', 'Drop All 3 Antisera First!', 'Drop Anti-A, Anti-B, and Anti-D onto the blood slide before diagnosing the blood group!', 'state-warn', !isAutoSolving);
+        return;
+      }
+      if (guess === pat.group) {
+        if (bg.sample === 1) markMissionDone('bloodgroup', 1);
+        if (bg.sample === 4) markMissionDone('bloodgroup', 2);
+        setCoach('🎉', `Correct Diagnosis: Blood Group ${pat.group}!`, `Sample ${bg.sample} is ${pat.group} (${pat.note})!`, 'state-success', !isAutoSolving);
+      } else {
+        setCoach('🤔', `Not ${guess} — Check the Clumping Pattern!`, `Anti-A: ${pat.antiA?'Clumped':'Smooth'}, Anti-B: ${pat.antiB?'Clumped':'Smooth'}, Anti-D: ${pat.antiD?'Clumped':'Smooth'}.`, 'state-warn', !isAutoSolving);
+      }
+      renderControls();
+    }
+
+    /* =====================================================================
+       8. LIVE STATE EVALUATION & COACH BAR UPDATES (ALL 12 LABS)
+    ===================================================================== */
+    function updateLabState(shouldSpeak = false) {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('labTitle').textContent = lab.title;
+      document.getElementById('labClassBadge').textContent = lab.cls;
+      const badge = document.getElementById('labBadge');
+      const fPill = document.getElementById('formulaPill');
+      fPill.classList.toggle('show', displayMode === 'formula');
+
+      if (activeLabId === 'potentiometer') {
+        const p = S.potentiometer;
+        const m = getPotMetrics();
+        const ratio = p.recL1 && p.recL2 ? (p.recL1 / p.recL2).toFixed(2) : '?';
+        fPill.textContent = `E₁ / E₂ = l₁ / l₂  |  Recorded: l₁=${p.recL1 ?? '—'}cm, l₂=${p.recL2 ?? '—'}cm  →  Ratio = ${ratio}`;
+        if (m.isNull) {
+          badge.className = 'status-badge good'; badge.textContent = `⚖️ NULL AT ${p.jockey} cm!`;
+          setCoach('🎉', `Null Point Found for ${p.cell} at ${p.jockey} cm!`, 'Galvanometer reads exact ZERO! Click 📝 Record Reading to save this balancing length!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge warn'; badge.textContent = m.diff < 0 ? '⬅️ Left Deflection' : '➡️ Right Deflection';
+          setCoach('🔌', `Balancing ${p.cell} (${p.cell==='E1'?'1.50V':'1.08V'})`, `Slide the jockey ${m.diff < 0 ? 'RIGHT (higher cm)' : 'LEFT (lower cm)'} until the Galvanometer hits 0!`, 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'screwgauge') {
+        const sg = S.screwgauge;
+        const m = getScrewGaugeMetrics();
+        fPill.textContent = `Total = MSR(${m.msr}) + CSR(${m.csr})×0.01 = ${sg.reading.toFixed(2)}mm  |  Corrected = ${m.corrected.toFixed(2)}mm`;
+        if (m.clamped) {
+          if (sg.obj === 'Wire' && sg.zeroError === 0) markMissionDone('screwgauge', 1);
+          if (sg.obj === 'Bead' && sg.zeroError === 0.03) markMissionDone('screwgauge', 2);
+          badge.className = 'status-badge good'; badge.textContent = `🔩 Clamped: ${m.corrected.toFixed(2)} mm`;
+          setCoach('🎉', `Exact Diameter Measured: ${m.corrected.toFixed(2)} mm!`, `Observed ${sg.reading.toFixed(2)} mm minus Zero Error (${sg.zeroError >= 0 ? '+' : ''}${sg.zeroError.toFixed(2)} mm) = ${m.corrected.toFixed(2)} mm!`, 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `Gap: ${sg.reading.toFixed(2)} mm`;
+          setCoach('🔩', `Clamp the ${SG_OBJECTS[sg.obj].name}`, 'Rotate the thimble down until the spindle gently touches the object!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'acgen') {
+        const g = S.acgen;
+        const B = g.field === 'Weak' ? 0.4 : (g.field === 'Medium' ? 0.8 : 1.2);
+        const e0 = +(B * (g.rpm / 10) * 2.5).toFixed(1);
+        const deg = Math.round(((g.angle * 180 / Math.PI) % 360 + 360) % 360);
+        const inst = +(e0 * Math.sin(g.angle)).toFixed(1);
+        fPill.textContent = `e = E₀·sin(ωt) = ${e0}·sin(${deg}°) = ${inst} V  |  B = ${B} T, ${g.rpm} RPM`;
+        if (g.field === 'Strong' && g.rpm >= 50) markMissionDone('acgen', 1);
+        badge.className = e0 >= 14 ? 'status-badge good' : 'status-badge';
+        badge.textContent = `Peak E₀ = ${e0} V • θ = ${deg}°`;
+        setCoach('⚡', g.paused ? `Paused at ${deg}° (EMF = ${inst} V)` : `Generating Alternating Current (Peak ${e0} V)`, deg === 90 || deg === 270 ? 'Coil is horizontal — cutting magnetic lines at maximum speed for Peak EMF!' : 'Increase Magnetic Field (Strong) and RPM to maximize sinusoidal EMF!', e0 >= 14 ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'ydse') {
+        const y = S.ydse;
+        const beta = getYdseBeta();
+        fPill.textContent = `β = λD / d = (${y.lambda}nm × ${y.D.toFixed(1)}m) / ${y.d.toFixed(2)}mm = ${beta.toFixed(2)} mm`;
+        if (y.lambda >= 630 && beta >= 2.5) markMissionDone('ydse', 1);
+        if (y.lambda <= 440) markMissionDone('ydse', 2);
+        badge.className = 'status-badge good'; badge.textContent = `Fringe Width β = ${beta.toFixed(2)} mm`;
+        setCoach('🌈', `Interference Fringes: β = ${beta.toFixed(2)} mm`, y.lambda >= 620 ? 'Longer Red wavelength spreads fringes wide!' : (y.lambda <= 450 ? 'Shorter Violet wavelength packs interference fringes closer together!' : 'Adjust λ, slit spacing d, and screen distance D to see β = λD/d live!'), 'state-info', shouldSpeak);
+      } else if (activeLabId === 'titration') {
+        const t = S.titration;
+        const endVol = t.analyte === 'Mohr' ? 20.0 : 16.0;
+        fPill.textContent = t.analyte === 'Mohr'
+          ? `MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O  |  Vol: ${t.vol.toFixed(1)} / 20.0 mL`
+          : `2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O (60°C)  |  Vol: ${t.vol.toFixed(1)} / 16.0 mL`;
+        if (t.analyte === 'Oxalic' && !t.heated && t.vol > 0) {
+          badge.className = 'status-badge warn'; badge.textContent = '❄️ Too Cold for Oxalic Acid!';
+          setCoach('🔥', 'Heat Oxalic Acid to 60°C First!', 'Oxalic acid reacts too slowly at 25°C. Click 🔥 Heat Flask to 60°C!', 'state-warn', shouldSpeak);
+        } else if (Math.abs(t.vol - endVol) <= 0.25) {
+          if (t.analyte === 'Mohr') markMissionDone('titration', 1);
+          if (t.analyte === 'Oxalic' && t.heated) markMissionDone('titration', 2);
+          badge.className = 'status-badge good'; badge.textContent = `💗 EXACT ENDPOINT (${t.vol.toFixed(1)} mL)!`;
+          setCoach('🎉', `Permanent Pale Pink Endpoint at ${t.vol.toFixed(1)} mL!`, 'Perfect CBSE/Matric titration! KMnO₄ acted as its own self-indicator!', 'state-success', shouldSpeak);
+        } else if (t.vol > endVol + 0.25) {
+          badge.className = 'status-badge danger'; badge.textContent = `🟣 OVERSHOT (${t.vol.toFixed(1)} mL)!`;
+          setCoach('🟣', 'Over-Titrated (Dark Magenta)!', `You passed ${endVol.toFixed(1)} mL. Click ↺ Reset and add +0.2 mL dropwise near the endpoint!`, 'state-danger', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `Burette: ${t.vol.toFixed(1)} mL (Colorless)`;
+          setCoach('🧪', `Titrating ${t.analyte === 'Mohr' ? "Mohr's Salt" : 'Oxalic Acid'}`, `Purple KMnO₄ turns colorless as it reacts. Slow down to +0.2 mL dropwise near ${endVol.toFixed(1)} mL!`, 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'chromatography') {
+        const ch = S.chromatography;
+        const bands = CHROM_SAMPLES[ch.sample].bands;
+        fPill.textContent = `Rf = Distance of Pigment / Solvent Front  |  ${bands.map(b => `${b.name}:${b.rf}`).join(', ')}`;
+        if (ch.front >= 0.85) {
+          if (ch.sample === 'Ink') markMissionDone('chromatography', 1);
+          if (ch.sample === 'Spinach' && ch.showRf) markMissionDone('chromatography', 2);
+        }
+        badge.className = ch.front >= 0.85 ? 'status-badge good' : 'status-badge';
+        badge.textContent = ch.front >= 0.85 ? '🎨 Separation Complete!' : `Solvent Front: ${(ch.front * 10).toFixed(1)} cm`;
+        setCoach('🎨', ch.front >= 0.85 ? `${CHROM_SAMPLES[ch.sample].name} Separated!` : 'Run Capillary Solvent Up the Strip', ch.showRf ? `Measured Rf values: ${bands.map(b => `${b.name} = ${b.rf}`).join(' • ')}` : 'Click ▶️ Start Solvent Run, then tap 📏 Measure Rf Values!', ch.front >= 0.85 ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'colligative') {
+        const co = S.colligative;
+        const m = getColligativeMetrics();
+        fPill.textContent = co.mode === 'Boiling'
+          ? `ΔTb = i·Kb·m = ${m.i} × 0.52 × ${co.m} = +${m.dTb}°C  →  BP = ${m.bp}°C`
+          : `ΔTf = i·Kf·m = ${m.i} × 1.86 × ${co.m} = −${m.dTf}°C  →  FP = ${m.fp}°C`;
+        if (co.mode === 'Boiling' && co.solute === 'CaCl2' && co.m >= 2) markMissionDone('colligative', 1);
+        if (co.mode === 'Freezing' && m.fp <= -10) markMissionDone('colligative', 2);
+        badge.className = 'status-badge good';
+        badge.textContent = co.mode === 'Boiling' ? `🔥 BP = ${m.bp}°C` : `❄️ FP = ${m.fp}°C`;
+        setCoach(co.mode === 'Boiling' ? '🔥' : '❄️', `${co.solute} (${co.m}m, i=${m.i}): ${co.mode==='Boiling'?'BP '+m.bp+'°C':'FP '+m.fp+'°C'}`, 'Solute ions block solvent escape at the surface, elevating Boiling Point and depressing Freezing Point!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'biomolecules') {
+        const b = S.biomolecules;
+        const okStarch = b.sample === 'Potato' && b.reagent === 'Iodine';
+        const okGluc = b.sample === 'Glucose' && b.reagent === 'Benedict' && b.heated;
+        const okProt = b.sample === 'EggWhite' && b.reagent === 'Biuret';
+        const okFat = b.sample === 'Oil' && b.reagent === 'Sudan';
+        const pos = okStarch || okGluc || okProt || okFat;
+        if (okStarch) markMissionDone('biomolecules', 1);
+        if (okGluc) markMissionDone('biomolecules', 2);
+        if (okProt) markMissionDone('biomolecules', 3);
+        fPill.textContent = `Sample: ${b.sample} + ${b.reagent} (${b.heated?'Heated':'Room'})  |  ${pos ? 'POSITIVE CONFIRMATORY TEST!' : 'Select matching reagent'}`;
+        badge.className = pos ? 'status-badge good' : 'status-badge';
+        badge.textContent = pos ? '✅ CONFIRMED!' : `${b.sample} + ${b.reagent}`;
+        if (b.sample === 'Glucose' && b.reagent === 'Benedict' && !b.heated) {
+          setCoach('🔥', "Heat in Water Bath for Benedict's Test!", 'Reducing sugars need heat to reduce blue Cu²⁺ into Brick-Red Cu₂O precipitate!', 'state-warn', shouldSpeak);
+        } else if (pos) {
+          const msg = okStarch ? 'Deep Blue-Black color confirms Starch in Potato!'
+                    : (okGluc ? 'Brick-Red Cu₂O precipitate confirms Reducing Sugar (Glucose)!'
+                    : (okProt ? 'Rich Violet Biuret color confirms Protein peptide bonds in Egg Albumin!'
+                    : 'Glowing Red Lipid layer confirms Fats/Oils in Groundnut Oil!'));
+          setCoach('🎉', 'Biomolecule Confirmed!', msg, 'state-success', shouldSpeak);
+        } else {
+          setCoach('🥔', `Testing ${b.sample}`, 'Choose the confirmatory reagent (Iodine, Benedict’s + Heat, Biuret, or Sudan III)!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'stomata') {
+        const st = S.stomata;
+        const tgt = getStomataTargetOpen();
+        const rate = Math.round(tgt * (st.humidity === 'Dry' ? 100 : 55));
+        fPill.textContent = `Guard Cells: ${tgt > 0.4 ? 'TURGID (Open)' : 'FLACCID (Closed)'}  |  Transpiration Rate: ${rate}%`;
+        if (tgt > 0.9) markMissionDone('stomata', 1);
+        if (tgt < 0.15) markMissionDone('stomata', 2);
+        badge.className = tgt > 0.4 ? 'status-badge good' : 'status-badge warn';
+        badge.textContent = tgt > 0.4 ? `🌿 Stomata OPEN (${rate}%)` : '🔒 Stomata CLOSED (Water Saved)';
+        setCoach(tgt > 0.4 ? '🌿' : '🔒', tgt > 0.4 ? 'Turgid Guard Cells — Pore Wide Open!' : 'Flaccid Guard Cells — Pore Closed!', tgt > 0.4 ? 'Sunlight & water keep guard cells swollen so water vapor escapes rapidly in dry air!' : 'In Darkness or Drought, guard cells lose turgor and close the pore to conserve water!', tgt > 0.4 ? 'state-success' : 'state-warn', shouldSpeak);
+      } else if (activeLabId === 'pollen') {
+        const pl = S.pollen;
+        const grows = pl.medium === 'Sucrose10';
+        fPill.textContent = `Medium: ${pl.medium}  |  Time: ${Math.round(pl.time)} min  |  Tube Length: ${grows ? Math.round(pl.time * 3.5) + ' μm' : '0 μm (No Germination)'}`;
+        if (grows && pl.time >= 30) markMissionDone('pollen', 1);
+        if (!grows && pl.time >= 20) markMissionDone('pollen', 2);
+        badge.className = grows && pl.time >= 20 ? 'status-badge good' : 'status-badge';
+        badge.textContent = grows ? `🌱 Growing (${Math.round(pl.time)} min)` : '🚫 No Tube Growth';
+        setCoach('🌼', grows ? 'Pollen Tubes Elongating in 10% Sucrose!' : `${pl.medium === 'Water' ? 'Plain Water Lacks Nutrients' : '40% Sugar Causes Plasmolysis!'}`, grows ? 'Watch the vegetative nucleus and 2 male gametes travel down the growing pollen tube!' : 'Switch to 10% Sucrose + Boric Acid to germinate healthy pollen tubes!', grows && pl.time >= 25 ? 'state-success' : 'state-warn', shouldSpeak);
+      } else if (activeLabId === 'amylase') {
+        const am = S.amylase;
+        const optimal = am.temp === 37 && am.ph === 6.8;
+        const denatured = am.temp === 75;
+        fPill.textContent = `Starch + Salivary Amylase → Maltose  |  ${am.temp}°C, pH ${am.ph}  |  Status: ${denatured ? 'DENATURED' : (optimal ? 'OPTIMAL' : 'SLOW')}`;
+        if (optimal && am.step >= 6) markMissionDone('amylase', 1);
+        if (denatured && am.step >= 3) markMissionDone('amylase', 2);
+        badge.className = optimal && am.step >= 6 ? 'status-badge good' : (denatured ? 'status-badge danger' : 'status-badge');
+        badge.textContent = denatured ? '🔥 Enzyme Denatured!' : (optimal && am.step >= 6 ? '🟡 Achromic Point Reached!' : `Tested ${am.step}/6 Wells`);
+        setCoach('🧬', denatured ? '75°C Denatured the Enzyme — Stays Blue-Black!' : (optimal && am.step >= 6 ? 'Achromic Point Reached at 10 min!' : `Testing Amylase at ${am.temp}°C & pH ${am.ph}`), denatured ? 'High heat permanently destroyed the enzyme’s active site so starch was never digested!' : 'Drop iodine across all 6 wells (0 to 10 min) to track starch digestion!', optimal && am.step >= 6 ? 'state-success' : (denatured ? 'state-danger' : 'state-info'), shouldSpeak);
+      } else if (activeLabId === 'bloodgroup') {
+        const bg = S.bloodgroup;
+        fPill.textContent = `Sample ${bg.sample}  |  Anti-A: ${bg.droppedA ? (BLOOD_PATIENTS[bg.sample].antiA?'Clump (+)':'Smooth (−)') : '—'} | Anti-B: ${bg.droppedB ? (BLOOD_PATIENTS[bg.sample].antiB?'Clump (+)':'Smooth (−)') : '—'} | Anti-D: ${bg.droppedD ? (BLOOD_PATIENTS[bg.sample].antiD?'Clump (+)':'Smooth (−)') : '—'}`;
+        badge.className = bg.diagnosis === BLOOD_PATIENTS[bg.sample].group ? 'status-badge good' : 'status-badge';
+        badge.textContent = bg.diagnosis === BLOOD_PATIENTS[bg.sample].group ? `✅ Diagnosed: ${bg.diagnosis}` : `Sample ${bg.sample}`;
+        if (!bg.diagnosis) {
+          setCoach('🩸', `Testing Patient Sample ${bg.sample}`, 'Drop Anti-A, Anti-B, and Anti-D sera onto the slide, observe clumping, then pick the matching blood group!', 'state-info', shouldSpeak);
+        }
+      }
+
+      updateLiveStateSummary();
+    }
+
+    /* =====================================================================
+       9. SLOWER STEP-BY-STEP ANIMATED AUTO-SOLVE (ALL 12 LABS)
+    ===================================================================== */
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function runAutoSolve() {
+      if (isAutoSolving) return;
+      const myRun = ++solveRunId;
+      isAutoSolving = true;
+      animSpeed = 0.45;
+      document.getElementById('solveBtn').disabled = true;
+
+      const alive = () => myRun === solveRunId;
+      const step = async (title, msg, highlightId = null) => {
+        if (!alive()) return false;
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.add('pulse-target');
+        }
+        setCoach('✨', title, msg, 'state-solving', false);
+        await VoiceEngine.speak(msg, { slow: true });
+        if (!alive()) return false;
+        await sleep(Math.max(850, LAB_CONFIG.SOLVE_STEP_DELAY_MS - 1200));
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.remove('pulse-target');
+        }
+        return alive();
+      };
+
+      const mId = activeMissionByLab[activeLabId] || 1;
+
+      if (activeLabId === 'potentiometer') {
+        S.potentiometer.cell = 'E1'; S.potentiometer.jockey = 300; renderControls();
+        if (!(await step('Step 1: Balance Cell E₁ (1.50V) at l₁ = 300 cm', 'At 300 centimeters, the galvanometer reads exact zero. Let us record l1!', 'btnPotRecord'))) return;
+        recordPotReading();
+        S.potentiometer.cell = 'E2'; S.potentiometer.jockey = 216; renderControls();
+        if (!(await step('Step 2: Balance Cell E₂ (1.08V) at l₂ = 216 cm', 'Switching to Daniell Cell E2, the null point falls at 216 centimeters. Ratio E1 by E2 equals 300 divided by 216, which is 1.39!', 'btnPotRecord'))) return;
+        recordPotReading();
+      } else if (activeLabId === 'screwgauge') {
+        if (mId === 2) {
+          S.screwgauge.obj = 'Bead'; S.screwgauge.zeroError = 0.03; S.screwgauge.reading = 3.81; renderControls();
+          if (!(await step('Measuring Glass Bead with +0.03 mm Zero Error', 'The thimble clamps at 3.81 mm. Subtracting the positive zero error of 0.03 mm gives the true diameter: 3.78 millimeters!', 'ctrlSgThimble'))) return;
+        } else {
+          S.screwgauge.obj = 'Wire'; S.screwgauge.zeroError = 0; S.screwgauge.reading = 1.42; renderControls();
+          if (!(await step('Clamping Copper Wire cleanly at 1.42 mm', 'Main scale reads 1 mm and circular scale aligns at 42, giving 1 plus 42 times 0.01 equals 1.42 millimeters!', 'ctrlSgThimble'))) return;
+        }
+      } else if (activeLabId === 'acgen') {
+        S.acgen.field = 'Strong'; S.acgen.rpm = 56; S.acgen.paused = false; renderControls();
+        if (!(await step('Step 1: Maximum Peak EMF (Strong B + 56 RPM)', 'Strong magnetic field and rapid rotation maximize the sinusoidal EMF wave amplitude!', 'btnAcStrong'))) return;
+        if (!(await step('Step 2: Inspect 90° Peak Position', 'Stepping to 90 degrees shows the horizontal coil cutting maximum magnetic lines!', 'btnAcStep90'))) return;
+        stepAc90();
+      } else if (activeLabId === 'ydse') {
+        if (mId === 2) {
+          S.ydse.lambda = 410; renderControls();
+          if (!(await step('Switching to 410 nm Violet Light', 'Because fringe width beta equals lambda D over d, shorter Violet wavelength packs interference fringes closer together!', 'ctrlYdLam'))) return;
+        } else {
+          S.ydse.lambda = 680; S.ydse.d = 0.3; S.ydse.D = 1.8; renderControls();
+          if (!(await step('Creating Wide Red Interference Fringes', 'Long 680 nm Red wavelength, narrow 0.3 mm slit spacing, and 1.8 m screen distance produce wide fringes above 4 millimeters!', 'ctrlYdLam'))) return;
+        }
+      } else if (activeLabId === 'titration') {
+        if (mId === 2) {
+          S.titration = { analyte: 'Oxalic', vol: 0, heated: false, drops: [], swirl: 0 }; renderControls();
+          if (!(await step('Step 1: Heat Oxalic Acid to 60°C', 'Oxalic acid reacts slowly at room temperature, so we warm the flask to 60 degrees Celsius first.', 'btnTitHeat'))) return;
+          S.titration.heated = true; renderControls();
+          if (!(await step('Step 2: Titrate Dropwise to 16.0 mL', 'Adding KMnO4 carefully up to 16.0 milliliters produces a permanent pale pink endpoint!', 'btnTit02'))) return;
+          S.titration.vol = 16.0; renderControls();
+        } else {
+          S.titration = { analyte: 'Mohr', vol: 19.6, heated: false, drops: [], swirl: 0 }; renderControls();
+          if (!(await step('Titrating Mohr’s Salt Dropwise to 20.0 mL', 'Near 20 milliliters, we add 0.2 mL dropwise until one drop turns the flask permanent pale pink!', 'btnTit02'))) return;
+          addTitrationVol(0.2); await sleep(450); addTitrationVol(0.2);
+        }
+      } else if (activeLabId === 'chromatography') {
+        S.chromatography.sample = mId === 2 ? 'Spinach' : 'Ink';
+        S.chromatography.front = 0.90; S.chromatography.running = false; S.chromatography.showRf = true; renderControls();
+        if (!(await step(`Separating ${CHROM_SAMPLES[S.chromatography.sample].name}`, 'Capillary action carries more soluble pigments higher up the paper strip. Notice every Rf value is strictly less than 1!', 'btnChrMeasure'))) return;
+      } else if (activeLabId === 'colligative') {
+        if (mId === 2) {
+          S.colligative.mode = 'Freezing'; S.colligative.solute = 'CaCl2'; S.colligative.m = 2; renderControls();
+          if (!(await step('Depressing Freezing Point Below −10°C', 'With van t Hoff factor i equals 3 for Calcium Chloride, 2 molal solution drops the freezing point to minus 11.16 degrees Celsius!', 'btnColCaCl2'))) return;
+        } else {
+          S.colligative.mode = 'Boiling'; S.colligative.solute = 'CaCl2'; S.colligative.m = 2; renderControls();
+          if (!(await step('Comparing 2m CaCl₂ Boiling Point Elevation', 'Calcium Chloride dissociates into 3 ions, tripling boiling point elevation to 103.12 degrees Celsius!', 'btnColCaCl2'))) return;
+        }
+      } else if (activeLabId === 'biomolecules') {
+        if (mId === 2) {
+          S.biomolecules = { sample: 'Glucose', reagent: 'Benedict', heated: true, prog: 0.9 }; renderControls();
+          if (!(await step('Confirming Glucose with Benedict’s + Heat', 'Heating Glucose with Benedict’s reagent forms a classic Brick-Red precipitate of Copper(I) oxide!', 'btnBioHeat'))) return;
+        } else if (mId === 3) {
+          S.biomolecules = { sample: 'EggWhite', reagent: 'Biuret', heated: false, prog: 0.9 }; renderControls();
+          if (!(await step('Confirming Protein in Egg White', 'Biuret reagent turns deep Violet in the presence of peptide bonds!', 'btnBioBiuret'))) return;
+        } else {
+          S.biomolecules = { sample: 'Potato', reagent: 'Iodine', heated: false, prog: 0.9 }; renderControls();
+          if (!(await step('Confirming Starch in Potato', 'Iodine instantly forms a deep Blue-Black complex with Potato starch!', 'btnBioIodine'))) return;
+        }
+      } else if (activeLabId === 'stomata') {
+        if (mId === 2) {
+          S.stomata.light = 'Dark'; S.stomata.water = 'Drought'; renderControls();
+          if (!(await step('Closing Stomata to Conserve Water', 'In Darkness or Drought, guard cells lose turgor and seal the stomatal pore shut!', 'btnStoDark'))) return;
+        } else {
+          S.stomata.light = 'Sunlight'; S.stomata.water = 'Well-Watered'; S.stomata.humidity = 'Dry'; renderControls();
+          if (!(await step('Opening Stomata Maximally', 'Sunlight and abundant water swell guard cells turgid, opening the pore wide for rapid transpiration in dry air!', 'btnStoSun'))) return;
+        }
+      } else if (activeLabId === 'pollen') {
+        S.pollen = { medium: 'Sucrose10', time: 40, playing: false }; renderControls();
+        if (!(await step('Germinating Pollen Tubes in 10% Sucrose + Boric Acid', 'After 40 minutes in 10 percent sucrose medium, long pollen tubes grow out through germ pores carrying the vegetative nucleus and two male gametes!', 'btnPolSuc10'))) return;
+      } else if (activeLabId === 'amylase') {
+        if (mId === 2) {
+          S.amylase = { temp: 75, ph: 6.8, step: 4, running: false }; renderControls();
+          if (!(await step('Enzyme Denaturation at 75°C', 'Boiling at 75 degrees permanently denatures Salivary Amylase, so every iodine well stays dark Blue-Black!', 'btnAmy75'))) return;
+        } else {
+          S.amylase = { temp: 37, ph: 6.8, step: 6, running: false }; renderControls();
+          if (!(await step('Reaching the Achromic Point at 37°C & pH 6.8', 'At body temperature and pH 6.8, amylase digests all starch into maltose by 10 minutes — turning the iodine well yellow-brown!', 'btnAmyDrop'))) return;
+        }
+      } else if (activeLabId === 'bloodgroup') {
+        const s = mId === 2 ? 4 : 1;
+        S.bloodgroup = { sample: s, droppedA: true, droppedB: true, droppedD: true, diagnosis: null, clumpProg: 0.9 }; renderControls();
+        if (!(await step(`Testing Sample ${s} with Anti-A, Anti-B & Anti-D`, s === 1 ? 'All 3 wells clumped! That confirms AB positive, the Universal Recipient!' : 'None of the 3 wells clumped! That confirms O negative, the Universal Donor!', 'ctrlBgSera'))) return;
+        diagnoseBlood(s === 1 ? 'AB+' : 'O-');
+      }
+
+      if (!alive()) return;
+      animSpeed = 1.0;
+      isAutoSolving = false;
+      document.getElementById('solveBtn').disabled = false;
+      updateLabState(false);
+    }
+
+    /* =====================================================================
+       10. 60FPS HTML5 CANVAS RENDERERS FOR ALL 12 BOARD PRACTICAL LABS
+    ===================================================================== */
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function rr(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+
+    function drawActiveLab() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (activeLabId === 'potentiometer') drawPotentiometer();
+      else if (activeLabId === 'screwgauge') drawScrewGauge();
+      else if (activeLabId === 'acgen') drawAcGen();
+      else if (activeLabId === 'ydse') drawYdse();
+      else if (activeLabId === 'titration') drawTitration();
+      else if (activeLabId === 'chromatography') drawChromatography();
+      else if (activeLabId === 'colligative') drawColligative();
+      else if (activeLabId === 'biomolecules') drawBiomolecules();
+      else if (activeLabId === 'stomata') drawStomata();
+      else if (activeLabId === 'pollen') drawPollen();
+      else if (activeLabId === 'amylase') drawAmylase();
+      else if (activeLabId === 'bloodgroup') drawBloodGroup();
+
+      confetti.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+        ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 7, 7);
+      });
+      confetti = confetti.filter(p => p.life > 0);
+    }
+
+    /* ---------- 1. POTENTIOMETER — COMPARE EMFs ---------- */
+    function drawPotentiometer() {
+      const p = S.potentiometer;
+      const m = getPotMetrics();
+
+      // 4-Wire Wooden Potentiometer Board (Bottom)
+      ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
+      rr(ctx, 75, 165, 750, 145, 12); ctx.fill(); ctx.stroke();
+
+      // 4 Parallel 100cm Wire Rows (0-100, 100-200, 200-300, 300-400)
+      const wireYs = [192, 222, 252, 282];
+      wireYs.forEach((wy, idx) => {
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(115, wy); ctx.lineTo(785, wy); ctx.stroke();
+        ctx.fillStyle = '#78350f'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`${idx * 100}`, 96, wy + 4);
+        ctx.fillText(`${(idx + 1) * 100}`, 805, wy + 4);
+      });
+      // Copper Turn Strips
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(783, 190, 12, 34); ctx.fillRect(105, 220, 12, 34); ctx.fillRect(783, 250, 12, 34);
+
+      // Compute Jockey (x, y) on the 4-wire snake!
+      const row = Math.min(3, Math.floor(p.jockey / 100));
+      const rem = p.jockey - row * 100;
+      const frac = row % 2 === 0 ? rem / 100 : (100 - rem) / 100;
+      const jx = 115 + frac * 670, jy = wireYs[row];
+
+      // Driver Battery + Two-Way Key (Top Left)
+      ctx.fillStyle = '#1e293b'; rr(ctx, 85, 55, 125, 72, 12); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Driver Battery', 147, 82); ctx.fillText('2.0 V + Rheostat', 147, 104);
+
+      // Cell E1 & E2 Box (Top Right)
+      ctx.fillStyle = p.cell === 'E1' ? '#eff6ff' : '#f8fafc'; ctx.strokeStyle = p.cell === 'E1' ? '#2563eb' : '#cbd5e1'; ctx.lineWidth = 3;
+      rr(ctx, 640, 48, 175, 42, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Cell E₁ (Leclanché 1.50V)', 727, 73);
+
+      ctx.fillStyle = p.cell === 'E2' ? '#eff6ff' : '#f8fafc'; ctx.strokeStyle = p.cell === 'E2' ? '#2563eb' : '#cbd5e1';
+      rr(ctx, 640, 98, 175, 42, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.fillText('Cell E₂ (Daniell 1.08V)', 727, 123);
+
+      // Center-Zero Galvanometer (Top Center)
+      const gx = 450, gy = 92;
+      if (m.isNull) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.22)'; ctx.beginPath(); ctx.arc(gx, gy, 58, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = m.isNull ? '#16a34a' : '#334155'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(gx, gy, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('GALVANOMETER', gx, gy + 28); ctx.fillText('0', gx, gy - 30);
+
+      const targetAng = Math.max(-0.95, Math.min(0.95, m.diff * 0.025));
+      p.needle += (targetAng - p.needle) * 0.16;
+      ctx.strokeStyle = m.isNull ? '#16a34a' : '#dc2626'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(gx, gy + 8); ctx.lineTo(gx + Math.sin(p.needle) * 34, gy + 8 - Math.cos(p.needle) * 34); ctx.stroke();
+
+      // Wire from Galvanometer to Sliding Jockey
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(gx, gy + 46); ctx.quadraticCurveTo(gx, jy - 35, jx, jy - 18); ctx.stroke();
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.moveTo(jx, jy); ctx.lineTo(jx - 8, jy - 20); ctx.lineTo(jx + 8, jy - 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 11.5px monospace';
+      ctx.fillText(`l = ${p.jockey} cm`, jx, jy - 25);
+    }
+
+    /* ---------- 2. SCREW GAUGE MICROMETER LAB ---------- */
+    function drawScrewGauge() {
+      const sg = S.screwgauge;
+      const m = getScrewGaugeMetrics();
+      const gapPx = sg.reading * 22;
+
+      // U-Frame (Left)
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(215, 225, 92, 0.05, Math.PI - 0.05); ctx.stroke();
+      // Anvil (Fixed Left) & Spindle (Moving Right)
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(118, 138, 38, 28);
+      const spindX = 156 + gapPx;
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(spindX, 140, 155, 24);
+
+      // Clamped Object between Anvil & Spindle
+      const objR = (m.trueD * 22) / 2;
+      ctx.fillStyle = SG_OBJECTS[sg.obj].col; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(156 + objR, 152, objR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Main Scale Sleeve (Pitch = 1 mm)
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
+      rr(ctx, 310, 126, 145, 52, 6); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(315, 152); ctx.lineTo(445, 152); ctx.stroke();
+      for (let i = 0; i <= 5; i++) {
+        ctx.beginPath(); ctx.moveTo(322 + i * 22, 152); ctx.lineTo(322 + i * 22, 138); ctx.stroke();
+      }
+
+      // Rotating Circular Thimble
+      const thimX = 322 + sg.reading * 22;
+      ctx.fillStyle = '#1e293b'; rr(ctx, thimX, 112, 95, 80, 10); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`CSR: ${m.csr}`, thimX + 47, 156);
+
+      // Magnified Zoom-In Inset (Right Side!)
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 4;
+      rr(ctx, 565, 55, 300, 225, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🔍 MAGNIFIED SCALE ZOOM (LC = 0.01 mm)', 715, 80);
+
+      // Zoomed Reference Line & MSR Ticks
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(585, 168); ctx.lineTo(735, 168); ctx.stroke();
+      for (let i = 0; i <= m.msr; i++) {
+        const tx = 600 + i * 26;
+        ctx.beginPath(); ctx.moveTo(tx, 168); ctx.lineTo(tx, 140); ctx.stroke();
+        ctx.fillStyle = '#334155'; ctx.font = 'bold 11px monospace'; ctx.fillText(i, tx, 132);
+      }
+      // Zoomed Circular Thimble Edge
+      ctx.fillStyle = '#eff6ff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.5;
+      ctx.fillRect(735, 104, 105, 128); ctx.strokeRect(735, 104, 105, 128);
+      for (let d = -2; d <= 2; d++) {
+        const div = (m.csr + d + 100) % 100;
+        const dy = 168 - d * 22;
+        ctx.strokeStyle = d === 0 ? '#dc2626' : '#64748b'; ctx.lineWidth = d === 0 ? 3 : 1.5;
+        ctx.beginPath(); ctx.moveTo(735, dy); ctx.lineTo(765, dy); ctx.stroke();
+        ctx.fillStyle = d === 0 ? '#dc2626' : '#334155'; ctx.font = 'bold 13px monospace';
+        ctx.fillText(div.toString().padStart(2, '0'), 798, dy + 5);
+      }
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px monospace';
+      ctx.fillText(`MSR=${m.msr}mm • CSR=${m.csr} • Net=${m.corrected.toFixed(2)}mm`, 715, 260);
+    }
+
+    /* ---------- 3. AC GENERATOR & FLEMING'S RIGHT-HAND RULE ---------- */
+    function drawAcGen() {
+      const g = S.acgen;
+      const B = g.field === 'Weak' ? 0.4 : (g.field === 'Medium' ? 0.8 : 1.2);
+      const e0 = B * (g.rpm / 10) * 2.5;
+      if (!g.paused) g.angle += (g.rpm * 0.0022) * animSpeed;
+      const inst = e0 * Math.sin(g.angle);
+
+      g.wavePts.push(inst);
+      if (g.wavePts.length > 160) g.wavePts.shift();
+
+      // Left: N & S Magnet Poles
+      ctx.fillStyle = '#ef4444'; rr(ctx, 45, 95, 76, 130, 12); ctx.fill();
+      ctx.fillStyle = '#2563eb'; rr(ctx, 315, 95, 76, 130, 12); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('N', 83, 170); ctx.fillText('S', 353, 170);
+
+      // Magnetic Field Lines N -> S
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      for (let y = 115; y <= 205; y += 30) { ctx.beginPath(); ctx.moveTo(125, y); ctx.lineTo(310, y); ctx.stroke(); }
+      ctx.setLineDash([]);
+
+      // 3D-Projected Rotating Copper Armature Coil
+      const wCoil = Math.cos(g.angle) * 68;
+      ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 6;
+      ctx.strokeRect(218 - Math.abs(wCoil), 115, Math.abs(wCoil) * 2 + 4, 90);
+
+      // Dual Brass Slip Rings + Carbon Brushes
+      ctx.strokeStyle = '#eab308'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(218, 232, 22, 8, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(218, 252, 22, 8, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(184, 227, 12, 12); ctx.fillRect(240, 247, 12, 12);
+
+      // Glowing Output Bulb
+      const glow = Math.min(1, Math.abs(inst) / 14);
+      if (glow > 0.05) {
+        ctx.fillStyle = `rgba(250, 204, 21, ${glow * 0.65})`;
+        ctx.beginPath(); ctx.arc(218, 295, 22 + glow * 16, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.font = '26px sans-serif'; ctx.fillText('💡', 218, 304);
+
+      // Right: Live Real-Time Sinusoidal EMF Graph
+      ctx.fillStyle = '#0f172a'; rr(ctx, 435, 48, 435, 255, 16); ctx.fill();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(455, 175); ctx.lineTo(850, 175); ctx.stroke();
+
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+      g.wavePts.forEach((v, i) => {
+        const px = 460 + (i / 160) * 380;
+        const py = 175 - (v / 20) * 95;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`SINUSOIDAL EMF: e = ${inst.toFixed(1)} V (Peak ${e0.toFixed(1)} V)`, 652, 74);
+    }
+
+    /* ---------- 4. YOUNG'S DOUBLE-SLIT INTERFERENCE (YDSE) ---------- */
+    function drawYdse() {
+      const y = S.ydse;
+      const col = wavelengthToHex(y.lambda);
+      const beta = getYdseBeta();
+
+      // Dark Optics Bench
+      ctx.fillStyle = '#090d1f'; rr(ctx, 16, 14, 868, 312, 16); ctx.fill();
+
+      // Coherent Laser Box (Left)
+      ctx.fillStyle = '#334155'; rr(ctx, 36, 145, 78, 50, 8); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(114, 170); ctx.lineTo(220, 170); ctx.stroke();
+
+      // Double-Slit Barrier
+      const slitGap = 16 + y.d * 34;
+      const s1y = 170 - slitGap / 2, s2y = 170 + slitGap / 2;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(220, 34, 10, s1y - 40);
+      ctx.fillRect(220, s1y + 6, 10, slitGap - 12);
+      ctx.fillRect(220, s2y + 6, 10, 300 - s2y);
+
+      // Expanding Circular Wave Crests from S1 & S2
+      const scrX = 430 + y.D * 145;
+      const waveStep = 14 + ((y.lambda - 400) / 300) * 14;
+      const phaseOff = (animT * 28) % waveStep;
+      ctx.strokeStyle = col; ctx.lineWidth = 1.8;
+      [s1y, s2y].forEach(sy => {
+        for (let r = phaseOff; r < scrX - 225; r += waveStep) {
+          ctx.globalAlpha = Math.max(0.08, 0.55 - r / 650);
+          ctx.beginPath(); ctx.arc(230, sy, r, -Math.PI / 2.2, Math.PI / 2.2); ctx.stroke();
+        }
+      });
+      ctx.globalAlpha = 1;
+
+      // Interference Screen + Crisp Bright/Dark Fringe Strip (Far Right)
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(scrX, 34, 16, 272);
+      const stripX = 765;
+      ctx.fillStyle = '#000'; ctx.fillRect(stripX, 34, 86, 272);
+      const pxPerFringe = Math.max(8, beta * 14);
+      for (let py = 34; py < 306; py += 2) {
+        const dy = py - 170;
+        const I = Math.pow(Math.cos((Math.PI * dy) / pxPerFringe), 2);
+        ctx.fillStyle = col; ctx.globalAlpha = I;
+        ctx.fillRect(stripX + 4, py, 78, 2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`β = ${beta.toFixed(2)} mm`, stripX + 43, 320);
+    }
+
+    /* ---------- 5. REDOX TITRATION (KMnO4) ---------- */
+    function drawTitration() {
+      const t = S.titration;
+      const endVol = t.analyte === 'Mohr' ? 20.0 : 16.0;
+      if (t.swirl > 0) t.swirl--;
+
+      // White Porcelain Tile
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+      rr(ctx, 315, 290, 270, 26, 8); ctx.fill(); ctx.stroke();
+
+      // Graduated Burette with Deep Purple KMnO4
+      const fillFrac = Math.max(0.05, 1 - t.vol / 32);
+      ctx.fillStyle = '#7e22ce';
+      ctx.fillRect(438, 24 + (1 - fillFrac) * 115, 24, fillFrac * 115);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+      ctx.strokeRect(436, 22, 28, 120);
+      ctx.beginPath(); ctx.moveTo(446, 142); ctx.lineTo(450, 162); ctx.lineTo(454, 142); ctx.stroke();
+
+      // Falling Purple Drops
+      t.drops.forEach(d => {
+        d.y += 4.5 * animSpeed;
+        ctx.fillStyle = '#9333ea'; ctx.beginPath(); ctx.arc(450, d.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+      t.drops = t.drops.filter(d => d.y < 245);
+
+      // Conical Flask Liquid Color
+      let liqCol = 'rgba(226, 232, 240, 0.45)';
+      if (t.vol > endVol + 0.25) liqCol = 'rgba(147, 51, 234, 0.78)'; // Dark magenta overshoot
+      else if (Math.abs(t.vol - endVol) <= 0.25 && (t.analyte === 'Mohr' || t.heated)) liqCol = 'rgba(244, 114, 182, 0.42)'; // Permanent Pale Pink!
+      else if (t.swirl > 0) liqCol = 'rgba(216, 180, 254, 0.35)'; // Transient swirl flash
+
+      ctx.fillStyle = liqCol;
+      ctx.beginPath();
+      ctx.moveTo(412, 232); ctx.lineTo(488, 232); ctx.lineTo(525, 288); ctx.lineTo(375, 288); ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(432, 175); ctx.lineTo(432, 205); ctx.lineTo(374, 289); ctx.lineTo(526, 289); ctx.lineTo(468, 205); ctx.lineTo(468, 175); ctx.stroke();
+
+      // Warm Glow if Heated to 60°C
+      if (t.heated) {
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.75)';
+        ctx.beginPath(); ctx.ellipse(450, 294, 48, 8 + Math.sin(animT * 10) * 2, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`Burette Reading: ${t.vol.toFixed(1)} mL`, 680, 125);
+      ctx.fillStyle = '#7e22ce'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('KMnO₄ (Purple Self-Indicator)', 680, 152);
+    }
+
+    /* ---------- 6. PAPER CHROMATOGRAPHY (Rf VALUE LAB) ---------- */
+    function drawChromatography() {
+      const ch = S.chromatography;
+      if (ch.running && ch.front < 0.92) ch.front = Math.min(0.92, ch.front + 0.004 * animSpeed);
+      if (ch.front >= 0.92) { ch.running = false; updateLabState(false); }
+
+      // Sealed Glass Jar
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.35)'; ctx.fillRect(325, 252, 250, 48);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4; rr(ctx, 322, 42, 256, 260, 16); ctx.stroke();
+      ctx.fillStyle = '#475569'; rr(ctx, 312, 32, 276, 16, 6); ctx.fill();
+
+      // Filter Paper Strip
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.fillRect(405, 58, 90, 212); ctx.strokeRect(405, 58, 90, 212);
+
+      // Pencil Baseline (y = 240)
+      const baseY = 240, maxH = 165;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(405, baseY); ctx.lineTo(495, baseY); ctx.stroke(); ctx.setLineDash([]);
+
+      // Rising Capillary Solvent Front
+      const frontY = baseY - ch.front * maxH;
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.25)'; ctx.fillRect(406, frontY, 88, baseY - frontY);
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(406, frontY); ctx.lineTo(494, frontY); ctx.stroke();
+
+      // Separating Pigment Bands
+      const bands = CHROM_SAMPLES[ch.sample].bands;
+      if (ch.front < 0.05) {
+        ctx.fillStyle = ch.sample === 'Ink' ? '#0f172a' : '#15803d';
+        ctx.beginPath(); ctx.arc(450, baseY, 7, 0, Math.PI * 2); ctx.fill();
+      } else {
+        bands.forEach(b => {
+          const by = baseY - (ch.front * b.rf) * maxH;
+          ctx.fillStyle = b.col;
+          ctx.beginPath(); ctx.ellipse(450, by, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
+          if (ch.showRf) {
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'left';
+            ctx.fillText(`← ${b.name} (Rf = ${b.rf.toFixed(2)})`, 510, by + 4);
+          }
+        });
+      }
+
+      // Live cm Ruler (Left of Jar)
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(275, baseY); ctx.lineTo(275, baseY - maxH); ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'right';
+      for (let cm = 0; cm <= 10; cm += 2) {
+        const ry = baseY - (cm / 10) * maxH;
+        ctx.fillText(`${cm}cm`, 266, ry + 4);
+      }
+    }
+
+    /* ---------- 7. COLLIGATIVE PROPERTIES ---------- */
+    function drawColligative() {
+      const co = S.colligative;
+      const m = getColligativeMetrics();
+
+      // Left: Heated/Cooled Beaker + Live Thermometer
+      ctx.fillStyle = co.mode === 'Boiling' ? 'rgba(254, 215, 170, 0.45)' : 'rgba(186, 230, 253, 0.65)';
+      ctx.fillRect(105, 130, 190, 140);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; ctx.strokeRect(105, 95, 190, 175);
+
+      ctx.font = '32px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(co.mode === 'Boiling' ? '🔥' : '❄️', 200, 308);
+
+      // Escaping vapor molecules (fewer escape as i*m increases!)
+      const escapeRate = Math.max(0.25, 1 - m.i * co.m * 0.08);
+      co.vapors.forEach((v, idx) => {
+        if (idx < Math.round(16 * escapeRate)) {
+          v.y -= v.vy * animSpeed;
+          if (v.y < 38) v.y = 132;
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(v.x, v.y, 4, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      // Thermometer Readout
+      ctx.fillStyle = '#0f172a'; rr(ctx, 325, 105, 125, 125, 14); ctx.fill();
+      ctx.fillStyle = co.mode === 'Boiling' ? '#f87171' : '#38bdf8';
+      ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(co.mode === 'Boiling' ? `${m.bp}°C` : `${m.fp}°C`, 387, 165);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(co.mode === 'Boiling' ? 'BOILING PT' : 'FREEZING PT', 387, 195);
+
+      // Right: Molecular Surface View (Solute Particles Blocking Solvent!)
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3;
+      rr(ctx, 485, 52, 375, 235, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`MOLECULAR SURFACE (${co.solute}, i = ${m.i}, m = ${co.m})`, 672, 76);
+
+      const soluteCount = m.i * co.m * 2;
+      for (let i = 0; i < 18; i++) {
+        const sx = 515 + (i % 6) * 56, sy = 148 + Math.floor(i / 6) * 42;
+        const isSolute = i < soluteCount;
+        ctx.fillStyle = isSolute ? '#ef4444' : '#38bdf8';
+        ctx.beginPath(); ctx.arc(sx, sy + Math.sin(animT * 4 + i) * 3, isSolute ? 12 : 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(isSolute ? 'ion' : 'H₂O', sx, sy + 3);
+      }
+    }
+
+    /* ---------- 8. FOOD BIOMOLECULES QUALITATIVE TESTS ---------- */
+    function drawBiomolecules() {
+      const b = S.biomolecules;
+      if (b.reagent !== 'None') b.prog = Math.min(1, b.prog + 0.018 * animSpeed);
+
+      const okStarch = b.sample === 'Potato' && b.reagent === 'Iodine';
+      const okGluc = b.sample === 'Glucose' && b.reagent === 'Benedict' && b.heated;
+      const okProt = b.sample === 'EggWhite' && b.reagent === 'Biuret';
+      const okFat = b.sample === 'Oil' && b.reagent === 'Sudan';
+
+      // Wooden 4-Rack Stand
+      ctx.fillStyle = '#d97706'; rr(ctx, 185, 272, 530, 22, 6); ctx.fill();
+
+      // Active Test Tube (Center)
+      let col = 'rgba(226, 232, 240, 0.55)';
+      if (okStarch) col = `rgba(30, 27, 75, ${0.3 + b.prog * 0.65})`;
+      else if (okGluc) col = `rgba(185, 28, 28, ${0.3 + b.prog * 0.65})`;
+      else if (okProt) col = `rgba(124, 58, 237, ${0.3 + b.prog * 0.62})`;
+      else if (b.reagent === 'Benedict') col = 'rgba(56, 189, 248, 0.58)';
+      else if (b.reagent === 'Iodine') col = 'rgba(202, 138, 4, 0.48)';
+
+      ctx.fillStyle = col; rr(ctx, 412, 132, 76, 138, 34); ctx.fill();
+      if (okFat) {
+        ctx.fillStyle = `rgba(239, 68, 68, ${0.4 + b.prog * 0.55})`;
+        ctx.fillRect(412, 132, 76, 32); // Red Sudan III Lipid Layer!
+      }
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; rr(ctx, 410, 65, 80, 206, 36); ctx.stroke();
+
+      if (b.heated) {
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.85)';
+        ctx.beginPath(); ctx.ellipse(450, 288, 36, 12 + Math.sin(animT * 12) * 3, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      const lbl = okStarch ? '💙 Deep Blue-Black (Starch Confirmed!)'
+                : (okGluc ? '🧱 Brick-Red Cu₂O ppt (Glucose Confirmed!)'
+                : (okProt ? '💜 Violet Biuret Complex (Protein Confirmed!)'
+                : (okFat ? '🔴 Red Lipid Layer (Fats Confirmed!)' : `${b.sample} + ${b.reagent}`)));
+      ctx.fillText(lbl, 450, 320);
+    }
+
+    /* ---------- 9. LEAF STOMATA MICROSCOPE & TRANSPIRATION ---------- */
+    function drawStomata() {
+      const st = S.stomata;
+      const tgt = getStomataTargetOpen();
+      st.openAmt += (tgt - st.openAmt) * 0.06 * animSpeed;
+
+      // Microscope Eyepiece Backdrop
+      ctx.fillStyle = '#0f172a'; rr(ctx, 16, 12, 868, 316, 16); ctx.fill();
+      const cx = 365, cy = 170;
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, 144, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = '#dcfce7'; ctx.fillRect(cx - 150, cy - 150, 300, 300);
+
+      // Surrounding Epidermal Cells
+      ctx.strokeStyle = '#86efac'; ctx.lineWidth = 3;
+      for (let a = 0; a < 6; a++) {
+        const ang = a * Math.PI / 3;
+        ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * 115, cy + Math.sin(ang) * 115, 55, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // 2 Kidney-Shaped Guard Cells bowing apart as openAmt rises!
+      const bow = 8 + st.openAmt * 26;
+      ctx.fillStyle = '#4ade80'; ctx.strokeStyle = '#15803d'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx - bow - 18, cy, 24, 68, 0.12 * st.openAmt, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx + bow + 18, cy, 24, 68, -0.12 * st.openAmt, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Dark Stomatal Pore Opening
+      ctx.fillStyle = '#064e3b';
+      ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(2, st.openAmt * 26), 44, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Rising Water Vapor Transpiration Particles
+      if (st.openAmt > 0.25) {
+        st.vapors.forEach(v => {
+          v.y -= v.vy * st.openAmt * (st.humidity === 'Dry' ? 1.5 : 0.7) * animSpeed;
+          if (v.y < 30) { v.y = 175; v.x = cx + (Math.random() - 0.5) * 30; }
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.82)'; ctx.beginPath(); ctx.arc(v.x, v.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, 144, 0, Math.PI * 2); ctx.stroke();
+
+      // Live Transpiration Rate Meter (Right)
+      const rate = Math.round(st.openAmt * (st.humidity === 'Dry' ? 100 : 55));
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      rr(ctx, 590, 75, 235, 190, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('TRANSPIRATION RATE', 707, 104);
+      ctx.fillStyle = '#334155'; ctx.fillRect(625, 128, 165, 28);
+      ctx.fillStyle = rate > 60 ? '#38bdf8' : '#f59e0b'; ctx.fillRect(625, 128, (rate / 100) * 165, 28);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 24px monospace'; ctx.fillText(`${rate}%`, 707, 198);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText(st.openAmt > 0.4 ? 'Guard Cells: TURGID' : 'Guard Cells: FLACCID', 707, 234);
+    }
+
+    /* ---------- 10. POLLEN GERMINATION ON SLIDE ---------- */
+    function drawPollen() {
+      const pl = S.pollen;
+      if (pl.playing && pl.time < 45) {
+        pl.time = Math.min(45, pl.time + 0.14 * animSpeed);
+        if (Math.round(pl.time) % 5 === 0) updateLabState(false);
+      }
+      const grows = pl.medium === 'Sucrose10';
+      const tubeLen = grows ? (pl.time / 45) * 145 : 0;
+
+      // Microscope Cavity Slide View
+      ctx.fillStyle = '#fefce8'; rr(ctx, 40, 22, 820, 296, 22); ctx.fill();
+      ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 4; rr(ctx, 40, 22, 820, 296, 22); ctx.stroke();
+
+      const grains = [[175, 105], [320, 145], [460, 98], [600, 140], [725, 108]];
+      grains.forEach(([gx, gy], idx) => {
+        // Growing Pollen Tube emerging from Germ Pore
+        if (tubeLen > 4) {
+          const endY = gy + 22 + tubeLen * (0.85 + (idx % 2) * 0.18);
+          ctx.strokeStyle = '#eab308'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(gx, gy + 18); ctx.quadraticCurveTo(gx + 12, (gy + endY) / 2, gx, endY); ctx.stroke();
+          // Vegetative Nucleus (Blue) & 2 Male Gametes (Red) moving down tube!
+          ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(gx, endY - 8, 4.5, 0, Math.PI * 2); ctx.fill();
+          if (pl.time > 18) {
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath(); ctx.arc(gx - 3, endY - 24, 3.8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(gx + 3, endY - 34, 3.8, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        // Spiky Pollen Grain Exine
+        ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(gx, gy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Medium: ${pl.medium}  •  Incubation: ${Math.round(pl.time)} min  •  🔵 Vegetative Nucleus  🔴 2 Male Gametes`, 450, 302);
+    }
+
+    /* ---------- 11. ENZYME ACTIVITY — SALIVARY AMYLASE ---------- */
+    function drawAmylase() {
+      const am = S.amylase;
+      const optimal = am.temp === 37 && am.ph === 6.8;
+      const denatured = am.temp === 75;
+
+      // Left: Temperature-Controlled Water Bath + Starch-Amylase Tube
+      ctx.fillStyle = am.temp === 5 ? 'rgba(186,230,253,0.65)' : (am.temp === 75 ? 'rgba(254,202,202,0.55)' : 'rgba(220,252,231,0.55)');
+      ctx.fillRect(65, 115, 175, 165); ctx.strokeStyle = '#475569'; ctx.lineWidth = 3.5; ctx.strokeRect(65, 95, 175, 185);
+      ctx.fillStyle = '#f8fafc'; rr(ctx, 132, 72, 42, 175, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Water Bath: ${am.temp}°C`, 152, 304);
+
+      // Right: White Ceramic Spotting Tile with 6 Iodine Wells (0, 2, 4, 6, 8, 10 min)
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+      rr(ctx, 295, 58, 560, 225, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('WHITE CERAMIC IODINE SPOTTING TILE (0 to 10 min)', 575, 86);
+
+      const optCols = ['#1e1b4b', '#312e81', '#581c87', '#7e22ce', '#9a3412', '#eab308']; // Blue-Black -> Yellow-Brown Achromic!
+      const slowCols = ['#1e1b4b', '#1e1b4b', '#312e81', '#312e81', '#581c87', '#581c87'];
+
+      for (let i = 0; i < 6; i++) {
+        const wx = 355 + i * 88, wy = 175;
+        ctx.fillStyle = i < am.step ? (denatured ? '#1e1b4b' : (optimal ? optCols[i] : slowCols[i])) : '#f1f5f9';
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(wx, wy, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#334155'; ctx.font = 'bold 12px monospace';
+        ctx.fillText(`${i * 2} min`, wx, wy + 52);
+      }
+    }
+
+    /* ---------- 12. HUMAN BLOOD GROUP TESTING (ABO & Rh) ---------- */
+    function drawBloodGroup() {
+      const bg = S.bloodgroup;
+      const pat = BLOOD_PATIENTS[bg.sample];
+      if (bg.droppedA || bg.droppedB || bg.droppedD) bg.clumpProg = Math.min(1, bg.clumpProg + 0.04 * animSpeed);
+
+      // Clean Glass Microscope Slide
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.85)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+      rr(ctx, 70, 58, 760, 230, 18); ctx.fill(); ctx.stroke();
+
+      const wells = [
+        { x: 220, lbl: 'Anti-A (Blue)',   dropped: bg.droppedA, clumps: pat.antiA, rim: '#2563eb' },
+        { x: 450, lbl: 'Anti-B (Yellow)', dropped: bg.droppedB, clumps: pat.antiB, rim: '#eab308' },
+        { x: 680, lbl: 'Anti-D (Rh)',     dropped: bg.droppedD, clumps: pat.antiD, rim: '#475569' }
+      ];
+
+      wells.forEach(w => {
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = w.rim; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(w.x, 175, 72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Blood Drop RBCs (Smooth Uniform vs Clumped Agglutination Islands!)
+        if (!w.dropped || !w.clumps) {
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.72)';
+          ctx.beginPath(); ctx.arc(w.x, 175, 58, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Pale serum + dark red clumped islands!
+          ctx.fillStyle = 'rgba(254, 202, 202, 0.45)';
+          ctx.beginPath(); ctx.arc(w.x, 175, 58, 0, Math.PI * 2); ctx.fill();
+          const clumps = [[-22,-18],[20,-15],[0,18],[-24,18],[24,16],[0,-24]];
+          clumps.forEach(([dx, dy]) => {
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath(); ctx.arc(w.x + dx, 175 + dy, 9 + bg.clumpProg * 4, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(w.lbl, w.x, 88);
+        ctx.fillStyle = w.dropped ? (w.clumps ? '#dc2626' : '#16a34a') : '#64748b';
+        ctx.fillText(w.dropped ? (w.clumps ? '🔴 CLUMPED (+)' : '✅ SMOOTH (−)') : 'Drop Serum', w.x, 272);
+      });
+    }
+
+    /* =====================================================================
+       11. LEARN FIRST 3-STEP CONCEPT MODAL & MAIN RENDER LOOP
+    ===================================================================== */
+    let modalStep = 0;
+    const miniCanvas = document.getElementById('miniConceptCanvas');
+    const miniCtx = miniCanvas.getContext('2d');
+
+    function openConceptModal() {
+      modalStep = 0;
+      document.getElementById('conceptModal').classList.add('open');
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function closeConceptModal() {
+      document.getElementById('conceptModal').classList.remove('open');
+      VoiceEngine.stop();
+    }
+    function renderConceptStep() {
+      document.getElementById('conceptPlay').textContent = '🔊 Play step ' + (modalStep + 1);
+      const lab = LABS.find(l => l.id === activeLabId);
+      const s = lab.concepts[modalStep];
+      document.getElementById('modalHeaderTitle').textContent = `📖 Learn First: ${lab.short} (${lab.cls})`;
+      document.getElementById('modalStepTitle').textContent = s.t;
+      document.getElementById('modalStepText').textContent = s.d;
+      document.getElementById('modalDots').innerHTML = lab.concepts.map((_, i) => `<div class="step-dot ${i <= modalStep ? 'active' : ''}"></div>`).join('');
+      document.getElementById('modalPrevBtn').style.visibility = modalStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('modalNextBtn').textContent = modalStep === 2 ? 'Start Experiment 🚀' : 'Next →';
+    }
+    function stepConcept(dir) {
+      if (dir > 0 && modalStep === 2) { closeConceptModal(); return; }
+      modalStep = Math.max(0, Math.min(2, modalStep + dir));
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function speakCurrentConcept() {
+      const s = LABS.find(l => l.id === activeLabId).concepts[modalStep];
+      VoiceEngine.speak(`${s.t}. ${s.d}`);
+    }
+
+    function drawMiniConcept() {
+      miniCtx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      const lab = LABS.find(l => l.id === activeLabId);
+      miniCtx.fillStyle = '#eff6ff'; rr(miniCtx, 12, 12, 536, 110, 14); miniCtx.fill();
+      miniCtx.font = '42px sans-serif'; miniCtx.textAlign = 'center';
+      miniCtx.fillText(lab.icon, 280 + Math.sin(animT * 3) * 18, 68);
+      miniCtx.fillStyle = '#1e3a8a'; miniCtx.font = 'bold 13px sans-serif';
+      miniCtx.fillText(lab.concepts[modalStep].t, 280, 104);
+    }
+
+    function mainLoop() {
+      animT += 0.03 * animSpeed;
+      drawActiveLab();
+      if (document.getElementById('conceptModal').classList.contains('open')) drawMiniConcept();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =====================================================================
+       12. RIGHT-DOCKED GEMINI AI VIVA & LAB TUTOR (ALL 12 LABS)
+    ===================================================================== */
+    function updateLiveStateSummary() {
+      const el = document.getElementById('liveStateSummary');
+      const lab = LABS.find(l => l.id === activeLabId);
+      let info = '';
+      if (activeLabId === 'potentiometer') info = `${S.potentiometer.cell}, l=${S.potentiometer.jockey}cm`;
+      else if (activeLabId === 'screwgauge') info = `${SG_OBJECTS[S.screwgauge.obj].name}, ${getScrewGaugeMetrics().corrected.toFixed(2)}mm`;
+      else if (activeLabId === 'acgen') info = `${S.acgen.rpm} RPM, ${S.acgen.field} B`;
+      else if (activeLabId === 'ydse') info = `λ=${S.ydse.lambda}nm, β=${getYdseBeta()}mm`;
+      else if (activeLabId === 'titration') info = `${S.titration.analyte}, ${S.titration.vol.toFixed(1)}mL`;
+      else if (activeLabId === 'chromatography') info = `${S.chromatography.sample}, Front ${(S.chromatography.front*10).toFixed(1)}cm`;
+      else if (activeLabId === 'colligative') info = `${S.colligative.solute} ${S.colligative.m}m (${S.colligative.mode})`;
+      else if (activeLabId === 'biomolecules') info = `${S.biomolecules.sample} + ${S.biomolecules.reagent}`;
+      else if (activeLabId === 'stomata') info = `${S.stomata.light}, ${S.stomata.humidity}, ${S.stomata.water}`;
+      else if (activeLabId === 'pollen') info = `${S.pollen.medium}, ${Math.round(S.pollen.time)} min`;
+      else if (activeLabId === 'amylase') info = `${S.amylase.temp}°C, pH ${S.amylase.ph}, ${S.amylase.step}/6 wells`;
+      else if (activeLabId === 'bloodgroup') info = `Sample ${S.bloodgroup.sample}, Diag:${S.bloodgroup.diagnosis ?? '?'}`;
+      el.textContent = `Live: ${lab.short} (${info})`;
+    }
+
+    function updateQuickChips() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('quickChips').innerHTML = lab.chips.map(c =>
+        `<button class="q-chip" onclick="askTutor('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+    }
+
+    function appendMsg(role, text) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.innerHTML = text.replace(/\n/g, '<br>');
+      if (role === 'bot') {
+        const btn = document.createElement('button');
+        btn.className = 'msg-speak';
+        btn.textContent = '🔊 Read Answer';
+        btn.onclick = () => VoiceEngine.speak(text);
+        div.appendChild(document.createElement('br'));
+        div.appendChild(btn);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askTutor(q);
+    }
+
+    async function askTutor(question) {
+      appendMsg('user', question);
+      const liveContext = document.getElementById('liveStateSummary').textContent;
+
+      if (LAB_CONFIG.GEMINI_PROXY_ENDPOINT) {
+        try {
+          const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question, liveContext })
+          });
+          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+        } catch (_) {}
+      }
+
+      const q = question.toLowerCase();
+      let r = '';
+      if (q.includes('potentiometer') || q.includes('gradient') || q.includes('driver')) r = 'A Potentiometer is better than a Voltmeter because at the Null Point it draws ZERO current, measuring true EMF! Potential gradient k = V/L, and the driver battery EMF must exceed E₁ and E₂ so a balance point exists on the 400 cm wire.';
+      else if (q.includes('least count') || q.includes('zero error') || q.includes('backlash')) r = 'Screw Gauge Least Count = Pitch (1 mm) / 100 divisions = 0.01 mm. Always subtract Zero Error from the observed reading. Backlash error occurs from loose threads when reversing direction — always rotate in one direction!';
+      else if (q.includes('fleming') || q.includes('slip ring') || q.includes('angle')) r = 'Fleming’s Right-Hand Rule gives induced current direction (Thumb=Motion, Forefinger=Field, Middle=Current). Full Slip Rings output AC; EMF is maximum when the coil plane is horizontal (90°/270°)!';
+      else if (q.includes('fringe') || q.includes('constructive') || q.includes('coherent')) r = 'Fringe width β = λD/d. Constructive interference needs path difference nλ (bright), while Destructive needs (n+½)λ (dark). Coherent sources keep a constant phase difference so fringes stay steady!';
+      else if (q.includes('self-indicator') || q.includes('h₂so₄') || q.includes('oxalic')) r = 'KMnO₄ is a self-indicator because 1 extra purple drop turns the flask permanent pale pink at the endpoint! Dilute H₂SO₄ supplies H⁺ without reacting with KMnO₄, and Oxalic Acid is heated to 60°C to speed up its slow reaction!';
+      else if (q.includes('rf') || q.includes('pencil') || q.includes('farthest')) r = 'Rf = (Distance of Pigment) / (Distance of Solvent Front), always < 1. Pencil graphite does not dissolve in solvent (unlike ink). The most soluble pigment travels farthest up the paper!';
+      else if (q.includes('hoff') || q.includes('elevate') || q.includes('roads')) r = 'The van ’t Hoff factor (i) counts ions per formula unit (Urea=1, NaCl=2, CaCl₂=3). Solute particles block solvent evaporation, raising boiling point and lowering freezing point — which is why CaCl₂ melts road ice!';
+      else if (q.includes('starch') || q.includes('benedict') || q.includes('biuret')) r = 'Iodine fits inside helical amylose starch to turn Blue-Black. Benedict’s test requires heating to reduce Cu²⁺ to Brick-Red Cu₂O. Biuret detects peptide bonds in proteins, turning Violet!';
+      else if (q.includes('guard') || q.includes('dry') || q.includes('potassium')) r = 'In sunlight, K⁺ ions enter guard cells, water follows by osmosis, and turgid guard cells bow open! Dry air creates a steep vapor gradient, speeding up transpiration.';
+      else if (q.includes('boric') || q.includes('germ pore') || q.includes('40%')) r = 'Boric Acid accelerates pollen tube growth in 10% Sucrose. The tube emerges through a thin Germ Pore. 40% sugar is hypertonic and plasmolyzes pollen grains, stopping germination!';
+      else if (q.includes('achromic') || q.includes('75°c') || q.includes('37°c')) r = 'The Achromic Point is when starch is fully digested so iodine stays yellow-brown. 37°C and pH 6.8 match human saliva; at 75°C the enzyme’s protein structure permanently denatures!';
+      else if (q.includes('agglutination') || q.includes('universal donor') || q.includes('anti-d')) r = 'Agglutination is clumping of RBCs when antibodies match surface antigens. O− has no A, B, or D antigens so it is the Universal Donor. Anti-D tests for the Rh factor!';
+      else r = `Looking at your live practical (${liveContext}) — try adjusting the apparatus controls or click "✨ Show Me How (Auto-Solve)" for a slow guided board-exam walkthrough!`;
+
+      appendMsg('bot', r);
+    }
+
+    // SharpStudy standalone and embedded entry point.
+    const params = new URLSearchParams(location.search);
+    const embedded = params.get('embedded') === '1' && window.parent !== window;
+    if (embedded) document.documentElement.setAttribute('data-embedded', '');
+    else document.documentElement.removeAttribute('data-embedded');
+    const hasTopics = typeof activeTopic !== 'undefined';
+    const selectedLab = LABS.find(lab => lab.id === params.get('lab'));
+    if (selectedLab) activeLabId = selectedLab.id;
+    const groupKey = hasTopics ? 'topic' : 'subject';
+    const storedGroup = params.get(groupKey);
+    if (selectedLab && selectedLab[groupKey] === storedGroup) {
+      if (hasTopics) activeTopic = storedGroup;
+      else activeSubject = storedGroup;
+      document.querySelectorAll(hasTopics ? '.topic-btn' : '.subj-btn').forEach(button => {
+        button.classList.toggle('active', button.getAttribute('onclick').includes("'" + storedGroup + "'"));
+      });
+    }
+    const resizeReport = () => {
+      const workspace = document.querySelector('main');
+      if (embedded && workspace) parent.postMessage({ source: 'sharpstudy-lab', height: Math.max(500, Math.ceil(workspace.getBoundingClientRect().bottom + scrollY + 18)) }, location.origin);
+    };
+
+    function updateRangeBadge(input) {
+      const badge = input.closest('.control-box')?.querySelector('.badge');
+      if (!badge) return;
+      const text = badge.textContent;
+      badge.textContent = text.replace(/-?\d+(?:\.\d+)?/, input.value);
+    }
+
+    const unwrappedSelect = selectLab;
+    selectLab = (id, showBriefing) => {
+      if (!LABS.some(lab => lab.id === id)) return;
+      if (isAutoSolving && !hasTopics) return;
+      if (hasTopics) cancelAutoSolve();
+      if (embedded && id !== activeLabId) {
+        parent.postMessage({ source: 'sharpstudy-lab', lab: id, [groupKey]: hasTopics ? activeTopic : activeSubject }, location.origin);
+        return;
+      }
+      unwrappedSelect(id, showBriefing);
+    };
+
+    const nativeClose = closeConceptModal;
+    closeConceptModal = () => {
+      nativeClose();
+      try { sessionStorage.setItem('sharpstudy-lab-guide-' + activeLabId, 'done'); } catch {}
+    };
+    try {
+      if (sessionStorage.getItem('sharpstudy-lab-guide-' + activeLabId) === 'done') document.getElementById('conceptModal').classList.remove('open');
+    } catch {}
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.getElementById('conceptModal').classList.contains('open')) closeConceptModal();
+    });
+    window.addEventListener('pagehide', () => {
+      VoiceEngine.stop();
+      if (typeof SoundAudio !== 'undefined') SoundAudio.stop?.();
+    });
+    if (embedded) {
+      const observer = new ResizeObserver(resizeReport);
+      observer.observe(document.body);
+      window.addEventListener('load', resizeReport, { once: true });
+    }
+
+    // Boot Application
+    {
+      renderLabStrip();
+      renderMissions();
+      renderControls();
+      updateQuickChips();
+      updateLabState(false);
+      renderConceptStep();
+      if (document.getElementById('conceptModal').classList.contains('open')) speakCurrentConcept();
+      mainLoop();
+    }
+  </script>
+</body>
+</html>

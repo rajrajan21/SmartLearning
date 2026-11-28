@@ -19,7 +19,7 @@ export function useActiveBoard(): string {
   if (fromUrl) return fromUrl;
   const on: Record<string, boolean> = { CBSE: s.get("accounts.child.board.cbse") !== false, TNSTATE: s.get("accounts.child.board.tnstate") === true, TNMATRIC: s.get("accounts.child.board.tnmatric") === true };
   const own = acct?.active?.boardCode;
-  if (s.get("accounts.child.chooseBoard") === true && own && on[own]) return own;
+  if (s.get("accounts.child.chooseBoard") === true && own && on[own] && codes.includes(own)) return own;
   if (s.get("catalog.boards.remember") !== false && chosen && codes.includes(chosen)) return chosen;
   return codes.includes(def) ? def : (codes[0] ?? def);
 }

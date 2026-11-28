@@ -29,6 +29,7 @@ import { gt } from "../lib/gk";
 import { lazy, Suspense, useMemo } from "react";
 import { usePageTour } from "../components/SpotlightTour";
 import type { HelpQuickJump } from "../lib/spotlightTour";
+import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 const GkTodayCards = lazy(() => import("./Gk").then((m) => ({ default: m.GkTodayCards }))); // the GK page code is loaded only when the cards are shown
 
 const COMING_BOARDS = [
@@ -42,7 +43,8 @@ export function Home() {
   const board = useActiveBoard();
   const [attempt, retry] = useRetry();
   const state = useBoard(board, attempt);
-  const open = new Set(s.get<number[]>("catalog.openClasses"));
+  const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
+  const open = new Set(s.get<number[]>("catalog.openClasses").filter(cls => !catalogIsHidden(hidden, catalogKey(board, cls))));
   const due = useDueCount();
   const mastery = s.get("feature.mastery") === true;
   const classOn = s.get("feature.classroom") === true;
@@ -65,7 +67,8 @@ export function Home() {
   const maxStreak = s.get<number>("rewards.streak.maxShown");
   const { app } = useApp();
   const firstClass = Math.min(...(open.size ? [...open] : [3]));
-  const quick: { href: string; icon: string; label: string }[] = [{ href: `/${board.toLowerCase()}/${firstClass}`, icon: "📚", label: ui("navSubjects", s.lang) }];
+  const quick: { href: string; icon: string; label: string }[] = [];
+  if (!catalogIsHidden(hidden, catalogKey(board, firstClass))) quick.push({ href: `/${board.toLowerCase()}/${firstClass}`, icon: "📚", label: ui("navSubjects", s.lang) });
   if (classOn && classCount > 0) quick.push({ href: "/classroom", icon: "🎓", label: ui("classroomTitle", s.lang) });
   if (mastery && s.get("mastery.revision.enabled") === true) quick.push({ href: "/revise", icon: "🔁", label: ui("navRevise", s.lang) });
   if (mastery && s.get("mastery.progressPage") === true) quick.push({ href: "/progress", icon: "⭐", label: ui("myProgress", s.lang) });
@@ -215,7 +218,7 @@ export function Home() {
           {state.status === "error" && <ErrorBox onRetry={retry} />}
           {state.status === "ready" && (
             <ul className="classes">
-              {Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => n <= 7 || open.has(n)).map((n) => {
+              {Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => (n <= 7 || open.has(n)) && !catalogIsHidden(hidden, catalogKey(board, n))).map((n) => {
                 const has = state.data.classes.some((c) => c.classLevel === n && c.subjects.length > 0);
                 const ok = open.has(n) && has;
                 return (

@@ -58,8 +58,18 @@ describe("Virtual Lab pilot", () => {
     const downloads = (await screen.findByText("Download a pack for offline use")).closest("details")!;
     downloads.open = true;
     const links = within(downloads).getAllByRole("link");
-    expect(links).toHaveLength(5);
+    expect(links).toHaveLength(7);
     expect(links.every(link => link.hasAttribute("download"))).toBe(true);
+  });
+  it("filters board-exam practicals by class across both senior packs", async () => {
+    mount("/virtual-lab");
+    fireEvent.change(await screen.findByLabelText("Board-exam class"), { target: { value: "10" } });
+    expect(screen.getByRole("status").textContent).toBe("3 labs");
+    expect(screen.getByRole("link", { name: /AC Generator/i }).getAttribute("href")).toBe("/virtual-lab/ac-generator?grade=10");
+    expect(screen.queryByRole("link", { name: /Meter Bridge/i })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Board-exam class"), { target: { value: "12" } });
+    expect(screen.getByRole("link", { name: /Meter Bridge/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Potentiometer/i })).toBeTruthy();
   });
   it("can dismiss or reopen the walkthrough and test the transformer controls", async () => {
     mount("/virtual-lab/transformer", true);
