@@ -90,7 +90,7 @@ describe("E-Library admin page API", () => {
     const res = await admin(request(app).get("/api/v1/admin/library")).expect(200);
     expect(res.body.usage).toMatchObject({ books: 2, capGB: 10, plannedServerCapGB: 10, usingServerCap: false, hidden: 0 });
     expect(res.body.usage.missingFiles).toBe(3); // ia-missing, ia-link and the unsafe id have no usable file here
-    expect(res.body.by.age.map((x: { key: string }) => x.key).sort()).toEqual(["10-12", "4-6", "unknown"]); // "unknown" = a row on disk without a valid age band
+    expect(res.body.by.age.map((x: { key: string }) => x.key).sort()).toEqual(["10-12", "4-6"]);
     expect(res.body.job).toMatchObject({ enabled: false, perRun: 11 }); // the collector is OFF by default
     expect(res.body.status).toBeNull();
     expect(res.body.books[0]).toHaveProperty("title");
@@ -124,5 +124,14 @@ describe("E-Library admin page API", () => {
     expect((await request(app).get("/api/v1/library")).body.books.map((b: { id: string }) => b.id)).toEqual(["ia-one"]);
     expect(JSON.parse(readFileSync(join(dir, "blocklist.json"), "utf8")).ids).toEqual(["ia-two"]);
     await admin(request(app).post("/api/v1/admin/library/remove")).send({ id: "../x" }).expect(400);
+  });
+  it("deletes only the selected books in a batch and reports absent ids", async () => {
+    await request(app).post("/api/v1/admin/library/remove").send({ ids: ["ia-one"] }).expect(401);
+    await admin(request(app).post("/api/v1/admin/library/remove")).send({ ids: ["ia-one", "../x"] }).expect(400);
+    expect(existsSync(join(dir, "files/pdf/ia-one.pdf"))).toBe(true);
+    const result = await admin(request(app).post("/api/v1/admin/library/remove")).send({ ids: ["ia-one", "ia-one", "ia-missing", "absent"] }).expect(200);
+    expect(result.body).toEqual({ ok: true, removed: 2, missing: ["absent"], failed: [] });
+    expect(existsSync(join(dir, "files/cover/ia-one.jpg"))).toBe(false);
+    await request(app).get("/api/v1/library/ia-one/file").expect(404);
   });
 });

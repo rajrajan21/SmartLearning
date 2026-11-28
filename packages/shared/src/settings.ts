@@ -729,6 +729,7 @@ export const SETTINGS: SettingDef[] = [
   bool("lang.showBothTitles", "languages", "Default", "Show the other language under each chapter title", false),
 
   // ---------------- Classes and boards ----------------
+  { key: "catalog.hiddenContent", panel: "catalog", section: "Content visibility", label: "Hidden curriculum and teaching modes", public: true, type: "text", maxLength: 140_000, default: "" },
   { key: "catalog.openClasses", panel: "catalog", section: "Classes", label: "Classes open to students", public: true, type: "numberlist", default: [3, 4, 5, 6, 7], options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     help: "Other classes appear as 'coming soon'. A class opens only when its content is ready." },
   bool("catalog.showComingSoon", "catalog", "Boards", "Show boards that are not ready yet as 'coming soon'", true),

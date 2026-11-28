@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharpStudy Senior Virtual Lab (Classes 10–12 | CBSE &amp; TN Matric)</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & ZPERIOD-INSPIRED CLEAN SENIOR LAB THEME
+    ===================================================================== */
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* ==================== TOP STICKY HEADER ==================== */
+    .topbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8 60%, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      color: #4f46e5;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+    }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8fafc; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-voice.active { background: #ecfdf5; border-color: #86efac; color: #15803d; }
+    .btn-save {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: #6d28d9;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+    .btn-save:hover { filter: brightness(1.08); background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+    /* Subject Filter Pills + 12-Lab Strip */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .subj-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .subj-btn:hover { border-color: #93c5fd; color: var(--primary); }
+    .subj-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    .lab-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: thin;
+    }
+    .lab-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .lab-tab:hover { border-color: #93c5fd; background: var(--primary-soft); }
+    .lab-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .cls-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .lab-tab.active .cls-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .done-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    /* ==================== MAIN 2-COLUMN WORKSPACE ==================== */
+    .workspace {
+      max-width: 1480px;
+      margin: 14px auto;
+      padding: 0 16px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lab-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lab-title-group h2 { font-size: 15.5px; font-weight: 800; }
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .status-badge.good { background: #dcfce7; color: #15803d; }
+    .status-badge.warn { background: #fef3c7; color: #b45309; }
+    .status-badge.danger { background: #fee2e2; color: #dc2626; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #0f172a; color: #fff; }
+
+    /* Missions Bar */
+    .missions-bar {
+      padding: 9px 18px;
+      background: #fbfdff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .missions-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .mission-chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mission-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .mission-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .mission-chip.done { border-color: #86efac; background: #f0fdf4; color: #15803d; font-weight: 700; }
+
+    /* 60fps Canvas Stage */
+    .stage-wrap {
+      position: relative;
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+    }
+    .formula-pill {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 15px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      z-index: 4;
+      white-space: nowrap;
+      max-width: 94%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none;
+    }
+    .formula-pill.show { display: block; }
+
+    canvas.lab-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 900 / 340;
+      max-height: 360px;
+      display: block;
+      border-radius: 12px;
+    }
+
+    /* Dedicated Inline Live Coach & Explanation Bar (NEVER overlaps buttons!) */
+    .coach-bar {
+      padding: 12px 18px;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 72px;
+      transition: background 0.25s ease;
+    }
+    .coach-bar.state-info { background: #eff6ff; border-bottom-color: #bfdbfe; }
+    .coach-bar.state-success { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+    .coach-bar.state-warn { background: #fffbeb; border-bottom-color: #fde68a; }
+    .coach-bar.state-danger { background: #fef2f2; border-bottom-color: #fecaca; }
+    .coach-bar.state-solving { background: #f5f3ff; border-bottom-color: #ddd6fe; }
+
+    .coach-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .coach-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .coach-title { font-size: 13.5px; font-weight: 800; margin-bottom: 2px; }
+    .coach-text { font-size: 12.5px; color: #334155; }
+    .coach-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-solve {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.30);
+      animation: softPulse 2s infinite;
+    }
+    .btn-solve:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-solve:disabled { opacity: 0.6; cursor: not-allowed; animation: none; }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); }
+    }
+
+    /* 3-Column Dynamic Controls Deck */
+    .controls-deck {
+      padding: 14px 18px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .control-box {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: #fcfdff;
+      transition: all 0.2s ease;
+    }
+    .control-box.span-2 { grid-column: span 2; }
+    .control-box.span-3 { grid-column: span 3; }
+
+    .pulse-target {
+      border-color: #7c3aed !important;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.34) !important;
+      background: #faf5ff !important;
+      transform: scale(1.015);
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .control-head .badge {
+      color: var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+      gap: 7px;
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .choice-card:hover { border-color: #93c5fd; transform: translateY(-1px); }
+    .choice-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-card.cta-go {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .choice-card.cta-go strong, .choice-card.cta-go small { color: #fff; }
+    .choice-card.cta-green {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      border-color: #16a34a;
+      color: #fff;
+    }
+    .choice-card.cta-green strong, .choice-card.cta-green small { color: #fff; }
+    .choice-card.cta-warn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #ea580c;
+      color: #fff;
+    }
+    .choice-card.cta-warn strong, .choice-card.cta-warn small { color: #fff; }
+    .choice-card:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .choice-card strong { display: block; font-size: 11.8px; margin-top: 2px; color: var(--text); }
+    .choice-card small { display: block; font-size: 10px; color: var(--muted); }
+
+    input[type="range"].lab-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 6px 0 4px;
+    }
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* ==================== RIGHT GEMINI AI LAB TUTOR ==================== */
+    .tutor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 140px);
+      max-height: 760px;
+      min-height: 520px;
+      position: sticky;
+      top: 124px;
+      overflow: hidden;
+    }
+    .tutor-header {
+      padding: 13px 15px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8 65%, #7c3aed);
+      color: #fff;
+    }
+    .tutor-header h3 { font-size: 14px; font-weight: 800; }
+    .tutor-header p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+    .live-state-pill {
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: #334155;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      flex-shrink: 0;
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #fcfdff;
+    }
+    .msg {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .msg.bot { align-self: flex-start; background: #f1f5f9; color: #0f172a; border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+    .msg-speak {
+      margin-top: 6px;
+      border: none;
+      background: #fff;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .quick-chips {
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .chat-input-row {
+      padding: 9px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      background: #fff;
+    }
+    .chat-input-row input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--primary); }
+
+    /* ==================== LEARN FIRST MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+    }
+    .modal-top {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-top h3 { font-size: 16px; font-weight: 800; }
+    .modal-body { padding: 18px 20px; }
+    .step-dots { display: flex; gap: 6px; margin-bottom: 12px; }
+    .step-dot { height: 6px; flex: 1; border-radius: 999px; background: #e2e8f0; }
+    .step-dot.active { background: var(--primary); }
+    .mini-visual {
+      width: 100%;
+      height: 134px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .modal-body h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; }
+    .modal-body p { font-size: 13px; color: #334155; }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fcfdff;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .tutor-panel { position: static; height: 460px; min-height: 420px; }
+      .controls-deck { grid-template-columns: 1fr; }
+      .control-box.span-2, .control-box.span-3 { grid-column: span 1; }
+    }
+    html[data-embedded] .modal-backdrop {
+      align-items: flex-start;
+      padding-top: clamp(16px, 7vw, 92px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY HEADER -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <h1>SharpStudy Senior Virtual Lab <span class="pill-tag">Classes 10–12 • CBSE &amp; Matric</span></h1>
+          <p>Board-Exam Practical Simulator • Learn concepts first, run experiments &amp; ace Viva Voce</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
+        <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
+        <button class="btn btn-save" onclick="saveHtmlFile()" title="Download complete Senior Virtual Lab HTML">⬇️ Save HTML</button>
+      </div>
+    </div>
+
+    <!-- Subject Filter Pills -->
+    <div class="filter-row" id="subjectFilters">
+      <button class="subj-btn active" onclick="filterSubject('all')">All 12 Labs</button>
+      <button class="subj-btn" onclick="filterSubject('physics')">⚡ Physics (4)</button>
+      <button class="subj-btn" onclick="filterSubject('chemistry')">🧪 Chemistry (4)</button>
+      <button class="subj-btn" onclick="filterSubject('biology')">🧬 Biology (4)</button>
+    </div>
+
+    <!-- Horizontal 12-Lab Selector Strip -->
+    <nav class="lab-strip" id="labStrip" aria-label="Select Senior Practical Lab"></nav>
+  </header>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: ACTIVE SENIOR LAB -->
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <h2 id="labTitle">⚖️ Meter Bridge (Wheatstone Null Point)</h2>
+          <span class="status-badge" id="labBadge">Ready</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="conceptModeBtn" onclick="setDisplayMode('concept')">🧠 Concept Mode</button>
+            <button class="mode-btn" id="formulaModeBtn" onclick="setDisplayMode('formula')">🎓 Board Formula Mode (CBSE/Matric)</button>
+          </div>
+          <button class="btn" onclick="resetCurrentLab()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Board Practical Missions Bar -->
+      <div class="missions-bar" id="missionsBar"></div>
+
+      <!-- Canvas Stage -->
+      <div class="stage-wrap">
+        <div class="formula-pill" id="formulaPill">Formula</div>
+        <canvas id="labCanvas" role="img" aria-label="Animated simulation. Read the Live Coach for the current result." class="lab-canvas" width="900" height="340"></canvas>
+      </div>
+
+      <!-- Dedicated Inline Live Coach & Explanation Bar (NEVER overlaps buttons) -->
+      <div class="coach-bar state-info" id="coachBar">
+        <div class="coach-left">
+          <div class="coach-icon" id="coachIcon">💡</div>
+          <div>
+            <div class="coach-title" id="coachTitle">Welcome to SharpStudy Senior Virtual Lab!</div>
+            <div class="coach-text" aria-live="polite" id="coachText">Adjust the practical apparatus below or click Show Me How for a guided board-exam walkthrough.</div>
+          </div>
+        </div>
+        <div class="coach-actions">
+          <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
+          <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Controls Deck -->
+      <div class="controls-deck" id="controlsDeck"></div>
+    </section>
+
+    <!-- RIGHT COLUMN: DOCKED GEMINI AI LAB TUTOR -->
+    <aside class="tutor-panel">
+      <div class="tutor-header">
+        <h3>✨ Sharp Teacher AI</h3>
+        <p>CBSE &amp; TN Matric Practical Viva Voce Coach</p>
+      </div>
+      <div class="live-state-pill">
+        <span class="live-dot"></span>
+        <span id="liveStateSummary">Live Lab: Ready</span>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">
+          Hello! I am your SharpStudy Senior Lab Viva Coach. Run any Class 10–12 Physics, Chemistry, or Biology practical and ask me board-exam Viva questions!
+          <br />
+          <button class="msg-speak" onclick="VoiceEngine.speak('Hello! I am your SharpStudy Senior Lab Viva Coach. Run any Class 10 to 12 Physics, Chemistry, or Biology practical and ask me board-exam Viva questions!')">🔊 Read Answer</button>
+        </div>
+      </div>
+      <div class="quick-chips" id="quickChips"></div>
+      <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+        <input type="text" maxlength="240" aria-label="Ask the lab tutor" id="chatInput" placeholder="Ask a Viva or formula question..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- LEARN FIRST 3-STEP CONCEPT BRIEFING MODAL -->
+  <div class="modal-backdrop open" id="conceptModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalHeaderTitle">
+      <div class="modal-top">
+        <h3 id="modalHeaderTitle">📖 Learn First</h3>
+        <button class="btn" onclick="closeConceptModal()">Skip ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots" id="modalDots"></div>
+        <canvas id="miniConceptCanvas" class="mini-visual" width="560" height="134"></canvas>
+        <h4 id="modalStepTitle">Step 1</h4>
+        <p id="modalStepText"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="modalPrevBtn" onclick="stepConcept(-1)">← Back</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="conceptPlay" onclick="speakCurrentConcept()">🔊 Play step 1</button>
+          <button class="btn btn-primary" id="modalNextBtn" onclick="stepConcept(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION & SITE INTEGRATION HOOKS
+    ===================================================================== */
+    const LAB_CONFIG = {
+      CUSTOM_TTS_ENDPOINT: "",
+      GEMINI_PROXY_ENDPOINT: "",
+      NORMAL_SPEECH_RATE: 0.92,
+      SOLVE_SPEECH_RATE: 0.80,
+      SOLVE_STEP_DELAY_MS: 2200
+    };
+
+    /* =====================================================================
+       2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
+    ===================================================================== */
+    const VoiceEngine = {
+      enabled: true,
+      selectedVoice: null,
+      currentAudio: null,
+
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices.length) return;
+          const preferred = [
+            'microsoft neerja online (natural)',
+            'neerja',
+            'kavya',
+            'veena',
+            'heera',
+            'ananya',
+            'priya',
+            'google english (india)',
+            'samantha',
+            'aria online (natural)'
+          ];
+          let best = null, bestScore = -1;
+          for (const v of voices) {
+            const name = v.name.toLowerCase();
+            const lang = (v.lang || '').toLowerCase();
+            let score = lang.includes('en-in') ? 70 : (lang.startsWith('en') ? 20 : 0);
+            preferred.forEach((p, idx) => {
+              if (name.includes(p)) score += (110 - idx * 9);
+            });
+            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
+            if (name.includes('female') || name.includes('woman')) score += 12;
+            if (/(male|ravi|prabhat|david|mark|daniel|george|alex|guy|richard)/i.test(name)) score -= 90;
+            if (score > bestScore) { bestScore = score; best = v; }
+          }
+          this.selectedVoice = best;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+
+      stop() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (this.currentAudio) {
+          this.currentAudio.pause();
+          this.currentAudio = null;
+        }
+      },
+
+      async speak(text, { slow = false } = {}) {
+        if (!this.enabled || !text) return;
+        this.stop();
+        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
+
+        if (LAB_CONFIG.CUSTOM_TTS_ENDPOINT) {
+          try {
+            const res = await fetch(LAB_CONFIG.CUSTOM_TTS_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text, rate, voice: 'en-IN-female-teacher' })
+            });
+            if (res.ok) {
+              const url = URL.createObjectURL(await res.blob());
+              this.currentAudio = new Audio(url);
+              this.currentAudio.playbackRate = slow ? 0.90 : 1.0;
+              await new Promise(r => {
+                this.currentAudio.onended = r;
+                this.currentAudio.onerror = r;
+                this.currentAudio.play().catch(r);
+              });
+              return;
+            }
+          } catch (_) {}
+        }
+
+        if (!('speechSynthesis' in window)) return;
+        return new Promise(resolve => {
+          const u = new SpeechSynthesisUtterance(text);
+          if (this.selectedVoice) u.voice = this.selectedVoice;
+          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
+          u.rate = rate;
+          u.pitch = 1.02;
+          u.onend = resolve;
+          u.onerror = resolve;
+          window.speechSynthesis.speak(u);
+        });
+      }
+    };
+    VoiceEngine.init();
+
+    // Safe Web Audio API Tone for Resonance Column Lab
+    const ResonanceAudio = {
+      ctx: null, osc: null, gain: null, active: false,
+      start(freq, vol) {
+        try {
+          if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          this.stop();
+          this.osc = this.ctx.createOscillator();
+          this.gain = this.ctx.createGain();
+          this.osc.type = 'sine';
+          this.osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          this.gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          this.osc.connect(this.gain);
+          this.gain.connect(this.ctx.destination);
+          this.osc.start();
+          this.active = true;
+        } catch (_) {}
+      },
+      update(freq, vol) {
+        if (!this.active || !this.osc || !this.gain || !this.ctx) return;
+        this.osc.frequency.setTargetAtTime(freq, this.ctx.currentTime, 0.03);
+        this.gain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.04);
+      },
+      stop() {
+        try {
+          if (this.osc) { this.osc.stop(); this.osc.disconnect(); this.osc = null; }
+          if (this.gain) { this.gain.disconnect(); this.gain = null; }
+        } catch (_) {}
+        this.active = false;
+      }
+    };
+
+    function toggleVoice() {
+      VoiceEngine.enabled = !VoiceEngine.enabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      btn.classList.toggle('active', VoiceEngine.enabled);
+      btn.textContent = VoiceEngine.enabled ? '🔊 Voice On' : '🔇 Voice Off';
+      if (!VoiceEngine.enabled) VoiceEngine.stop();
+    }
+
+    function saveHtmlFile() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sharpstudy-senior-lab-10-12.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       3. ALL 12 SENIOR BOARD-EXAM PRACTICAL LABS CATALOG
+    ===================================================================== */
+    const LABS = [
+      // PHYSICS (4)
+      {
+        id: 'meterbridge', subject: 'physics', cls: 'Class 12', icon: '⚖️', short: 'Meter Bridge',
+        title: '⚖️ Meter Bridge (Wheatstone Null Point)',
+        missions: [
+          { id: 1, label: '⚖️ Find Null Point for Wire A (6Ω)' },
+          { id: 2, label: '⚖️ Find Null Point for Wire B (15Ω)' }
+        ],
+        chips: ['What is the principle of a Meter Bridge?', 'Why is thick copper strip used?', 'Why should null point be near 50 cm?'],
+        concepts: [
+          { t: '1. Balanced Wheatstone Bridge Principle', d: 'A Meter Bridge uses a 100 cm uniform manganin wire to balance two resistors: Known Box (R) and Unknown Wire (X). At the Null Point, zero current flows through the Galvanometer!' },
+          { t: '2. Finding the Null Point (l)', d: 'Slide the metallic Jockey along the 100 cm wire until the Galvanometer needle points strictly to ZERO (0). Left deflection means l is too small; right means l is too large!' },
+          { t: '3. Calculating Unknown Resistance X', d: 'At null balance, R / X = l / (100 − l), so X = R × (100 − l) / l! Keeping l near 40–60 cm minimizes end-error.' }
+        ]
+      },
+      {
+        id: 'diode', subject: 'physics', cls: 'Class 12', icon: '⚡', short: 'P-N Diode',
+        title: '⚡ P-N Junction Diode (I-V Curve)',
+        missions: [
+          { id: 1, label: '⚡ Reach Silicon Knee Voltage (~0.7V) to conduct' },
+          { id: 2, label: '🧱 Observe Reverse Bias depletion layer widening' }
+        ],
+        chips: ['What is Knee / Barrier Voltage?', 'Why does depletion layer shrink in Forward Bias?', 'Difference between Silicon (0.7V) & Germanium (0.3V)?'],
+        concepts: [
+          { t: '1. P-Type Holes & N-Type Electrons', d: 'A P-N diode joins a P-type semiconductor (rich in positive Holes) with an N-type semiconductor (rich in negative Electrons), creating an insulating Depletion Layer at the center.' },
+          { t: '2. Forward Bias Shrinks the Barrier', d: 'Connecting P to (+) and N to (−) pushes holes and electrons toward the junction. Once voltage passes the Knee Voltage (0.7V for Si, 0.3V for Ge), current surges exponentially!' },
+          { t: '3. Reverse Bias Widens the Barrier', d: 'Reversing the battery pulls carriers away from the junction, widening the depletion layer so virtually zero current flows (microamps only)!' }
+        ]
+      },
+      {
+        id: 'photoelectric', subject: 'physics', cls: 'Class 12', icon: '☀️', short: 'Photoelectric',
+        title: '☀️ Photoelectric Effect (Einstein’s Equation)',
+        missions: [
+          { id: 1, label: '🔵 Eject electrons from Sodium using Blue/UV light' },
+          { id: 2, label: '🛑 Stop all electrons using Stopping Potential (V₀)' }
+        ],
+        chips: ['State Einstein’s Photoelectric Equation', 'What is Work Function (φ₀)?', 'Why does Intensity not increase K_max?'],
+        concepts: [
+          { t: '1. Photons & Work Function (φ₀)', d: 'Light arrives in energy packets called Photons (E = hc/λ). A photon must have MORE energy than the metal’s Work Function (φ₀) to knock an electron free!' },
+          { t: '2. Wavelength Controls Speed, Intensity Controls Count', d: 'Shorter wavelength (Blue/UV) gives higher energy photons and faster photoelectrons (K_max = hν − φ₀). Brighter intensity ejects MORE electrons per second!' },
+          { t: '3. Stopping Potential (V₀)', d: 'Applying a reverse Stopping Voltage pushes photoelectrons back! When eV₀ = K_max, even the fastest electron turns around and photocurrent drops to 0!' }
+        ]
+      },
+      {
+        id: 'resonance', subject: 'physics', cls: 'Class 11', icon: '🎵', short: 'Resonance Tube',
+        title: '🎵 Resonance Column (Velocity of Sound)',
+        missions: [
+          { id: 1, label: '🎵 Find 1st Resonance (L₁ ≈ 16.6 cm) for 512 Hz' },
+          { id: 2, label: '🎵 Find 2nd Resonance (L₂ ≈ 49.8 cm) for 512 Hz' }
+        ],
+        chips: ['Why is L₂ ≈ 3 × L₁?', 'How do we find velocity of sound v = 2f(L₂−L₁)?', 'What is End Correction in a resonance tube?'],
+        concepts: [
+          { t: '1. Standing Sound Waves in an Air Column', d: 'A vibrating tuning fork sends sound waves down a closed water tube. The water surface forms a Node (zero vibration) and the open mouth forms an Antinode (max vibration)!' },
+          { t: '2. 1st & 2nd Resonance Booming Sound', d: 'When the air column length hits L₁ = λ/4 or L₂ = 3λ/4, the air vibrates in Resonance — creating a loud booming sound!' },
+          { t: '3. Eliminating End Correction', d: 'By measuring both L₁ and L₂, end-error cancels out cleanly: Velocity of sound v = 2f(L₂ − L₁) ≈ 340 m/s!' }
+        ]
+      },
+      // CHEMISTRY (4)
+      {
+        id: 'galvanic', subject: 'chemistry', cls: 'Class 12', icon: '🔋', short: 'Galvanic Cell',
+        title: '🔋 Daniell / Galvanic Cell (Nernst Equation)',
+        missions: [
+          { id: 1, label: '🌉 Complete circuit with Salt Bridge (1.10 V)' },
+          { id: 2, label: '📈 Boost cell voltage > 1.13 V using Nernst shift' }
+        ],
+        chips: ['What is the function of the KCl Salt Bridge?', 'Which electrode is Anode and which is Cathode?', 'Explain the Nernst Equation effect of [Cu²⁺]'],
+        concepts: [
+          { t: '1. Oxidation at Anode, Reduction at Cathode', d: 'In a Daniell Cell, Zinc (Anode −) loses electrons (Zn → Zn²⁺ + 2e⁻) while Copper (Cathode +) gains electrons (Cu²⁺ + 2e⁻ → Cu)!' },
+          { t: '2. Role of the KCl Salt Bridge', d: 'Without the Salt Bridge, charge builds up and voltage drops to 0V! K⁺ and Cl⁻ ions migrate out of the U-tube to maintain electrical neutrality!' },
+          { t: '3. Nernst Equation (Concentration Effect)', d: 'At 1M each, E° = 1.10V. Increasing [Cu²⁺] or lowering [Zn²⁺] increases voltage according to E = 1.10 − (0.0591/2)·log([Zn²⁺]/[Cu²⁺])!' }
+        ]
+      },
+      {
+        id: 'equilibrium', subject: 'chemistry', cls: 'Class 11', icon: '⚖️', short: 'Equilibrium',
+        title: '⚖️ Chemical Equilibrium (Le Chatelier’s Principle)',
+        missions: [
+          { id: 1, label: '🩸 Shift forward to deep Blood-Red [Fe(SCN)]²⁺' },
+          { id: 2, label: '💛 Shift backward to Pale Yellow using NaOH' }
+        ],
+        chips: ['State Le Chatelier’s Principle', 'Why does adding KSCN turn the flask blood-red?', 'Why does NaOH fade the red color?'],
+        concepts: [
+          { t: '1. Dynamic Reversible Equilibrium', d: 'Pale yellow Fe³⁺ reacts with colorless SCN⁻ to form deep blood-red [Fe(SCN)]²⁺, while the reverse reaction breaks it back down at equal speed!' },
+          { t: '2. Forward Shift (Add Reactants)', d: 'By Le Chatelier’s Principle, adding extra Fe³⁺ or SCN⁻ stresses the left side — so the system shifts FORWARD to consume it, turning deep blood-red!' },
+          { t: '3. Backward Shift (Remove Fe³⁺ with NaOH)', d: 'Adding NaOH precipitates Fe³⁺ as Fe(OH)₃. To replace lost Fe³⁺, the equilibrium shifts BACKWARD and the blood-red color fades to pale yellow!' }
+        ]
+      },
+      {
+        id: 'saltanalysis', subject: 'chemistry', cls: 'Class 11–12', icon: '🧪', short: 'Salt Analysis',
+        title: '🧪 Qualitative Salt Analysis (Confirmatory Tests)',
+        missions: [
+          { id: 1, label: '🔵 Identify Salt A (CuSO₄) with BaCl₂ + NH₄OH' },
+          { id: 2, label: '✨ Identify Salt B (Pb(NO₃)₂) with Golden Spangles (KI)' }
+        ],
+        chips: ['How do we confirm Sulphate (SO₄²⁻) ion?', 'What is the Golden Spangles test for Pb²⁺?', 'Why does Cu²⁺ turn deep royal-blue with excess NH₄OH?'],
+        concepts: [
+          { t: '1. Testing Anions & Cations', d: 'In CBSE/Matric practicals, we add specific group reagents to an unknown salt solution to look for characteristic colored precipitates!' },
+          { t: '2. Signature Precipitates', d: 'BaCl₂ gives dense white BaSO₄ with Sulphates; KI gives shimmering Golden-Yellow PbI₂ spangles with Lead (Pb²⁺); NaOH gives reddish-brown Fe(OH)₃ with Iron(III)!' },
+          { t: '3. Deep Blue Copper Complex', d: 'Adding excess NH₄OH to Cu²⁺ forms a brilliant royal-blue tetraamminecopper(II) complex [Cu(NH₃)₄]²⁺!' }
+        ]
+      },
+      {
+        id: 'organic', subject: 'chemistry', cls: 'Class 12', icon: '🧪', short: 'Organic Tests',
+        title: '🧪 Organic Functional Group Tests',
+        missions: [
+          { id: 1, label: '🪞 Create the Silver Mirror with an Aldehyde' },
+          { id: 2, label: '🫧 Confirm Carboxylic Acid with CO₂ effervescence' }
+        ],
+        chips: ['What is Tollens’ Reagent?', 'Why does Phenol turn Violet with Neutral FeCl₃?', 'How do we distinguish Aldehyde from Carboxylic Acid?'],
+        concepts: [
+          { t: '1. Tollens’ Silver Mirror Test (Aldehydes −CHO)', d: 'In this virtual test, an aldehyde reduces silver ions to metallic silver, forming a mirror on the glass.' },
+          { t: '2. Sodium Bicarbonate Test (Carboxylic Acid −COOH)', d: 'Adding NaHCO₃ (baking soda) to a Carboxylic Acid causes brisk fizzing effervescence of Carbon Dioxide (CO₂) gas!' },
+          { t: '3. Neutral FeCl₃ Test (Phenols −OH)', d: 'Phenols react with neutral Ferric Chloride to form a rich Violet colored iron-phenoxide complex!' }
+        ]
+      },
+      // BIOLOGY (4)
+      {
+        id: 'mitosis', subject: 'biology', cls: 'Class 11–12', icon: '🔬', short: 'Mitosis Slide',
+        title: '🔬 Mitosis Cell Division Microscope (Onion Root Tip)',
+        missions: [
+          { id: 1, label: '📐 Align chromosomes at the Metaphase Plate' },
+          { id: 2, label: '🧲 Pull sister chromatids apart in Anaphase' }
+        ],
+        chips: ['Why is Onion Root Tip used to study Mitosis?', 'Why is Metaphase best for counting chromosomes?', 'How does cytokinesis differ in Plant vs Animal cells?'],
+        concepts: [
+          { t: '1. Interphase & Prophase (Condensation)', d: 'During Interphase, DNA replicates inside the nucleus. In Prophase, chromatin condenses into visible X-shaped chromosomes and the nuclear membrane dissolves!' },
+          { t: '2. Metaphase & Anaphase (Equatorial Split)', d: 'In Metaphase, spindle fibers line all chromosomes cleanly along the center equator. In Anaphase, centromeres split and sister chromatids are pulled to opposite poles!' },
+          { t: '3. Telophase & Cell Plate', d: 'Two new nuclei reform at the poles, and in plant cells a Cell Plate grows across the center to divide into two identical diploid (2n) daughter cells!' }
+        ]
+      },
+      {
+        id: 'electrophoresis', subject: 'biology', cls: 'Class 12', icon: '🧬', short: 'DNA Gel Lab',
+        title: '🧬 DNA Gel Electrophoresis & Fingerprinting',
+        missions: [
+          { id: 1, label: '⚡ Run the Gel at 100V & turn on UV Transilluminator' },
+          { id: 2, label: '🕵️ Match Crime Scene DNA to the right Suspect' }
+        ],
+        chips: ['Why does DNA move toward the Positive Anode (+)?', 'Do smaller or larger DNA fragments move faster?', 'Why do we use Ethidium Bromide & UV light?'],
+        concepts: [
+          { t: '1. DNA is Negatively Charged', d: 'Because of its phosphate backbone, DNA carries a negative (−) charge. When 100V DC is switched on, DNA migrates from the Cathode (−) wells toward the Anode (+)!' },
+          { t: '2. Sieving Effect of Agarose Gel', d: 'Agarose gel acts like a microscopic obstacle course: SMALLER DNA fragments (fewer bp) zip quickly to the bottom, while LARGER fragments lag near the top!' },
+          { t: '3. UV Fluorescence & Forensics', d: 'DNA stained with Ethidium Bromide glows bright neon under UV light. Matching bands in this simplified example suggest a match. A real forensic conclusion needs additional testing and statistical analysis.' }
+        ]
+      },
+      {
+        id: 'genetics', subject: 'biology', cls: 'Class 12', icon: '🧬', short: 'Mendel Genetics',
+        title: '🧬 Mendelian Genetics & Punnett Square',
+        missions: [
+          { id: 1, label: '🌱 Produce classic 3:1 Monohybrid Ratio (Tt × Tt)' },
+          { id: 2, label: '🧪 Perform a Test Cross (Tt × tt) for a 1:1 Ratio' }
+        ],
+        chips: ['State Mendel’s Law of Segregation', 'Difference between Genotype & Phenotype?', 'What is the purpose of a Test Cross?'],
+        concepts: [
+          { t: '1. Dominant (T) vs. Recessive (t) Alleles', d: 'In Mendel’s pea plants, Tall (T) is dominant over Dwarf (t). Both TT and Tt grow Tall, while only homozygous recessive tt grows Dwarf!' },
+          { t: '2. Monohybrid Cross (Tt × Tt → 3:1)', d: 'Crossing two heterozygous tall plants yields genotypes 1 TT : 2 Tt : 1 tt — giving the famous 3 Tall : 1 Dwarf phenotypic ratio!' },
+          { t: '3. Test Cross (Tt × tt → 1:1)', d: 'Crossing an unknown tall plant with a homozygous recessive dwarf (tt) reveals its genotype: a 1:1 Tall-to-Dwarf ratio proves the parent is heterozygous Tt!' }
+        ]
+      },
+      {
+        id: 'nephron', subject: 'biology', cls: 'Class 11', icon: '🫘', short: 'Human Nephron',
+        title: '🫘 Human Nephron & Urine Formation',
+        missions: [
+          { id: 1, label: '🏜️ Conserve water during Dehydration (High ADH)' },
+          { id: 2, label: '💧 Observe Normal Ultrafiltration & Glucose Reabsorption' }
+        ],
+        chips: ['What are the 3 steps of Urine Formation?', 'Where is 100% of Glucose reabsorbed?', 'How does ADH hormone regulate urine concentration?'],
+        concepts: [
+          { t: '1. Glomerular Ultrafiltration', d: 'High blood pressure inside the Glomerulus forces water, glucose, salts, and urea into Bowman’s Capsule as Glomerular Filtrate (GFR ≈ 125 mL/min)!' },
+          { t: '2. Selective Reabsorption in PCT', d: 'Almost 100% of valuable Glucose and Amino Acids are actively pumped back into the blood along the Proximal Convoluted Tubule (PCT)!' },
+          { t: '3. Osmoregulation by ADH Hormone', d: 'When you are Dehydrated, High ADH opens water channels in the Collecting Duct — pulling water back into your blood and producing small, concentrated dark-amber urine!' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       4. GLOBAL & PER-LAB INTERACTIVE STATE
+    ===================================================================== */
+    let activeSubject = 'all';
+    let activeLabId = 'meterbridge';
+    let displayMode = 'concept'; // 'concept' | 'formula'
+    let isAutoSolving = false;
+    let solveToken = 0;
+    let animSpeed = 1.0;
+    let animT = 0;
+    let lastCoachSpeech = '';
+    const activeMissionByLab = {};
+    const completedMissions = {};
+    const seenBriefings = new Set(['meterbridge']);
+    let confetti = [];
+
+    const WIRES = { A: { name: 'Wire A', x: 6 }, B: { name: 'Wire B', x: 15 }, C: { name: 'Wire C', x: 10 } };
+    const METALS_PE = { Cesium: { phi: 2.1, col: '#f59e0b' }, Sodium: { phi: 2.3, col: '#94a3b8' }, Zinc: { phi: 4.3, col: '#64748b' } };
+    const SALTS = {
+      A: { name: 'CuSO₄ (Copper Sulphate)', formula: 'CuSO₄', baseCol: 'rgba(56, 189, 248, 0.45)' },
+      B: { name: 'Pb(NO₃)₂ (Lead Nitrate)', formula: 'Pb(NO₃)₂', baseCol: 'rgba(226, 232, 240, 0.40)' },
+      C: { name: 'FeCl₃ (Ferric Chloride)', formula: 'FeCl₃', baseCol: 'rgba(250, 204, 21, 0.42)' }
+    };
+
+    function makeInitialStates() {
+      const eqParts = Array.from({ length: 28 }, (_, i) => ({
+        x: 255 + Math.random() * 390,
+        y: 115 + Math.random() * 145,
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: (Math.random() - 0.5) * 2.4,
+        kind: i % 3 // 0: Fe3+, 1: SCN-, 2: Complex
+      }));
+      return {
+        meterbridge: { R: 10, l: 45, wire: 'A', needle: 0 },
+        diode: { bias: 'Forward', type: 'Silicon', v: 0.3, carriers: [] },
+        photoelectric: { lambda: 520, intensity: 60, metal: 'Sodium', vStop: 0.0, photons: [], electrons: [] },
+        resonance: { freq: 512, L: 28, soundOn: false },
+        galvanic: { saltBridge: true, znM: 1.0, cuM: 1.0 },
+        equilibrium: { shift: 0.35, targetShift: 0.35, lastAction: 'At Dynamic Equilibrium', parts: eqParts },
+        saltanalysis: { salt: 'A', reagent: 'None', pourAnim: 0, ppt: [], testedBa: false, testedNH4: false, testedKI: false, guessed: null },
+        organic: { sample: 'Aldehyde', reagent: 'None', reactProg: 0, bubbles: [] },
+        mitosis: { phase: 0, playing: false, zoom: 40, phaseT: 0 },
+        electrophoresis: { loaded: false, powerOn: false, uvOn: false, runProg: 0, bubbles: [], guess: null },
+        genetics: { p1: 'Tt', p2: 'Tt', crossed: false, crossProg: 0 },
+        nephron: { bp: 55, adh: 40, preset: 'Normal', drops: [] }
+      };
+    }
+
+    let S = makeInitialStates();
+
+    /* =====================================================================
+       5. NAVIGATION, FILTERING, MISSIONS & CONFETTI
+    ===================================================================== */
+    function spawnConfetti(cx = 450, cy = 140) {
+      for (let i = 0; i < 34; i++) {
+        confetti.push({
+          x: cx + (Math.random() - 0.5) * 110,
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: (Math.random() - 0.5) * 6.5,
+          vy: -Math.random() * 5.2 - 1.5,
+          color: ['#22c55e', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'][i % 5],
+          life: 68
+        });
+      }
+    }
+
+    function cancelAutoSolve() {
+      solveToken++;
+      isAutoSolving = false;
+      animSpeed = 1.0;
+      const btn = document.getElementById('solveBtn');
+      if (btn) btn.disabled = false;
+      document.querySelectorAll('.pulse-target').forEach(el => el.classList.remove('pulse-target'));
+      VoiceEngine.stop();
+    }
+
+    function filterSubject(subj) {
+      activeSubject = subj;
+      document.querySelectorAll('.subj-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderLabStrip();
+      const visible = LABS.filter(l => subj === 'all' || l.subject === subj);
+      if (!visible.some(l => l.id === activeLabId)) selectLab(visible[0].id);
+    }
+
+    function renderLabStrip() {
+      const strip = document.getElementById('labStrip');
+      const visible = LABS.filter(l => activeSubject === 'all' || l.subject === activeSubject);
+      strip.innerHTML = visible.map(l => {
+        const hasDone = completedMissions[l.id] && completedMissions[l.id].size > 0;
+        return `
+          <button class="lab-tab ${l.id === activeLabId ? 'active' : ''}" onclick="selectLab('${l.id}')">
+            <span>${l.icon}</span>
+            <span>${l.short}</span>
+            <span class="cls-tag">${l.cls}</span>
+            ${hasDone ? '<span class="done-dot">✓</span>' : ''}
+          </button>`;
+      }).join('');
+    }
+
+    function selectLab(id) {
+      cancelAutoSolve();
+      ResonanceAudio.stop();
+      S.resonance.soundOn = false;
+      activeLabId = id;
+      renderLabStrip();
+      renderMissions();
+      renderControls();
+      updateQuickChips();
+      updateLabState(false);
+      if (!seenBriefings.has(id)) {
+        seenBriefings.add(id);
+        openConceptModal();
+      }
+    }
+
+    function setDisplayMode(mode) {
+      displayMode = mode;
+      document.getElementById('conceptModeBtn').classList.toggle('active', mode === 'concept');
+      document.getElementById('formulaModeBtn').classList.toggle('active', mode === 'formula');
+      document.getElementById('formulaPill').classList.toggle('show', mode === 'formula');
+      updateLabState(false);
+    }
+
+    function markMissionDone(labId, mId) {
+      if (!completedMissions[labId]) completedMissions[labId] = new Set();
+      if (!completedMissions[labId].has(mId)) {
+        completedMissions[labId].add(mId);
+        renderMissions();
+        renderLabStrip();
+        spawnConfetti(450, 145);
+      }
+    }
+
+    function renderMissions() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      const doneSet = completedMissions[activeLabId] || new Set();
+      const curM = activeMissionByLab[activeLabId] || 1;
+      document.getElementById('missionsBar').innerHTML =
+        `<span class="missions-label">🎯 Board Practical Missions:</span>` +
+        lab.missions.map(m => `
+          <button class="mission-chip ${curM === m.id ? 'active' : ''} ${doneSet.has(m.id) ? 'done' : ''}" onclick="selectMission(${m.id})">
+            ${doneSet.has(m.id) ? '✅ ' : ''}${m.label}
+          </button>
+        `).join('');
+    }
+
+    function selectMission(mId) {
+      cancelAutoSolve();
+      activeMissionByLab[activeLabId] = mId;
+      renderMissions();
+      const lab = LABS.find(l => l.id === activeLabId);
+      const m = lab.missions.find(x => x.id === mId);
+      setCoach('🎯', `Practical Mission ${mId}: ${m.label}`, 'Use the controls below to perform this practical step, or click "✨ Show Me How (Auto-Solve)"!', 'state-info', true);
+    }
+
+    function setCoach(icon, title, text, stateClass = 'state-info', speak = false) {
+      document.getElementById('coachBar').className = `coach-bar ${stateClass}`;
+      document.getElementById('coachIcon').textContent = icon;
+      document.getElementById('coachTitle').textContent = title;
+      document.getElementById('coachText').textContent = text;
+      lastCoachSpeech = `${title}. ${text}`;
+      if (speak && !isAutoSolving) VoiceEngine.speak(lastCoachSpeech);
+    }
+
+    function replayCoachAudio() {
+      VoiceEngine.speak(lastCoachSpeech, { slow: false });
+    }
+
+    function resetCurrentLab() {
+      cancelAutoSolve();
+      ResonanceAudio.stop();
+      const fresh = makeInitialStates();
+      S[activeLabId] = fresh[activeLabId];
+      activeMissionByLab[activeLabId] = 1;
+      renderMissions();
+      renderControls();
+      updateLabState(true);
+    }
+
+    /* =====================================================================
+       6. SCIENTIFIC CALCULATION HELPERS
+    ===================================================================== */
+    function getMeterBridgeMetrics() {
+      const m = S.meterbridge;
+      const X = WIRES[m.wire].x;
+      const nullL = +((m.R / (m.R + X)) * 100).toFixed(1);
+      const diff = m.l - nullL;
+      const isNull = Math.abs(diff) <= 1.2;
+      const calcX = +((m.R * (100 - m.l)) / m.l).toFixed(2);
+      return { X, nullL, diff, isNull, calcX };
+    }
+
+    function getDiodeCurrent() {
+      const d = S.diode;
+      const vk = d.type === 'Silicon' ? 0.7 : 0.3;
+      if (d.bias === 'Reverse') return 0.002 * d.v; // microamps
+      if (d.v < vk * 0.75) return 0.1 * d.v;
+      return Math.min(45, +(0.8 * Math.exp((d.v - vk) * 5.2)).toFixed(2));
+    }
+
+    function getPhotoMetrics() {
+      const p = S.photoelectric;
+      const hNu = +(1240 / p.lambda).toFixed(2); // eV
+      const phi = METALS_PE[p.metal].phi;
+      const kMax = Math.max(0, +(hNu - phi).toFixed(2));
+      const vStopReq = kMax;
+      const emitting = kMax > 0;
+      const reaching = emitting && p.vStop < kMax;
+      const current = reaching ? +((p.intensity / 100) * (1 - p.vStop / Math.max(0.01, kMax)) * 18).toFixed(1) : 0;
+      return { hNu, phi, kMax, vStopReq, emitting, reaching, current };
+    }
+
+    function getResonanceMetrics() {
+      const r = S.resonance;
+      const vSound = 34000; // cm/s
+      const L1 = +(vSound / (4 * r.freq)).toFixed(1);
+      const L2 = +(3 * vSound / (4 * r.freq)).toFixed(1);
+      const d1 = Math.abs(r.L - L1), d2 = Math.abs(r.L - L2);
+      const res1 = Math.exp(-(d1 * d1) / 3.8);
+      const res2 = Math.exp(-(d2 * d2) / 5.5);
+      const loudness = Math.max(0.12, Math.min(1, Math.max(res1, res2 * 0.92)));
+      const atRes1 = d1 <= 1.2, atRes2 = d2 <= 1.5;
+      return { L1, L2, loudness, atRes1, atRes2 };
+    }
+
+    function getGalvanicVoltage() {
+      const g = S.galvanic;
+      if (!g.saltBridge) return 0.00;
+      const E = 1.10 - (0.0591 / 2) * Math.log10(g.znM / g.cuM);
+      return +E.toFixed(3);
+    }
+
+    function wavelengthToHex(nm) {
+      if (nm < 380) return '#a855f7'; // UV
+      if (nm < 450) return '#6366f1'; // Violet
+      if (nm < 495) return '#3b82f6'; // Blue
+      if (nm < 570) return '#22c55e'; // Green
+      if (nm < 590) return '#eab308'; // Yellow
+      if (nm < 620) return '#f97316'; // Orange
+      return '#ef4444';               // Red
+    }
+
+    /* =====================================================================
+       7. DYNAMIC CONTROLS DECK FOR ALL 12 SENIOR LABS
+    ===================================================================== */
+    function renderControls() {
+      const deck = document.getElementById('controlsDeck');
+
+      if (activeLabId === 'meterbridge') {
+        const m = S.meterbridge;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlMbR">
+            <div class="control-head"><span>1. Resistance Box (R)</span><span class="badge">${m.R} Ω</span></div>
+            <div class="choice-grid">
+              ${[2, 5, 10, 20].map(r => `<button class="choice-card ${m.R===r?'active':''}" id="btnMbR${r}" onclick="S.meterbridge.R=${r}; renderControls(); updateLabState(true);"><strong>${r} Ω</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlMbL">
+            <div class="control-head"><span>2. Slide Jockey Position (l)</span><span class="badge">${m.l.toFixed(1)} cm</span></div>
+            <input type="range" class="lab-slider" min="10" max="90" step="0.5" value="${m.l}"
+              oninput="S.meterbridge.l=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>10 cm</span><span>50 cm</span><span>90 cm</span></div>
+          </div>
+          <div class="control-box" id="ctrlMbWire">
+            <div class="control-head"><span>3. Unknown Wire (X)</span><span class="badge">Wire ${m.wire}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${m.wire==='A'?'active':''}" id="btnWireA" onclick="S.meterbridge.wire='A'; renderControls(); updateLabState(true);"><strong>Wire A</strong><small>Unknown</small></button>
+              <button class="choice-card ${m.wire==='B'?'active':''}" id="btnWireB" onclick="S.meterbridge.wire='B'; renderControls(); updateLabState(true);"><strong>Wire B</strong><small>Unknown</small></button>
+              <button class="choice-card ${m.wire==='C'?'active':''}" id="btnWireC" onclick="S.meterbridge.wire='C'; renderControls(); updateLabState(true);"><strong>Wire C</strong><small>Unknown</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'diode') {
+        const d = S.diode;
+        const maxV = d.bias === 'Forward' ? 1.5 : 10.0;
+        const stepV = d.bias === 'Forward' ? 0.05 : 0.5;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlDiodeBias">
+            <div class="control-head"><span>1. Bias Mode</span><span class="badge">${d.bias.toUpperCase()}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${d.bias==='Forward'?'active':''}" id="btnDiodeFwd" onclick="S.diode.bias='Forward'; S.diode.v=0.3; renderControls(); updateLabState(true);"><strong>⚡ Forward</strong><small>P(+) N(−)</small></button>
+              <button class="choice-card ${d.bias==='Reverse'?'active':''}" id="btnDiodeRev" onclick="S.diode.bias='Reverse'; S.diode.v=4.0; renderControls(); updateLabState(true);"><strong>🧱 Reverse</strong><small>P(−) N(+)</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlDiodeType">
+            <div class="control-head"><span>2. Semiconductor Type</span><span class="badge">${d.type}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${d.type==='Silicon'?'active':''}" id="btnDiodeSi" onclick="S.diode.type='Silicon'; renderControls(); updateLabState(true);"><strong>Silicon</strong><small>Vk = 0.7V</small></button>
+              <button class="choice-card ${d.type==='Germanium'?'active':''}" onclick="S.diode.type='Germanium'; renderControls(); updateLabState(true);"><strong>Germanium</strong><small>Vk = 0.3V</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlDiodeV">
+            <div class="control-head"><span>3. Applied Voltage</span><span class="badge">${d.v.toFixed(2)} V</span></div>
+            <input type="range" class="lab-slider" min="0" max="${maxV}" step="${stepV}" value="${d.v}"
+              oninput="S.diode.v=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0V</span><span>${(maxV/2).toFixed(1)}V</span><span>${maxV}V</span></div>
+          </div>`;
+      } else if (activeLabId === 'photoelectric') {
+        const p = S.photoelectric;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlPeLam">
+            <div class="control-head"><span>1. Light Wavelength (λ)</span><span class="badge">${p.lambda} nm</span></div>
+            <input type="range" class="lab-slider" min="200" max="700" step="10" value="${p.lambda}"
+              oninput="S.photoelectric.lambda=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>200nm (UV)</span><span>450nm (Blue)</span><span>700nm (Red)</span></div>
+          </div>
+          <div class="control-box" id="ctrlPeMet">
+            <div class="control-head"><span>2. Target Metal &amp; Intensity</span><span class="badge">${p.intensity}%</span></div>
+            <div class="choice-grid" style="margin-bottom:6px;">
+              ${Object.keys(METALS_PE).map(k => `<button class="choice-card ${p.metal===k?'active':''}" style="padding:5px" id="btnPe${k}" onclick="S.photoelectric.metal='${k}'; renderControls(); updateLabState(true);"><strong>${k}</strong><small>${METALS_PE[k].phi}eV</small></button>`).join('')}
+            </div>
+            <input type="range" class="lab-slider" min="10" max="100" step="10" value="${p.intensity}"
+              oninput="S.photoelectric.intensity=+this.value; updateRangeBadge(this); updateLabState(false);" />
+          </div>
+          <div class="control-box" id="ctrlPeStop">
+            <div class="control-head"><span>3. Stopping Potential (V₀)</span><span class="badge">${p.vStop.toFixed(2)} V</span></div>
+            <input type="range" class="lab-slider" min="0" max="3.0" step="0.1" value="${p.vStop}"
+              oninput="S.photoelectric.vStop=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0.0V</span><span>1.5V</span><span>3.0V</span></div>
+          </div>`;
+      } else if (activeLabId === 'resonance') {
+        const r = S.resonance;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlResFreq">
+            <div class="control-head"><span>1. Tuning Fork Frequency</span><span class="badge">${r.freq} Hz</span></div>
+            <div class="choice-grid">
+              ${[256, 384, 512].map(f => `<button class="choice-card ${r.freq===f?'active':''}" id="btnFork${f}" onclick="S.resonance.freq=${f}; updateResonanceSound(); renderControls(); updateLabState(true);"><strong>${f} Hz</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlResLen">
+            <div class="control-head"><span>2. Air Column Length (L)</span><span class="badge">${r.L.toFixed(1)} cm</span></div>
+            <input type="range" class="lab-slider" min="5" max="80" step="0.2" value="${r.L}"
+              oninput="S.resonance.L=+this.value; updateResonanceSound(); updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>5 cm</span><span>40 cm</span><span>80 cm</span></div>
+          </div>
+          <div class="control-box" id="ctrlResAudio">
+            <div class="control-head"><span>3. Audible Resonance Tone</span><span class="badge">${r.soundOn?'ON':'OFF'}</span></div>
+            <button class="choice-card ${r.soundOn?'cta-go':''}" style="width:100%" onclick="toggleResonanceSound()">
+              <div>${r.soundOn ? '🔇' : '🔊'}</div><strong>${r.soundOn ? 'Mute Fork Sound' : 'Hear Resonance Swell!'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'galvanic') {
+        const g = S.galvanic;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlGalBridge">
+            <div class="control-head"><span>1. KCl Salt Bridge</span><span class="badge">${g.saltBridge?'CONNECTED':'REMOVED'}</span></div>
+            <button class="choice-card ${g.saltBridge?'cta-green':''}" id="btnSaltBridge" style="width:100%;padding:10px;" onclick="S.galvanic.saltBridge=!S.galvanic.saltBridge; renderControls(); updateLabState(true);">
+              <div>🌉</div><strong>${g.saltBridge ? 'Salt Bridge ON (K⁺ / Cl⁻)' : 'Insert KCl Salt Bridge'}</strong>
+            </button>
+          </div>
+          <div class="control-box" id="ctrlGalZn">
+            <div class="control-head"><span>2. Anode [Zn²⁺] Molarity</span><span class="badge">${g.znM.toFixed(2)} M</span></div>
+            <input type="range" class="lab-slider" min="0.01" max="2.0" step="0.05" value="${g.znM}"
+              oninput="S.galvanic.znM=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0.01M (Higher V)</span><span>1.0M</span><span>2.0M</span></div>
+          </div>
+          <div class="control-box" id="ctrlGalCu">
+            <div class="control-head"><span>3. Cathode [Cu²⁺] Molarity</span><span class="badge">${g.cuM.toFixed(2)} M</span></div>
+            <input type="range" class="lab-slider" min="0.01" max="2.0" step="0.05" value="${g.cuM}"
+              oninput="S.galvanic.cuM=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0.01M</span><span>1.0M</span><span>2.0M (Higher V)</span></div>
+          </div>`;
+      } else if (activeLabId === 'equilibrium') {
+        deck.innerHTML = `
+          <div class="control-box span-3" id="ctrlEqBtns">
+            <div class="control-head"><span>Apply Le Chatelier Stress to Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺</span><span class="badge">${S.equilibrium.lastAction}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card cta-warn" id="btnEqFe" onclick="applyEqStress('Fe3+')"><div>🧪</div><strong>Add Fe³⁺ (FeCl₃)</strong><small>Shifts Forward →</small></button>
+              <button class="choice-card cta-warn" id="btnEqSCN" onclick="applyEqStress('SCN-')"><div>🧪</div><strong>Add SCN⁻ (KSCN)</strong><small>Shifts Forward →</small></button>
+              <button class="choice-card cta-go" id="btnEqNaOH" onclick="applyEqStress('NaOH')"><div>🧼</div><strong>Add NaOH</strong><small>Removes Fe³⁺ ←</small></button>
+              <button class="choice-card" onclick="applyEqStress('Dilute')"><div>💧</div><strong>Dilute (H₂O)</strong><small>Lighter Color</small></button>
+              <button class="choice-card" onclick="applyEqStress('Reset')"><div>↺</div><strong>Reset Eq.</strong><small>Balanced</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'saltanalysis') {
+        const sa = S.saltanalysis;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlSaltSel">
+            <div class="control-head"><span>1. Unknown Salt</span><span class="badge">Salt ${sa.salt}</span></div>
+            <div class="choice-grid">
+              ${['A', 'B', 'C'].map(k => `<button class="choice-card ${sa.salt===k?'active':''}" id="btnSalt${k}" onclick="S.saltanalysis={salt:'${k}',reagent:'None',pourAnim:0,ppt:[],testedBa:false,testedNH4:false,testedKI:false,guessed:null}; renderControls(); updateLabState(true);"><strong>Salt ${k}</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlSaltReag">
+            <div class="control-head"><span>2. Pour Test Reagent</span><span class="badge">${sa.reagent}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card" id="btnReagBaCl2" onclick="addSaltReagent('BaCl2')"><strong>BaCl₂</strong></button>
+              <button class="choice-card" id="btnReagKI" onclick="addSaltReagent('KI')"><strong>KI</strong></button>
+              <button class="choice-card" id="btnReagNH4OH" onclick="addSaltReagent('NH4OH')"><strong>NH₄OH</strong></button>
+              <button class="choice-card" id="btnReagNaOH" onclick="addSaltReagent('NaOH')"><strong>NaOH</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlSaltGuess">
+            <div class="control-head"><span>3. Verify Identity</span><span class="badge">GUESS</span></div>
+            <div class="choice-grid">
+              <button class="choice-card cta-go" id="btnGuessA" onclick="verifySalt('A')"><strong>CuSO₄</strong></button>
+              <button class="choice-card cta-go" id="btnGuessB" onclick="verifySalt('B')"><strong>Pb(NO₃)₂</strong></button>
+              <button class="choice-card cta-go" id="btnGuessC" onclick="verifySalt('C')"><strong>FeCl₃</strong></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'organic') {
+        const og = S.organic;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlOrgSamp">
+            <div class="control-head"><span>1. Organic Sample</span><span class="badge">${og.sample}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${og.sample==='Aldehyde'?'active':''}" id="btnOrgAld" onclick="S.organic={sample:'Aldehyde',reagent:'None',reactProg:0,bubbles:[]}; renderControls(); updateLabState(true);"><strong>Aldehyde</strong><small>−CHO</small></button>
+              <button class="choice-card ${og.sample==='Acid'?'active':''}" id="btnOrgAcid" onclick="S.organic={sample:'Acid',reagent:'None',reactProg:0,bubbles:[]}; renderControls(); updateLabState(true);"><strong>Acid</strong><small>−COOH</small></button>
+              <button class="choice-card ${og.sample==='Phenol'?'active':''}" id="btnOrgPhen" onclick="S.organic={sample:'Phenol',reagent:'None',reactProg:0,bubbles:[]}; renderControls(); updateLabState(true);"><strong>Phenol</strong><small>Ar−OH</small></button>
+            </div>
+          </div>
+          <div class="control-box span-2" id="ctrlOrgReag">
+            <div class="control-head"><span>2. Run Functional Group Test</span><span class="badge">${og.reagent}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card cta-go" id="btnOrgTollens" onclick="runOrganicTest('Tollens')"><div>🪞</div><strong>Tollens' + Heat</strong><small>Silver Mirror</small></button>
+              <button class="choice-card cta-go" id="btnOrgFeCl3" onclick="runOrganicTest('FeCl3')"><div>🟣</div><strong>Neutral FeCl₃</strong><small>Violet Complex</small></button>
+              <button class="choice-card cta-go" id="btnOrgNaHCO3" onclick="runOrganicTest('NaHCO3')"><div>🫧</div><strong>NaHCO₃</strong><small>CO₂ Fizz</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'mitosis') {
+        const mi = S.mitosis;
+        const phases = ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase'];
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlMitPhase">
+            <div class="control-head"><span>1. Mitosis Stage</span><span class="badge">${phases[mi.phase]}</span></div>
+            <div class="choice-grid">
+              ${phases.map((p, idx) => `<button class="choice-card ${mi.phase===idx?'active':''}" id="btnMit${idx}" onclick="S.mitosis.phase=${idx}; S.mitosis.playing=false; renderControls(); updateLabState(true);"><strong>${p}</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlMitTools">
+            <div class="control-head"><span>2. Microscope Controls</span><span class="badge">${mi.zoom}×</span></div>
+            <div class="choice-grid">
+              <button class="choice-card cta-go" onclick="S.mitosis.playing=!S.mitosis.playing; renderControls();"><strong>${mi.playing ? '⏸️ Pause' : '▶️ Play'}</strong></button>
+              <button class="choice-card ${mi.zoom===100?'active':''}" onclick="S.mitosis.zoom=S.mitosis.zoom===40?100:40; renderControls();"><strong>🔍 ${mi.zoom}×</strong></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'electrophoresis') {
+        const el = S.electrophoresis;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlGelOps">
+            <div class="control-head"><span>1. Electrophoresis Apparatus</span><span class="badge">${Math.round(el.runProg*100)}% Migrated</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${el.loaded?'active':'cta-go'}" id="btnGelLoad" onclick="S.electrophoresis.loaded=true; renderControls(); updateLabState(true);"><div>💧</div><strong>Load DNA Wells</strong></button>
+              <button class="choice-card ${el.powerOn?'cta-warn':''}" id="btnGelPower" ${el.loaded?'':'disabled'} onclick="S.electrophoresis.powerOn=!S.electrophoresis.powerOn; renderControls(); updateLabState(true);"><div>⚡</div><strong>${el.powerOn?'100V ON':'Power 100V'}</strong></button>
+              <button class="choice-card ${el.uvOn?'cta-go':''}" id="btnGelUV" onclick="S.electrophoresis.uvOn=!S.electrophoresis.uvOn; renderControls(); updateLabState(true);"><div>🔦</div><strong>${el.uvOn?'UV Light ON':'UV Light'}</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlGelSus">
+            <div class="control-head"><span>2. Match Crime Scene DNA</span><span class="badge">FORENSICS</span></div>
+            <div class="choice-grid">
+              ${[1, 2, 3].map(n => `<button class="choice-card ${el.guess===n?'active':''}" id="btnSus${n}" onclick="guessSuspect(${n})"><strong>Suspect ${n}</strong></button>`).join('')}
+            </div>
+          </div>`;
+      } else if (activeLabId === 'genetics') {
+        const gn = S.genetics;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlGenP1">
+            <div class="control-head"><span>1. Parent 1 Genotype</span><span class="badge">${gn.p1}</span></div>
+            <div class="choice-grid">
+              ${['TT', 'Tt', 'tt'].map(g => `<button class="choice-card ${gn.p1===g?'active':''}" id="btnP1${g}" onclick="S.genetics.p1='${g}'; S.genetics.crossed=false; S.genetics.crossProg=0; renderControls(); updateLabState(true);"><strong>${g}</strong><small>${g==='tt'?'Dwarf':'Tall'}</small></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlGenP2">
+            <div class="control-head"><span>2. Parent 2 Genotype</span><span class="badge">${gn.p2}</span></div>
+            <div class="choice-grid">
+              ${['TT', 'Tt', 'tt'].map(g => `<button class="choice-card ${gn.p2===g?'active':''}" id="btnP2${g}" onclick="S.genetics.p2='${g}'; S.genetics.crossed=false; S.genetics.crossProg=0; renderControls(); updateLabState(true);"><strong>${g}</strong><small>${g==='tt'?'Dwarf':'Tall'}</small></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlGenCross">
+            <div class="control-head"><span>3. Pollinate &amp; Grow F₁</span><span class="badge">${gn.p1} × ${gn.p2}</span></div>
+            <button class="choice-card cta-green" id="btnCrossPlants" style="width:100%;padding:10px;" onclick="crossPlants()">
+              <div>🌱</div><strong>Cross Plants!</strong><small>Fill Punnett Square</small>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'nephron') {
+        const np = S.nephron;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlNephBp">
+            <div class="control-head"><span>1. Glomerular Blood Pressure</span><span class="badge">GFR ${Math.round(70 + np.bp * 1.1)} mL/min</span></div>
+            <input type="range" class="lab-slider" min="15" max="100" step="5" value="${np.bp}"
+              oninput="S.nephron.bp=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>Low</span><span>Normal</span><span>High</span></div>
+          </div>
+          <div class="control-box" id="ctrlNephAdh">
+            <div class="control-head"><span>2. ADH Hormone Level</span><span class="badge">${np.adh}% ADH</span></div>
+            <input type="range" class="lab-slider" min="0" max="100" step="5" value="${np.adh}"
+              oninput="S.nephron.adh=+this.value; updateRangeBadge(this); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0% (Dilute)</span><span>50%</span><span>100% (Conserve!)</span></div>
+          </div>
+          <div class="control-box" id="ctrlNephPre">
+            <div class="control-head"><span>3. Hydration Presets</span><span class="badge">${np.preset}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${np.preset==='Dehydrated'?'active':''}" id="btnNephDehyd" onclick="S.nephron.preset='Dehydrated'; S.nephron.adh=95; S.nephron.bp=45; renderControls(); updateLabState(true);"><div>🏜️</div><strong>Dehydrated</strong></button>
+              <button class="choice-card ${np.preset==='Hydrated'?'active':''}" id="btnNephHyd" onclick="S.nephron.preset='Hydrated'; S.nephron.adh=15; S.nephron.bp=65; renderControls(); updateLabState(true);"><div>💧</div><strong>Hydrated</strong></button>
+            </div>
+          </div>`;
+      }
+    }
+
+    /* ==================== INTERACTIVE ACTION HANDLERS ==================== */
+    function toggleResonanceSound() {
+      const r = S.resonance;
+      r.soundOn = !r.soundOn;
+      if (r.soundOn) {
+        const m = getResonanceMetrics();
+        ResonanceAudio.start(r.freq, 0.015 + m.loudness * 0.14);
+      } else {
+        ResonanceAudio.stop();
+      }
+      renderControls();
+    }
+
+    function updateResonanceSound() {
+      if (!S.resonance.soundOn) return;
+      const m = getResonanceMetrics();
+      ResonanceAudio.update(S.resonance.freq, 0.015 + m.loudness * 0.14);
+    }
+
+    function applyEqStress(kind) {
+      const eq = S.equilibrium;
+      if (kind === 'Fe3+' || kind === 'SCN-') {
+        eq.targetShift = Math.min(0.98, eq.targetShift + 0.34);
+        eq.lastAction = `Added ${kind} → Forward Shift!`;
+        if (eq.targetShift >= 0.8) markMissionDone('equilibrium', 1);
+      } else if (kind === 'NaOH') {
+        eq.targetShift = Math.max(0.05, eq.targetShift - 0.38);
+        eq.lastAction = 'Added NaOH → Backward Shift!';
+        if (eq.targetShift <= 0.18) markMissionDone('equilibrium', 2);
+      } else if (kind === 'Dilute') {
+        eq.targetShift = Math.max(0.15, eq.targetShift * 0.65);
+        eq.lastAction = 'Diluted with H₂O';
+      } else {
+        eq.targetShift = 0.35;
+        eq.lastAction = 'Reset to Dynamic Equilibrium';
+      }
+      renderControls();
+      updateLabState(true);
+    }
+
+    function addSaltReagent(reag) {
+      const sa = S.saltanalysis;
+      sa.reagent = reag;
+      sa.pourAnim = 24;
+      sa.ppt = [];
+      if (reag === 'BaCl2') sa.testedBa = true;
+      if (reag === 'NH4OH') sa.testedNH4 = true;
+      if (reag === 'KI') sa.testedKI = true;
+      for (let i = 0; i < 30; i++) {
+        sa.ppt.push({ x: 420 + (Math.random() - 0.5) * 52, y: 150 + Math.random() * 55, vy: 0.4 + Math.random() * 0.9 });
+      }
+      renderControls();
+      updateLabState(true);
+    }
+
+    function verifySalt(guess) {
+      const sa = S.saltanalysis;
+      sa.guessed = guess;
+      if (guess === sa.salt) {
+        if (sa.salt === 'A') markMissionDone('saltanalysis', 1);
+        if (sa.salt === 'B') markMissionDone('saltanalysis', 2);
+        setCoach('🎉', `Correct! Salt ${sa.salt} is ${SALTS[sa.salt].name}!`, 'Excellent confirmatory salt analysis!', 'state-success', !isAutoSolving);
+      } else {
+        setCoach('🤔', 'Not That Salt — Run Another Confirmatory Test!', 'Try BaCl₂ (white ppt for Sulphate), KI (golden spangles for Lead), or NH₄OH (deep royal-blue for Copper)!', 'state-warn', !isAutoSolving);
+      }
+    }
+
+    function runOrganicTest(reag) {
+      const og = S.organic;
+      og.reagent = reag;
+      og.reactProg = 0;
+      og.bubbles = [];
+      if (og.sample === 'Aldehyde' && reag === 'Tollens') markMissionDone('organic', 1);
+      if (og.sample === 'Acid' && reag === 'NaHCO3') markMissionDone('organic', 2);
+      renderControls();
+      updateLabState(true);
+    }
+
+    function guessSuspect(n) {
+      S.electrophoresis.guess = n;
+      if (n === 2) {
+        markMissionDone('electrophoresis', 2);
+        setCoach('🎉', 'Exact Forensic Match: Suspect 2!', 'Every single DNA fragment band of Suspect 2 matches the Crime Scene lane identically!', 'state-success', !isAutoSolving);
+      } else {
+        setCoach('🔎', `Suspect ${n} Does Not Match!`, 'Turn ON the UV Light and compare the exact band positions with the Crime Scene lane!', 'state-warn', !isAutoSolving);
+      }
+      renderControls();
+    }
+
+    function crossPlants() {
+      const gn = S.genetics;
+      gn.crossed = true;
+      gn.crossProg = 0;
+      if (gn.p1 === 'Tt' && gn.p2 === 'Tt') markMissionDone('genetics', 1);
+      if ((gn.p1 === 'Tt' && gn.p2 === 'tt') || (gn.p1 === 'tt' && gn.p2 === 'Tt')) markMissionDone('genetics', 2);
+      renderControls();
+      updateLabState(true);
+    }
+
+    /* =====================================================================
+       8. LIVE STATE EVALUATION & COACH BAR UPDATES (ALL 12 SENIOR LABS)
+    ===================================================================== */
+    function updateLabState(shouldSpeak = false) {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('labTitle').textContent = lab.title;
+      const badge = document.getElementById('labBadge');
+      const fPill = document.getElementById('formulaPill');
+      fPill.classList.toggle('show', displayMode === 'formula');
+
+      if (activeLabId === 'meterbridge') {
+        const mb = getMeterBridgeMetrics();
+        const m = S.meterbridge;
+        fPill.textContent = `X = R·(100−l)/l = ${m.R} × ${(100 - m.l).toFixed(1)} / ${m.l.toFixed(1)} = ${mb.calcX} Ω  |  Null at ${mb.nullL} cm`;
+        if (mb.isNull) {
+          badge.className = 'status-badge good'; badge.textContent = `⚖️ NULL BALANCE! X = ${mb.X} Ω`;
+          if (m.wire === 'A') markMissionDone('meterbridge', 1);
+          if (m.wire === 'B') markMissionDone('meterbridge', 2);
+          setCoach('🎉', `Null Point Found at l = ${m.l.toFixed(1)} cm!`, `Galvanometer reads 0! Using X = R(100−l)/l, ${WIRES[m.wire].name} has exact resistance ${mb.X} Ohms!`, 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge warn'; badge.textContent = mb.diff < 0 ? '⬅️ Deflecting Left' : '➡️ Deflecting Right';
+          setCoach('⚖️', `Galvanometer Deflecting ${mb.diff < 0 ? 'Left' : 'Right'}`, `Slide the Jockey ${mb.diff < 0 ? 'RIGHT (higher l)' : 'LEFT (lower l)'} until the needle hits ZERO!`, 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'diode') {
+        const d = S.diode;
+        const I = getDiodeCurrent();
+        const vk = d.type === 'Silicon' ? 0.7 : 0.3;
+        fPill.textContent = `${d.type} (${d.bias} Bias)  |  V = ${d.v.toFixed(2)}V, Vk = ${vk}V  |  I = ${d.bias==='Forward'?I+' mA':I.toFixed(3)+' μA'}`;
+        if (d.bias === 'Reverse') {
+          if (d.v >= 4.0) markMissionDone('diode', 2);
+          badge.className = 'status-badge warn'; badge.textContent = `🧱 Reverse Bias (${I.toFixed(3)} μA)`;
+          setCoach('🧱', 'Depletion Layer Widened in Reverse Bias!', 'Carriers pull away from the junction, blocking current almost completely!', 'state-warn', shouldSpeak);
+        } else if (d.v >= vk) {
+          if (d.type === 'Silicon') markMissionDone('diode', 1);
+          badge.className = 'status-badge good'; badge.textContent = `⚡ Conducting! (${I} mA)`;
+          setCoach('⚡', `${d.type} Knee Voltage (${vk}V) Reached!`, `The depletion barrier collapsed and forward current surged to ${I} mA!`, 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `Below Knee (${d.v.toFixed(2)}V < ${vk}V)`;
+          setCoach('🔋', `Raise Forward Voltage Past ${vk}V`, 'Watch the depletion layer shrink as you approach the knee voltage!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'photoelectric') {
+        const p = S.photoelectric;
+        const m = getPhotoMetrics();
+        fPill.textContent = `hν = ${m.hNu} eV, φ₀ = ${m.phi} eV  |  K_max = ${m.kMax} eV  |  I = ${m.current} μA`;
+        if (!m.emitting) {
+          badge.className = 'status-badge warn'; badge.textContent = `🚫 Below Threshold (${m.hNu} < ${m.phi} eV)`;
+          setCoach('☀️', 'No Photoelectrons Ejected!', `Photon energy (${m.hNu} eV) is below ${p.metal}'s work function (${m.phi} eV). Shorten wavelength toward Blue/UV!`, 'state-warn', shouldSpeak);
+        } else if (!m.reaching) {
+          markMissionDone('photoelectric', 2);
+          badge.className = 'status-badge good'; badge.textContent = `🛑 STOPPED! (V₀ ≥ ${m.vStopReq}V)`;
+          setCoach('🛑', 'Stopping Potential Reached (Current = 0 μA)!', `Reverse voltage ${p.vStop.toFixed(1)}V stopped even the fastest photoelectrons (K_max = ${m.kMax} eV)!`, 'state-success', shouldSpeak);
+        } else {
+          if (p.metal === 'Sodium') markMissionDone('photoelectric', 1);
+          badge.className = 'status-badge good'; badge.textContent = `⚡ Photoelectrons Flowing (${m.current} μA)`;
+          setCoach('⚡', `Photoelectrons Ejecting from ${p.metal}!`, `K_max = ${m.kMax} eV! Try raising Stopping Potential above ${m.kMax}V to stop the photocurrent!`, 'state-success', shouldSpeak);
+        }
+      } else if (activeLabId === 'resonance') {
+        const r = S.resonance;
+        const m = getResonanceMetrics();
+        fPill.textContent = `f = ${r.freq} Hz  |  L₁ = ${m.L1} cm, L₂ = ${m.L2} cm  |  v = 2f(L₂−L₁) ≈ 340 m/s`;
+        if (m.atRes1) {
+          if (r.freq === 512) markMissionDone('resonance', 1);
+          badge.className = 'status-badge good'; badge.textContent = `🔊 1st RESONANCE (L₁ = ${r.L.toFixed(1)} cm)!`;
+          setCoach('🎵', `1st Resonance Found at ${r.L.toFixed(1)} cm!`, `A quarter-wavelength standing wave (λ/4) formed inside the air column!`, 'state-success', shouldSpeak);
+        } else if (m.atRes2) {
+          if (r.freq === 512) markMissionDone('resonance', 2);
+          badge.className = 'status-badge good'; badge.textContent = `🔊 2nd RESONANCE (L₂ = ${r.L.toFixed(1)} cm)!`;
+          setCoach('🎉', `2nd Resonance Found at ${r.L.toFixed(1)} cm!`, `L₂ is 3×L₁! Using v = 2f(L₂−L₁), speed of sound in air is ~340 m/s!`, 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `L = ${r.L.toFixed(1)} cm • Sound ${Math.round(m.loudness*100)}%`;
+          setCoach('🎵', 'Slide Air Column Length to Find Resonance!', `Watch the standing wave & sound meter peak at L₁ (${m.L1} cm) and L₂ (${m.L2} cm)!`, 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'galvanic') {
+        const g = S.galvanic;
+        const E = getGalvanicVoltage();
+        fPill.textContent = g.saltBridge
+          ? `E_cell = 1.10 − (0.0591/2)·log(${g.znM.toFixed(2)}/${g.cuM.toFixed(2)}) = ${E.toFixed(3)} V`
+          : `Circuit Open — Insert KCl Salt Bridge! (E = 0.000 V)`;
+        if (!g.saltBridge) {
+          badge.className = 'status-badge danger'; badge.textContent = '🚫 0.000 V (No Salt Bridge)';
+          setCoach('🌉', 'Salt Bridge Removed — Voltage Dropped to 0V!', 'Insert the KCl Salt Bridge so K⁺ and Cl⁻ ions can complete the internal circuit!', 'state-danger', shouldSpeak);
+        } else {
+          markMissionDone('galvanic', 1);
+          if (E >= 1.13) markMissionDone('galvanic', 2);
+          badge.className = 'status-badge good'; badge.textContent = `🔋 E_cell = ${E.toFixed(3)} V`;
+          setCoach('🔋', E >= 1.13 ? `Voltage Boosted to ${E.toFixed(3)} V!` : `Daniell Cell Active at ${E.toFixed(3)} V`, 'Lowering [Zn²⁺] and raising [Cu²⁺] pushes voltage above standard 1.10V via the Nernst Equation!', 'state-success', shouldSpeak);
+        }
+      } else if (activeLabId === 'equilibrium') {
+        const eq = S.equilibrium;
+        fPill.textContent = `Fe³⁺(aq) [Yellow] + SCN⁻(aq) ⇌ [Fe(SCN)]²⁺(aq) [Blood-Red]  |  Kc = [Product]/[Reactants]`;
+        badge.className = eq.targetShift >= 0.75 ? 'status-badge danger' : (eq.targetShift <= 0.2 ? 'status-badge warn' : 'status-badge');
+        badge.textContent = eq.targetShift >= 0.75 ? '🩸 Deep Blood-Red (Forward)' : (eq.targetShift <= 0.2 ? '💛 Pale Yellow (Backward)' : '⚖️ Dynamic Equilibrium');
+        setCoach('⚖️', eq.lastAction, 'Observe how the forward and reverse arrow sizes respond according to Le Chatelier’s Principle!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'saltanalysis') {
+        const sa = S.saltanalysis;
+        const obsMap = {
+          A: { BaCl2: 'Dense WHITE precipitate of BaSO₄ → Confirms SO₄²⁻!', NH4OH: 'Deep ROYAL-BLUE [Cu(NH₃)₄]²⁺ complex → Confirms Cu²⁺!', KI: 'Light brownish-white CuI precipitate.', NaOH: 'Pale blue Cu(OH)₂ precipitate.' },
+          B: { KI: 'Shimmering GOLDEN-YELLOW PbI₂ spangles → Confirms Pb²⁺!', BaCl2: 'No white sulphate precipitate.', NH4OH: 'Chalky white Pb(OH)₂ precipitate.', NaOH: 'White Pb(OH)₂ precipitate.' },
+          C: { NaOH: 'Reddish-brown gelatinous Fe(OH)₃ → Confirms Fe³⁺!', NH4OH: 'Reddish-brown Fe(OH)₃ precipitate.', BaCl2: 'No precipitate.', KI: 'Yellow-brown I₂ solution.' }
+        };
+        const obs = sa.reagent === 'None' ? 'Pour a reagent (BaCl₂, KI, NH₄OH, or NaOH) to observe the precipitate!' : obsMap[sa.salt][sa.reagent];
+        fPill.textContent = `Testing Salt ${sa.salt} + ${sa.reagent}  |  Observation: ${obs}`;
+        badge.className = 'status-badge'; badge.textContent = `Salt ${sa.salt} • Reagent: ${sa.reagent}`;
+        setCoach('🧪', `Salt ${sa.salt} + ${sa.reagent}`, obs, sa.reagent === 'None' ? 'state-info' : 'state-success', shouldSpeak);
+      } else if (activeLabId === 'organic') {
+        const og = S.organic;
+        const pos = (og.sample === 'Aldehyde' && og.reagent === 'Tollens') ||
+                    (og.sample === 'Acid' && og.reagent === 'NaHCO3') ||
+                    (og.sample === 'Phenol' && og.reagent === 'FeCl3');
+        fPill.textContent = og.sample === 'Aldehyde'
+          ? 'R−CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → R−COO⁻ + 2Ag↓ (Silver Mirror) + 4NH₃ + 2H₂O'
+          : (og.sample === 'Acid' ? 'R−COOH + NaHCO₃ → R−COONa + H₂O + CO₂↑ (Brisk Effervescence)'
+          : '6 C₆H₅OH + FeCl₃ → [Fe(OC₆H₅)₆]³⁻ (Deep Violet Complex) + 3H⁺ + 3HCl');
+        badge.className = pos ? 'status-badge good' : 'status-badge';
+        badge.textContent = pos ? '✅ POSITIVE TEST!' : `${og.sample} • ${og.reagent}`;
+        if (og.reagent === 'None') {
+          setCoach('🧪', `Sample Ready: ${og.sample}`, 'Pick the matching confirmatory reagent below to observe the signature reaction!', 'state-info', shouldSpeak);
+        } else if (pos) {
+          const msg = og.sample === 'Aldehyde' ? 'A gleaming metallic Silver Mirror coated the glass walls — confirming an Aldehyde (−CHO)!'
+                    : (og.sample === 'Acid' ? 'Vigorous CO₂ bubbles fizzed out — confirming a Carboxylic Acid (−COOH)!'
+                    : 'A rich Violet iron-phenoxide complex formed — confirming Phenol (−OH)!');
+          setCoach('🎉', `Positive ${og.reagent} Test!`, msg, 'state-success', shouldSpeak);
+        } else {
+          setCoach('🚫', `Negative Test (${og.sample} + ${og.reagent})`, 'No characteristic reaction! Try a different reagent for this functional group.', 'state-warn', shouldSpeak);
+        }
+      } else if (activeLabId === 'mitosis') {
+        const mi = S.mitosis;
+        const names = ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase'];
+        const desc = [
+          'DNA replicates inside the intact nucleus; chromatin appears thread-like.',
+          'Chromatin condenses into visible X-shaped chromosomes; spindle fibers begin forming.',
+          'Chromosomes align cleanly along the equatorial Metaphase Plate — best stage to count them!',
+          'Centromeres split! Spindle fibers pull sister chromatids to opposite poles of the cell!',
+          'Two new nuclei reform and a Plant Cell Plate divides the cytoplasm into 2 identical daughter cells!'
+        ];
+        if (mi.phase === 2) markMissionDone('mitosis', 1);
+        if (mi.phase === 3) markMissionDone('mitosis', 2);
+        fPill.textContent = `Onion Root Tip (2n = 16)  |  Stage: ${names[mi.phase]}  |  Zoom: ${mi.zoom}×`;
+        badge.className = 'status-badge good'; badge.textContent = `🔬 ${names[mi.phase]} (${mi.zoom}×)`;
+        setCoach('🔬', `${names[mi.phase]}`, desc[mi.phase], 'state-info', shouldSpeak);
+      } else if (activeLabId === 'electrophoresis') {
+        const el = S.electrophoresis;
+        fPill.textContent = `DNA (−) migrates Cathode (−) → Anode (+)  |  Speed ∝ 1 / Fragment Size (bp)`;
+        if (el.runProg >= 0.85 && el.uvOn) markMissionDone('electrophoresis', 1);
+        badge.className = el.uvOn ? 'status-badge good' : 'status-badge';
+        badge.textContent = el.uvOn ? '🔦 UV Bands Visible!' : (el.powerOn ? '⚡ Running at 100V...' : 'Ready');
+        setCoach('🧬',
+          !el.loaded ? 'Step 1: Load DNA into the 4 Wells' : (!el.powerOn && el.runProg < 0.8 ? 'Step 2: Turn ON 100V DC Power!' : (!el.uvOn ? 'Step 3: Turn ON UV Light to Reveal Bands!' : 'Compare Suspect Bands to the Crime Scene!')),
+          'Smaller DNA fragments travel farther down toward the positive Anode (+). Match the exact banding fingerprint!',
+          el.uvOn ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'genetics') {
+        const gn = S.genetics;
+        const res = computePunnett(gn.p1, gn.p2);
+        fPill.textContent = `${gn.p1} × ${gn.p2}  |  Phenotype: ${res.tall} Tall : ${res.dwarf} Dwarf  |  Genotype: ${res.TT} TT : ${res.Tt} Tt : ${res.tt} tt`;
+        badge.className = gn.crossed ? 'status-badge good' : 'status-badge';
+        badge.textContent = gn.crossed ? `🌱 ${res.tall} Tall : ${res.dwarf} Dwarf` : `${gn.p1} × ${gn.p2}`;
+        setCoach('🧬', gn.crossed ? `F₁ Ratio: ${res.tall} Tall : ${res.dwarf} Dwarf!` : `Ready to Cross ${gn.p1} × ${gn.p2}`, 'Click 🌱 Cross Plants! to animate pollination, fill the 2×2 Punnett Square, and grow 4 pea plants!', gn.crossed ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'nephron') {
+        const np = S.nephron;
+        const gfr = Math.round(70 + np.bp * 1.1);
+        if (np.adh >= 80) markMissionDone('nephron', 1);
+        if (np.bp >= 45 && np.bp <= 75 && np.adh <= 60) markMissionDone('nephron', 2);
+        fPill.textContent = `GFR = ${gfr} mL/min  |  PCT Glucose Reabsorbed: 100%  |  ADH: ${np.adh}% → ${np.adh>=70?'Concentrated Urine':'Dilute Urine'}`;
+        badge.className = np.adh >= 70 ? 'status-badge warn' : 'status-badge good';
+        badge.textContent = np.adh >= 70 ? '🏜️ High ADH (Water Conserved!)' : '💧 Normal / Dilute Urine';
+        setCoach('🫘', np.adh >= 70 ? 'High ADH Conserving Water!' : 'Active Ultrafiltration & Reabsorption', 'Yellow filtrate enters Bowman’s Capsule, 100% of green Glucose reabsorbs in PCT, and ADH controls blue water reabsorption in the Collecting Duct!', 'state-info', shouldSpeak);
+      }
+
+      updateLiveStateSummary();
+    }
+
+    function computePunnett(p1, p2) {
+      const a1 = [p1[0], p1[1]], a2 = [p2[0], p2[1]];
+      const cells = [];
+      let TT = 0, Tt = 0, tt = 0;
+      for (const x of a1) {
+        for (const y of a2) {
+          const g = (x === 'T' || y === 'T') ? (x === 'T' && y === 'T' ? 'TT' : 'Tt') : 'tt';
+          cells.push(g);
+          if (g === 'TT') TT++; else if (g === 'Tt') Tt++; else tt++;
+        }
+      }
+      return { cells, TT, Tt, tt, tall: TT + Tt, dwarf: tt };
+    }
+
+    /* =====================================================================
+       9. SLOW, GENTLE ANIMATED AUTO-SOLVE (ALL 12 SENIOR LABS)
+    ===================================================================== */
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function runAutoSolve() {
+      if (isAutoSolving) return;
+      const myToken = ++solveToken;
+      isAutoSolving = true;
+      animSpeed = 0.45;
+      document.getElementById('solveBtn').disabled = true;
+
+      const alive = () => myToken === solveToken;
+      const step = async (title, msg, highlightId = null) => {
+        if (!alive()) return false;
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.add('pulse-target');
+        }
+        setCoach('✨', title, msg, 'state-solving', false);
+        await VoiceEngine.speak(msg, { slow: true });
+        if (!alive()) return false;
+        await sleep(Math.max(850, LAB_CONFIG.SOLVE_STEP_DELAY_MS - 1200));
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.remove('pulse-target');
+        }
+        return alive();
+      };
+
+      const mId = activeMissionByLab[activeLabId] || 1;
+
+      if (activeLabId === 'meterbridge') {
+        const wire = mId === 2 ? 'B' : 'A';
+        S.meterbridge.wire = wire; S.meterbridge.R = 10; renderControls();
+        const nullL = wire === 'A' ? 62.5 : 40.0;
+        if (!(await step(`Step 1: Set Known Box R = 10Ω for Wire ${wire}`, `We place 10 Ohms in the Resistance Box so the null point falls cleanly near the middle of the meter wire.`, 'ctrlMbR'))) return;
+        if (!(await step(`Step 2: Slide Jockey to l = ${nullL} cm`, `Sliding the Jockey to ${nullL} centimeters brings the Galvanometer needle to exact zero!`, 'ctrlMbL'))) return;
+        S.meterbridge.l = nullL; renderControls();
+      } else if (activeLabId === 'diode') {
+        if (mId === 2) {
+          if (!(await step('Reverse Bias Inspection', 'Switching to Reverse Bias at 6 volts pulls charge carriers away and widens the depletion barrier so current drops to near zero.', 'btnDiodeRev'))) return;
+          S.diode.bias = 'Reverse'; S.diode.v = 6.0; renderControls();
+        } else {
+          S.diode.bias = 'Forward'; S.diode.type = 'Silicon'; S.diode.v = 0.2; renderControls();
+          if (!(await step('Step 1: Forward Bias Silicon Diode', 'Watch the depletion layer shrink as we raise forward voltage toward Silicon’s 0.7 volt knee voltage.', 'ctrlDiodeV'))) return;
+          S.diode.v = 0.85; renderControls();
+          if (!(await step('Step 2: Knee Voltage Surpassed!', 'Past 0.7 volts, the barrier collapses and forward current surges exponentially on the I-V graph!', 'ctrlDiodeV'))) return;
+        }
+      } else if (activeLabId === 'photoelectric') {
+        S.photoelectric.metal = 'Sodium'; S.photoelectric.vStop = 0; renderControls();
+        if (!(await step('Step 1: Shine 360 nm UV Light on Sodium', '360 nanometer UV photons carry 3.44 electron volts — higher than Sodium’s 2.3 eV work function — ejecting fast photoelectrons!', 'ctrlPeLam'))) return;
+        S.photoelectric.lambda = 360; renderControls();
+        if (mId === 2) {
+          if (!(await step('Step 2: Apply Stopping Potential (1.3 V)', 'Raising reverse Stopping Voltage above K_max of 1.14 volts turns every photoelectron back so current hits zero!', 'ctrlPeStop'))) return;
+          S.photoelectric.vStop = 1.3; renderControls();
+        }
+      } else if (activeLabId === 'resonance') {
+        S.resonance.freq = 512; renderControls();
+        const tgt = mId === 2 ? 49.8 : 16.6;
+        if (!(await step(`Finding ${mId===2?'2nd':'1st'} Resonance for 512 Hz`, `Adjusting the air column length to ${tgt} centimeters creates a booming standing sound wave!`, 'ctrlResLen'))) return;
+        S.resonance.L = tgt; updateResonanceSound(); renderControls();
+      } else if (activeLabId === 'galvanic') {
+        if (!(await step('Step 1: Insert KCl Salt Bridge', 'First, connect the KCl Salt Bridge so ions complete the internal circuit and voltage jumps to 1.10 volts.', 'btnSaltBridge'))) return;
+        S.galvanic.saltBridge = true; renderControls();
+        if (!(await step('Step 2: Boost Voltage via Nernst Equation', 'Lowering Zinc molarity to 0.05M and raising Copper molarity to 2.0M boosts cell potential above 1.14 volts!', 'ctrlGalCu'))) return;
+        S.galvanic.znM = 0.05; S.galvanic.cuM = 2.0; renderControls();
+      } else if (activeLabId === 'equilibrium') {
+        if (mId === 2) {
+          if (!(await step('Shifting Backward with NaOH', 'Adding NaOH precipitates Fe3 plus ions, so Le Chatelier’s Principle shifts equilibrium backward to pale yellow!', 'btnEqNaOH'))) return;
+          applyEqStress('NaOH'); await sleep(700); applyEqStress('NaOH');
+        } else {
+          if (!(await step('Shifting Forward to Deep Blood-Red', 'Adding extra KSCN increases reactant concentration, driving the reaction forward to form deep blood-red iron thiocyanate!', 'btnEqSCN'))) return;
+          applyEqStress('SCN-'); await sleep(700); applyEqStress('SCN-');
+        }
+      } else if (activeLabId === 'saltanalysis') {
+        const s = mId === 2 ? 'B' : 'A';
+        S.saltanalysis = { salt: s, reagent: 'None', pourAnim: 0, ppt: [], testedBa: false, testedNH4: false, testedKI: false, guessed: null }; renderControls();
+        if (s === 'A') {
+          if (!(await step('Step 1: Add BaCl₂ to Salt A', 'A dense white precipitate of Barium Sulphate confirms the Sulphate anion!', 'btnReagBaCl2'))) return;
+          addSaltReagent('BaCl2');
+          if (!(await step('Step 2: Add Excess NH₄OH', 'A brilliant deep royal-blue complex confirms Copper ions — so Salt A is Copper Sulphate!', 'btnReagNH4OH'))) return;
+          addSaltReagent('NH4OH'); verifySalt('A');
+        } else {
+          if (!(await step('Step 1: Add Potassium Iodide (KI) to Salt B', 'Shimmering golden-yellow spangles of Lead Iodide instantly confirm Lead Nitrate!', 'btnReagKI'))) return;
+          addSaltReagent('KI'); verifySalt('B');
+        }
+      } else if (activeLabId === 'organic') {
+        if (mId === 2) {
+          S.organic = { sample: 'Acid', reagent: 'None', reactProg: 0, bubbles: [] }; renderControls();
+          if (!(await step('Testing Carboxylic Acid with NaHCO₃', 'Adding baking soda produces brisk carbon dioxide effervescence, confirming the carboxylic acid group!', 'btnOrgNaHCO3'))) return;
+          runOrganicTest('NaHCO3');
+        } else {
+          S.organic = { sample: 'Aldehyde', reagent: 'None', reactProg: 0, bubbles: [] }; renderControls();
+          if (!(await step('Running Tollens’ Silver Mirror Test', 'Warming an Aldehyde with Tollens’ reagent reduces silver ions into a gleaming metallic Silver Mirror on the glass!', 'btnOrgTollens'))) return;
+          runOrganicTest('Tollens');
+        }
+      } else if (activeLabId === 'mitosis') {
+        const tgt = mId === 2 ? 3 : 2;
+        if (!(await step(tgt === 2 ? 'Inspecting Metaphase Plate' : 'Inspecting Anaphase Separation', tgt === 2 ? 'In Metaphase, spindle fibers align all chromosomes neatly along the cell equator!' : 'In Anaphase, centromeres split and sister chromatids are pulled to opposite poles!', `btnMit${tgt}`))) return;
+        S.mitosis.phase = tgt; S.mitosis.playing = false; renderControls();
+      } else if (activeLabId === 'electrophoresis') {
+        if (!(await step('Step 1: Load DNA into Agarose Wells', 'First, we pipette DNA samples from the Crime Scene and 3 Suspects into the wells.', 'btnGelLoad'))) return;
+        S.electrophoresis.loaded = true; renderControls();
+        if (!(await step('Step 2: Run 100V DC Power', 'Negatively charged DNA fragments migrate toward the positive anode, separating by size!', 'btnGelPower'))) return;
+        S.electrophoresis.powerOn = true; S.electrophoresis.runProg = 0.92; renderControls();
+        if (!(await step('Step 3: Turn ON UV Light & Match Suspect 2!', 'Under UV fluorescence, Suspect 2’s DNA fingerprint matches the Crime Scene lane band for band!', 'btnGelUV'))) return;
+        S.electrophoresis.uvOn = true; guessSuspect(2);
+      } else if (activeLabId === 'genetics') {
+        S.genetics.p1 = 'Tt'; S.genetics.p2 = mId === 2 ? 'tt' : 'Tt'; renderControls();
+        if (!(await step(mId === 2 ? 'Setting Up Test Cross (Tt × tt)' : 'Setting Up Monohybrid Cross (Tt × Tt)', mId === 2 ? 'Crossing heterozygous Tall with recessive Dwarf yields an exact 1 to 1 Test Cross ratio!' : 'Crossing two heterozygous Tall pea plants yields Mendel’s famous 3 Tall to 1 Dwarf ratio!', 'btnCrossPlants'))) return;
+        crossPlants();
+      } else if (activeLabId === 'nephron') {
+        if (!(await step('Simulating Dehydration (High ADH)', 'Setting ADH hormone to 95 percent opens water channels in the Collecting Duct, conserving water and producing concentrated amber urine!', 'btnNephDehyd'))) return;
+        S.nephron.preset = 'Dehydrated'; S.nephron.adh = 95; S.nephron.bp = 45; renderControls();
+      }
+
+      if (!alive()) return;
+      animSpeed = 1.0;
+      isAutoSolving = false;
+      document.getElementById('solveBtn').disabled = false;
+      updateLabState(false);
+    }
+
+    /* =====================================================================
+       10. HIGH-POWERED 60FPS HTML5 CANVAS RENDERERS (ALL 12 SENIOR LABS)
+    ===================================================================== */
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function rr(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+
+    function drawActiveLab() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (activeLabId === 'meterbridge') drawMeterBridge();
+      else if (activeLabId === 'diode') drawDiode();
+      else if (activeLabId === 'photoelectric') drawPhotoelectric();
+      else if (activeLabId === 'resonance') drawResonance();
+      else if (activeLabId === 'galvanic') drawGalvanic();
+      else if (activeLabId === 'equilibrium') drawEquilibrium();
+      else if (activeLabId === 'saltanalysis') drawSaltAnalysis();
+      else if (activeLabId === 'organic') drawOrganic();
+      else if (activeLabId === 'mitosis') drawMitosis();
+      else if (activeLabId === 'electrophoresis') drawElectrophoresis();
+      else if (activeLabId === 'genetics') drawGenetics();
+      else if (activeLabId === 'nephron') drawNephron();
+
+      confetti.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+        ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 7, 7);
+      });
+      confetti = confetti.filter(p => p.life > 0);
+    }
+
+    /* ---------- 1. METER BRIDGE (WHEATSTONE NULL POINT) ---------- */
+    function drawMeterBridge() {
+      const m = S.meterbridge;
+      const mb = getMeterBridgeMetrics();
+
+      // Wooden Base Board
+      ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
+      rr(ctx, 55, 185, 790, 118, 12); ctx.fill(); ctx.stroke();
+
+      // Thick Copper L-Strips & Center Strip
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(75, 195, 125, 22); ctx.fillRect(75, 195, 22, 65);
+      ctx.fillRect(320, 195, 260, 22);
+      ctx.fillRect(700, 195, 125, 22); ctx.fillRect(803, 195, 22, 65);
+
+      // Resistance Box R (Left Gap) & Unknown Wire X (Right Gap)
+      ctx.fillStyle = '#1e293b'; rr(ctx, 205, 162, 110, 56, 10); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`R = ${m.R} Ω`, 260, 195);
+
+      ctx.fillStyle = '#eff6ff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3;
+      rr(ctx, 585, 162, 110, 56, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1d4ed8'; ctx.fillText(`Wire ${m.wire} (X)`, 640, 195);
+
+      // 100cm Manganin Wire & Ruler Scale
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(95, 260); ctx.lineTo(805, 260); ctx.stroke();
+      ctx.fillStyle = '#78350f'; ctx.font = 'bold 10.5px monospace';
+      for (let cm = 0; cm <= 100; cm += 10) {
+        const rx = 95 + (cm / 100) * 710;
+        ctx.fillRect(rx - 1, 264, 2, 10);
+        ctx.fillText(cm, rx, 290);
+      }
+
+      // Moving-Coil Galvanometer (Top Center)
+      const gx = 450, gy = 98;
+      if (mb.isNull) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.20)'; ctx.beginPath(); ctx.arc(gx, gy, 62, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = mb.isNull ? '#16a34a' : '#334155'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(gx, gy, 50, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('GALVANOMETER', gx, gy + 32);
+      ctx.fillText('0', gx, gy - 32);
+
+      // Smooth Needle Deflection
+      const targetAng = Math.max(-0.95, Math.min(0.95, mb.diff * 0.045));
+      m.needle += (targetAng - m.needle) * 0.15;
+      ctx.strokeStyle = mb.isNull ? '#16a34a' : '#dc2626'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(gx, gy + 8);
+      ctx.lineTo(gx + Math.sin(m.needle) * 38, gy + 8 - Math.cos(m.needle) * 38); ctx.stroke();
+
+      // Sliding Jockey + Connecting Wire
+      const jx = 95 + (m.l / 100) * 710;
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(gx, gy + 50); ctx.quadraticCurveTo(gx, 180, jx, 232); ctx.stroke();
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.moveTo(jx, 260); ctx.lineTo(jx - 9, 232); ctx.lineTo(jx + 9, 232); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`l = ${m.l.toFixed(1)} cm`, jx, 224);
+    }
+
+    /* ---------- 2. P-N JUNCTION DIODE (I-V CURVE) ---------- */
+    function drawDiode() {
+      const d = S.diode;
+      const vk = d.type === 'Silicon' ? 0.7 : 0.3;
+      const I = getDiodeCurrent();
+
+      // Left: P-N Junction Semiconductor Cross-Section
+      ctx.fillStyle = '#fee2e2'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3;
+      rr(ctx, 42, 82, 185, 165, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#dbeafe'; ctx.strokeStyle = '#2563eb';
+      rr(ctx, 227, 82, 185, 165, 12); ctx.fill(); ctx.stroke();
+
+      // Dynamic Depletion Layer Width
+      let depW = 48;
+      if (d.bias === 'Forward') depW = Math.max(4, 48 * (1 - d.v / vk));
+      else depW = Math.min(130, 48 + d.v * 8.5);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.14)'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      ctx.fillRect(227 - depW / 2, 84, depW, 161); ctx.strokeRect(227 - depW / 2, 84, depW, 161); ctx.setLineDash([]);
+
+      // Animated Holes (P) & Electrons (N)
+      const flow = d.bias === 'Forward' && d.v >= vk;
+      for (let i = 0; i < 6; i++) {
+        const y = 104 + i * 24;
+        const px = flow ? (60 + ((animT * 55 + i * 32) % 330)) : (70 + (i % 2) * 48);
+        const nx = flow ? (390 - ((animT * 55 + i * 32) % 330)) : (330 + (i % 2) * 45);
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(px, y, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(nx, y + 6, 6.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('P-Type (Holes +)', 130, 72); ctx.fillText('N-Type (Electrons −)', 325, 72);
+      ctx.fillText(`Depletion Layer (${d.bias})`, 227, 270);
+
+      // Right: Live Glowing I-V Characteristic Curve
+      ctx.fillStyle = '#0f172a'; rr(ctx, 455, 42, 415, 265, 14); ctx.fill();
+      const ox = 615, oy = 225;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(480, oy); ctx.lineTo(845, oy); ctx.moveTo(ox, 62); ctx.lineTo(ox, 285); ctx.stroke();
+
+      // Plot Forward Curve (1st Quadrant)
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let v = 0; v <= 1.5; v += 0.03) {
+        const cur = v < vk * 0.75 ? 0.1 * v : Math.min(45, 0.8 * Math.exp((v - vk) * 5.2));
+        const px = ox + (v / 1.5) * 210, py = oy - (cur / 45) * 145;
+        v === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Plot Reverse Curve (3rd Quadrant)
+      ctx.strokeStyle = '#f87171'; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.moveTo(ox, oy); ctx.lineTo(500, oy + 12); ctx.stroke();
+
+      // Live Moving Dot
+      const dotX = d.bias === 'Forward' ? ox + (d.v / 1.5) * 210 : ox - (d.v / 10) * 115;
+      const dotY = d.bias === 'Forward' ? oy - (I / 45) * 145 : oy + (d.v / 10) * 12;
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(dotX, dotY, 7.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('LIVE I-V CHARACTERISTIC CURVE', 662, 62);
+    }
+
+    /* ---------- 3. PHOTOELECTRIC EFFECT ---------- */
+    function drawPhotoelectric() {
+      const p = S.photoelectric;
+      const m = getPhotoMetrics();
+      const beamCol = wavelengthToHex(p.lambda);
+
+      // Dark Vacuum Stage
+      ctx.fillStyle = '#0f172a'; rr(ctx, 16, 14, 868, 312, 16); ctx.fill();
+
+      // Evacuated Quartz Tube
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      rr(ctx, 210, 72, 460, 170, 80); ctx.stroke();
+
+      // Metal Cathode (Left) & Collector Anode (Right)
+      ctx.fillStyle = METALS_PE[p.metal].col;
+      rr(ctx, 245, 108, 22, 98, 6); ctx.fill();
+      ctx.fillStyle = '#cbd5e1';
+      rr(ctx, 610, 108, 18, 98, 6); ctx.fill();
+
+      // Colored Light Beam & Animated Photon Packets
+      ctx.strokeStyle = beamCol; ctx.globalAlpha = 0.25 + (p.intensity / 100) * 0.45; ctx.lineWidth = 26;
+      ctx.beginPath(); ctx.moveTo(105, 55); ctx.lineTo(252, 155); ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      if (Math.random() < (p.intensity / 100) * 0.4 * animSpeed) {
+        p.photons.push({ t: 0 });
+      }
+      p.photons.forEach(ph => {
+        ph.t += 0.04 * animSpeed;
+        const x = 105 + ph.t * 147, y = 55 + ph.t * 100;
+        ctx.fillStyle = beamCol; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+        if (ph.t >= 1 && m.emitting) {
+          p.electrons.push({ x: 268, y: 120 + Math.random() * 72, vx: 2.2 + m.kMax * 2.2 });
+        }
+      });
+      p.photons = p.photons.filter(ph => ph.t < 1);
+
+      // Ejected Photoelectrons (slowed/reversed by Stopping Potential!)
+      const decel = p.vStop * 0.045;
+      p.electrons.forEach(e => {
+        e.vx -= decel * animSpeed;
+        e.x += e.vx * animSpeed;
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(e.x, e.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+      p.electrons = p.electrons.filter(e => e.x > 265 && e.x < 612);
+
+      // Microammeter Gauge (Right)
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      rr(ctx, 705, 100, 150, 110, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 22px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${m.current} μA`, 780, 152);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('MICROAMMETER', 780, 185);
+      ctx.fillText(`${p.metal} (φ₀=${m.phi}eV)`, 256, 264);
+    }
+
+    /* ---------- 4. RESONANCE COLUMN (VELOCITY OF SOUND) ---------- */
+    function drawResonance() {
+      const r = S.resonance;
+      const m = getResonanceMetrics();
+      const topY = 72, botY = 305, tubeH = botY - topY;
+      const airH = (r.L / 80) * tubeH;
+      const waterY = topY + airH;
+
+      // Water Column inside Tall Glass Tube
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.58)';
+      ctx.fillRect(410, waterY, 80, botY - waterY);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(410, topY); ctx.lineTo(410, botY); ctx.lineTo(490, botY); ctx.lineTo(490, topY); ctx.stroke();
+
+      // Vibrating Tuning Fork at Top
+      const vib = Math.sin(animT * 24) * 3.5;
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(426 - vib, 20); ctx.lineTo(426, 52); ctx.lineTo(474, 52); ctx.lineTo(474 + vib, 20);
+      ctx.moveTo(450, 52); ctx.lineTo(450, 66);
+      ctx.stroke();
+
+      // Standing Sound Wave (Nodes & Antinodes) inside Air Column
+      const waveAmp = 8 + m.loudness * 28;
+      const k = (Math.PI / 2) / ((m.L1 / 80) * tubeH);
+      ctx.strokeStyle = (m.atRes1 || m.atRes2) ? '#16a34a' : '#2563eb';
+      ctx.lineWidth = (m.atRes1 || m.atRes2) ? 4 : 2.5;
+      [-1, 1].forEach(sign => {
+        ctx.beginPath();
+        for (let dy = 0; dy <= airH; dy += 3) {
+          const y = waterY - dy; // Node at water surface (dy=0)
+          const dx = sign * Math.sin(dy * k) * waveAmp * Math.cos(animT * 8);
+          dy === 0 ? ctx.moveTo(450 + dx, y) : ctx.lineTo(450 + dx, y);
+        }
+        ctx.stroke();
+      });
+
+      // Live Sound Meter Bar (Right)
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      rr(ctx, 645, 72, 165, 225, 14); ctx.fill(); ctx.stroke();
+      const barH = m.loudness * 155;
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(705, 110, 44, 155);
+      ctx.fillStyle = m.loudness > 0.8 ? '#16a34a' : '#3b82f6';
+      ctx.fillRect(705, 265 - barH, 44, barH);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('LOUDNESS METER', 727, 98);
+      ctx.fillText(`${Math.round(m.loudness * 100)}%`, 727, 286);
+
+      // cm Scale on Left
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`Air Column L = ${r.L.toFixed(1)} cm`, 220, 175);
+      ctx.fillStyle = '#0369a1';
+      ctx.fillText(`1st Res L₁ ≈ ${m.L1} cm`, 220, 205);
+      ctx.fillText(`2nd Res L₂ ≈ ${m.L2} cm`, 220, 230);
+    }
+
+    /* ---------- 5. DANIELL / GALVANIC CELL (NERNST EQ.) ---------- */
+    function drawGalvanic() {
+      const g = S.galvanic;
+      const E = getGalvanicVoltage();
+
+      // Left Beaker (ZnSO4 clear) & Right Beaker (CuSO4 blue)
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.45)'; ctx.fillRect(150, 165, 190, 130);
+      ctx.fillStyle = `rgba(37, 99, 235, ${0.25 + (g.cuM / 2) * 0.45})`; ctx.fillRect(560, 165, 190, 130);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+      ctx.strokeRect(150, 125, 190, 170); ctx.strokeRect(560, 125, 190, 170);
+
+      // Zn Anode (−) & Cu Cathode (+) Rods
+      ctx.fillStyle = '#94a3b8'; rr(ctx, 185, 102, 26, 155, 5); ctx.fill();
+      ctx.fillStyle = '#d97706'; rr(ctx, 688, 102, 26, 155, 5); ctx.fill();
+
+      // External Wire & Digital Voltmeter
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(198, 102); ctx.lineTo(198, 52); ctx.lineTo(701, 52); ctx.lineTo(701, 102); ctx.stroke();
+
+      ctx.fillStyle = '#0f172a'; rr(ctx, 375, 22, 150, 58, 12); ctx.fill();
+      ctx.fillStyle = g.saltBridge ? '#4ade80' : '#f87171'; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${E.toFixed(3)} V`, 450, 58);
+
+      // Flowing Electrons Zn → Cu when Salt Bridge connected
+      if (g.saltBridge) {
+        for (let i = 0; i < 6; i++) {
+          const ex = 210 + ((animT * 65 + i * 82) % 480);
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ex, 52, 5.5, 0, Math.PI * 2); ctx.fill();
+        }
+        // U-Tube KCl Salt Bridge
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(300, 215); ctx.lineTo(300, 115); ctx.lineTo(600, 115); ctx.lineTo(600, 215); ctx.stroke();
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.moveTo(300, 215); ctx.lineTo(300, 115); ctx.lineTo(600, 115); ctx.lineTo(600, 215); ctx.stroke();
+
+        // Migrating K+ (right) & Cl- (left) ions
+        const kOff = (animT * 28) % 120;
+        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Cl⁻ ←', 400 - kOff * 0.6, 119);
+        ctx.fillStyle = '#dc2626'; ctx.fillText('→ K⁺', 500 + kOff * 0.6, 119);
+      }
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Zn Anode (−) • ${g.znM.toFixed(2)}M ZnSO₄`, 245, 316);
+      ctx.fillText(`Cu Cathode (+) • ${g.cuM.toFixed(2)}M CuSO₄`, 655, 316);
+    }
+
+    /* ---------- 6. CHEMICAL EQUILIBRIUM (LE CHATELIER) ---------- */
+    function drawEquilibrium() {
+      const eq = S.equilibrium;
+      eq.shift += (eq.targetShift - eq.shift) * 0.06 * animSpeed;
+
+      // Interpolate Pale Yellow (250,220,100) → Deep Blood-Red (153,27,27)
+      const r = Math.round(250 - eq.shift * 97);
+      const g = Math.round(220 - eq.shift * 195);
+      const b = Math.round(100 - eq.shift * 73);
+
+      // Reaction Vessel
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.78)`;
+      rr(ctx, 225, 100, 450, 190, 24); ctx.fill();
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; rr(ctx, 225, 100, 450, 190, 24); ctx.stroke();
+
+      // Animated Colliding Ions
+      eq.parts.forEach(p => {
+        p.x += p.vx * animSpeed; p.y += p.vy * animSpeed;
+        if (p.x < 245 || p.x > 655) p.vx *= -1;
+        if (p.y < 118 || p.y > 272) p.vy *= -1;
+        const isComplex = p.kind === 2 || (Math.random() < 0.002 && eq.shift > 0.6);
+        ctx.fillStyle = isComplex ? '#7f1d1d' : (p.kind === 0 ? '#eab308' : '#e2e8f0');
+        ctx.beginPath(); ctx.arc(p.x, p.y, isComplex ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Dynamic Forward vs Reverse Equilibrium Arrows (Top)
+      const fwdLen = 60 + eq.shift * 120;
+      const revLen = 60 + (1 - eq.shift) * 120;
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(450 - fwdLen / 2, 52); ctx.lineTo(450 + fwdLen / 2, 52); ctx.stroke();
+      ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(450 + revLen / 2, 74); ctx.lineTo(450 - revLen / 2, 74); ctx.stroke();
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Forward → [Fe(SCN)]²⁺ (Blood-Red)', 450, 40);
+      ctx.fillText('← Reverse Fe³⁺ + SCN⁻ (Pale Yellow)', 450, 92);
+    }
+
+    /* ---------- 7. QUALITATIVE SALT ANALYSIS ---------- */
+    function drawSaltAnalysis() {
+      const sa = S.saltanalysis;
+      if (sa.pourAnim > 0) sa.pourAnim--;
+
+      // Test Tube Rack
+      ctx.fillStyle = '#d97706'; rr(ctx, 290, 278, 320, 22, 6); ctx.fill();
+      ctx.fillStyle = '#b45309'; ctx.fillRect(320, 145, 16, 133); ctx.fillRect(564, 145, 16, 133);
+
+      // Determine Liquid Color & Precipitate Color
+      let liqCol = SALTS[sa.salt].baseCol;
+      let pptCol = null;
+      if (sa.salt === 'A' && sa.reagent === 'BaCl2') pptCol = '#ffffff';
+      else if (sa.salt === 'A' && sa.reagent === 'NH4OH') liqCol = 'rgba(29, 78, 216, 0.85)';
+      else if (sa.salt === 'B' && sa.reagent === 'KI') pptCol = '#facc15';
+      else if (sa.salt === 'C' && (sa.reagent === 'NaOH' || sa.reagent === 'NH4OH')) pptCol = '#9a3412';
+
+      // Glass Test Tube Liquid
+      ctx.fillStyle = liqCol;
+      rr(ctx, 412, 138, 76, 138, 34); ctx.fill();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+      rr(ctx, 410, 72, 80, 206, 36); ctx.stroke();
+
+      // Animated Dropper Pouring Reagent
+      if (sa.pourAnim > 0) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(450, 68 + (24 - sa.pourAnim) * 4, 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Settling Precipitate Particles (Golden Spangles, White BaSO4, Brown Fe(OH)3)
+      if (pptCol) {
+        sa.ppt.forEach(p => {
+          p.y = Math.min(266, p.y + p.vy * animSpeed);
+          ctx.fillStyle = pptCol;
+          ctx.beginPath(); ctx.arc(p.x, p.y, sa.reagent === 'KI' ? 4.5 : 5.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Unknown Salt ${sa.salt} + ${sa.reagent}`, 450, 322);
+    }
+
+    /* ---------- 8. ORGANIC FUNCTIONAL GROUP TESTS ---------- */
+    function drawOrganic() {
+      const og = S.organic;
+      if (og.reagent !== 'None') og.reactProg = Math.min(1, og.reactProg + 0.015 * animSpeed);
+
+      const isMirror = og.sample === 'Aldehyde' && og.reagent === 'Tollens';
+      const isViolet = og.sample === 'Phenol' && og.reagent === 'FeCl3';
+      const isFizz = og.sample === 'Acid' && og.reagent === 'NaHCO3';
+
+      // Heated Water Bath Beaker
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.35)'; ctx.fillRect(320, 165, 260, 135);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.strokeRect(320, 145, 260, 155);
+
+      // Test Tube Liquid
+      let liqCol = 'rgba(226, 232, 240, 0.55)';
+      if (isViolet) liqCol = `rgba(124, 58, 237, ${0.2 + og.reactProg * 0.72})`;
+      ctx.fillStyle = liqCol; rr(ctx, 412, 130, 76, 142, 34); ctx.fill();
+
+      // Gleaming Metallic Silver Mirror Coating!
+      if (isMirror && og.reactProg > 0.1) {
+        const grad = ctx.createLinearGradient(410, 130, 490, 270);
+        grad.addColorStop(0, `rgba(226,232,240,${og.reactProg})`);
+        grad.addColorStop(0.5, `rgba(255,255,255,${og.reactProg})`);
+        grad.addColorStop(1, `rgba(148,163,184,${og.reactProg})`);
+        ctx.fillStyle = grad;
+        rr(ctx, 412, 132, 76, 140, 34); ctx.fill();
+      }
+
+      // Vigorous CO2 Effervescence Bubbles!
+      if (isFizz && Math.random() < 0.55 * animSpeed) {
+        og.bubbles.push({ x: 450 + (Math.random() - 0.5) * 44, y: 255, vy: 2.2 + Math.random() * 1.8 });
+      }
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 1.5;
+      og.bubbles.forEach(b => {
+        b.y -= b.vy * animSpeed;
+        ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      og.bubbles = og.bubbles.filter(b => b.y > 75);
+
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; rr(ctx, 410, 68, 80, 206, 36); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isMirror ? '🪞 Gleaming Silver Mirror Formed!' : (isViolet ? '🟣 Deep Violet Complex!' : (isFizz ? '🫧 Brisk CO₂ Effervescence!' : `${og.sample} Sample`)), 450, 322);
+    }
+
+    /* ---------- 9. MITOSIS CELL DIVISION MICROSCOPE ---------- */
+    function drawMitosis() {
+      const mi = S.mitosis;
+      if (mi.playing) {
+        mi.phaseT += 0.008 * animSpeed;
+        if (mi.phaseT >= 1) { mi.phaseT = 0; mi.phase = (mi.phase + 1) % 5; renderControls(); updateLabState(false); }
+      }
+
+      // Dark-Field Optical Microscope Circular Viewport
+      ctx.fillStyle = '#090d1f'; rr(ctx, 16, 12, 868, 316, 16); ctx.fill();
+      const cx = 450, cy = 170;
+      const z = mi.zoom === 100 ? 1.24 : 1.0;
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, 148, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = '#1e1b4b'; ctx.fillRect(cx - 160, cy - 160, 320, 320);
+
+      // Onion Root Tip Rectangular Plant Cell Wall
+      ctx.fillStyle = 'rgba(192, 132, 252, 0.18)'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 4;
+      rr(ctx, cx - 108 * z, cy - 72 * z, 216 * z, 144 * z, 18); ctx.fill(); ctx.stroke();
+
+      // Centrosomes & Spindle Fibers (Prophase -> Anaphase)
+      if (mi.phase >= 1 && mi.phase <= 3) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)'; ctx.lineWidth = 1.8;
+        [-88 * z, 88 * z].forEach(px => {
+          for (let i = -2; i <= 2; i++) {
+            ctx.beginPath(); ctx.moveTo(cx + px, cy); ctx.lineTo(cx, cy + i * 22 * z); ctx.stroke();
+          }
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx + px, cy, 5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Chromosomes per Stage
+      if (mi.phase === 0) {
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.45)'; ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, 42 * z, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (mi.phase === 1) {
+        [[-22,-20],[24,-18],[-18,22],[20,24]].forEach(([dx, dy]) => drawXChrom(cx + dx * z, cy + dy * z, 11 * z));
+      } else if (mi.phase === 2) {
+        [-36, -12, 12, 36].forEach(dy => drawXChrom(cx, cy + dy * z, 11 * z));
+      } else if (mi.phase === 3) {
+        [-34, -12, 12, 34].forEach(dy => {
+          drawVChrom(cx - 48 * z, cy + dy * z, -1, 10 * z);
+          drawVChrom(cx + 48 * z, cy + dy * z, 1, 10 * z);
+        });
+      } else {
+        // Telophase: 2 daughter nuclei + Plant Cell Plate!
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.48)'; ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx - 52 * z, cy, 28 * z, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + 52 * z, cy, 28 * z, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 5; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(cx, cy - 68 * z); ctx.lineTo(cx, cy + 68 * z); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(cx, cy, 148, 0, Math.PI * 2); ctx.stroke();
+    }
+    function drawXChrom(x, y, s) {
+      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s); ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s); ctx.stroke();
+    }
+    function drawVChrom(x, y, dir, s) {
+      ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x - dir * s, y - s * 0.7); ctx.lineTo(x, y); ctx.lineTo(x - dir * s, y + s * 0.7); ctx.stroke();
+    }
+
+    /* ---------- 10. DNA GEL ELECTROPHORESIS ---------- */
+    function drawElectrophoresis() {
+      const el = S.electrophoresis;
+      if (el.powerOn && el.loaded && el.runProg < 1) {
+        el.runProg = Math.min(1, el.runProg + 0.005 * animSpeed);
+        if (Math.random() < 0.35) el.bubbles.push({ x: 250 + Math.random() * 400, y: 295, vy: 1.5 });
+      }
+
+      // Chamber Backdrop (dark UV glow when UV ON!)
+      ctx.fillStyle = el.uvOn ? '#1e1b4b' : '#f1f5f9';
+      rr(ctx, 180, 32, 540, 276, 16); ctx.fill();
+      ctx.strokeStyle = el.uvOn ? '#8b5cf6' : '#64748b'; ctx.lineWidth = 4;
+      rr(ctx, 180, 32, 540, 276, 16); ctx.stroke();
+
+      // Cathode (−) Top & Anode (+) Bottom
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(205, 44, 490, 8);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(205, 288, 490, 8);
+      ctx.fillStyle = el.uvOn ? '#fff' : '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('CATHODE (−)', 120, 52); ctx.fillText('ANODE (+)', 120, 296);
+
+      // 4 Lanes: Crime Scene, Suspect 1, Suspect 2 (MATCH!), Suspect 3
+      const lanes = [
+        { lbl: 'Crime Scene', x: 285, bands: [0.28, 0.54, 0.82] },
+        { lbl: 'Suspect 1',   x: 395, bands: [0.22, 0.65, 0.88] },
+        { lbl: 'Suspect 2',   x: 505, bands: [0.28, 0.54, 0.82] },
+        { lbl: 'Suspect 3',   x: 615, bands: [0.35, 0.50, 0.72] }
+      ];
+      lanes.forEach(ln => {
+        ctx.fillStyle = '#475569'; ctx.fillRect(ln.x - 24, 62, 48, 12);
+        ctx.fillStyle = el.uvOn ? '#e2e8f0' : '#334155'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(ln.lbl, ln.x, 26);
+
+        if (el.loaded) {
+          ln.bands.forEach(pos => {
+            const by = 78 + pos * el.runProg * 185;
+            ctx.fillStyle = el.uvOn ? '#22d3ee' : 'rgba(59, 130, 246, 0.35)';
+            rr(ctx, ln.x - 22, by, 44, 8, 4); ctx.fill();
+          });
+        }
+      });
+
+      // Buffer Bubbles
+      el.bubbles.forEach(b => { b.y -= b.vy; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.beginPath(); ctx.arc(b.x, b.y, 3, 0, Math.PI * 2); ctx.fill(); });
+      el.bubbles = el.bubbles.filter(b => b.y > 55);
+    }
+
+    /* ---------- 11. MENDELIAN GENETICS & PUNNETT SQUARE ---------- */
+    function drawGenetics() {
+      const gn = S.genetics;
+      if (gn.crossed && gn.crossProg < 1) gn.crossProg = Math.min(1, gn.crossProg + 0.025 * animSpeed);
+      const res = computePunnett(gn.p1, gn.p2);
+
+      // Left: Parent Pea Plants
+      const drawPlant = (x, geno, lbl) => {
+        const tall = geno !== 'tt';
+        const h = tall ? 115 : 55;
+        ctx.strokeStyle = '#15803d'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(x, 265); ctx.lineTo(x, 265 - h); ctx.stroke();
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.ellipse(x - 14, 265 - h * 0.5, 14, 7, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x + 14, 265 - h * 0.7, 14, 7, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#a855f7'; ctx.beginPath(); ctx.arc(x, 265 - h, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${lbl}: ${geno}`, x, 290);
+      };
+      drawPlant(115, gn.p1, 'P1');
+      drawPlant(225, gn.p2, 'P2');
+
+      // Center: Animated 2×2 Punnett Square
+      const px = 355, py = 95, cell = 82;
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(gn.p2[0], px + cell * 0.5, py - 14);
+      ctx.fillText(gn.p2[1], px + cell * 1.5, py - 14);
+      ctx.fillText(gn.p1[0], px - 22, py + cell * 0.55);
+      ctx.fillText(gn.p1[1], px - 22, py + cell * 1.55);
+
+      res.cells.forEach((g, idx) => {
+        const r = Math.floor(idx / 2), c = idx % 2;
+        const cx = px + c * cell, cy = py + r * cell;
+        ctx.fillStyle = gn.crossed ? (g === 'tt' ? '#fef3c7' : '#dcfce7') : '#f8fafc';
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
+        ctx.fillRect(cx, cy, cell, cell); ctx.strokeRect(cx, cy, cell, cell);
+        if (gn.crossed && gn.crossProg > idx * 0.2) {
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
+          ctx.fillText(g, cx + cell / 2, cy + cell / 2 + 2);
+          ctx.font = 'bold 11px sans-serif'; ctx.fillStyle = g === 'tt' ? '#b45309' : '#15803d';
+          ctx.fillText(g === 'tt' ? 'Dwarf' : 'Tall', cx + cell / 2, cy + cell / 2 + 22);
+        }
+      });
+
+      // Right: Live Phenotypic Ratio Bar Chart
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      rr(ctx, 595, 62, 265, 220, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('F₁ PHENOTYPIC RATIO', 727, 86);
+      const tH = gn.crossed ? (res.tall / 4) * 125 * gn.crossProg : 0;
+      const dH = gn.crossed ? (res.dwarf / 4) * 125 * gn.crossProg : 0;
+      ctx.fillStyle = '#16a34a'; ctx.fillRect(650, 232 - tH, 55, tH);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(750, 232 - dH, 55, dH);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`Tall (${res.tall}/4)`, 677, 254);
+      ctx.fillText(`Dwarf (${res.dwarf}/4)`, 777, 254);
+    }
+
+    /* ---------- 12. HUMAN NEPHRON & URINE FORMATION ---------- */
+    function drawNephron() {
+      const np = S.nephron;
+
+      // Glomerulus & Bowman's Capsule (Left)
+      ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(165, 130, 44, -Math.PI * 0.75, Math.PI * 0.75); ctx.stroke();
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(158, 130, 22, 0, Math.PI * 2); ctx.stroke();
+
+      // Nephron Tubule Path: PCT -> Loop of Henle -> DCT -> Collecting Duct
+      const pts = [[205, 130], [320, 110], [380, 140], [380, 268], [460, 268], [460, 125], [610, 125], [660, 125], [660, 275]];
+      ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])); ctx.stroke();
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 3;
+      ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])); ctx.stroke();
+
+      // Spawn Filtrate, Glucose (PCT Reabsorption) & Water (ADH Reabsorption)
+      if (Math.random() < (0.12 + np.bp * 0.004) * animSpeed) {
+        np.drops.push({ seg: 0, t: 0, kind: Math.random() < 0.3 ? 'glucose' : (Math.random() < 0.5 ? 'water' : 'urea') });
+      }
+      np.drops.forEach(d => {
+        d.t += 0.04 * animSpeed;
+        if (d.t >= 1) { d.t = 0; d.seg++; }
+        if (d.seg < pts.length - 1) {
+          const p0 = pts[d.seg], p1 = pts[d.seg + 1];
+          let x = p0[0] + (p1[0] - p0[0]) * d.t;
+          let y = p0[1] + (p1[1] - p0[1]) * d.t;
+          // Glucose reabsorbs out of PCT (seg 1)
+          if (d.kind === 'glucose' && d.seg === 1) y -= d.t * 36;
+          // Water reabsorbs out of Collecting Duct (seg 7) when ADH is high!
+          if (d.kind === 'water' && d.seg === 7 && np.adh > 40) x += d.t * (np.adh * 0.45);
+          ctx.fillStyle = d.kind === 'glucose' ? '#16a34a' : (d.kind === 'water' ? '#2563eb' : '#ca8a04');
+          ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      np.drops = np.drops.filter(d => d.seg < pts.length - 1 && !(d.kind === 'glucose' && d.seg > 1));
+
+      // Urine Collection Flask (Bottom Right)
+      const dark = np.adh / 100;
+      ctx.fillStyle = `rgb(${Math.round(254 - dark * 70)}, ${Math.round(240 - dark * 120)}, ${Math.round(138 - dark * 120)})`;
+      rr(ctx, 745, 225, 95, 72, 14); ctx.fill();
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 3; rr(ctx, 745, 195, 95, 102, 14); ctx.stroke();
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Glomerulus', 160, 74);
+      ctx.fillText('PCT (100% Glucose 🟢)', 305, 86);
+      ctx.fillText('Loop of Henle', 420, 296);
+      ctx.fillText(`Collecting Duct (ADH ${np.adh}% 🔵)`, 660, 96);
+      ctx.fillText(np.adh >= 70 ? 'Concentrated Urine' : 'Dilute Urine', 792, 316);
+    }
+
+    /* =====================================================================
+       11. LEARN FIRST 3-STEP CONCEPT MODAL & MAIN RENDER LOOP
+    ===================================================================== */
+    let modalStep = 0;
+    const miniCanvas = document.getElementById('miniConceptCanvas');
+    const miniCtx = miniCanvas.getContext('2d');
+
+    function openConceptModal() {
+      modalStep = 0;
+      document.getElementById('conceptModal').classList.add('open');
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function closeConceptModal() {
+      document.getElementById('conceptModal').classList.remove('open');
+      VoiceEngine.stop();
+    }
+    function renderConceptStep() {
+      document.getElementById('conceptPlay').textContent = '🔊 Play step ' + (modalStep + 1);
+      const lab = LABS.find(l => l.id === activeLabId);
+      const s = lab.concepts[modalStep];
+      document.getElementById('modalHeaderTitle').textContent = `📖 Learn First: ${lab.short} (${lab.cls})`;
+      document.getElementById('modalStepTitle').textContent = s.t;
+      document.getElementById('modalStepText').textContent = s.d;
+      document.getElementById('modalDots').innerHTML = lab.concepts.map((_, i) => `<div class="step-dot ${i <= modalStep ? 'active' : ''}"></div>`).join('');
+      document.getElementById('modalPrevBtn').style.visibility = modalStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('modalNextBtn').textContent = modalStep === 2 ? 'Start Practical 🚀' : 'Next →';
+    }
+    function stepConcept(dir) {
+      if (dir > 0 && modalStep === 2) { closeConceptModal(); return; }
+      modalStep = Math.max(0, Math.min(2, modalStep + dir));
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function speakCurrentConcept() {
+      const s = LABS.find(l => l.id === activeLabId).concepts[modalStep];
+      VoiceEngine.speak(`${s.t}. ${s.d}`);
+    }
+
+    function drawMiniConcept() {
+      miniCtx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      const lab = LABS.find(l => l.id === activeLabId);
+      miniCtx.fillStyle = '#eff6ff'; rr(miniCtx, 12, 12, 536, 110, 14); miniCtx.fill();
+      miniCtx.font = '42px sans-serif'; miniCtx.textAlign = 'center';
+      miniCtx.fillText(lab.icon, 280 + Math.sin(animT * 3) * 18, 68);
+      miniCtx.fillStyle = '#1e3a8a'; miniCtx.font = 'bold 13px sans-serif';
+      miniCtx.fillText(lab.concepts[modalStep].t, 280, 104);
+    }
+
+    function mainLoop() {
+      animT += 0.03 * animSpeed;
+      drawActiveLab();
+      if (document.getElementById('conceptModal').classList.contains('open')) drawMiniConcept();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =====================================================================
+       12. RIGHT-DOCKED GEMINI AI VIVA TUTOR (ALL 12 SENIOR LABS)
+    ===================================================================== */
+    function updateLiveStateSummary() {
+      const el = document.getElementById('liveStateSummary');
+      const lab = LABS.find(l => l.id === activeLabId);
+      let info = '';
+      if (activeLabId === 'meterbridge') info = `R=${S.meterbridge.R}Ω, l=${S.meterbridge.l.toFixed(1)}cm, Wire ${S.meterbridge.wire}`;
+      else if (activeLabId === 'diode') info = `${S.diode.type} ${S.diode.bias}, V=${S.diode.v.toFixed(2)}V`;
+      else if (activeLabId === 'photoelectric') info = `λ=${S.photoelectric.lambda}nm, ${S.photoelectric.metal}, V₀=${S.photoelectric.vStop}V`;
+      else if (activeLabId === 'resonance') info = `f=${S.resonance.freq}Hz, L=${S.resonance.L.toFixed(1)}cm`;
+      else if (activeLabId === 'galvanic') info = `E=${getGalvanicVoltage().toFixed(3)}V, Bridge:${S.galvanic.saltBridge?'ON':'OFF'}`;
+      else if (activeLabId === 'equilibrium') info = `${S.equilibrium.lastAction}`;
+      else if (activeLabId === 'saltanalysis') info = `Salt ${S.saltanalysis.salt} + ${S.saltanalysis.reagent}`;
+      else if (activeLabId === 'organic') info = `${S.organic.sample} + ${S.organic.reagent}`;
+      else if (activeLabId === 'mitosis') info = `${['Interphase','Prophase','Metaphase','Anaphase','Telophase'][S.mitosis.phase]} (${S.mitosis.zoom}×)`;
+      else if (activeLabId === 'electrophoresis') info = `Power:${S.electrophoresis.powerOn?'100V':'OFF'}, UV:${S.electrophoresis.uvOn?'ON':'OFF'}`;
+      else if (activeLabId === 'genetics') info = `${S.genetics.p1} × ${S.genetics.p2}`;
+      else if (activeLabId === 'nephron') info = `BP:${S.nephron.bp}, ADH:${S.nephron.adh}%`;
+      el.textContent = `Live: ${lab.short} (${info})`;
+    }
+
+    function updateQuickChips() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('quickChips').innerHTML = lab.chips.map(c =>
+        `<button class="q-chip" onclick="askTutor('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+    }
+
+    function appendMsg(role, text) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.innerHTML = text.replace(/\n/g, '<br>');
+      if (role === 'bot') {
+        const btn = document.createElement('button');
+        btn.className = 'msg-speak';
+        btn.textContent = '🔊 Read Answer';
+        btn.onclick = () => VoiceEngine.speak(text);
+        div.appendChild(document.createElement('br'));
+        div.appendChild(btn);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askTutor(q);
+    }
+
+    async function askTutor(question) {
+      appendMsg('user', question);
+      const liveContext = document.getElementById('liveStateSummary').textContent;
+
+      if (LAB_CONFIG.GEMINI_PROXY_ENDPOINT) {
+        try {
+          const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question, liveContext })
+          });
+          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+        } catch (_) {}
+      }
+
+      const q = question.toLowerCase();
+      let r = '';
+      if (q.includes('meter') || q.includes('copper strip') || q.includes('50 cm')) r = 'A Meter Bridge works on the Balanced Wheatstone Bridge principle: R/X = l/(100−l). Thick copper strips have negligible resistance, and keeping the null point near 50 cm minimizes percentage error!';
+      else if (q.includes('knee') || q.includes('depletion') || q.includes('silicon') || q.includes('germanium')) r = 'Knee voltage is the forward barrier potential where current rises sharply (~0.7V for Silicon, ~0.3V for Germanium). Forward bias opposes the barrier and shrinks the depletion layer!';
+      else if (q.includes('einstein') || q.includes('work function') || q.includes('intensity')) r = 'Einstein’s Equation: K_max = hν − φ₀. Work function (φ₀) is the minimum energy to free an electron. Intensity increases the NUMBER of photons/electrons per second, not their maximum kinetic energy!';
+      else if (q.includes('resonance') || q.includes('end correction') || q.includes('3 × l')) r = 'Because the 1st resonance is λ/4 and 2nd is 3λ/4, L₂ ≈ 3L₁. Subtracting them eliminates end correction cleanly: v = 2f(L₂ − L₁)!';
+      else if (q.includes('salt bridge') || q.includes('nernst') || q.includes('anode')) r = 'The KCl Salt Bridge completes the internal circuit and maintains electrical neutrality. Zn is the Anode (oxidation) and Cu is the Cathode (reduction). Increasing [Cu²⁺] raises E_cell via the Nernst equation!';
+      else if (q.includes('chatelier') || q.includes('kscn') || q.includes('naoh')) r = 'Le Chatelier’s Principle states a stressed equilibrium shifts to counteract the change. Adding KSCN shifts forward (blood-red), while NaOH precipitates Fe³⁺ and shifts backward (pale yellow)!';
+      else if (q.includes('sulphate') || q.includes('spangles') || q.includes('nh₄oh') || q.includes('nh4oh')) r = 'BaCl₂ forms insoluble white BaSO₄ confirming SO₄²⁻. KI forms shimmering golden-yellow PbI₂ spangles confirming Pb²⁺. Excess NH₄OH gives deep royal-blue [Cu(NH₃)₄]²⁺ confirming Cu²⁺!';
+      else if (q.includes('tollens') || q.includes('phenol') || q.includes('aldehyde')) r = 'Tollens’ reagent is ammoniacal silver nitrate [Ag(NH₃)₂]⁺, which gives a Silver Mirror with Aldehydes. Phenols form a Violet complex with Neutral FeCl₃, while Carboxylic Acids fizz CO₂ with NaHCO₃!';
+      else if (q.includes('onion') || q.includes('metaphase') || q.includes('cytokinesis')) r = 'Onion root tips have rapidly dividing meristematic cells. Metaphase is best for counting chromosomes because they are maximally condensed at the equator. Plant cells divide via a Cell Plate!';
+      else if (q.includes('anode (+)') || q.includes('smaller') || q.includes('ethidium') || q.includes('uv')) r = 'DNA is negatively charged due to phosphate groups, so it migrates toward the positive Anode (+). Smaller fragments move faster through agarose pores, and Ethidium Bromide glows bright under UV light!';
+      else if (q.includes('segregation') || q.includes('genotype') || q.includes('test cross')) r = 'Mendel’s Law of Segregation says allele pairs separate during gamete formation. Genotype is genetic makeup (Tt); Phenotype is visible trait (Tall). A Test Cross (× tt) identifies if a tall plant is TT or Tt!';
+      else if (q.includes('urine') || q.includes('glucose') || q.includes('adh')) r = 'Urine formation has 3 steps: Ultrafiltration, Selective Reabsorption, and Tubular Secretion. Normally, nearly all filtered glucose is reabsorbed in the proximal tubule, and ADH hormone increases water reabsorption in the Collecting Duct!';
+      else r = `Looking at your live practical (${liveContext}) — try adjusting the apparatus controls or click "✨ Show Me How (Auto-Solve)" for a slow guided board-exam walkthrough!`;
+
+      appendMsg('bot', r);
+    }
+
+    // SharpStudy standalone and embedded entry point.
+    const params = new URLSearchParams(location.search);
+    const embedded = params.get('embedded') === '1' && window.parent !== window;
+    if (embedded) document.documentElement.setAttribute('data-embedded', '');
+    else document.documentElement.removeAttribute('data-embedded');
+    const hasTopics = typeof activeTopic !== 'undefined';
+    const selectedLab = LABS.find(lab => lab.id === params.get('lab'));
+    if (selectedLab) activeLabId = selectedLab.id;
+    const groupKey = hasTopics ? 'topic' : 'subject';
+    const storedGroup = params.get(groupKey);
+    if (selectedLab && selectedLab[groupKey] === storedGroup) {
+      if (hasTopics) activeTopic = storedGroup;
+      else activeSubject = storedGroup;
+      document.querySelectorAll(hasTopics ? '.topic-btn' : '.subj-btn').forEach(button => {
+        button.classList.toggle('active', button.getAttribute('onclick').includes("'" + storedGroup + "'"));
+      });
+    }
+    const resizeReport = () => {
+      const workspace = document.querySelector('main');
+      if (embedded && workspace) parent.postMessage({ source: 'sharpstudy-lab', height: Math.max(500, Math.ceil(workspace.getBoundingClientRect().bottom + scrollY + 18)) }, location.origin);
+    };
+
+    function updateRangeBadge(input) {
+      const badge = input.closest('.control-box')?.querySelector('.badge');
+      if (!badge) return;
+      const text = badge.textContent;
+      badge.textContent = text.replace(/-?\d+(?:\.\d+)?/, input.value);
+    }
+
+    const unwrappedSelect = selectLab;
+    selectLab = (id, showBriefing) => {
+      if (!LABS.some(lab => lab.id === id)) return;
+      if (isAutoSolving && !hasTopics) return;
+      if (hasTopics) cancelAutoSolve();
+      if (embedded && id !== activeLabId) {
+        parent.postMessage({ source: 'sharpstudy-lab', lab: id, [groupKey]: hasTopics ? activeTopic : activeSubject }, location.origin);
+        return;
+      }
+      unwrappedSelect(id, showBriefing);
+    };
+
+    const nativeClose = closeConceptModal;
+    closeConceptModal = () => {
+      nativeClose();
+      try { sessionStorage.setItem('sharpstudy-lab-guide-' + activeLabId, 'done'); } catch {}
+    };
+    try {
+      if (sessionStorage.getItem('sharpstudy-lab-guide-' + activeLabId) === 'done') document.getElementById('conceptModal').classList.remove('open');
+    } catch {}
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.getElementById('conceptModal').classList.contains('open')) closeConceptModal();
+    });
+    window.addEventListener('pagehide', () => {
+      VoiceEngine.stop();
+      if (typeof SoundAudio !== 'undefined') SoundAudio.stop?.();
+    });
+    if (embedded) {
+      const observer = new ResizeObserver(resizeReport);
+      observer.observe(document.body);
+      window.addEventListener('load', resizeReport, { once: true });
+    }
+
+    // Boot Application
+    {
+      renderLabStrip();
+      renderMissions();
+      renderControls();
+      updateQuickChips();
+      updateLabState(false);
+      renderConceptStep();
+      if (document.getElementById('conceptModal').classList.contains('open')) speakCurrentConcept();
+      mainLoop();
+    }
+  </script>
+</body>
+</html>

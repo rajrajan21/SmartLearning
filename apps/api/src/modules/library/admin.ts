@@ -7,6 +7,7 @@ import type { SettingsService } from "../settings/service.js";
 import type { LibraryStore } from "./store.js";
 import type { LibraryPages } from "./pages.js";
 import { libraryBytes, libraryCap } from "./storage.js";
+import type { ContribService } from "../contrib/service.js";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/;
 const GB = 1_000_000_000;
@@ -14,13 +15,15 @@ const readJson = <T,>(p: string, d: T): T => { try { return JSON.parse(readFileS
 function writeJson(p: string, data: unknown) { mkdirSync(dirname(p), { recursive: true }); const t = `${p}.tmp-${process.pid}`; writeFileSync(t, JSON.stringify(data, null, 1) + "\n"); renameSync(t, p); }
 
 interface Row { id?: unknown; title?: unknown; hidden?: unknown; ageBand?: unknown; language?: unknown; addedAt?: unknown; licence?: { code?: unknown }; source?: { site?: unknown }; bytes?: unknown }
+type Contributions = Pick<ContribService, "removeBook" | "setHidden"> & { rows: () => Row[] };
+const bookId = z.string().regex(ID).refine(id => !id.includes(".."));
 
 /**
  * Admin > E-Library: storage use against the cap, what is on the shelf by age / language / site / licence, the site list
  * and run history the collector wrote (status.json), and the few actions that need the files: remove or hide a book,
  * and ask the collector to re-read a site. Everything is admin-only.
  */
-export function libraryAdminRoutes(store: LibraryStore, settings: SettingsService, adminKey: string | null, adminUserId?: string, pages?: LibraryPages): Router {
+export function libraryAdminRoutes(store: LibraryStore, settings: SettingsService, adminKey: string | null, adminUserId?: string, pages?: LibraryPages, contributions?: Contributions): Router {
   const r = Router();
   r.use(requireAdmin(adminKey, adminUserId));
   const catalogPath = store.paths.catalog, filesDir = store.paths.files;
@@ -37,7 +40,11 @@ export function libraryAdminRoutes(store: LibraryStore, settings: SettingsServic
     const list = store.list();
     const cat = readJson<{ books?: Row[] }>(catalogPath, {});
     const state = readModeration();
-    const rows = [...(cat.books ?? []), ...collectedRows()]
+    const unique = new Map<string, Row>();
+    for (const book of [...(cat.books ?? []), ...(contributions?.rows() ?? []), ...collectedRows()]) {
+      if (typeof book?.id === "string" && !unique.has(book.id)) unique.set(book.id, book);
+    }
+    const rows = [...unique.values()]
       .filter((b) => typeof b?.id === "string" && !state.removed.includes(String(b.id)))
       .map((b) => state.hidden.includes(String(b.id)) ? { ...b, hidden: true } : b);
     const useServer = v["library.storage.useServerCap"] === true;
@@ -55,33 +62,46 @@ export function libraryAdminRoutes(store: LibraryStore, settings: SettingsServic
       status: readJson<unknown>(statusPath, null),
       pendingCommands: readJson<{ commands?: unknown[] }>(commandsPath, {}).commands ?? [],
       blocked: readJson<{ ids?: string[] }>(blockPath, {}).ids?.length ?? 0,
-      books: rows.slice(-600).reverse().map((b) => ({ id: String(b.id), title: String(b.title ?? ""), site: String(b.source?.site ?? ""), ageBand: String(b.ageBand ?? ""), language: String(b.language ?? ""), licence: String(b.licence?.code ?? ""), bytes: shown.get(String(b.id))?.bytes ?? 0, addedAt: String(b.addedAt ?? ""), hidden: b.hidden === true, onDisk: shown.has(String(b.id)) || b.hidden === true })),
+      books: rows.filter(b => bookId.safeParse(b.id).success).sort((a, b) => String(b.addedAt ?? "").localeCompare(String(a.addedAt ?? "")) || String(a.title ?? "").localeCompare(String(b.title ?? ""))).map((b) => ({ id: String(b.id), title: String(b.title ?? ""), site: String(b.source?.site ?? ""), ageBand: String(b.ageBand ?? ""), language: String(b.language ?? ""), licence: String(b.licence?.code ?? ""), bytes: shown.get(String(b.id))?.bytes ?? 0, addedAt: String(b.addedAt ?? ""), hidden: b.hidden === true, onDisk: shown.has(String(b.id)) || b.hidden === true })),
     });
   });
 
   r.post("/remove", (req, res) => {
-    const body = z.object({ id: z.string().regex(ID) }).safeParse(req.body);
-    if (!body.success) return void res.status(400).json({ error: { code: "bad_request", message: "Send { id }" } });
-    const { id } = body.data;
-    if (moderation && collectedRows().some((b) => b.id === id)) {
-      const state = readModeration();
-      if (!state.removed.includes(id)) state.removed.push(id);
-      writeJson(moderation, state);
-    }
-    for (const p of [join(filesDir, "pdf", `${id}.pdf`), join(filesDir, "cover", `${id}.jpg`)]) { try { rmSync(p, { force: true }); } catch { /* already gone */ } }
-    pages?.remove(id);
-    if (moderation && collectedRows().some((b) => b.id === id)) { res.json({ ok: true }); return; }
-    const cat = readJson<{ books?: Row[] }>(catalogPath, { books: [] });
-    writeJson(catalogPath, { ...cat, books: (cat.books ?? []).filter((b) => b.id !== id) });
+    const body = z.union([z.object({ id: bookId }), z.object({ ids: z.array(bookId).min(1).max(250) })]).safeParse(req.body);
+    if (!body.success) return void res.status(400).json({ error: { code: "bad_request", message: "Select 1 to 250 valid books." } });
+    const ids = [...new Set("id" in body.data ? [body.data.id] : body.data.ids)];
+    const cat = readJson<{ books?: Row[] }>(catalogPath, {});
+    const local = new Set((cat.books ?? []).map(row => row?.id));
+    const collected = new Set(collectedRows().map(row => row?.id));
+    const contributed = new Set(contributions?.rows().map(row => row?.id));
+    const state = readModeration();
     const block = readJson<{ ids: string[] }>(blockPath, { ids: [] });
-    if (!block.ids.includes(id)) block.ids.push(id);
-    writeJson(blockPath, block);
-    res.json({ ok: true });
+    const known = ids.filter(id => local.has(id) || collected.has(id) || contributed.has(id) || block.ids.includes(id) || state.removed.includes(id));
+    const missing = ids.filter(id => !known.includes(id));
+    const catalogueIds = known.filter(id => local.has(id) || block.ids.includes(id));
+    const collectorIds = known.filter(id => collected.has(id) || state.removed.includes(id));
+    if (catalogueIds.length) {
+      writeJson(blockPath, { ...block, ids: [...new Set([...block.ids, ...catalogueIds])] });
+      writeJson(catalogPath, { ...cat, books: (cat.books ?? []).filter(row => !catalogueIds.includes(String(row.id))) });
+    }
+    if (moderation && collectorIds.length) {
+      writeJson(moderation, { ...state, removed: [...new Set([...state.removed, ...collectorIds])] });
+    }
+    const failed: string[] = [];
+    for (const id of known) {
+      try {
+        if (contributed.has(id)) contributions?.removeBook(id, "admin");
+        for (const file of [join(filesDir, "pdf", `${id}.pdf`), join(filesDir, "cover", `${id}.jpg`)]) rmSync(file, { force: true });
+        pages?.remove(id);
+      } catch { failed.push(id); }
+    }
+    res.json({ ok: failed.length === 0, removed: known.length - failed.length, missing, failed });
   });
 
   r.post("/hide", (req, res) => {
-    const body = z.object({ id: z.string().regex(ID), hidden: z.boolean() }).safeParse(req.body);
+    const body = z.object({ id: bookId, hidden: z.boolean() }).safeParse(req.body);
     if (!body.success) return void res.status(400).json({ error: { code: "bad_request", message: "Send { id, hidden }" } });
+    if (contributions?.setHidden(body.data.id, body.data.hidden, "admin")) return void res.json({ ok: true });
     if (moderation && collectedRows().some((b) => b.id === body.data.id)) {
       const state = readModeration();
       if (state.removed.includes(body.data.id)) return void res.status(404).json({ error: { code: "not_found", message: "Book not found" } });

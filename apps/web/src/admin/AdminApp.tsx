@@ -12,6 +12,8 @@ import { AudioAdmin } from "./AudioAdmin";
 import { PapersAdmin } from "./PapersAdmin";
 import { Branding } from "./Branding";
 import { LibraryAdmin } from "./LibraryAdmin";
+import { CatalogVisibilityAdmin } from "./CatalogVisibilityAdmin";
+import { catalogVisibilityKey } from "@studysmart/shared";
 import { ContribAdmin } from "./ContribAdmin";
 import { VisualsAdmin } from "./VisualsAdmin";
 import { PerfAdmin } from "./PerfAdmin";
@@ -175,7 +177,8 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
 
   const panel = data.panels.find((p) => p.id === tab);
   const panelDefs = panel ? defs.filter((d) => d.panel === panel.id && d.key !== presetKey) : [];
-  const sections = [...new Set(panelDefs.map((d) => d.section))];
+  const fields = panelDefs.filter(d => d.key !== catalogVisibilityKey);
+  const sections = [...new Set(fields.map((d) => d.section))];
   const isOff = (d: SettingDef) => !!d.dependsOn && draft[d.dependsOn] !== true;
   const panelChanged = (id: PanelId) => defs.filter((d) => d.panel === id && !same(draft[d.key], saved[d.key])).length;
 
@@ -201,7 +204,7 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
     </button>
   );
   const panelNav = (ids: PanelId[]) => data.panels.filter((item) => ids.includes(item.id)).map((item) => nav(item.id, item.label, undefined, panelChanged(item.id)));
-  const hits = terms.length === 0 ? [] : defs.filter((d) => { const hay = `${d.label} ${d.section} ${d.key} ${(d as { help?: string }).help ?? ""} ${panelLabel(d.panel)}`.toLowerCase(); return terms.every((t) => hay.includes(t)); });
+  const hits = terms.length === 0 ? [] : defs.filter((d) => { const hay = `${d.label} ${d.section} ${d.key} ${(d as { help?: string }).help ?? ""} ${panelLabel(d.panel)}`.toLowerCase(); return d.key !== catalogVisibilityKey && terms.every((t) => hay.includes(t)); });
   const searching = terms.length > 0;
   const openSetting = (key: string) => {
     const hit = document.getElementById("admin-setting-" + key);
@@ -278,6 +281,7 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
                 <button type="button" className="btn ghost sm" disabled={busy || !panelDefs.some((d) => overridden.has(d.key))} onClick={() => resetKeys(panelDefs.filter((d) => overridden.has(d.key)).map((d) => d.key), `all ${panel.label.toLowerCase()} settings`)}>Reset this section</button>
               </div>
               {panel.id === "layout" && <button className="btn ghost" onClick={() => go("gallery")}>Open layout gallery</button>}
+              {panel.id === "catalog" && <CatalogVisibilityAdmin value={String(draft[catalogVisibilityKey] ?? "")} onChange={value => set(catalogVisibilityKey, value)} />}
               {panel.id === "theme" && <LookPicker values={draft} onChange={(c) => { setMsg(null); setDraft((d) => ({ ...d, ...c })); }} />}
               {panel.id === "theme" && (
                 <>
@@ -289,7 +293,7 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
               )}
               {sections.filter((sec) => !(panel.id === "theme" && sec.startsWith("Custom colours") && draft["theme.palette"] !== "custom")).map((sec) => (
                 <fieldset key={sec} className="group"><legend>{sec}</legend>
-                  {panelDefs.filter((d) => d.section === sec).map((d) => (
+                  {fields.filter((d) => d.section === sec).map((d) => (
                     <Field key={d.key} def={d} value={draft[d.key]!} values={draft} changed={!same(draft[d.key], saved[d.key])} disabled={isOff(d)} onChange={(v) => set(d.key, v)} onReset={() => set(d.key, saved[d.key]!)} />
                   ))}
                 </fieldset>

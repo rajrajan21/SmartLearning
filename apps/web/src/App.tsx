@@ -1,26 +1,48 @@
-import { Route, Switch, Router } from "wouter";
-import { lazy, Suspense, type ComponentType } from "react";
+import { Route, Switch, Router, useLocation } from "wouter";
+import { Component, lazy, Suspense, type ComponentType, type ReactNode } from "react";
 import type { ReactElement } from "react";
 /** Pages that most visitors never open are loaded the first time they are visited, so the first page opens faster. */
 function named<M extends Record<string, unknown>>(load: () => Promise<M>, name: keyof M & string) { return lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> }))); }
 const Loading = (): ReactElement => <p role="status" style={{ padding: "2rem", textAlign: "center" }}>Loading…</p>;
+class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: Error) {
+    if (!navigator.onLine || !/dynamically imported module|module script|loading chunk|preload CSS/i.test(error.message)) return;
+    try {
+      const key = `ss-preload-retry:${location.pathname}`;
+      const now = Date.now();
+      if (now - Number(sessionStorage.getItem(key)) < 60_000) return;
+      sessionStorage.setItem(key, String(now));
+      location.reload();
+    } catch { /* the retry button remains available */ }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <section className="notice" role="alert"><p>This page could not load.</p><button className="btn" type="button" onClick={() => location.reload()}>Try again</button></section>;
+  }
+}
 const TourPage = named(() => import("./pages/Tour"), "TourPage");
-import { SettingsProvider } from "./lib/settings";
+import { SettingsProvider, useSettings } from "./lib/settings";
+import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 import { Layout } from "./components/Layout";
 import { NotFound } from "./components/bits";
 import { Home } from "./pages/Home";
 import { ClassPage, SubjectPage, ChapterPage, TopicPage, LessonPage } from "./pages/Browse";
-const ClassroomHub = named(() => import("./pages/Classroom"), "ClassroomHub");
+const loadClassroomHub = () => import("./pages/ClassroomHub");
+const ClassroomHub = named(loadClassroomHub, "ClassroomHub");
 const ClassroomPage = named(() => import("./pages/Classroom"), "ClassroomPage");
 const ExamPage = named(() => import("./pages/Exam"), "ExamPage");
 const WorksheetPage = named(() => import("./pages/Worksheet"), "WorksheetPage");
-const PapersListPage = named(() => import("./pages/Papers"), "PapersListPage");
+const loadPapers = () => import("./pages/Papers");
+const PapersListPage = named(loadPapers, "PapersListPage");
 const PaperPage = named(() => import("./pages/Papers"), "PaperPage");
 const GamePage = named(() => import("./pages/Games"), "GamePage");
 import { SitePage } from "./pages/SitePages";
 const ParentPage = named(() => import("./pages/Parent"), "ParentPage");
 const RevisePage = named(() => import("./pages/Revise"), "RevisePage");
-const GradePathPage = named(() => import("./pages/GradePath"), "GradePathPage");
+const loadGradePath = () => import("./pages/GradePath");
+const GradePathPage = named(loadGradePath, "GradePathPage");
 const TermPaperPage = named(() => import("./pages/TermPaper"), "TermPaperPage");
 const MistakesPage = named(() => import("./pages/Mistakes"), "MistakesPage");
 const ProgressPage = named(() => import("./pages/Progress"), "ProgressPage");
@@ -31,7 +53,8 @@ import { AccessGuard } from "./components/AccessGate";
 const AdminApp = named(() => import("./admin/AdminApp"), "AdminApp");
 
 const ExplorePage = named(() => import("./pages/Explore"), "ExplorePage");
-const NotebookPage = named(() => import("./pages/Notebook"), "NotebookPage");
+const loadNotebook = () => import("./pages/Notebook");
+const NotebookPage = named(loadNotebook, "NotebookPage");
 const BookReaderPage = named(() => import("./pages/Books"), "BookReaderPage");
 const BooksPage = named(() => import("./pages/Books"), "BooksPage");
 const LibraryPage = named(() => import("./pages/Library"), "LibraryPage");
@@ -45,8 +68,25 @@ const GkLessonPage = named(() => import("./pages/Gk"), "GkLessonPage");
 const VirtualLabHub = named(() => import("./pages/VirtualLab"), "VirtualLabHub");
 const VirtualLabPage = named(() => import("./pages/VirtualLab"), "VirtualLabPage");
 
+function warmPage(path: string) {
+  if (path === "/classroom") return void loadClassroomHub().then(m => m.preloadClassroomHub()).catch(() => {});
+  if (path === "/papers") return void loadPapers().then(m => m.preloadPapers()).catch(() => {});
+  if (path === "/notebook") return void loadNotebook().catch(() => {});
+  if (path.startsWith("/path/")) void loadGradePath().catch(() => {});
+}
+
 export function Routes() {
+  const [path] = useLocation();
+  const s = useSettings();
+  const parts = path.split("/").filter(Boolean);
+  const prefix = parts[0];
+  const routesWithBoard = ["classroom", "exam", "worksheet", "term"];
+  const academic = prefix === "play" ? parts.slice(2) : prefix && routesWithBoard.includes(prefix) ? parts.slice(1)
+    : /^\d+$/.test(parts[1] ?? "") ? parts : [];
+  const key = prefix === "path" ? catalogKey(parts[1]) : catalogKey(...academic.slice(0, 5));
+  if (key && catalogIsHidden(hiddenCatalogKeys(s.get(catalogVisibilityKey)), key)) return <NotFound />;
   return (
+    <PageBoundary key={path}>
     <Suspense fallback={<Loading />}>
     <Switch>
       <Route path="/" component={Home} />
@@ -94,17 +134,23 @@ export function Routes() {
       <Route component={NotFound} />
     </Switch>
     </Suspense>
+    </PageBoundary>
   );
 }
 
 /** The whole site: the book reader fills the screen by itself, every other page sits inside the normal layout. */
 export function Site() {
+  const [path] = useLocation();
   return (
+    <PageBoundary key={path.startsWith("/books/") ? path : "site"}>
+    <Suspense fallback={<Loading />}>
     <Switch>
       <Route path="/books/:cls/:file" component={BookReaderPage} />
       <Route path="/books/:cls/:file/:chapter" component={BookReaderPage} />
-      <Route><Layout><Routes /></Layout></Route>
+      <Route><Layout onPageIntent={warmPage}><Routes /></Layout></Route>
     </Switch>
+    </Suspense>
+    </PageBoundary>
   );
 }
 
@@ -113,7 +159,7 @@ export function App({ ssrPath, waitForLatest }: { ssrPath?: string; waitForLates
   return (
     <Router>
       <Switch>
-        <Route path="/admin" nest><AdminApp /></Route>
+        <Route path="/admin" nest><PageBoundary><Suspense fallback={<Loading />}><AdminApp /></Suspense></PageBoundary></Route>
         <Route>
           <AccessGuard>
           <SettingsProvider waitForLatest={waitForLatest}>

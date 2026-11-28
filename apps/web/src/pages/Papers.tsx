@@ -5,6 +5,7 @@ import { qKey, scoreByChapter, scorePaper, type Paper, type PaperAttempt, type P
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
+import { publicResource, readPublicJson } from "../lib/publicResource";
 
 const HISTORY = "papers.history";
 type Hist = Record<string, { total: number; of: number; at: string }>;
@@ -13,14 +14,25 @@ const BOARD_NAME: Record<string, string> = { cbse: "CBSE", matric: "Matric", sta
 const KIND_NAME: Record<string, string> = { sample: "Sample paper", previous: "Previous year", model: "Model paper", quiz: "Quiz", worksheet: "Worksheet", test: "Test paper" };
 const T = (lang: string, en: string, ta: string) => (lang === "ta" ? ta : en);
 
-function useFetch<T>(url: string) {
-  const [st, setSt] = useState<{ status: "loading" } | { status: "error" } | { status: "ready"; data: T }>({ status: "loading" });
+const paperIndex = publicResource<PaperIndex>();
+const paperListUrl = "/api/v1/papers";
+export const preloadPapers = () => paperIndex.read(paperListUrl, () => readPublicJson<PaperIndex>(paperListUrl));
+
+function useFetch<T>(url: string, resource?: ReturnType<typeof publicResource<T>>) {
+  const [st, setSt] = useState<{ status: "loading" } | { status: "error" } | { status: "ready"; data: T }>(() => {
+    const cached = resource?.peek(url);
+    return cached ? { status: "ready", data: cached } : { status: "loading" };
+  });
   const [n, setN] = useState(0);
   useEffect(() => {
-    let live = true; setSt({ status: "loading" });
-    fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((d: T) => live && setSt({ status: "ready", data: d })).catch(() => live && setSt({ status: "error" }));
+    let live = true;
+    if (!resource?.peek(url)) setSt({ status: "loading" });
+    const load = () => readPublicJson<T>(url);
+    (resource ? resource.read(url, load, n > 0) : load())
+      .then(data => { if (live) setSt({ status: "ready", data }); })
+      .catch(() => { if (live && (!resource?.peek(url) || n > 0)) setSt({ status: "error" }); });
     return () => { live = false; };
-  }, [url, n]);
+  }, [url, resource, n]);
   return { st, retry: () => setN((x) => x + 1) };
 }
 
@@ -28,7 +40,7 @@ function useFetch<T>(url: string) {
 export function PapersListPage() {
   const s = useSettings(); const { lang } = s;
   const on = s.get("feature.papers") === true;
-  const { st, retry } = useFetch<PaperIndex>("/api/v1/papers");
+  const { st, retry } = useFetch(paperListUrl, paperIndex);
   const [f, setF] = useState({ board: "", cls: "", subject: "", kind: "", q: "" });
   const [page, setPage] = useState(0);
   const [tab, setTab] = useState<"main" | "hi">("main");
@@ -44,13 +56,13 @@ export function PapersListPage() {
     && (!f.q || `${p.title} ${p.chapters.join(" ")}`.toLowerCase().includes(f.q.toLowerCase()))).sort(sorter(String(s.get("papers.list.defaultSort") ?? "newest"))), [inTab, f, s]);
   useEffect(() => setPage(0), [f, tab]);
   if (!on) return <NotFound />;
-  if (st.status === "loading") return <Loading />;
-  if (st.status === "error") return <ErrorBox onRetry={retry} />;
+  const heading = T(lang, "Question papers and quizzes", "வினாத்தாள்கள் மற்றும் வினாடி வினா");
+  if (st.status !== "ready") return <section className="paper papers papers-catalog"><h1>{heading}</h1>{st.status === "loading" ? <Loading /> : <ErrorBox onRetry={retry} />}</section>;
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   const shown = rows.slice(page * per, page * per + per);
   return (
     <section className="paper papers papers-catalog">
-      <h1>{T(lang, "Question papers and quizzes", "வினாத்தாள்கள் மற்றும் வினாடி வினா")}</h1>
+      <h1>{heading}</h1>
       <p className="muted">{T(lang, "Free papers collected from official and open sources. Write your answers, pick options, then check your marks.", "அதிகாரப்பூர்வ மற்றும் திறந்த மூலங்களிலிருந்து சேகரித்த இலவச வினாத்தாள்கள். பதில் எழுதி, மதிப்பெண்களைச் சரிபாருங்கள்.")}</p>
       {showHiTab && <div className="papers-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "main"} className={tab === "main" ? "btn" : "btn ghost"} onClick={() => setTab("main")}>{T(lang, "Question papers", "வினாத்தாள்கள்")} ({all.length - hiCount})</button>
