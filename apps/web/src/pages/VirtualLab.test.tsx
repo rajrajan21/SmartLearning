@@ -7,9 +7,9 @@ import { CompactVirtualLabPage, VirtualLabHub, VirtualLabPage } from "./VirtualL
 import { nominalPh, transformer } from "./virtualLabData";
 
 vi.mock("./virtualLabScene", () => ({ LabScene: () => null }));
-function mount(path: string, compact = false) {
+function mount(path: string, compact = false, override?: Record<string, boolean>) {
   const { hook } = memoryLocation({ path });
-  return render(<SettingsProvider><Router hook={hook}>
+  return render(<SettingsProvider override={override}><Router hook={hook}>
     <Route path="/virtual-lab" component={VirtualLabHub} />
     <Route path="/virtual-lab/:id" component={compact ? CompactVirtualLabPage : VirtualLabPage} />
   </Router></SettingsProvider>);
@@ -47,6 +47,19 @@ describe("Virtual Lab pilot", () => {
     fireEvent.change(screen.getByLabelText("Topic"), { target: { value: "numbers" } });
     expect(screen.getByRole("status").textContent).toBe("3 labs");
     expect(screen.getByRole("link", { name: /Fraction Pizza Chef/ }).getAttribute("href")).toBe("/virtual-lab/fraction-pizza");
+  });
+  it("hides the offline pack section by default and reveals it when enabled", async () => {
+    mount("/virtual-lab");
+    expect(await screen.findByRole("link", { name: /Fraction Pizza Chef/ })).toBeTruthy();
+    expect(screen.queryByText("Download a pack for offline use")).toBeNull();
+    cleanup();
+
+    mount("/virtual-lab", false, { "virtualLab.showPackDownloads": true });
+    const downloads = (await screen.findByText("Download a pack for offline use")).closest("details")!;
+    downloads.open = true;
+    const links = within(downloads).getAllByRole("link");
+    expect(links).toHaveLength(5);
+    expect(links.every(link => link.hasAttribute("download"))).toBe(true);
   });
   it("can dismiss or reopen the walkthrough and test the transformer controls", async () => {
     mount("/virtual-lab/transformer", true);

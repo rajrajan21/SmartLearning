@@ -84,12 +84,12 @@ export function VirtualLabHub() {
       </section>
     ))}
     {matching.length === 0 && <p>No labs match. Try a different search or clear the filters.</p>}
-    <details className="vl-downloads">
+    {s.get("virtualLab.showPackDownloads") === true && <details className="vl-downloads">
       <summary>Download a pack for offline use</summary>
       <div className="vl-catalog-downloads">
         {([1, 2, 3, 4, "maths"] as const).map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
       </div>
-    </details>
+    </details>}
   </div>;
 }
 

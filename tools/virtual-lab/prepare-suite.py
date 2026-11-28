@@ -50,6 +50,31 @@ if pack == 2:
     html = html.replace("Adding Dilute Acid provides ions so current flows, producing 2× Hydrogen at the Cathode (−) which makes a sharp POP with a burning splint!", "Water electrolysis produces twice as much hydrogen at the cathode as oxygen at the anode in this model. The Pop Test button plays a virtual demonstration.")
     html = html.replace("sucking fresh blue O₂ in", "bringing air into the lungs")
 
+
+html = html.replace(
+    'onclick="speakCurrentConcept()">🔊 Listen</button>',
+    'id="conceptPlay" onclick="speakCurrentConcept()">🔊 Play step 1</button>',
+)
+html = html.replace(
+    "    function renderConceptStep() {",
+    "    function renderConceptStep() {\n"
+    "      document.getElementById('conceptPlay').textContent = '🔊 Play step ' + (modalStep + 1);",
+    1,
+)
+html, open_count = re.subn(
+    r"(function openConceptModal\(\) \{[\s\S]*?renderConceptStep\(\);)",
+    r"\1\n      speakCurrentConcept();",
+    html,
+    count=1,
+)
+html, boot_count = re.subn(
+    r"(\n( +)renderConceptStep\(\);)(\n +mainLoop\(\);)",
+    r"\1\n\2if (document.getElementById('conceptModal').classList.contains('open')) speakCurrentConcept();\3",
+    html,
+    count=1,
+)
+assert open_count == boot_count == 1 and html.count('id="conceptPlay"') == 1
+
 html = re.sub(r"    // Boot Pack \d+ Application", "    // Boot Application", html, count=1)
 html = html.replace("    // Boot Application", r"""    // SharpStudy standalone and embedded entry point.
     const params = new URLSearchParams(location.search);

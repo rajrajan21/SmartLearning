@@ -750,7 +750,7 @@
       <div class="modal-footer">
         <button class="btn" id="modalPrevBtn" onclick="stepConcept(-1)">← Back</button>
         <div style="display:flex; gap:8px;">
-          <button class="btn" onclick="speakCurrentConcept()">🔊 Listen</button>
+          <button class="btn" id="conceptPlay" onclick="speakCurrentConcept()">🔊 Play step 1</button>
           <button class="btn btn-primary" id="modalNextBtn" onclick="stepConcept(1)">Next →</button>
         </div>
       </div>
@@ -2801,12 +2801,14 @@
       modalStep = 0;
       document.getElementById('conceptModal').classList.add('open');
       renderConceptStep();
+      speakCurrentConcept();
     }
     function closeConceptModal() {
       document.getElementById('conceptModal').classList.remove('open');
       VoiceEngine.stop();
     }
     function renderConceptStep() {
+      document.getElementById('conceptPlay').textContent = '🔊 Play step ' + (modalStep + 1);
       const lab = LABS.find(l => l.id === activeLabId);
       const s = lab.concepts[modalStep];
       document.getElementById('modalHeaderTitle').textContent = `📖 Learn First: ${lab.short}`;
@@ -3003,6 +3005,7 @@
       updateQuickChips();
       updateLabState(false);
       renderConceptStep();
+      if (document.getElementById('conceptModal').classList.contains('open')) speakCurrentConcept();
       mainLoop();
     };
   </script>
