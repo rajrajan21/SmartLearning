@@ -1,14 +1,27 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearch } from "wouter";
 import { useSettings } from "../lib/settings";
 import { NotFound } from "../components/bits";
-import { LabScene } from "./virtualLabScene";
 import { labSubjects, mathsTopics, packLabel, packs, VirtualLabWorkbench, workbenches } from "./VirtualLabWorkbench";
 import { labs, narration, nominalPh, transformer, type LabId, type VoiceCue } from "./virtualLabData";
 import "./virtualLab.css";
 
 const label = (ta: boolean) => ta ? "மெய்நிகர் ஆய்வகம்" : "Virtual Lab";
-const track = (cue: VoiceCue) => "/lab-audio/" + cue + ".mp3";
+const LabScene = lazy(() => import("./virtualLabScene").then(module => ({ default: module.LabScene })));
+const compactNarration: Record<VoiceCue, string> = {
+  "tx-start": "351787d2ecd314f5",
+  "tx-turns": "27674d14add7b402",
+  "tx-equal": "6139f4a2b439cb90",
+  "tx-up": "a3d694152f5c0722",
+  "tx-down": "243d2eae84353927",
+  "tx-dc": "b21cdcf292466293",
+  "ph-start": "0c1bbfc0f8bb0e50",
+  "ph-dilute": "593ad0735b9672c3",
+  "ph-acid": "a5fbe40e94ea0408",
+  "ph-neutral": "2f36df8396b94939",
+  "ph-base": "1baa3235842eff12"
+};
+const track = (cue: VoiceCue) => `/lab-audio/malar/${compactNarration[cue]}.mp3`;
 const guideKey = (id: LabId) => "ss-lab-guide-" + id;
 const seen = (id: LabId) => { try { return localStorage.getItem(guideKey(id)) === "seen"; } catch { return false; } };
 const recordSeen = (id: LabId) => { try { localStorage.setItem(guideKey(id), "seen"); } catch { /* storage off */ } };
@@ -21,7 +34,7 @@ export function VirtualLabHub() {
   const [topic, setTopic] = useState(params.get("topic") ?? "all");
   const [grade, setGrade] = useState(params.get("grade") ?? "all");
   const [query, setQuery] = useState("");
-  const [pack, setPack] = useState("all");
+  const [pack, setPack] = useState(params.get("pack") ?? "all");
   if (s.get("feature.virtualLab") !== true) return <NotFound />;
   const active = labSubjects.find(group => group.id === filter);
   const matching = workbenches.filter(entry =>
@@ -30,17 +43,20 @@ export function VirtualLabHub() {
     (pack === "all" || String(entry.pack) === pack) &&
     (grade === "all" || entry.grades?.includes(Number(grade))) &&
     entry.title.toLowerCase().includes(query.trim().toLowerCase()));
+  const regular = matching.filter(entry => entry.pack !== "arena");
+  const arenas = matching.filter(entry => entry.pack === "arena");
   function chooseSubject(next: string) {
     setFilter(next);
     setTopic("all");
-    setPack("all");
+    if (next === "all" || pack !== "arena") setPack("all");
     if (next === "maths") setGrade("all");
   }
   function cards(entries: typeof workbenches) {
     return <div className="vl-cards">
       {entries.map(entry => (
         <Link className="vl-card" href={"/virtual-lab/" + entry.id + (grade === "all" ? "" : "?grade=" + grade)} key={entry.id}>
-          <span className="vl-meta">{entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
+          <img className="vl-card-preview" src={`/lab-covers/${entry.id}.webp`} alt="" loading="lazy" decoding="async" width="448" height="192" />
+          <span className="vl-meta">{entry.pack === "arena" ? labSubjects.find(group => group.id === entry.subject)?.name : entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
           <h3>{entry.title}</h3>
           <span className="vl-open">Open lab <span aria-hidden="true">↗</span></span>
         </Link>
@@ -66,12 +82,13 @@ export function VirtualLabHub() {
     </div>
     <div className="vl-toolbar">
       <button className="btn ghost" type="button" aria-pressed={!active} onClick={() => chooseSubject("all")}>All subjects</button>
-      {active?.id === "maths" ? <label>Topic <select value={topic} onChange={event => setTopic(event.target.value)}>
+      <button className="btn ghost" type="button" aria-pressed={pack === "arena"} onClick={() => { chooseSubject("all"); setGrade("all"); setPack(pack === "arena" ? "all" : "arena"); }}>2-Player Arena</button>
+      {active?.id === "maths" && pack !== "arena" ? <label>Topic <select value={topic} onChange={event => setTopic(event.target.value)}>
         <option value="all">All maths topics</option>
         {mathsTopics.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}
       </select></label> : <label>Pack <select value={pack} onChange={event => setPack(event.target.value)}>
         <option value="all">All packs</option>
-        {([1, 2, 3, 4, "senior", "senior2"] as const).map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
+        {([1, 2, 3, 4, "senior", "senior2", "arena"] as const).map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
       </select></label>}
       {active?.id !== "maths" && <label>Board-exam class <select value={grade} onChange={event => {
         setGrade(event.target.value);
@@ -82,22 +99,24 @@ export function VirtualLabHub() {
       </select></label>}
       <span className="vl-result" role="status">{matching.length} {matching.length === 1 ? "lab" : "labs"}</span>
     </div>
-    {labSubjects.filter(group => matching.some(entry => entry.subject === group.id)).map(group => (
+    {pack === "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">2-Player Arena</h2><p>Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
+    {labSubjects.filter(group => regular.some(entry => entry.subject === group.id)).map(group => (
       <section key={group.id} className="vl-catalog-group" aria-labelledby={"vl-" + group.id}>
         <h2 id={"vl-" + group.id}>{group.name}</h2>
         {group.id === "maths" ? mathsTopics.map(category => {
-          const entries = matching.filter(entry => entry.topic === category.id);
+          const entries = regular.filter(entry => entry.topic === category.id);
           return entries.length > 0 && <section className="vl-topic-group" key={category.id} aria-label={category.name}>
             <h3>{category.name}</h3>{cards(entries)}
           </section>;
-        }) : cards(matching.filter(entry => entry.subject === group.id))}
+        }) : cards(regular.filter(entry => entry.subject === group.id))}
       </section>
     ))}
+    {pack !== "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">2-Player Arena</h2><p>Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
     {matching.length === 0 && <p>No labs match. Try a different search or clear the filters.</p>}
     {s.get("virtualLab.showPackDownloads") === true && <details className="vl-downloads">
       <summary>Download a pack for offline use</summary>
       <div className="vl-catalog-downloads">
-        {([1, 2, 3, 4, "maths", "senior", "senior2"] as const).map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
+        {([1, 2, 3, 4, "maths", "senior", "senior2", "arena"] as const).map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
       </div>
     </details>}
   </div>;
@@ -190,7 +209,7 @@ function Transformer(props: CoachProps) {
     <div className="vl-workbench">
       <section className="vl-stage" aria-label="Transformer simulation">
         <div className="vl-meter"><span>Input <b>{input} V {ac ? "AC" : "DC"}</b></span><span>Output <b>{volts.toFixed(1)} V {ac ? "AC" : ""}</b></span></div>
-        <LabScene kind="transformer" ac={ac} primary={primary} secondary={secondary} volts={volts} input={input} paused={pause} />
+        <Suspense fallback={null}><LabScene kind="transformer" ac={ac} primary={primary} secondary={secondary} volts={volts} input={input} paused={pause} /></Suspense>
         <button type="button" className="btn ghost vl-motion" onClick={() => setPause(!pause)}>{pause ? "Resume animation" : "Pause animation"}</button>
       </section>
       <section className="vl-controls" aria-label="Transformer controls">
@@ -227,7 +246,7 @@ function Chemistry(props: CoachProps) {
     <div className="vl-workbench">
       <section className="vl-stage" aria-label="Indicator simulation">
         <div className="vl-meter"><span>{item.name}</span><span>{indicator ? "Model pH " + ph.toFixed(1) : "Indicator off"}</span></div>
-        <LabScene kind="indicator" color={indicator ? item.color : "#73cbef"} tilt={tilt} paused={paused} />
+        <Suspense fallback={null}><LabScene kind="indicator" color={indicator ? item.color : "#73cbef"} tilt={tilt} paused={paused} /></Suspense>
         <button type="button" className="btn ghost vl-motion" onClick={() => setPaused(!paused)}>{paused ? "Resume animation" : "Pause animation"}</button>
       </section>
       <section className="vl-controls" aria-label="Indicator controls">

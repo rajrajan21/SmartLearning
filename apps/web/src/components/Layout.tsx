@@ -68,7 +68,7 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
   };
   return (
     <PresetContext.Provider value={preset}>
-    <SpotlightProvider>
+    <SpotlightProvider board={activeBoard}>
     <div className="shell" onPointerOver={prepareLink} onPointerDown={prepareLink} onFocus={prepareLink} data-site-preset={preset} data-classroom-lesson={classroomLesson || undefined} data-classroom-fit={classroomLesson && s.get("classroom.fitViewport") !== false ? "true" : undefined} data-route={loc.endsWith("/learn") || (preset !== "classic" && loc.startsWith("/classroom/")) ? "lesson" : preset !== "classic" && /^\/[^/]+\/\d+\/[^/]+$/.test(loc) ? "subject" : undefined}>
       <ScrollToTop />
       <ScrollAids />

@@ -9,6 +9,7 @@ export const packs = {
   maths: "/virtual-lab-files/sharpstudy-math-lab-12.html",
   senior: "/virtual-lab-files/sharpstudy-senior-lab-10-12.html",
   senior2: "/virtual-lab-files/sharpstudy-senior-lab-pack2.html",
+  arena: "/virtual-lab-files/sharpstudy-2player-arena-12.html",
 };
 
 export const labSubjects = [
@@ -28,11 +29,14 @@ type MathsTopic = typeof mathsTopics[number]["id"];
 type SeniorPack = "senior" | "senior2";
 type Entry = { id: string; simulation: string; title: string } & (
   { subject: "maths"; pack: "maths"; topic: MathsTopic; grades?: never } |
+  { subject: "maths"; pack: "arena"; topic: MathsTopic; grades?: never } |
+  { subject: Exclude<Subject, "maths">; pack: "arena"; topic?: never; grades?: never } |
   { subject: Exclude<Subject, "maths">; pack: 1 | 2 | 3 | 4; topic?: never; grades?: never } |
   { subject: Exclude<Subject, "maths">; pack: SeniorPack; topic?: never; grades: readonly number[] }
 );
 export function packLabel(pack: keyof typeof packs) {
   if (pack === "maths") return "Maths Playground";
+  if (pack === "arena") return "2-Player Arena";
   if (pack === "senior" || pack === "senior2") return `Senior Pack ${pack === "senior" ? 1 : 2}`;
   return `Science Pack ${pack}`;
 }
@@ -115,6 +119,18 @@ export const workbenches: Entry[] = [
   { id: "pollen-germination", simulation: "pollen", title: "Pollen Germination", subject: "biology", pack: "senior2", grades: [12] },
   { id: "salivary-amylase", simulation: "amylase", title: "Salivary Amylase and Starch", subject: "biology", pack: "senior2", grades: [12] },
   { id: "blood-group-testing", simulation: "bloodgroup", title: "ABO and Rh Blood Group Testing", subject: "biology", pack: "senior2", grades: [11, 12] },
+  { id: "arena-tug-of-war", simulation: "tugofwar", title: "Tug-of-War Net Force Arena", subject: "physics", pack: "arena" },
+  { id: "arena-trajectory", simulation: "cannon", title: "Foam-Ball Trajectory Duel", subject: "physics", pack: "arena" },
+  { id: "arena-circuit", simulation: "circuit", title: "Circuit Voltage Race", subject: "physics", pack: "arena" },
+  { id: "arena-ph", simulation: "phduel", title: "pH Neutralisation Duel", subject: "chemistry", pack: "arena" },
+  { id: "arena-equations", simulation: "eqbalance", title: "Equation Balancer Speed Arena", subject: "chemistry", pack: "arena" },
+  { id: "arena-atom", simulation: "atomduel", title: "Atom Builder Bohr Duel", subject: "chemistry", pack: "arena" },
+  { id: "arena-immune", simulation: "immune", title: "Immune Defender vs. Virus Blitz", subject: "biology", pack: "arena" },
+  { id: "arena-oxygen", simulation: "heartbeat", title: "Heartbeat and Oxygen Relay Race", subject: "biology", pack: "arena" },
+  { id: "arena-photosynthesis", simulation: "photo", title: "Photosynthesis Sun and Water Grow-Off", subject: "biology", pack: "arena" },
+  { id: "arena-fractions", simulation: "pizza", title: "Fraction Pizza Showdown", subject: "maths", pack: "arena", topic: "numbers" },
+  { id: "arena-angles", simulation: "laser", title: "Angle Laser Duel", subject: "maths", pack: "arena", topic: "geometry" },
+  { id: "arena-algebra", simulation: "algebra", title: "Algebra Balance Scale Sprint", subject: "maths", pack: "arena", topic: "algebra" },
 ];
 
 export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: string }) {
@@ -137,6 +153,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
         if (target.topic && event.data.topic === target.topic) selected.set("topic", target.topic);
         else if (event.data.subject === target.subject) selected.set("subject", target.subject);
         if (target.grades?.includes(grade)) selected.set("grade", String(grade));
+        if (target.pack === "arena") selected.set("pack", "arena");
         navigate("/virtual-lab/" + target.id + (selected.size ? "?" + selected : ""));
       }
     };
@@ -149,7 +166,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   const url = packs[entry.pack] + "?lab=" + entry.simulation + filter;
   return <section className="vl-workbench-page">
     <div className="vl-workbench-nav">
-      <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "")}>← {back}</Link>
+      <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "") + (entry.pack === "arena" ? "&pack=arena" : "")}>← {back}</Link>
       <a href={url} target="_blank" rel="noopener">Open workbench in a new tab ↗</a>
     </div>
     <h1 className="sr">{entry.title}</h1>

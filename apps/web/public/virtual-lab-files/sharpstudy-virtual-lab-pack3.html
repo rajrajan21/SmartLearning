@@ -767,7 +767,7 @@
     ===================================================================== */
     const LAB_CONFIG = {
       CUSTOM_TTS_ENDPOINT: "",      // e.g. "/api/tts" (Google Cloud en-IN-Neural2-A or Azure en-IN-NeerjaNeural)
-      GEMINI_PROXY_ENDPOINT: "",    // e.g. "/api/gemini-tutor"
+      GEMINI_PROXY_ENDPOINT: /^https?:$/.test(location.protocol) ? "/api/v1/tutor/lab" : "",    // e.g. "/api/gemini-tutor"
       NORMAL_SPEECH_RATE: 0.92,     // Calm, clear Indian classroom pace
       SOLVE_SPEECH_RATE: 0.80,      // Slow, gentle Auto-Solve pace
       SOLVE_STEP_DELAY_MS: 2600,    // Total step breathing rhythm
@@ -865,6 +865,40 @@
         });
       }
     };
+    // The same Malar narration used in the SharpStudy site tour.
+    {
+      const clips = {"1. Upthrust vs. Weight. When you drop an object into a liquid, gravity pulls it DOWN (Weight) while the liquid pushes it UP (Upthrust / Buoyant Force).":"cd40e476096cc84c","2. Archimedes\u2019 Principle. The upward Buoyant Force equals the EXACT weight of the liquid spilled out through the overflow spout!":"4bc2012190ee14cf","1. Solar Eclipse (Sun \u2192 Moon \u2192 Earth). When the Moon slips directly between the Sun and Earth, its dark inner shadow (Umbra) falls on Earth and reveals the glowing solar corona!":"9120a995c91b257f","2. Lunar Eclipse (Sun \u2192 Earth \u2192 Moon). When Earth steps between the Sun and a Full Moon, Earth\u2019s shadow covers the Moon \u2014 bending red sunset light onto it to create a Blood Moon!":"9adf2dd80282df03","1. Parabolic Curved Path. A cannonball moves forward at steady horizontal speed (vx) while gravity pulls its vertical speed (vy) downward \u2014 tracing a smooth parabola!":"c67e65eb36a27a4b","2. The Magic 45\u00b0 Angle. Low angles hit the ground too soon; steep angles go high but not far. 45\u00b0 balances forward speed and hang-time for maximum range!":"148cb509392316bc","1. Series Circuit (Single Lane). In Series, electrons flow through one single loop. Adding more bulbs increases total resistance, so every bulb gets dimmer!":"210d769584dae672","2. Parallel Circuit (Multi-Lane Highway). In Parallel, each bulb gets its own direct 12V lane! Adding more bulbs keeps every single bulb shining at full brightness!":"e7c70e35b57ef550","1. Collision Theory. For Blue (A) and Amber (B) molecules to turn into Green Product (AB), they must collide hard enough to climb the Activation Energy (Ea) hill!":"6753e61f9bbb4602","2. Temperature & Concentration. Higher temperature makes molecules zoom faster with stronger collisions. Higher concentration packs more molecules so they bump more often!":"5873f908af3df787","1. Different Boiling Points. Every liquid boils at its own temperature! Ethanol boils at 78\u00b0C, while pure Water boils at 100\u00b0C \u2014 and dissolved salt never evaporates!":"967516c5f242c4f9","2. Evaporation \u2192 Condensation. Heating turns the lower-boiling liquid into rising vapor. The vapor travels into the slanted Liebig Condenser tube.":"35d2c0259777ad0b","1. Atoms Want Full Outer Shells. Atoms are happiest when their outermost electron shell is full (2 for Hydrogen, 8 for most others \u2014 the Octet Rule)!":"09d6c2befe3499ca","2. Ionic Bond = Give & Take (Transfer). Sodium (Na) transfers its lone outer electron to Chlorine (Cl), forming Na\u207a and Cl\u207b ions that snap together by opposite electric charges!":"978703368fa5ead3","1. Receptor \u2192 Sensory Neuron. Touch a hot flame and skin receptors fire a blazing electrical signal along the Sensory Neuron at ~100 meters per second!":"f5db609a164216cc","2. Spinal Cord Shortcut (Relay Neuron). To save precious milliseconds, the Spinal Cord\u2019s Relay Interneuron sends an instant command straight back \u2014 without waiting for the brain!":"df0823c6d4070314","1. The Twisted Ladder of Life. DNA is a double helix \u2014 two sugar-phosphate ribbons twisted like a spiral staircase, connected by chemical rungs called nitrogenous bases!":"c1ef9aa4bf841e89","2. Chargaff\u2019s Complementary Rule. Adenine (A) ALWAYS pairs with Thymine (T), and Guanine (G) ALWAYS pairs with Cytosine (C) \u2014 like puzzle pieces that only fit their match!":"ff2103a1fb00790f","1. Pollination: Anther \u2192 Stigma. A buzzing honeybee (or gentle wind) carries golden pollen grains from the male Anther onto the sticky female Stigma.":"b9bd46f5a2197244","2. Pollen Tube & Fertilization. The pollen grain germinates and grows a glowing Pollen Tube down the Style right into the Ovule, where male and female gametes fuse into a Zygote!":"96050ea4026c6177"};
+      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
+      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
+      let playing = null;
+      VoiceEngine.stop = function () {
+        if (playing) playing.finish(false);
+        browserStop();
+      };
+      VoiceEngine.speak = function (text, options = {}) {
+        if (!this.enabled || !text) return Promise.resolve();
+        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
+        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
+        this.stop();
+        return new Promise(resolve => {
+          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
+          player.playbackRate = options.slow ? 0.86 : 1;
+          const playback = { finish: fallback => {
+            if (playing !== playback) return;
+            playing = null;
+            player.onended = player.onerror = null;
+            player.pause();
+            player.removeAttribute('src');
+            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
+            else resolve();
+          } };
+          playing = playback;
+          player.onended = () => playback.finish(false);
+          player.onerror = () => playback.finish(true);
+          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
+        });
+      };
+    }
     VoiceEngine.init();
 
     function toggleVoice() {
@@ -2929,9 +2963,10 @@
           const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, liveContext })
+            body: JSON.stringify({ question, liveContext }),
+            signal: AbortSignal.timeout(12000)
           });
-          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+          if (res.ok) { const { reply } = await res.json(); if (reply) { appendMsg('bot', reply); return; } }
         } catch (_) {}
       }
 

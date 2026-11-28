@@ -9,8 +9,12 @@ pack = int(pack_marker.group(1)) if pack_marker else 1
 maths = re.search(r"^    let activeTopic = ", html, re.M) is not None
 save_name = "sharpstudy-math-lab-12.html" if maths else "sharpstudy-10-virtual-labs.html" if pack == 1 else f"sharpstudy-virtual-lab-pack{pack}.html"
 senior = "Senior Virtual Lab" in html
+arena = "Boot 2-Player Arena" in html
 if senior:
     save_name = "sharpstudy-senior-lab-pack2.html" if "id: 'potentiometer'" in html else "sharpstudy-senior-lab-10-12.html"
+if arena:
+    save_name = "sharpstudy-2player-arena-12.html"
+    html = html.replace("Cannonball Trajectory Duel", "Foam-Ball Trajectory Duel").replace("Cannon Duel", "Foam-Ball Duel")
 
 assert html.count("<script>") == 1 and html.count("</script>") == 1
 assert "CUSTOM_TTS_ENDPOINT: \"\"" in html and "GEMINI_PROXY_ENDPOINT: \"\"" in html
@@ -18,7 +22,9 @@ assert not re.search(r'<(?:script|iframe)[^>]+src=|document\.cookie|\beval\(', h
 html = html.replace("<meta charset=\"UTF-8\" />", """<meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />""", 1)
 assert "Content-Security-Policy" in html
-html = re.sub(r"Gemini AI (?:Lab|Maths|Viva(?: &amp; Lab)?) Tutor|SharpStudy (?:AI Maths|Lab) Tutor", "Sharp Teacher AI", html)
+html = re.sub(r"Gemini AI (?:Lab|Maths|Arena|Viva(?: &amp; Lab)?) Tutor|SharpStudy (?:AI Maths|Lab) Tutor", "Sharp Teacher AI", html)
+if arena:
+    html = re.sub(r'(<aside class="tutor-panel">[\s\S]*?<h3>)[^<]*(</h3>)', r'\1✨ Sharp Teacher AI\2', html, count=1)
 html = re.sub(r"Ask Gemini about this (?:maths )?lab\.\.\.", "Ask about this lab...", html)
 html = html.replace("Ask about the experiment or try a suggested question", "Built-in lab explanations")
 html = html.replace("Ask anything about the live experiment on your screen", "Built-in lab explanations")
@@ -29,7 +35,7 @@ html = html.replace("  </style>", """    html[data-embedded] .modal-backdrop {
     }
   </style>""", 1)
 html = html.replace("60fps HTML5 Canvas Stage", "Canvas Stage")
-html = re.sub(r'(<canvas id="labCanvas")', r'\1 role="img" aria-label="Animated simulation. Read the Live Coach for the current result."', html, count=1)
+html = re.sub(r'(<canvas id="(?:labCanvas|arenaCanvas)")', r'\1 role="img" aria-label="Animated simulation. Read the Live Coach for the current result."', html, count=1)
 html = re.sub(r'(<div class="modal-card")', r'\1 role="dialog" aria-modal="true" aria-labelledby="modalHeaderTitle"', html, count=1)
 html = re.sub(r'(<div class="coach-text")', r'\1 aria-live="polite"', html, count=1)
 html = html.replace('<input type="text" id="chatInput"', '<input type="text" maxlength="240" aria-label="Ask the lab tutor" id="chatInput"')
@@ -78,9 +84,10 @@ html, boot_count = re.subn(
 )
 assert open_count == boot_count == 1 and html.count('id="conceptPlay"') == 1
 
-html = re.sub(r"    // Boot (?:Pack \d+ Application|Senior Virtual Lab)(?: on window load)?", "    // Boot Application", html, count=1)
-if senior:
+html = re.sub(r"    // Boot (?:Pack \d+ Application|Senior Virtual Lab|2-Player Arena)(?: on window load)?", "    // Boot Application", html, count=1)
+if senior or arena:
     html = html.replace("    window.onload = function () {\n", "    {\n", 1).replace("      mainLoop();\n    };", "      mainLoop();\n    }", 1)
+if senior:
     html = html.replace("Every person (except identical twins) has a unique DNA banding fingerprint!", "Matching bands in this simplified example suggest a match. A real forensic conclusion needs additional testing and statistical analysis.")
     html = html.replace("100% of Glucose reabsorbs in the PCT", "Normally, nearly all filtered glucose is reabsorbed in the proximal tubule")
     html = html.replace("Warming an Aldehyde with ammoniacal silver nitrate (Tollens’ reagent) reduces Ag⁺ to gleaming metallic Silver, coating the glass tube like a mirror!", "In this virtual test, an aldehyde reduces silver ions to metallic silver, forming a mirror on the glass.")
@@ -148,6 +155,8 @@ html = html.replace("    // Boot Application", r"""    // SharpStudy standalone 
 
     // Boot Application""", 1)
 assert "SharpStudy standalone and embedded entry point" in html
+if arena:
+    html = html.replace("if (isAutoSolving && !hasTopics) return;", "if (isAutoSolving) cancelDemoSolve();")
 
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text(html, encoding="utf-8", newline="\n")

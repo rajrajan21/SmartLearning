@@ -48,6 +48,17 @@ describe("tutor safety", () => {
 });
 
 describe("tutor answers", () => {
+  it("answers lab questions through the configured model, with a local fallback and input screening", async () => {
+    const askLab = (question: string) => request(app).post("/api/v1/tutor/lab").send({ question, liveContext: "Pendulum length 40 cm" });
+    const response = await askLab("Why does the period change?").expect(200);
+    expect(response.body.reply).toBe(aiReply);
+    expect(JSON.parse(sent[0]![1]!.content)).toEqual({ simulation: "Pendulum length 40 cm", question: "Why does the period change?" });
+    await askLab("Please email me at a@b.com").expect(200);
+    expect(sent).toHaveLength(1);
+    await m.settings.update({ "tutor.useAI": false }, "test");
+    await askLab("Can I change the length?").expect(200, { reply: null });
+    expect(sent).toHaveLength(1);
+  });
   it("uses the model with only this lesson's notes, safe rules, and the child's words fenced as data", async () => {
     const r = await ask({}).expect(200);
     expect(r.body).toMatchObject({ source: "ai", remaining: 19 });

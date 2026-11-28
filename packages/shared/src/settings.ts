@@ -392,6 +392,7 @@ export const SETTINGS: SettingDef[] = [
   { key: "mastery.revision.intervals", panel: "mastery", section: "Revision", label: "Days before each question comes back", public: true, type: "numberlist", default: [1, 3, 7, 14, 30], options: [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60], dependsOn: "mastery.revision.enabled", help: "Up to five steps, from the first return to the last (sorted automatically). Fewer steps means the last gap repeats." },
 
   // ---------------- Ask the teacher ----------------
+  bool("tutor.siteButton", "tutor", "Where it appears", "Show Sharp AI beside Help", true, { dependsOn: "feature.aiTutor" }),
   bool("tutor.inLessons", "tutor", "Where it appears", "Show 'Ask Sharp Teacher AI' inside lessons", true, { dependsOn: "feature.aiTutor" }),
   bool("tutor.inPractice", "tutor", "Where it appears", "Show 'Ask Sharp Teacher AI' after answering a practice question", true, { dependsOn: "feature.aiTutor" }),
   bool("tutor.useAI", "tutor", "Answers", "Use the AI model when one is set up on the server", true, { dependsOn: "feature.aiTutor", help: "Off = answers are always taken straight from the lesson. Nothing is sent to any AI service when this is off or no key is set." }),

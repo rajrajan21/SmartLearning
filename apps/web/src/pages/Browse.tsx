@@ -28,6 +28,8 @@ import { lazy, useMemo, useState } from "react";
 import { FilterBox, matches } from "../components/SearchBox";
 import { Crumbs, ErrorBox, Loading, NotFound, Title } from "../components/bits";
 import { TextbookEntry } from "../components/reader/TextbookEntry";
+import { topicCover } from "../lib/topicCover";
+import "./topic-covers.css";
 
 const LessonPlayer = lazy(() => import("../components/LessonPlayer").then(module => ({ default: module.LessonPlayer })));
 
@@ -251,7 +253,8 @@ export function ChapterPage() {
                 <li key={t.id}>
                   {legacyGuide && guideTopic?.id === t.id && <ChapterLessonGuide key={chapterPath} chapter={chapterPath} progressCount={progressCount} targetId="chapter-first-lesson" tamil={s.lang === "ta"} />}
                   <Link id={guideTopic?.id === t.id ? "chapter-first-lesson" : undefined} className="chapter-topic-link" href={`${chapterPath}/${t.slug}`}>
-                    <Title name={t.name} /><span aria-hidden="true">→</span>
+                    <img className="chapter-topic-cover" src={topicCover(sub.slug, ch.slug, t.slug, t.name.en)} alt="" loading="lazy" decoding="async" width="144" height="90" />
+                    <b className="chapter-topic-caption"><Title name={t.name} /></b><span aria-hidden="true">→</span>
                   </Link>
                   {s.get("feature.lessons") && lessonIds.has(t.id) && <span className="tag">{ui("hasLesson", s.lang)}</span>}
                   {s.get("feature.mastery") === true && s.get("mastery.badges") === true && (() => { const m = masteryOf(t.id); return m && m.level !== "new" ? <MasteryTag m={m} /> : null; })()}

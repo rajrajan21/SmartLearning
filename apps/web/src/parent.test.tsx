@@ -1,6 +1,6 @@
 import { dayNumber } from "@studysmart/shared";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { SettingsProvider } from "./lib/settings";
@@ -45,6 +45,15 @@ describe("parent dashboard", () => {
     signedIn = false;
     mount();
     await screen.findByText("Sign in as a parent to see your child's progress.");
+  });
+
+  it("includes assessment help in the report card", async () => {
+    dash = report({ assessmentHelp: { hints: 3, answerKeys: 2, solutions: 1 } });
+    mount();
+    const help = await screen.findByRole("region", { name: "Assessment help used in the last 60 days" });
+    expect(within(help).getByText("Hints opened").parentElement?.textContent).toBe("3Hints opened");
+    expect(within(help).getByText("Answer keys opened").parentElement?.textContent).toBe("2Answer keys opened");
+    expect(within(help).getByText("Solutions opened before answering").parentElement?.textContent).toBe("1Solutions opened before answering");
   });
 
   it("hides accuracy and the activity chart when the admin switches them off", async () => {

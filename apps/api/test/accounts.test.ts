@@ -1,8 +1,10 @@
+import { randomUUID } from "node:crypto";
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.js";
 import { hashPassword, verifyPassword } from "../src/modules/accounts/crypto.js";
-import { makeRepo, seedFile } from "./helpers.js";
+import { questionsDir } from "../src/server-paths.js";
+import { makeRepo, seedFile, shapesJson } from "./helpers.js";
 
 let m: Awaited<ReturnType<typeof makeRepo>>;
 let app: ReturnType<typeof createApp>;
@@ -26,6 +28,32 @@ describe("password hashing", () => {
 });
 
 describe("accounts API", () => {
+  it("reports opened hints and answer keys for the selected learner without double-counting", async () => {
+    const { r, cookie } = await signUp();
+    const profile = r.body.activeProfileId;
+    await m.practice.importQuestions(shapesJson(questionsDir));
+    await m.settings.update({ "worksheet.answerKey.allowToggle": true, "assessment.solutions.allowRevealBefore": true }, "test");
+    const practice = await m.practice.getPractice("CBSE", 3, "maths", "fun-with-shapes", "sides-and-corners");
+    const question = practice!.questions.filter(q => q.type === "mcq").find(q => q.hints.length > 0)!;
+    const attemptId = randomUUID();
+    const hint = { questionId: question.id, attemptId, number: 1 };
+    const openHint = (body: typeof hint) => request(app).post("/api/v1/practice/hint")
+      .set("Cookie", cookie).set("x-study-profile", profile).send(body).expect(204);
+    await openHint(hint);
+    await openHint(hint);
+    await request(app).post("/api/v1/practice/answers").set("Cookie", cookie).send({
+      attemptId, questionId: question.id, anonId: randomUUID(), hintsUsed: 1, response: { type: "mcq", optionId: question.options[0]!.id },
+    }).expect(200);
+    await openHint({ ...hint, attemptId: randomUUID() }); // recorded even if the learner leaves without answering
+    await request(app).get(`/api/v1/practice/solution/${question.id}`).set("Cookie", cookie).expect(200);
+    for (let i = 0; i < 2; i++) await request(app).post("/api/v1/practice/study-key").set("Cookie", cookie).send({ ids: [question.id] }).expect(200);
+    await request(app).post("/api/v1/practice/hint").set("Cookie", cookie).set("x-study-profile", randomUUID())
+      .send({ ...hint, attemptId: randomUUID() }).expect(204);
+
+    const report = await request(app).get("/api/v1/account/dashboard").set("Cookie", cookie).expect(200);
+    expect(report.body.children[0]).toMatchObject({ attempts: 1, assessmentHelp: { hints: 2, answerKeys: 1, solutions: 1 } });
+  });
+
   it("registers a parent with a first child, signs them in with a safe cookie, and returns who they are", async () => {
     const { r, cookie } = await signUp();
     expect(r.status).toBe(201);

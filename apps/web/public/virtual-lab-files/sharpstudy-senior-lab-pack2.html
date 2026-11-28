@@ -827,7 +827,7 @@
     ===================================================================== */
     const LAB_CONFIG = {
       CUSTOM_TTS_ENDPOINT: "",
-      GEMINI_PROXY_ENDPOINT: "",
+      GEMINI_PROXY_ENDPOINT: /^https?:$/.test(location.protocol) ? "/api/v1/tutor/lab" : "",
       NORMAL_SPEECH_RATE: 0.92,
       SOLVE_SPEECH_RATE: 0.80,
       SOLVE_STEP_DELAY_MS: 2400
@@ -924,6 +924,40 @@
         });
       }
     };
+    // The same Malar narration used in the SharpStudy site tour.
+    {
+      const clips = {"1. Principle of a Potentiometer (V = k\u00b7l). When steady current flows through a 400 cm uniform wire, the potential drop across any length l is directly proportional to that length: V = k\u00b7l!":"e0e5c1a84d3a6ff3","2. Finding Zero-Deflection Null Points. Use the two-way key to connect Leclanch\u00e9 Cell E\u2081 (1.50V) and slide the jockey until the galvanometer reads 0 (l\u2081 = 300 cm). Then switch to Daniell Cell E\u2082 (1.08V) to find l\u2082 = 216 cm!":"420eb8401666fd9b","1. Pitch & Least Count (0.01 mm). One full turn of the circular thimble moves the spindle by 1.00 mm (Pitch). Divided into 100 circular divisions, the Least Count is 1/100 = 0.01 mm!":"f7c399db4647958a","2. Reading MSR + (CSR \u00d7 LC). Clamp the object gently between anvil and spindle. Read the Main Scale Reading (MSR) in mm, then add the Circular Scale division aligned with the reference line \u00d7 0.01 mm!":"355b2848e8cfce49","1. Electromagnetic Induction (Faraday\u2019s Law). Spinning a copper armature coil inside a strong N\u2013S magnetic field continuously changes magnetic flux, inducing alternating EMF: e = E\u2080 sin(\u03c9t)!":"7ecce7d83eec4c9c","2. Slip Rings & Carbon Brushes. Two full brass Slip Rings rotate with the coil while stationary Carbon Brushes collect alternating current that reverses direction every half-turn!":"fe4a712258a7bce8","1. Coherent Waves & Superposition. A single laser illuminates two narrow slits S\u2081 and S\u2082, producing coherent circular waves that overlap and interfere on the distant screen!":"62dbd4904664f249","2. Bright & Dark Interference Fringes. Where crest meets crest (path difference = n\u03bb), Constructive Interference creates a bright fringe. Where crest meets trough, Destructive Interference creates a dark band!":"bf37c4e4d5057333","1. KMnO\u2084 is a Self-Indicator!. Deep purple MnO\u2084\u207b ions reduce to colorless Mn\u00b2\u207a while reacting with Mohr\u2019s Salt or Oxalic Acid. The very first extra drop at the endpoint turns the flask permanent pale pink!":"7d8a0d8f255761c1","2. Role of Dilute H\u2082SO\u2084. Acidic medium provides H\u207a ions for complete reduction of MnO\u2084\u207b to Mn\u00b2\u207a. We never use HCl (it gets oxidized to Cl\u2082) or HNO\u2083 (it is itself an oxidizing agent)!":"62afbdf23260b63e","1. Partition Chromatography Principle. As solvent rises up filter paper by capillary action, pigments separate based on their solubility in the mobile solvent vs. attraction to the stationary paper!":"a00b36c7d02a5f19","2. Pencil Baseline Above Solvent. Always draw the origin line in graphite pencil (insoluble!) and keep the sample spot ABOVE the liquid solvent so it rises instead of dissolving into the jar!":"cf18bfd94d99011a","1. Solute Particles Block the Surface. Non-volatile solute particles sit at the liquid surface, blocking water molecules from escaping as vapor \u2014 lowering vapor pressure!":"92ec678b8861a342","2. Boiling Elevation & Freezing Depression. Lower vapor pressure means you must heat HIGHER than 100\u00b0C to boil (\u0394Tb = i\u00b7Kb\u00b7m) and cool LOWER than 0\u00b0C to freeze (\u0394Tf = i\u00b7Kf\u00b7m)!":"14668593653bd670","1. Iodine Test for Starch (Polysaccharide). Iodine molecules slip neatly inside helical amylose chains of Potato starch, forming a deep Blue-Black complex instantly at room temperature!":"492e2009724741b3","2. Benedict\u2019s Test for Reducing Sugars. Heating Glucose with blue Benedict\u2019s reagent reduces Cu\u00b2\u207a to insoluble Brick-Red Cu\u2082O precipitate!":"4cbe67ebaebd729d","1. Kidney-Shaped Guard Cells. Each microscopic stomatal pore is framed by two kidney-shaped Guard Cells with thick inner walls and green chloroplasts!":"cfc1c1d76f646de4","2. Turgid = Open, Flaccid = Closed. In Sunlight with water, K\u207a ions enter guard cells, water follows by osmosis, and the swollen turgid guard cells bow outward \u2014 opening the pore wide!":"47df64f051a1afab","1. Structure of a Pollen Grain. Pollen has a tough spiky outer wall (Exine) with thin openings called Germ Pores, and a soft inner wall (Intine) enclosing vegetative and generative cells.":"631e04258a425a87","2. Optimal 10% Sucrose + Boric Acid Medium. 10% Sucrose mimics sugary stigma nectar, and Boric Acid stimulates rapid pollen tube elongation through the germ pore!":"537cd6208325db34","1. Amylase Digests Starch into Maltose. Salivary Amylase is a biological catalyst in human saliva that chops long blue-staining starch chains into simple maltose sugar!":"e7c84d23bd74360e","2. Tracking Digestion on an Iodine Tile. Drop samples onto iodine every 2 minutes: Blue-Black \u2192 Purple \u2192 Red-Brown \u2192 Yellow-Brown. The moment iodine stops turning blue is the Achromic Point!":"ca34bdc2655ce851","1. Antigens on Red Blood Cells. Your ABO blood group depends on surface Antigens A and B on your Red Blood Cells, while Rh(+/\u2212) depends on the presence of Antigen D!":"672366cf5758b94c","2. Reading Clumping (Agglutination). Drop Anti-A, Anti-B, and Anti-D sera onto 3 blood drops. If matching antigen is present, antibodies link RBCs into visible clumps (Agglutination)!":"1d20d309aec46949"};
+      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
+      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
+      let playing = null;
+      VoiceEngine.stop = function () {
+        if (playing) playing.finish(false);
+        browserStop();
+      };
+      VoiceEngine.speak = function (text, options = {}) {
+        if (!this.enabled || !text) return Promise.resolve();
+        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
+        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
+        this.stop();
+        return new Promise(resolve => {
+          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
+          player.playbackRate = options.slow ? 0.86 : 1;
+          const playback = { finish: fallback => {
+            if (playing !== playback) return;
+            playing = null;
+            player.onended = player.onerror = null;
+            player.pause();
+            player.removeAttribute('src');
+            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
+            else resolve();
+          } };
+          playing = playback;
+          player.onended = () => playback.finish(false);
+          player.onerror = () => playback.finish(true);
+          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
+        });
+      };
+    }
     VoiceEngine.init();
 
     function toggleVoice() {
@@ -2829,9 +2863,10 @@
           const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, liveContext })
+            body: JSON.stringify({ question, liveContext }),
+            signal: AbortSignal.timeout(12000)
           });
-          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+          if (res.ok) { const { reply } = await res.json(); if (reply) { appendMsg('bot', reply); return; } }
         } catch (_) {}
       }
 

@@ -800,7 +800,7 @@
     ===================================================================== */
     const LAB_CONFIG = {
       CUSTOM_TTS_ENDPOINT: "",
-      GEMINI_PROXY_ENDPOINT: "",
+      GEMINI_PROXY_ENDPOINT: /^https?:$/.test(location.protocol) ? "/api/v1/tutor/lab" : "",
       NORMAL_SPEECH_RATE: 0.92,
       SOLVE_SPEECH_RATE: 0.80,
       SOLVE_STEP_DELAY_MS: 2200
@@ -897,6 +897,40 @@
         });
       }
     };
+    // The same Malar narration used in the SharpStudy site tour.
+    {
+      const clips = {"1. Balanced Wheatstone Bridge Principle. A Meter Bridge uses a 100 cm uniform manganin wire to balance two resistors: Known Box (R) and Unknown Wire (X). At the Null Point, zero current flows through the Galvanometer!":"3d5e044d337afb7f","2. Finding the Null Point (l). Slide the metallic Jockey along the 100 cm wire until the Galvanometer needle points strictly to ZERO (0). Left deflection means l is too small; right means l is too large!":"52e01269421751a4","1. P-Type Holes & N-Type Electrons. A P-N diode joins a P-type semiconductor (rich in positive Holes) with an N-type semiconductor (rich in negative Electrons), creating an insulating Depletion Layer at the center.":"5e7d96b9288f1401","2. Forward Bias Shrinks the Barrier. Connecting P to (+) and N to (\u2212) pushes holes and electrons toward the junction. Once voltage passes the Knee Voltage (0.7V for Si, 0.3V for Ge), current surges exponentially!":"6b7e619d9f5b77a6","1. Photons & Work Function (\u03c6\u2080). Light arrives in energy packets called Photons (E = hc/\u03bb). A photon must have MORE energy than the metal\u2019s Work Function (\u03c6\u2080) to knock an electron free!":"b1fc862850cef925","2. Wavelength Controls Speed, Intensity Controls Count. Shorter wavelength (Blue/UV) gives higher energy photons and faster photoelectrons (K_max = h\u03bd \u2212 \u03c6\u2080). Brighter intensity ejects MORE electrons per second!":"78487795a8238190","1. Standing Sound Waves in an Air Column. A vibrating tuning fork sends sound waves down a closed water tube. The water surface forms a Node (zero vibration) and the open mouth forms an Antinode (max vibration)!":"96c2111d92933550","2. 1st & 2nd Resonance Booming Sound. When the air column length hits L\u2081 = \u03bb/4 or L\u2082 = 3\u03bb/4, the air vibrates in Resonance \u2014 creating a loud booming sound!":"2c1240d72cf5441b","1. Oxidation at Anode, Reduction at Cathode. In a Daniell Cell, Zinc (Anode \u2212) loses electrons (Zn \u2192 Zn\u00b2\u207a + 2e\u207b) while Copper (Cathode +) gains electrons (Cu\u00b2\u207a + 2e\u207b \u2192 Cu)!":"b6a5a91a1d4776f0","2. Role of the KCl Salt Bridge. Without the Salt Bridge, charge builds up and voltage drops to 0V! K\u207a and Cl\u207b ions migrate out of the U-tube to maintain electrical neutrality!":"bc1e211b7d0f6c91","1. Dynamic Reversible Equilibrium. Pale yellow Fe\u00b3\u207a reacts with colorless SCN\u207b to form deep blood-red [Fe(SCN)]\u00b2\u207a, while the reverse reaction breaks it back down at equal speed!":"abf527626a3e2590","2. Forward Shift (Add Reactants). By Le Chatelier\u2019s Principle, adding extra Fe\u00b3\u207a or SCN\u207b stresses the left side \u2014 so the system shifts FORWARD to consume it, turning deep blood-red!":"1cca69426c59a204","1. Testing Anions & Cations. In CBSE/Matric practicals, we add specific group reagents to an unknown salt solution to look for characteristic colored precipitates!":"d144c85a59be2e87","2. Signature Precipitates. BaCl\u2082 gives dense white BaSO\u2084 with Sulphates; KI gives shimmering Golden-Yellow PbI\u2082 spangles with Lead (Pb\u00b2\u207a); NaOH gives reddish-brown Fe(OH)\u2083 with Iron(III)!":"1df3154d74cc29f4","1. Tollens\u2019 Silver Mirror Test (Aldehydes \u2212CHO). In this virtual test, an aldehyde reduces silver ions to metallic silver, forming a mirror on the glass.":"cd777581f7c56ebd","2. Sodium Bicarbonate Test (Carboxylic Acid \u2212COOH). Adding NaHCO\u2083 (baking soda) to a Carboxylic Acid causes brisk fizzing effervescence of Carbon Dioxide (CO\u2082) gas!":"8da049dd0f8ac899","1. Interphase & Prophase (Condensation). During Interphase, DNA replicates inside the nucleus. In Prophase, chromatin condenses into visible X-shaped chromosomes and the nuclear membrane dissolves!":"851f133e5e66a3f8","2. Metaphase & Anaphase (Equatorial Split). In Metaphase, spindle fibers line all chromosomes cleanly along the center equator. In Anaphase, centromeres split and sister chromatids are pulled to opposite poles!":"c99a1110ca0b83ef","1. DNA is Negatively Charged. Because of its phosphate backbone, DNA carries a negative (\u2212) charge. When 100V DC is switched on, DNA migrates from the Cathode (\u2212) wells toward the Anode (+)!":"aa90abbb4605490b","2. Sieving Effect of Agarose Gel. Agarose gel acts like a microscopic obstacle course: SMALLER DNA fragments (fewer bp) zip quickly to the bottom, while LARGER fragments lag near the top!":"9a4bdbf9e7e942ad","1. Dominant (T) vs. Recessive (t) Alleles. In Mendel\u2019s pea plants, Tall (T) is dominant over Dwarf (t). Both TT and Tt grow Tall, while only homozygous recessive tt grows Dwarf!":"20344681da21dae2","2. Monohybrid Cross (Tt \u00d7 Tt \u2192 3:1). Crossing two heterozygous tall plants yields genotypes 1 TT : 2 Tt : 1 tt \u2014 giving the famous 3 Tall : 1 Dwarf phenotypic ratio!":"e2c8971335409d3a","1. Glomerular Ultrafiltration. High blood pressure inside the Glomerulus forces water, glucose, salts, and urea into Bowman\u2019s Capsule as Glomerular Filtrate (GFR \u2248 125 mL/min)!":"9dd8a9ef1e506a60","2. Selective Reabsorption in PCT. Almost 100% of valuable Glucose and Amino Acids are actively pumped back into the blood along the Proximal Convoluted Tubule (PCT)!":"eb4d90e32a455985"};
+      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
+      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
+      let playing = null;
+      VoiceEngine.stop = function () {
+        if (playing) playing.finish(false);
+        browserStop();
+      };
+      VoiceEngine.speak = function (text, options = {}) {
+        if (!this.enabled || !text) return Promise.resolve();
+        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
+        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
+        this.stop();
+        return new Promise(resolve => {
+          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
+          player.playbackRate = options.slow ? 0.86 : 1;
+          const playback = { finish: fallback => {
+            if (playing !== playback) return;
+            playing = null;
+            player.onended = player.onerror = null;
+            player.pause();
+            player.removeAttribute('src');
+            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
+            else resolve();
+          } };
+          playing = playback;
+          player.onended = () => playback.finish(false);
+          player.onerror = () => playback.finish(true);
+          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
+        });
+      };
+    }
     VoiceEngine.init();
 
     // Safe Web Audio API Tone for Resonance Column Lab
@@ -2820,9 +2854,10 @@
           const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, liveContext })
+            body: JSON.stringify({ question, liveContext }),
+            signal: AbortSignal.timeout(12000)
           });
-          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+          if (res.ok) { const { reply } = await res.json(); if (reply) { appendMsg('bot', reply); return; } }
         } catch (_) {}
       }
 

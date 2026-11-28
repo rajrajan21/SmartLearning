@@ -40,12 +40,12 @@ describe("Virtual Lab pilot", () => {
     expect(screen.queryByRole("link", { name: /Transformer playground/i })).toBeNull();
     expect(screen.getByRole("link", { name: /Colour and pH/i }).getAttribute("href")).toBe("/virtual-lab/indicator");
   });
-  it("shows twelve maths labs and narrows them by topic", async () => {
+  it("shows maths labs and narrows them by topic", async () => {
     mount("/virtual-lab");
     fireEvent.click(await screen.findByRole("button", { name: /Maths/ }));
-    expect(screen.getByRole("status").textContent).toBe("12 labs");
+    expect(screen.getByRole("status").textContent).toBe("15 labs");
     fireEvent.change(screen.getByLabelText("Topic"), { target: { value: "numbers" } });
-    expect(screen.getByRole("status").textContent).toBe("3 labs");
+    expect(screen.getByRole("status").textContent).toBe("4 labs");
     expect(screen.getByRole("link", { name: /Fraction Pizza Chef/ }).getAttribute("href")).toBe("/virtual-lab/fraction-pizza");
   });
   it("hides the offline pack section by default and reveals it when enabled", async () => {
@@ -58,8 +58,18 @@ describe("Virtual Lab pilot", () => {
     const downloads = (await screen.findByText("Download a pack for offline use")).closest("details")!;
     downloads.open = true;
     const links = within(downloads).getAllByRole("link");
-    expect(links).toHaveLength(7);
+    expect(links).toHaveLength(8);
     expect(links.every(link => link.hasAttribute("download"))).toBe(true);
+  });
+  it("lists twelve distinct two-player workbenches and filters them by subject", async () => {
+    mount("/virtual-lab");
+    fireEvent.click(await screen.findByRole("button", { name: "2-Player Arena" }));
+    const section = screen.getByRole("region", { name: "2-Player Arena" });
+    const links = within(section).getAllByRole("link");
+    expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(12);
+    expect(links.every(link => link.getAttribute("href")?.startsWith("/virtual-lab/arena-"))).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: /Maths/ }));
+    expect(screen.getByRole("status").textContent).toBe("3 labs");
   });
   it("filters board-exam practicals by class across both senior packs", async () => {
     mount("/virtual-lab");

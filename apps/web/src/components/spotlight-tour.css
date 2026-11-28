@@ -170,6 +170,16 @@
   transform: translateY(-1px);
 }
 
+.help-hub-buttons { display: flex; align-items: center; gap: .6rem; }
+.help-hub-left .help-hub-buttons { flex-direction: row-reverse; }
+.sharp-ai-fab > span { display: grid; place-items: center; }
+.help-hub-menu.sharp-ai-panel { width: min(370px, calc(100vw - 2rem)); max-height: 65vh; overflow: auto; }
+.sharp-ai-panel .ask { margin: 0; }
+.sharp-ai-form, .sharp-ai-modes { display: flex; gap: .55rem; flex-wrap: wrap; margin-top: .65rem; }
+.sharp-ai-form input { flex: 1 1 12rem; min-width: 0; padding: .55rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--surface); color: var(--ink); }
+.sharp-ai-links { margin-block: .8rem .15rem; padding-inline-start: 1.15rem; }
+.sharp-ai-links li + li { margin-top: .35rem; }
+
 .help-hub-menu {
   width: min(280px, calc(100vw - 2rem));
   padding: .85rem;

@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link } from "wouter";
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation } from "wouter";
+import { Logo } from "./Logo";
 import { useSettings } from "../lib/settings";
 import { previewFrame } from "../lib/sitePresets";
 import {
@@ -41,6 +42,7 @@ interface SpotlightContextValue {
 }
 
 const SpotlightContext = createContext<SpotlightContextValue | null>(null);
+const SharpAiPanel = lazy(() => import("./SharpAiPanel"));
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
@@ -102,8 +104,9 @@ export function usePageTour(config: PageTourConfig | null) {
   }, [ctx, key]);
 }
 
-export function SpotlightProvider({ children }: { children: ReactNode }) {
+export function SpotlightProvider({ children, board = "CBSE" }: { children: ReactNode; board?: string }) {
   const s = useSettings();
+  const [path] = useLocation();
   const ta = s.lang === "ta";
   const [entries, setEntries] = useState<Array<{ id: string; config: PageTourConfig }>>([]);
   const [open, setOpen] = useState(false);
@@ -111,6 +114,7 @@ export function SpotlightProvider({ children }: { children: ReactNode }) {
   const [resolved, setResolved] = useState<ResolvedStep[]>([]);
   const [rect, setRect] = useState<Rect | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLDivElement>(null);
 
@@ -293,15 +297,17 @@ export function SpotlightProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey, true);
   }, [closeTour, open, resolved.length, stepIndex]);
 
-  // Close Help Hub popover on Escape or outside click
+  useEffect(() => { setAiOpen(false); }, [path]);
+
   useEffect(() => {
-    if (!helpOpen) return;
+    if (!helpOpen && !aiOpen) return;
+    const close = () => { setHelpOpen(false); setAiOpen(false); };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setHelpOpen(false);
+      if (e.key === "Escape") close();
     };
     const onDown = (e: MouseEvent) => {
       if (hubRef.current && !hubRef.current.contains(e.target as Node)) {
-        setHelpOpen(false);
+        close();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -310,7 +316,7 @@ export function SpotlightProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onDown);
     };
-  }, [helpOpen]);
+  }, [helpOpen, aiOpen]);
 
   const ctxValue = useMemo<SpotlightContextValue>(
     () => ({ register, unregister, startTour }),
@@ -336,6 +342,9 @@ export function SpotlightProvider({ children }: { children: ReactNode }) {
   }, [rect]);
 
   const showHelpHub = Boolean(activeEntry) && helpHubEnabled && !maintenance && !isPreview;
+  const learningPage = path === "/" || /^\/(classroom|subjects|revise|papers|virtual-lab|library|explore|gk)\/?$/.test(path)
+    || /^\/(term|classroom|path)\//.test(path) || /^\/[^/]+\/\d+(?:\/|$)/.test(path);
+  const showSharpAi = learningPage && s.get("feature.aiTutor") === true && s.get("tutor.siteButton") !== false && !maintenance && !isPreview;
   const canReplayTour = Boolean(activeEntry) && tourActive && tourEnabled && pageEnabled && configuredSteps.length > 0;
   const visibleQuickJumps = quickJumpsEnabled ? quickJumps : [];
   const isLast = stepIndex + 1 >= resolved.length;
@@ -344,9 +353,9 @@ export function SpotlightProvider({ children }: { children: ReactNode }) {
     <SpotlightContext.Provider value={ctxValue}>
       {children}
 
-      {showHelpHub && (
+      {(showHelpHub || showSharpAi) && (
         <div className={`help-hub${helpHubPos === "left" ? " help-hub-left" : ""} noprint`} ref={hubRef}>
-          {helpOpen && (
+          {showHelpHub && helpOpen && (
             <div className="help-hub-menu" role="dialog" aria-label={helpHubTitle}>
               <div className="help-hub-head">
                 <b>{helpHubTitle}</b>
@@ -381,16 +390,25 @@ export function SpotlightProvider({ children }: { children: ReactNode }) {
               )}
             </div>
           )}
-          <button
+          {showSharpAi && aiOpen && <Suspense fallback={<p className="help-hub-menu" role="status">{ta ? "திறக்கிறது…" : "Opening Sharp AI…"}</p>}>
+            <SharpAiPanel board={board} page={path} close={() => setAiOpen(false)} />
+          </Suspense>}
+          <div className="help-hub-buttons">
+          {showSharpAi && <button type="button" className={`help-hub-fab sharp-ai-fab${aiOpen ? " open" : ""}`} aria-label="Sharp AI" title="Sharp AI"
+            aria-expanded={aiOpen} aria-haspopup="dialog" onClick={() => { setHelpOpen(false); setAiOpen(value => !value); }}>
+            <span aria-hidden="true"><Logo size={24} /></span>
+          </button>}
+          {showHelpHub && <button
             type="button"
             className={`help-hub-fab${helpOpen ? " open" : ""}`}
             aria-label={ta ? "உதவி மற்றும் பக்க வழிகாட்டி" : "Help and page tour"}
             aria-expanded={helpOpen}
             aria-haspopup="dialog"
-            onClick={() => setHelpOpen((v) => !v)}
+            onClick={() => { setAiOpen(false); setHelpOpen((v) => !v); }}
           >
             ?
-          </button>
+          </button>}
+          </div>
         </div>
       )}
 

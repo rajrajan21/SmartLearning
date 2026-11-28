@@ -170,6 +170,14 @@ function Report({ child, board, stems }: { child: ChildReport; board: Board; ste
             <li><b>{due}</b><span>{ui("dueRevision", lang)}</span></li>
             <li><b>{mastered}</b><span>{ui("topicsMastered", lang)}</span></li>
           </ul>
+          {child.assessmentHelp && <section aria-labelledby={`assessment-help-${child.profile.id}`}>
+            <h3 id={`assessment-help-${child.profile.id}`}>{ui("assessmentHelp", lang)}</h3>
+            <ul className="stats">
+              <li><b>{child.assessmentHelp.hints}</b><span>{ui("hintsOpened", lang)}</span></li>
+              <li><b>{child.assessmentHelp.answerKeys}</b><span>{ui("answerKeysOpened", lang)}</span></li>
+              <li><b>{child.assessmentHelp.solutions}</b><span>{ui("solutionsOpened", lang)}</span></li>
+            </ul>
+          </section>}
           {s.get("parent.showActivity") === true && <><h3>{ui("activity14", lang)}</h3><Chart days={lastDays(child.daily, today, 14)} /></>}
           {board.status === "ready" && (
             <>

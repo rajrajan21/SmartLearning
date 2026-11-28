@@ -763,7 +763,7 @@
     ===================================================================== */
     const LAB_CONFIG = {
       CUSTOM_TTS_ENDPOINT: "",      // e.g. "/api/tts" (Google Cloud en-IN-Neural2-A or Azure en-IN-NeerjaNeural)
-      GEMINI_PROXY_ENDPOINT: "",    // e.g. "/api/gemini-tutor"
+      GEMINI_PROXY_ENDPOINT: /^https?:$/.test(location.protocol) ? "/api/v1/tutor/lab" : "",    // e.g. "/api/gemini-tutor"
       NORMAL_SPEECH_RATE: 0.92,     // Calm, clear Indian classroom pace
       SOLVE_SPEECH_RATE: 0.80,      // Extra slow & gentle during Auto-Solve
       SOLVE_STEP_DELAY_MS: 2600,    // Step rhythm
@@ -861,6 +861,40 @@
         });
       }
     };
+    // The same Malar narration used in the SharpStudy site tour.
+    {
+      const clips = {"1. Potential Energy at the Top (PE = mgh). Climbing a tall hill stores Potential Energy! The higher the hill and heavier the car, the more energy you store for the thrilling drop!":"6821beb1d10aecd6","2. Kinetic Energy in the Dip (KE = \u00bdmv\u00b2). As the coaster zooms down, Potential Energy transforms into speedy Kinetic Energy \u2014 pushing the car fast enough to flip around the giant loop!":"b281071ba47c0b10","1. The Fulcrum & Lever Arm. A seesaw is a Class-1 Lever resting on a middle pivot called a Fulcrum. Both Weight AND Distance from the center matter!":"9c6fa6a9f854d79c","2. Torque = Force \u00d7 Distance (\u03c4 = F \u00d7 d). Sitting farther from the fulcrum multiplies your turning power! A light 6kg Panda at 4 meters has the exact same torque (24) as a 12kg Elephant at 2 meters!":"f01095e82b50c0a0","1. Rubbing Transfers Electrons (\u2212). Everything has + protons and \u2212 electrons. Rubbing a rubber balloon on a woolly sweater pulls tiny blue minus-electrons onto the balloon!":"2d22fb8d8b63afb0","2. Opposite Charges Attract (Wall Stick!). Bring the negatively charged balloon near a wall: it pushes the wall\u2019s electrons away, leaving + charges on the surface so the balloon sticks!":"26b8a86548a53895","1. Conduction (Solid Touch). In solids like a Copper rod, hot vibrating atoms bump their neighbors, passing heat down the rod and melting wax drops!":"d8cc9accbf395846","2. Convection (Flowing Liquids & Gases). Hot soup at the bottom expands, gets lighter, and rises in red swirls while cooler blue soup sinks \u2014 creating a Convection Current!":"bd0b0d56a27286ca","1. Excited Electrons Jump Up. When you hold a metal salt in a roaring Bunsen flame, heat kicks its electrons up to higher energy levels!":"c7ac9f75e417e89a","2. Falling Back Releases Colored Light. As electrons drop back down, they release a flash of pure light! Each metal has its own secret color fingerprint!":"cbd19129ed929b93","1. The 3 Sides of the Fire Triangle. Fire needs three friends to burn: HEAT, FUEL, and OXYGEN. Remove even ONE side, and the fire goes out!":"4d701829161787d9","2. Matching the Right Extinguisher. Water cools Wood/Paper fires (removes Heat). CO\u2082 Foam and Sand Blankets smother fires by cutting off Oxygen!":"51a35e3ab46e950d","1. Hot Water Holds More Solute. Warm water molecules zoom faster and can dissolve far more scoops of Copper Sulfate, Sugar, or Salt than cold water!":"af6e2366e10fa9a5","2. Unsaturated \u2192 Saturated \u2192 Supersaturated. Keep adding scoops to hot water until it is packed full! When you cool it gently, it holds MORE than cold water normally allows (Supersaturated)!":"4aede9c59177447d","1. Boyle\u2019s Law: Squeeze Volume \u2192 Pressure Spikes!. Push the syringe plunger inward to shrink volume. Gas molecules have less room, so they slam into the walls twice as often \u2014 doubling Pressure!":"8412610bae36b9cb","2. Charles\u2019s Law: Heat Gas \u2192 Balloon Expands!. Warming a gas makes molecules zip faster and push outward harder, inflating a hot-air balloon so it becomes lighter and floats!":"ca5d4df958ceaf2f","1. Crisp Focus on the Retina. Your eye\u2019s natural lens bends incoming light rays so they meet at a razor-sharp point right on the Retina at the back of your eye!":"9c5a39fd57574e8f","2. Myopia (Short-Sighted). In Myopia, rays focus IN FRONT of the retina, making distant boards blurry. A diverging Concave (\u2212) lens spreads rays slightly to hit the retina!":"cbcc0789473e2a41","1. Evaporation (Sun Warms Ocean). Bright Sunlight heats ocean water, turning liquid droplets into invisible rising water vapor!":"28da2b576dc22a61","2. Condensation (Cloud Formation). Wind blows vapor up over chilly mountains, where cooling turns vapor into fluffy white clouds that grow heavy and dark!":"70e8a4a2c56de2ad","1. Producers Start the Energy Chain. Green Grass is the Producer \u2014 using rain and sunlight to grow food for the entire meadow!":"a470d79f25a15467","2. Herbivores & Predators. Hopping Rabbits eat Grass. Prowling Foxes hunt Rabbits. Soaring Eagles are Apex Predators at the top!":"663f72ec1918c97f","1. Invading Germs Enter the Bloodstream. Wiggly Bacteria and spiky Viruses try to multiply inside your blood vessels \u2014 triggering an immune alarm!":"46be90b7155a933e","2. Macrophages & Y-Shaped Antibodies. White blood cells called Macrophages chomp germs, while B-cells fire Y-shaped Antibodies that tag and POP invaders!":"f4f9dbbd565baa40"};
+      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
+      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
+      let playing = null;
+      VoiceEngine.stop = function () {
+        if (playing) playing.finish(false);
+        browserStop();
+      };
+      VoiceEngine.speak = function (text, options = {}) {
+        if (!this.enabled || !text) return Promise.resolve();
+        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
+        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
+        this.stop();
+        return new Promise(resolve => {
+          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
+          player.playbackRate = options.slow ? 0.86 : 1;
+          const playback = { finish: fallback => {
+            if (playing !== playback) return;
+            playing = null;
+            player.onended = player.onerror = null;
+            player.pause();
+            player.removeAttribute('src');
+            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
+            else resolve();
+          } };
+          playing = playback;
+          player.onended = () => playback.finish(false);
+          player.onerror = () => playback.finish(true);
+          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
+        });
+      };
+    }
     VoiceEngine.init();
 
     function toggleVoice() {
@@ -2910,9 +2944,10 @@
           const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, liveContext })
+            body: JSON.stringify({ question, liveContext }),
+            signal: AbortSignal.timeout(12000)
           });
-          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+          if (res.ok) { const { reply } = await res.json(); if (reply) { appendMsg('bot', reply); return; } }
         } catch (_) {}
       }
 

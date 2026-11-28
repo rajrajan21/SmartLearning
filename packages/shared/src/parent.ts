@@ -11,6 +11,11 @@ export const ChildReport = z.object({
   daily: z.record(z.string(), z.object({ n: z.number().int(), right: z.number().int() })),
   attempts: z.number().int(),
   correct: z.number().int(),
+  assessmentHelp: z.object({
+    hints: z.number().int().nonnegative(),
+    answerKeys: z.number().int().nonnegative(),
+    solutions: z.number().int().nonnegative(),
+  }).optional(),
   /** questions this child often gets wrong (2+ tries, under 60% right), worst first */
   weak: z.array(z.object({ questionId: z.string(), wrong: z.number().int(), total: z.number().int() })),
 });

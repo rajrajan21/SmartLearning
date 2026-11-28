@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { AskResponse } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
@@ -8,10 +8,11 @@ type Mode = "explain" | "example" | "hint" | "free";
 interface Turn { role: "child" | "teacher"; text: string; source?: "ai" | "lesson" | "safety" }
 
 /** "Sharp Teacher AI": questions about this lesson or practice question. Answers come from the lesson; AI answers are labelled. */
-export function AskTeacher({ topicId, questionId, about, afterAnswer }: { topicId?: string; questionId?: string; about: string; afterAnswer?: boolean }) {
+export function AskTeacher({ topicId, questionId, about, afterAnswer, initialOpen = false, embedded = false }: { topicId?: string; questionId?: string; about: string; afterAnswer?: boolean; initialOpen?: boolean; embedded?: boolean }) {
   const s = useSettings();
   const { lang } = s;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
+  const fieldId = useId();
   const [text, setText] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -43,7 +44,7 @@ export function AskTeacher({ topicId, questionId, about, afterAnswer }: { topicI
   if (!open) return <p className="ask-open"><button type="button" className="btn ghost sm" onClick={() => setOpen(true)}>💬 {ui("askTeacher", lang)}</button></p>;
   return (
     <section className="ask" aria-label={ui("askTeacher", lang)}>
-      <div className="ask-head"><b>Sharp Teacher AI</b><button type="button" className="link" onClick={() => setOpen(false)}>{ui("close", lang)}</button></div>
+      {!embedded && <div className="ask-head"><b>Sharp Teacher AI</b><button type="button" className="link" onClick={() => setOpen(false)}>{ui("close", lang)}</button></div>}
       <p className="small">{s.text("tutor.greeting")}</p>
       <ul className="ask-log" aria-live="polite">
         {turns.map((t, i) => (
@@ -65,8 +66,8 @@ export function AskTeacher({ topicId, questionId, about, afterAnswer }: { topicI
         <button type="button" className="btn ghost sm" disabled={busy} onClick={() => void send(text || about, "example")}>{ui("giveExample", lang)}</button>
       </div>
       <form className="ask-form" onSubmit={submit}>
-        <label htmlFor={`ask-${questionId ?? topicId}`} className="sr">{ui("askPlaceholder", lang)}</label>
-        <input id={`ask-${questionId ?? topicId}`} value={text} maxLength={max} placeholder={ui("askPlaceholder", lang)} autoComplete="off" onChange={(e) => setText(e.target.value)} />
+        <label htmlFor={fieldId} className="sr">{ui("askPlaceholder", lang)}</label>
+        <input id={fieldId} value={text} maxLength={max} placeholder={ui("askPlaceholder", lang)} autoComplete="off" onChange={(e) => setText(e.target.value)} />
         <button className="btn" disabled={busy || !text.trim()}>{ui("askButton", lang)}</button>
       </form>
       {left !== null && <p className="small">{ui("askLeft", lang)}: {left}</p>}

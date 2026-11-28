@@ -40,38 +40,52 @@ const PaperPage = named(() => import("./pages/Papers"), "PaperPage");
 const GamePage = named(() => import("./pages/Games"), "GamePage");
 import { SitePage } from "./pages/SitePages";
 const ParentPage = named(() => import("./pages/Parent"), "ParentPage");
-const RevisePage = named(() => import("./pages/Revise"), "RevisePage");
+const loadRevise = () => import("./pages/Revise");
+const RevisePage = named(loadRevise, "RevisePage");
 const loadGradePath = () => import("./pages/GradePath");
 const GradePathPage = named(loadGradePath, "GradePathPage");
-const TermPaperPage = named(() => import("./pages/TermPaper"), "TermPaperPage");
+const loadTermPaper = () => import("./pages/TermPaper");
+const TermPaperPage = named(loadTermPaper, "TermPaperPage");
 const MistakesPage = named(() => import("./pages/Mistakes"), "MistakesPage");
-const ProgressPage = named(() => import("./pages/Progress"), "ProgressPage");
+const loadProgress = () => import("./pages/Progress");
+const ProgressPage = named(loadProgress, "ProgressPage");
 const AccountPage = named(() => import("./pages/Account"), "AccountPage");
 import { AccountProvider } from "./lib/account";
 const PracticePage = named(() => import("./pages/Practice"), "PracticePage");
 import { AccessGuard } from "./components/AccessGate";
 const AdminApp = named(() => import("./admin/AdminApp"), "AdminApp");
 
-const ExplorePage = named(() => import("./pages/Explore"), "ExplorePage");
+const loadExplore = () => import("./pages/Explore");
+const ExplorePage = named(loadExplore, "ExplorePage");
 const loadNotebook = () => import("./pages/Notebook");
 const NotebookPage = named(loadNotebook, "NotebookPage");
 const BookReaderPage = named(() => import("./pages/Books"), "BookReaderPage");
 const BooksPage = named(() => import("./pages/Books"), "BooksPage");
-const LibraryPage = named(() => import("./pages/Library"), "LibraryPage");
-const LibraryBookPage = named(() => import("./pages/Library"), "LibraryBookPage");
+const loadLibrary = () => import("./pages/Library");
+const LibraryPage = named(loadLibrary, "LibraryPage");
+const LibraryBookPage = named(loadLibrary, "LibraryBookPage");
 const ContributePage = named(() => import("./pages/Contribute"), "ContributePage");
 const MyContributionsPage = named(() => import("./pages/Contribute"), "MyContributionsPage");
 const ContributorPage = named(() => import("./pages/Contribute"), "ContributorPage");
-const GkPage = named(() => import("./pages/Gk"), "GkPage");
-const GkLessonPage = named(() => import("./pages/Gk"), "GkLessonPage");
+const loadGk = () => import("./pages/Gk");
+const GkPage = named(loadGk, "GkPage");
+const GkLessonPage = named(loadGk, "GkLessonPage");
 
-const VirtualLabHub = named(() => import("./pages/VirtualLab"), "VirtualLabHub");
-const VirtualLabPage = named(() => import("./pages/VirtualLab"), "VirtualLabPage");
+const loadVirtualLab = () => import("./pages/VirtualLab");
+const VirtualLabHub = named(loadVirtualLab, "VirtualLabHub");
+const VirtualLabPage = named(loadVirtualLab, "VirtualLabPage");
+
+const interactiveRoutes: Record<string, () => Promise<unknown>> = {
+  "/revise": loadRevise, "/term": loadTermPaper, "/progress": loadProgress, "/explore": loadExplore,
+  "/library": loadLibrary, "/gk": loadGk, "/virtual-lab": loadVirtualLab,
+};
 
 function warmPage(path: string) {
   if (path === "/classroom") return void loadClassroomHub().then(m => m.preloadClassroomHub()).catch(() => {});
   if (path === "/papers") return void loadPapers().then(m => m.preloadPapers()).catch(() => {});
   if (path === "/notebook") return void loadNotebook().catch(() => {});
+  const load = interactiveRoutes["/" + path.split("/")[1]];
+  if (load) return void load().catch(() => {});
   if (path.startsWith("/path/")) void loadGradePath().catch(() => {});
 }
 

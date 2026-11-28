@@ -2,6 +2,7 @@ import { buzz } from "../lib/appview";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AnswerFeedback, AnswerResponse, LangAudio, PublicQuestion } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
+import { useAccountOptional } from "../lib/account";
 import { ui, type Lang } from "../lib/i18n";
 import { AskTeacher } from "./AskTeacher";
 import { recordReview } from "../lib/revision";
@@ -45,6 +46,7 @@ export interface CardResult { correct: boolean; hintsUsed: number }
 /** collect: test mode, the answer is kept for marking at the end and nothing is shown. quick: game mode, moves on by itself. inline: multi-question sheet mode, hides the Next button. */
 export function QuestionCard({ q, onDone, nextLabel, compact, collect, quick, inline }: { q: PublicQuestion; onDone: (r: CardResult) => void; nextLabel?: string; compact?: boolean; collect?: (r: AnswerResponse) => void; quick?: boolean; inline?: boolean }) {
   const s = useSettings();
+  const studentId = useAccountOptional()?.active?.id;
   const { lang } = s;
   const attemptId = useRef(crypto.randomUUID()); // one per question shown, so a resend never counts twice
   const [pick, setPick] = useState<string | boolean | null>(null);
@@ -90,6 +92,17 @@ export function QuestionCard({ q, onDone, nextLabel, compact, collect, quick, in
       setRevealedSol(sol);
       setSolOpen(true);
     } catch { /* ignore if disabled on server */ } finally { setSolBusy(false); }
+  };
+
+  const openHint = () => {
+    const number = hints + 1;
+    setHints(number);
+    if (studentId) void fetch("/api/v1/practice/hint", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-study-profile": studentId },
+      body: JSON.stringify({ questionId: q.id, attemptId: attemptId.current, number }),
+      keepalive: true,
+    }).catch(() => {});
   };
 
   const check = async () => {
@@ -218,7 +231,7 @@ export function QuestionCard({ q, onDone, nextLabel, compact, collect, quick, in
       {!locked && (
         <div className="q-actions">
           <button type="button" className="btn" disabled={!response || busy} onClick={() => void check()}>{collect ? ui("saveAnswer", lang) : ui("checkAnswer", lang)}</button>
-          {hints < hintMax && <button type="button" className="btn ghost" onClick={() => setHints((h) => h + 1)}><span aria-hidden="true">💡 </span>{ui("hint", lang)}</button>}
+          {hints < hintMax && <button type="button" className="btn ghost" onClick={openHint}><span aria-hidden="true">💡 </span>{ui("hint", lang)}</button>}
           {allowRevealBefore && <button type="button" className="btn ghost" disabled={solBusy} onClick={() => void toggleRevealSolution()}>👁 {solOpen ? "Hide Solution" : "Step-by-Step Solution"}</button>}
         </div>
       )}

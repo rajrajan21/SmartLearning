@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharpStudy 2-Player Interactive Lab Arena (12 Competitive &amp; Learning Labs)</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — ZPERIOD-INSPIRED LIGHT EDUCATIONAL ARENA THEME
+    ===================================================================== */
+    :root {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --p1: #2563eb;
+      --p1-soft: #eff6ff;
+      --p1-border: #bfdbfe;
+      --p2: #e11d48;
+      --p2-soft: #fff1f2;
+      --p2-border: #fecdd3;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* ==================== TOP STICKY HEADER ==================== */
+    .topbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--p1), #6d28d9 52%, var(--p2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #eff6ff, #fff1f2);
+      color: #4338ca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+    }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8fafc; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--p1); border-color: var(--p1); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-voice.active { background: #ecfdf5; border-color: #86efac; color: #15803d; }
+    .btn-bot.active { background: #fff1f2; border-color: #fda4af; color: #be123c; }
+    .btn-save {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: #6d28d9;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+    .btn-save:hover { filter: brightness(1.08); background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+    /* Subject Filter Pills */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .subj-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .subj-btn:hover { border-color: #93c5fd; color: var(--p1); }
+    .subj-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Scrollable 12-Lab Selector Strip */
+    .lab-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: thin;
+    }
+    .lab-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .lab-tab:hover { border-color: #93c5fd; background: var(--p1-soft); }
+    .lab-tab.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+    }
+    .subj-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      text-transform: uppercase;
+    }
+    .lab-tab.active .subj-tag { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+    /* ==================== MAIN 2-COLUMN WORKSPACE ==================== */
+    .workspace {
+      max-width: 1490px;
+      margin: 14px auto;
+      padding: 0 16px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .arena-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Arena Header with Live Scoreboard */
+    .arena-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .arena-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .arena-title-group h2 { font-size: 16px; font-weight: 800; }
+
+    .scoreboard-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .score-p1 { color: var(--p1); }
+    .score-p2 { color: var(--p2); }
+    .score-round { color: #334155; font-size: 11.5px; padding: 0 8px; border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; }
+
+    .header-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #0f172a; color: #fff; }
+
+    /* 60fps Canvas Stage */
+    .stage-wrap {
+      position: relative;
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+    }
+    .formula-pill {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 15px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      z-index: 4;
+      white-space: nowrap;
+      max-width: 94%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none;
+    }
+    .formula-pill.show { display: block; }
+
+    canvas.arena-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 900 / 350;
+      max-height: 370px;
+      display: block;
+      border-radius: 12px;
+    }
+
+    /* Dedicated Inline Live Coach & Referee Bar (NEVER overlaps buttons!) */
+    .coach-bar {
+      padding: 12px 18px;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 70px;
+      transition: background 0.25s ease;
+    }
+    .coach-bar.state-info { background: #eff6ff; border-bottom-color: #bfdbfe; }
+    .coach-bar.state-p1 { background: #dbeafe; border-bottom-color: #93c5fd; }
+    .coach-bar.state-p2 { background: #ffe4e6; border-bottom-color: #fda4af; }
+    .coach-bar.state-success { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+    .coach-bar.state-warn { background: #fffbeb; border-bottom-color: #fde68a; }
+    .coach-bar.state-solving { background: #f5f3ff; border-bottom-color: #ddd6fe; }
+
+    .coach-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .coach-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .coach-title { font-size: 13.5px; font-weight: 800; margin-bottom: 2px; }
+    .coach-text { font-size: 12.5px; color: #334155; }
+    .coach-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-solve {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.30);
+      animation: softPulse 2s infinite;
+    }
+    .btn-solve:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-solve:disabled { opacity: 0.6; cursor: not-allowed; animation: none; }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); }
+    }
+
+    /* Split 2-Player Controls Deck */
+    .split-controls {
+      padding: 14px 18px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .player-panel {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .player-panel.p1 {
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      border-color: var(--p1-border);
+    }
+    .player-panel.p2 {
+      background: linear-gradient(180deg, #fff8f9 0%, #ffffff 100%);
+      border-color: var(--p2-border);
+    }
+    .player-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .player-label {
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .player-panel.p1 .player-label { color: var(--p1); }
+    .player-panel.p2 .player-label { color: var(--p2); }
+
+    .kbd-hint {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .bot-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fda4af;
+    }
+
+    .p-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 7px;
+    }
+    .p-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 7px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .p-btn:hover { transform: translateY(-1px); border-color: #93c5fd; }
+    .p-btn:active { transform: scale(0.97); }
+    .p-btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .p-btn small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .p-btn.p1-cta {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #1d4ed8;
+      color: #fff;
+    }
+    .p-btn.p1-cta small { color: #dbeafe; }
+    .p-btn.p2-cta {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      border-color: #be123c;
+      color: #fff;
+    }
+    .p-btn.p2-cta small { color: #ffe4e6; }
+    .p-btn.active { border-color: #0f172a; background: #f1f5f9; }
+
+    .p-slider-row {
+      margin-bottom: 8px;
+    }
+    .p-slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    input[type="range"].p1-slider { width: 100%; accent-color: var(--p1); cursor: pointer; }
+    input[type="range"].p2-slider { width: 100%; accent-color: var(--p2); cursor: pointer; }
+
+    .stepper-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    .step-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .step-mini:hover { background: #e2e8f0; }
+
+    .pulse-target {
+      border-color: #7c3aed !important;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.35) !important;
+      background: #faf5ff !important;
+      color: #4c1d95 !important;
+      transform: scale(1.03);
+    }
+
+    /* Optional shared arena control bar (e.g. ground friction) */
+    .shared-bar {
+      padding: 8px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* ==================== RIGHT GEMINI AI ARENA TUTOR ==================== */
+    .tutor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 140px);
+      max-height: 770px;
+      min-height: 520px;
+      position: sticky;
+      top: 124px;
+      overflow: hidden;
+    }
+    .tutor-header {
+      padding: 13px 15px;
+      background: linear-gradient(135deg, #0f172a, #2563eb 55%, #e11d48);
+      color: #fff;
+    }
+    .tutor-header h3 { font-size: 14px; font-weight: 800; }
+    .tutor-header p { font-size: 11px; opacity: 0.92; margin-top: 2px; }
+    .live-state-pill {
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: #334155;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      flex-shrink: 0;
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #fcfdff;
+    }
+    .msg {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .msg.bot { align-self: flex-start; background: #f1f5f9; color: #0f172a; border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: var(--p1); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-speak {
+      margin-top: 6px;
+      border: none;
+      background: #fff;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .quick-chips {
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: var(--p1); color: var(--p1); background: var(--p1-soft); }
+    .chat-input-row {
+      padding: 9px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      background: #fff;
+    }
+    .chat-input-row input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--p1); }
+
+    /* ==================== LEARN FIRST MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+    }
+    .modal-top {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #eff6ff, #fff1f2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-top h3 { font-size: 16px; font-weight: 800; }
+    .modal-body { padding: 18px 20px; }
+    .step-dots { display: flex; gap: 6px; margin-bottom: 12px; }
+    .step-dot { height: 6px; flex: 1; border-radius: 999px; background: #e2e8f0; }
+    .step-dot.active { background: var(--p1); }
+    .mini-visual {
+      width: 100%;
+      height: 134px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .modal-body h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; }
+    .modal-body p { font-size: 13px; color: #334155; }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fcfdff;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .tutor-panel { position: static; height: 460px; min-height: 420px; }
+    }
+    @media (max-width: 720px) {
+      .split-controls { grid-template-columns: 1fr; }
+    }
+    html[data-embedded] .modal-backdrop {
+      align-items: flex-start;
+      padding-top: clamp(16px, 7vw, 92px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY HEADER -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <div class="brand-icon">🏆</div>
+        <div>
+          <h1>SharpStudy 2-Player Lab Arena <span class="pill-tag">12 Competitive Science &amp; Maths Labs</span></h1>
+          <p>CBSE &amp; TN Matric • Head-to-head science duels, live scoring, AI Bot &amp; guided Demo Solve</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-bot" id="botToggleBtn" onclick="toggleBot()">🤖 VS Bot: OFF</button>
+        <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
+        <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
+        <button class="btn btn-save" onclick="saveHtmlFile()" title="Download complete 2-Player Lab Arena HTML">⬇️ Save HTML</button>
+      </div>
+    </div>
+
+    <!-- Subject Filter Pills -->
+    <div class="filter-row" id="subjectFilters">
+      <button class="subj-btn active" onclick="filterSubject('all')">All (12)</button>
+      <button class="subj-btn" onclick="filterSubject('physics')">⚡ Physics (3)</button>
+      <button class="subj-btn" onclick="filterSubject('chemistry')">🧪 Chemistry (3)</button>
+      <button class="subj-btn" onclick="filterSubject('biology')">🧬 Biology (3)</button>
+      <button class="subj-btn" onclick="filterSubject('maths')">📐 Maths (3)</button>
+    </div>
+
+    <!-- Scrollable 12-Lab Selector Strip -->
+    <nav class="lab-strip" id="labStrip" aria-label="Select 2-Player Competitive Lab"></nav>
+  </header>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: MAIN ARENA CARD -->
+    <section class="arena-card">
+      <!-- 1. Arena Header -->
+      <div class="arena-header">
+        <div class="arena-title-group">
+          <h2 id="labTitle">🪢 Tug-of-War Net Force Arena</h2>
+          <div class="scoreboard-pill">
+            <span class="score-p1" id="p1ScoreEl">🔵 P1: 0</span>
+            <span class="score-round" id="roundEl">🎯 Round 1</span>
+            <span class="score-p2" id="p2ScoreEl">🔴 P2: 0</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="kidModeBtn" onclick="setDisplayMode('kid')">🧒 Kid Mode</button>
+            <button class="mode-btn" id="formulaModeBtn" onclick="setDisplayMode('formula')">🎓 Formula Mode (CBSE/Matric)</button>
+          </div>
+          <button class="btn btn-primary" onclick="startNewRound()">🆕 New Round</button>
+          <button class="btn" onclick="resetMatch()">↺ Reset Match</button>
+        </div>
+      </div>
+
+      <!-- 2. Canvas Stage -->
+      <div class="stage-wrap">
+        <div class="formula-pill" id="formulaPill">Formula</div>
+        <canvas id="arenaCanvas" role="img" aria-label="Animated simulation. Read the Live Coach for the current result." class="arena-canvas" width="900" height="350"></canvas>
+      </div>
+
+      <!-- 3. Dedicated Inline Live Coach & Referee Bar (Zero Overlap!) -->
+      <div class="coach-bar state-info" id="coachBar">
+        <div class="coach-left">
+          <div class="coach-icon" id="coachIcon">🏆</div>
+          <div>
+            <div class="coach-title" id="coachTitle">Welcome to the 2-Player Arena!</div>
+            <div class="coach-text" aria-live="polite" id="coachText">Challenge a friend on the same device or toggle VS Bot ON to compete solo!</div>
+          </div>
+        </div>
+        <div class="coach-actions">
+          <button class="btn-solve" id="solveBtn" onclick="runDemoSolve()">✨ Show Me How (Demo Solve)</button>
+          <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
+        </div>
+      </div>
+
+      <!-- 4. Split 2-Player Controls Deck -->
+      <div class="split-controls" id="splitControls"></div>
+      <div class="shared-bar" id="sharedBar" style="display:none;"></div>
+    </section>
+
+    <!-- RIGHT COLUMN: DOCKED GEMINI AI ARENA TUTOR & REFEREE -->
+    <aside class="tutor-panel">
+      <div class="tutor-header">
+        <h3>✨ Sharp Teacher AI</h3>
+        <p>Live coaching, strategy &amp; CBSE/Matric explanations</p>
+      </div>
+      <div class="live-state-pill">
+        <span class="live-dot"></span>
+        <span id="liveStateSummary">Live Arena: Ready</span>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">
+          Welcome, Champions! I am your SharpStudy AI Referee &amp; Tutor. Ask me the science or maths secret behind any duel to outsmart your opponent!
+          <br />
+          <button class="msg-speak" onclick="VoiceEngine.speak('Welcome, Champions! I am your SharpStudy AI Referee and Tutor. Ask me the science or maths secret behind any duel to outsmart your opponent!')">🔊 Read Answer</button>
+        </div>
+      </div>
+      <div class="quick-chips" id="quickChips"></div>
+      <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+        <input type="text" maxlength="240" aria-label="Ask the lab tutor" id="chatInput" placeholder="Ask how to win or explain the formula..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- LEARN FIRST 3-STEP ANIMATED CONCEPT MODAL -->
+  <div class="modal-backdrop open" id="conceptModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalHeaderTitle">
+      <div class="modal-top">
+        <h3 id="modalHeaderTitle">📖 Learn First</h3>
+        <button class="btn" onclick="closeConceptModal()">Skip ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots" id="modalDots"></div>
+        <canvas id="miniConceptCanvas" class="mini-visual" width="560" height="134"></canvas>
+        <h4 id="modalStepTitle">Step 1</h4>
+        <p id="modalStepText"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="modalPrevBtn" onclick="stepConcept(-1)">← Back</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="conceptPlay" onclick="speakCurrentConcept()">🔊 Play step 1</button>
+          <button class="btn btn-primary" id="modalNextBtn" onclick="stepConcept(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION & SITE INTEGRATION HOOKS
+    ===================================================================== */
+    const LAB_CONFIG = {
+      CUSTOM_TTS_ENDPOINT: "",
+      GEMINI_PROXY_ENDPOINT: /^https?:$/.test(location.protocol) ? "/api/v1/tutor/lab" : "",
+      NORMAL_SPEECH_RATE: 0.92,
+      SOLVE_SPEECH_RATE: 0.80,
+      SOLVE_STEP_DELAY_MS: 2400
+    };
+
+    /* =====================================================================
+       2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
+    ===================================================================== */
+    const VoiceEngine = {
+      enabled: true,
+      selectedVoice: null,
+      currentAudio: null,
+
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices.length) return;
+          const preferred = [
+            'microsoft neerja online (natural)',
+            'neerja',
+            'veena',
+            'heera',
+            'kavya',
+            'priya',
+            'ananya',
+            'google english (india)',
+            'samantha',
+            'aria online (natural)'
+          ];
+          let best = null, bestScore = -1;
+          for (const v of voices) {
+            const name = v.name.toLowerCase();
+            const lang = (v.lang || '').toLowerCase();
+            let score = lang.includes('en-in') ? 70 : (lang.startsWith('en') ? 20 : 0);
+            preferred.forEach((p, idx) => {
+              if (name.includes(p)) score += (110 - idx * 9);
+            });
+            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
+            if (name.includes('female') || name.includes('woman')) score += 12;
+            if (/(male|ravi|prabhat|david|mark|daniel|george|alex|guy|richard)/i.test(name)) score -= 95;
+            if (score > bestScore) { bestScore = score; best = v; }
+          }
+          this.selectedVoice = best;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+
+      stop() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (this.currentAudio) {
+          this.currentAudio.pause();
+          this.currentAudio = null;
+        }
+      },
+
+      async speak(text, { slow = false } = {}) {
+        if (!this.enabled || !text) return;
+        this.stop();
+        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
+
+        if (LAB_CONFIG.CUSTOM_TTS_ENDPOINT) {
+          try {
+            const res = await fetch(LAB_CONFIG.CUSTOM_TTS_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text, rate, voice: 'en-IN-female-teacher' })
+            });
+            if (res.ok) {
+              const url = URL.createObjectURL(await res.blob());
+              this.currentAudio = new Audio(url);
+              this.currentAudio.playbackRate = slow ? 0.90 : 1.0;
+              await new Promise(r => {
+                this.currentAudio.onended = r;
+                this.currentAudio.onerror = r;
+                this.currentAudio.play().catch(r);
+              });
+              return;
+            }
+          } catch (_) {}
+        }
+
+        if (!('speechSynthesis' in window)) return;
+        return new Promise(resolve => {
+          const u = new SpeechSynthesisUtterance(text);
+          if (this.selectedVoice) u.voice = this.selectedVoice;
+          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
+          u.rate = rate;
+          u.pitch = 1.02;
+          u.onend = resolve;
+          u.onerror = resolve;
+          window.speechSynthesis.speak(u);
+        });
+      }
+    };
+    // The same Malar narration used in the SharpStudy site tour.
+    {
+      const clips = {"1. Balanced vs. Unbalanced Forces. Player 1 (Blue) pulls LEFT with force F\u2081, and Player 2 (Red) pulls RIGHT with force F\u2082. If F\u2081 = F\u2082, the Net Force is ZERO and the rope stays still!":"820044413e68e52c","2. Team Pullers & Pull Boost!. Add Small (50N), Medium (100N), or Giant (150N) pullers to build strength, and rapidly tap PULL BOOST! for an extra burst of Newtons!":"e89a5284d5df9d32","1. Parabolic Projectile Arc. Each cannon sits on an opposite hill aiming at the rival castle. Your launch angle (15\u00b0\u201375\u00b0) and speed (20\u201360 m/s) shape a parabolic trajectory!":"82409783f67313ae","2. Range Formula: R = v\u00b2 sin(2\u03b8) / g. 45\u00b0 maximizes horizontal range in calm air! Lower angles fly fast and flat; steep angles soar high over obstacles.":"057f8aa79159306c","1. Ohm\u2019s Law: I = V / R. Current (Amps) equals Battery Voltage (V) divided by Resistance (\u03a9). Raising Voltage speeds electrons up; raising Resistance slows them down!":"7ec24bb1c5d92de2","2. Hit the Exact Target Current!. Each round announces a Target Current (like 2.0 A or 3.0 A). Race your opponent to tune V and R so your stadium floodlight glows bright GREEN!":"c5dfc85e4aa400d9","1. Universal Indicator Rainbow (pH 1 to 14). Acids (pH 1\u20136) turn red, orange, or yellow. Neutral (pH 7.0) glows emerald green. Bases (pH 8\u201314) turn teal, blue, or deep purple!":"cc3c14c2b2c7d21d","2. Adding Acid (HCl) vs. Base (NaOH). Each + Acid (HCl) drop lowers pH by 1.0 (or 0.5 fine). Each + Base (NaOH) drop raises pH! Neutralization cancels excess H\u207a and OH\u207b into water!":"8655edaab0d08c0e","1. Law of Conservation of Mass. Atoms are never created or destroyed in a chemical reaction \u2014 the exact count of each element on the Left (Reactants) MUST equal the Right (Products)!":"fe11ff9d2103c1d5","2. Adjust Stoichiometric Coefficients (1\u20136). Use the \u2212 and + buttons to change the whole-number coefficients in front of each formula. Watch colored molecule clusters multiply in real time!":"a7a7be5099166214","1. Atomic Number (Z) = Protons. The number of red Protons in the nucleus defines the element! 6 is Carbon, 8 is Oxygen, 10 is Neon, and 11 is Sodium!":"187169491b8d877e","2. Neutral Atom: Protons = Electrons. To build a neutral target atom with zero net charge, match the number of spinning blue Electrons to the number of Protons!":"91428d4fc07cebb9","1. Lock-and-Key Antigen Matching. Each pathogen carries a unique shape: \u25b2 Triangle Flu, \u25cf Circle Cold, or \u25a0 Square Bacteria. Only the matching Y-shaped Antibody locks onto it!":"40e452cc10bf1467","2. Neutralize Before Cell Health Drops!. Tap the matching Antibody button (\u25b2, \u25cf, \u25a0) rapidly to burst approaching pathogens! Wrong clicks miss, and any germ reaching your cell drains health!":"a2c5ddabb9b8f455","1. Muscles Burn Oxygen During Sprints. Your runner\u2019s leg muscles use Oxygen (O\u2082) to release ATP energy! Higher Blood O\u2082 Saturation in the 95%\u2013100% Green Zone gives maximum sprint speed!":"c2e162284f891508","2. Pump Heart & Breathe in Rhythm. Tap \u2764\ufe0f Pump Heart and \ud83e\udec1 Breathe In steadily to lift O\u2082 into the Green Zone. If you stop, O\u2082 drops and your runner slows down!":"1d8f0c2218905c32","1. 6CO\u2082 + 6H\u2082O + Sunlight \u2192 Glucose + 6O\u2082. Green plants combine Sunlight, Water, and Carbon Dioxide inside chloroplasts to grow tall and release rising Oxygen (O\u2082) bubbles!":"3324e99d0daf4aee","2. Find the Optimal Sweet Spot!. Too little Sun, Water, or CO\u2082 starves growth. Extreme 100% scorching heat or flooding also slows enzymes \u2014 aim for the lush 75%\u201385% sweet spot!":"27645aad12319eee","1. Slice Count (Denominator) & Toppings (Numerator). Pick how many equal slices to cut your pizza into (2 to 8), then tap + Add Topping Slice to fill your Numerator!":"179ee48abcf6dd19","2. Equivalent Fractions Count Too!. If the target is 1/2, serving 2/4, 3/6, or 4/8 all equal 1/2 and WIN the round!":"b0feedef1be68d0c","1. Classify Angles Instantly. Acute angles are \u003c 90\u00b0, a Right angle is exact 90\u00b0, Obtuse angles are between 90\u00b0 and 180\u00b0, and a Straight angle is 180\u00b0!":"c54c898a0064ed26","2. Aim Your Glowing Laser Beam. Rotate your protractor laser using the slider or \u00b15\u00b0 buttons to match the announced Target Angle!":"4cfd9dd66abda3ea","1. Balance Both Pans Equally. Both players start with the same equation (like 2x + 3 = 11). Whatever operation you apply goes to BOTH sides so the scale stays balanced!":"ac1d394890102f9d","2. Clear Loose +1 / \u22121 Weights First. Tap \u22121 Both or +1 Both until zero loose unit weights remain next to your mystery x boxes!":"552d0e6e6f531da9"};
+      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
+      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
+      let playing = null;
+      VoiceEngine.stop = function () {
+        if (playing) playing.finish(false);
+        browserStop();
+      };
+      VoiceEngine.speak = function (text, options = {}) {
+        if (!this.enabled || !text) return Promise.resolve();
+        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
+        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
+        this.stop();
+        return new Promise(resolve => {
+          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
+          player.playbackRate = options.slow ? 0.86 : 1;
+          const playback = { finish: fallback => {
+            if (playing !== playback) return;
+            playing = null;
+            player.onended = player.onerror = null;
+            player.pause();
+            player.removeAttribute('src');
+            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
+            else resolve();
+          } };
+          playing = playback;
+          player.onended = () => playback.finish(false);
+          player.onerror = () => playback.finish(true);
+          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
+        });
+      };
+    }
+    VoiceEngine.init();
+
+    function toggleVoice() {
+      VoiceEngine.enabled = !VoiceEngine.enabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      btn.classList.toggle('active', VoiceEngine.enabled);
+      btn.textContent = VoiceEngine.enabled ? '🔊 Voice On' : '🔇 Voice Off';
+      if (!VoiceEngine.enabled) VoiceEngine.stop();
+    }
+
+    function saveHtmlFile() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sharpstudy-2player-arena-12.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       3. ALL 12 2-PLAYER COMPETITIVE LABS CATALOG
+    ===================================================================== */
+    const LABS = [
+      // PHYSICS (3)
+      {
+        id: 'tugofwar', subject: 'physics', icon: '🪢', short: 'Tug-of-War',
+        title: '🪢 Tug-of-War Net Force Arena',
+        chips: ['What is Net Force (ΣF = F₂ − F₁)?', 'How does ground friction affect the rope?', 'What happens when forces are balanced?'],
+        concepts: [
+          { t: '1. Balanced vs. Unbalanced Forces', d: 'Player 1 (Blue) pulls LEFT with force F₁, and Player 2 (Red) pulls RIGHT with force F₂. If F₁ = F₂, the Net Force is ZERO and the rope stays still!' },
+          { t: '2. Team Pullers & Pull Boost!', d: 'Add Small (50N), Medium (100N), or Giant (150N) pullers to build strength, and rapidly tap PULL BOOST! for an extra burst of Newtons!' },
+          { t: '3. Overcoming Ground Friction', d: 'The rope only accelerates once the difference |F₂ − F₁| beats ground friction! Drag the central red flag across your victory line to win!' }
+        ]
+      },
+      {
+        id: 'cannon', subject: 'physics', icon: '🎯', short: 'Foam-Ball Duel',
+        title: '🎯 Foam-Ball Trajectory Duel',
+        chips: ['Explain Range formula R = v² sin(2θ) / g', 'Why is 45° the longest-range angle?', 'How does Wind change my shot?'],
+        concepts: [
+          { t: '1. Parabolic Projectile Arc', d: 'Each cannon sits on an opposite hill aiming at the rival castle. Your launch angle (15°–75°) and speed (20–60 m/s) shape a parabolic trajectory!' },
+          { t: '2. Range Formula: R = v² sin(2θ) / g', d: '45° maximizes horizontal range in calm air! Lower angles fly fast and flat; steep angles soar high over obstacles.' },
+          { t: '3. Compensate for Live Wind!', d: 'Check the Wind arrow at the top! A tailwind carries your cannonball farther, while a headwind pushes it back — adjust speed and hit 🔥 FIRE!' }
+        ]
+      },
+      {
+        id: 'circuit', subject: 'physics', icon: '⚡', short: 'Circuit Race',
+        title: "⚡ Circuit Voltage Race (Ohm's Law Duel)",
+        chips: ["State Ohm's Law (I = V / R)", 'Why did my safety fuse blow?', 'How do I hit the exact Target Current?'],
+        concepts: [
+          { t: '1. Ohm’s Law: I = V / R', d: 'Current (Amps) equals Battery Voltage (V) divided by Resistance (Ω). Raising Voltage speeds electrons up; raising Resistance slows them down!' },
+          { t: '2. Hit the Exact Target Current!', d: 'Each round announces a Target Current (like 2.0 A or 3.0 A). Race your opponent to tune V and R so your stadium floodlight glows bright GREEN!' },
+          { t: '3. Watch Out for Fuse Overload (> 4.5 A)!', d: 'If your current exceeds 4.5 Amps, your safety fuse blows with sparks and you must tap Fix Fuse before continuing!' }
+        ]
+      },
+      // CHEMISTRY (3)
+      {
+        id: 'phduel', subject: 'chemistry', icon: '🧪', short: 'pH Duel',
+        title: '🧪 pH Neutralization Duel',
+        chips: ['What does the Universal Indicator color scale show?', 'How do HCl Acid and NaOH Base change pH?', 'What is a Neutralization reaction?'],
+        concepts: [
+          { t: '1. Universal Indicator Rainbow (pH 1 to 14)', d: 'Acids (pH 1–6) turn red, orange, or yellow. Neutral (pH 7.0) glows emerald green. Bases (pH 8–14) turn teal, blue, or deep purple!' },
+          { t: '2. Adding Acid (HCl) vs. Base (NaOH)', d: 'Each + Acid (HCl) drop lowers pH by 1.0 (or 0.5 fine). Each + Base (NaOH) drop raises pH! Neutralization cancels excess H⁺ and OH⁻ into water!' },
+          { t: '3. Lock Your Target pH First!', d: 'Watch the announced Target pH (like 7.0 Neutral or 4.0 Acid), tune your beaker’s wave color to match, and hit ✅ Lock pH! before your rival!' }
+        ]
+      },
+      {
+        id: 'eqbalance', subject: 'chemistry', icon: '⚖️', short: 'Equation Balancer',
+        title: '⚖️ Equation Balancer Speed Arena',
+        chips: ['State the Law of Conservation of Mass', 'Why can we only change coefficients, not subscripts?', 'How do we balance H₂ + O₂ → H₂O?'],
+        concepts: [
+          { t: '1. Law of Conservation of Mass', d: 'Atoms are never created or destroyed in a chemical reaction — the exact count of each element on the Left (Reactants) MUST equal the Right (Products)!' },
+          { t: '2. Adjust Stoichiometric Coefficients (1–6)', d: 'Use the − and + buttons to change the whole-number coefficients in front of each formula. Watch colored molecule clusters multiply in real time!' },
+          { t: '3. Level the Balance Beam First!', d: 'Your pan scale physically tilts toward the heavier side! The moment Left Atoms = Right Atoms for every element, your scale levels and you score!' }
+        ]
+      },
+      {
+        id: 'atomduel', subject: 'chemistry', icon: '⚛️', short: 'Atom Builder',
+        title: '⚛️ Atom Builder Bohr Duel',
+        chips: ['How do Protons decide the element?', 'How do K, L, M electron shells fill (2, 8, 8)?', 'What makes an atom electrically Neutral?'],
+        concepts: [
+          { t: '1. Atomic Number (Z) = Protons', d: 'The number of red Protons in the nucleus defines the element! 6 is Carbon, 8 is Oxygen, 10 is Neon, and 11 is Sodium!' },
+          { t: '2. Neutral Atom: Protons = Electrons', d: 'To build a neutral target atom with zero net charge, match the number of spinning blue Electrons to the number of Protons!' },
+          { t: '3. Bohr Shells (K=2, L=8, M=8)', d: 'Electrons fill the inner K-shell (max 2), then L-shell (max 8), then M-shell (max 8). Hit ✅ Check Atom! as soon as your Bohr model matches!' }
+        ]
+      },
+      // BIOLOGY (3)
+      {
+        id: 'immune', subject: 'biology', icon: '🦠', short: 'Virus Blitz',
+        title: '🦠 Immune Defender vs. Virus Blitz',
+        chips: ['How do Y-shaped Antibodies lock onto antigens?', 'What is Phagocytosis?', 'How does a Vaccine Shield protect cells?'],
+        concepts: [
+          { t: '1. Lock-and-Key Antigen Matching', d: 'Each pathogen carries a unique shape: ▲ Triangle Flu, ● Circle Cold, or ■ Square Bacteria. Only the matching Y-shaped Antibody locks onto it!' },
+          { t: '2. Neutralize Before Cell Health Drops!', d: 'Tap the matching Antibody button (▲, ●, ■) rapidly to burst approaching pathogens! Wrong clicks miss, and any germ reaching your cell drains health!' },
+          { t: '3. Vaccine Shield Super-Boost', d: 'Once charged, tap 💉 Vaccine Shield to instantly clear all incoming viruses in your bloodstream lane! First to 10 pops wins the round!' }
+        ]
+      },
+      {
+        id: 'heartbeat', subject: 'biology', icon: '❤️', short: 'Oxygen Relay',
+        title: '❤️ Heartbeat & Oxygen Relay Race',
+        chips: ['Why do runners need high Blood O₂ Saturation?', 'How do Heart Rate and Breathing work together?', 'Why does pumping too fast cause fatigue?'],
+        concepts: [
+          { t: '1. Muscles Burn Oxygen During Sprints', d: 'Your runner’s leg muscles use Oxygen (O₂) to release ATP energy! Higher Blood O₂ Saturation in the 95%–100% Green Zone gives maximum sprint speed!' },
+          { t: '2. Pump Heart & Breathe in Rhythm', d: 'Tap ❤️ Pump Heart and 🫁 Breathe In steadily to lift O₂ into the Green Zone. If you stop, O₂ drops and your runner slows down!' },
+          { t: '3. Avoid Over-Exertion Fatigue!', d: 'Pumping too frantically (> 175 BPM) triggers Red Zone fatigue and slows you down! Keep calm rhythm to cross the 100m finish tape first!' }
+        ]
+      },
+      {
+        id: 'photo', subject: 'biology', icon: '🌱', short: 'Plant Grow-Off',
+        title: '🌱 Photosynthesis Sun & Water Grow-Off',
+        chips: ['Write the Photosynthesis equation', 'What is a Limiting Factor in plant growth?', 'Why does extreme heat slow photosynthesis?'],
+        concepts: [
+          { t: '1. 6CO₂ + 6H₂O + Sunlight → Glucose + 6O₂', d: 'Green plants combine Sunlight, Water, and Carbon Dioxide inside chloroplasts to grow tall and release rising Oxygen (O₂) bubbles!' },
+          { t: '2. Find the Optimal Sweet Spot!', d: 'Too little Sun, Water, or CO₂ starves growth. Extreme 100% scorching heat or flooding also slows enzymes — aim for the lush 75%–85% sweet spot!' },
+          { t: '3. First Plant to 100 cm Blooms & Wins!', d: 'Watch your glasshouse plant stretch skyward as O₂ bubbles stream upward! First player to reach 100 cm blooms a golden flower!' }
+        ]
+      },
+      // MATHS (3)
+      {
+        id: 'pizza', subject: 'maths', icon: '🍕', short: 'Fraction Pizza',
+        title: '🍕 Fraction Pizza Showdown',
+        chips: ['What are Equivalent Fractions?', 'How do Numerator and Denominator work?', 'Why is 6/8 equal to 3/4?'],
+        concepts: [
+          { t: '1. Slice Count (Denominator) & Toppings (Numerator)', d: 'Pick how many equal slices to cut your pizza into (2 to 8), then tap + Add Topping Slice to fill your Numerator!' },
+          { t: '2. Equivalent Fractions Count Too!', d: 'If the target is 1/2, serving 2/4, 3/6, or 4/8 all equal 1/2 and WIN the round!' },
+          { t: '3. First Exact Serve Wins!', d: 'Check the announced Target Fraction, build your pizza faster than your opponent, and hit 🛎️ Serve Pizza!' }
+        ]
+      },
+      {
+        id: 'laser', subject: 'maths', icon: '📐', short: 'Angle Sniper',
+        title: '📐 Angle Laser Sniper Duel',
+        chips: ['Difference between Acute, Right & Obtuse angles?', 'How do we read a 180° Protractor?', 'How accurate must my laser shot be?'],
+        concepts: [
+          { t: '1. Classify Angles Instantly', d: 'Acute angles are < 90°, a Right angle is exact 90°, Obtuse angles are between 90° and 180°, and a Straight angle is 180°!' },
+          { t: '2. Aim Your Glowing Laser Beam', d: 'Rotate your protractor laser using the slider or ±5° buttons to match the announced Target Angle!' },
+          { t: '3. Fire Within ±3° to Score!', d: 'Hit ⚡ FIRE LASER! Any direct hit within ±3° scores the round immediately with a glowing angle arc and error readout!' }
+        ]
+      },
+      {
+        id: 'algebra', subject: 'maths', icon: '⚖️', short: 'Algebra Sprint',
+        title: '⚖️ Algebra Balance Scale Sprint',
+        chips: ['What is the Golden Rule of Algebra?', 'How do I isolate x in 2x + 3 = 11?', 'Why do we clear loose coins before dividing?'],
+        concepts: [
+          { t: '1. Balance Both Pans Equally', d: 'Both players start with the same equation (like 2x + 3 = 11). Whatever operation you apply goes to BOTH sides so the scale stays balanced!' },
+          { t: '2. Clear Loose +1 / −1 Weights First', d: 'Tap −1 Both or +1 Both until zero loose unit weights remain next to your mystery x boxes!' },
+          { t: '3. Divide to Isolate 1x Fastest!', d: 'Once you have 2x = 8 or 3x = 12, tap ÷2 Both or ÷3 Both to isolate a single x box and win the sprint!' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       4. GLOBAL ARENA STATE & ROUND DATA
+    ===================================================================== */
+    let activeSubject = 'all';
+    let activeLabId = 'tugofwar';
+    let displayMode = 'kid';
+    let vsBot = false;
+    let isAutoSolving = false;
+    let solveRunId = 0;
+    let animSpeed = 1.0;
+    let animT = 0;
+    let lastCoachSpeech = '';
+    let confetti = [];
+    let botTimer = 0;
+
+    // Match Scores (persisted per lab during session)
+    const matchState = {};
+    LABS.forEach(l => { matchState[l.id] = { p1: 0, p2: 0, round: 1, winner: null }; });
+
+    const EQ_POOL = [
+      { label: 'H₂ + O₂ → H₂O',       r1: 'H₂', r2: 'O₂', p1: 'H₂O', p2: null, ans: [2, 1, 2, 0], atoms: (c) => ({ L: { H: c[0]*2, O: c[1]*2 }, R: { H: c[2]*2, O: c[2]*1 } }) },
+      { label: 'N₂ + H₂ → NH₃',       r1: 'N₂', r2: 'H₂', p1: 'NH₃', p2: null, ans: [1, 3, 2, 0], atoms: (c) => ({ L: { N: c[0]*2, H: c[1]*2 }, R: { N: c[2]*1, H: c[2]*3 } }) },
+      { label: 'CH₄ + O₂ → CO₂ + H₂O', r1: 'CH₄', r2: 'O₂', p1: 'CO₂', p2: 'H₂O', ans: [1, 2, 1, 2], atoms: (c) => ({ L: { C: c[0], H: c[0]*4, O: c[1]*2 }, R: { C: c[2], H: c[3]*2, O: c[2]*2 + c[3] } }) },
+      { label: 'Fe + O₂ → Fe₂O₃',     r1: 'Fe', r2: 'O₂', p1: 'Fe₂O₃', p2: null, ans: [4, 3, 2, 0], atoms: (c) => ({ L: { Fe: c[0], O: c[1]*2 }, R: { Fe: c[2]*2, O: c[2]*3 } }) }
+    ];
+
+    const ATOM_POOL = [
+      { z: 6,  sym: 'C',  name: 'Carbon' },
+      { z: 7,  sym: 'N',  name: 'Nitrogen' },
+      { z: 8,  sym: 'O',  name: 'Oxygen' },
+      { z: 10, sym: 'Ne', name: 'Neon' },
+      { z: 11, sym: 'Na', name: 'Sodium' },
+      { z: 12, sym: 'Mg', name: 'Magnesium' }
+    ];
+
+    const FRAC_POOL = [
+      { n: 3, d: 4, lbl: '3/4' },
+      { n: 2, d: 3, lbl: '2/3' },
+      { n: 5, d: 8, lbl: '5/8' },
+      { n: 1, d: 2, lbl: '1/2' },
+      { n: 5, d: 6, lbl: '5/6' }
+    ];
+
+    const ANGLE_POOL = [
+      { deg: 45,  lbl: '45° (Acute)' },
+      { deg: 90,  lbl: '90° (Right)' },
+      { deg: 135, lbl: '135° (Obtuse)' },
+      { deg: 60,  lbl: '60° (Acute)' },
+      { deg: 150, lbl: '150° (Obtuse)' },
+      { deg: 120, lbl: '120° (Obtuse)' }
+    ];
+
+    const ALG_POOL = [
+      { a: 2, b: 3,  c: 11, x: 4, lbl: '2x + 3 = 11' },
+      { a: 3, b: 2,  c: 14, x: 4, lbl: '3x + 2 = 14' },
+      { a: 2, b: -2, c: 8,  x: 5, lbl: '2x − 2 = 8' },
+      { a: 3, b: -3, c: 9,  x: 4, lbl: '3x − 3 = 9' }
+    ];
+
+    let S = {};
+
+    function initLabRoundState(id) {
+      const m = matchState[id];
+      m.winner = null;
+      const rIdx = (m.round - 1);
+
+      if (id === 'tugofwar') {
+        S.tugofwar = {
+          p1Pullers: [100], p2Pullers: [100],
+          p1Boost: 0, p2Boost: 0,
+          friction: 40, ropeX: 0, ropeV: 0
+        };
+      } else if (id === 'cannon') {
+        const winds = [0, 3, -3, 5, -4];
+        S.cannon = {
+          wind: winds[rIdx % winds.length],
+          p1: { ang: 45, spd: 38, ball: null, trail: [] },
+          p2: { ang: 45, spd: 38, ball: null, trail: [] },
+          explosions: []
+        };
+      } else if (id === 'circuit') {
+        const targets = [2.0, 3.0, 1.5, 2.5];
+        S.circuit = {
+          targetI: targets[rIdx % targets.length],
+          p1: { v: 6, r: 6, blown: false, sparks: [] },
+          p2: { v: 6, r: 6, blown: false, sparks: [] }
+        };
+      } else if (id === 'phduel') {
+        const targets = [
+          { val: 7.0, lbl: '7.0 (Neutral)' },
+          { val: 10.0, lbl: '10.0 (Base)' },
+          { val: 4.0, lbl: '4.0 (Acid)' },
+          { val: 11.0, lbl: '11.0 (Strong Base)' }
+        ];
+        const t = targets[rIdx % targets.length];
+        const start = t.val === 7.0 ? 3.0 : 7.0;
+        S.phduel = {
+          target: t,
+          p1: { ph: start, disp: start, wave: 0 },
+          p2: { ph: start, disp: start, wave: 0 }
+        };
+      } else if (id === 'eqbalance') {
+        const eq = EQ_POOL[rIdx % EQ_POOL.length];
+        S.eqbalance = {
+          eq,
+          p1: { c: [1, 1, 1, 1], tilt: 0 },
+          p2: { c: [1, 1, 1, 1], tilt: 0 }
+        };
+      } else if (id === 'atomduel') {
+        const tgt = ATOM_POOL[rIdx % ATOM_POOL.length];
+        S.atomduel = {
+          target: tgt,
+          p1: { p: 2, e: 2 },
+          p2: { p: 2, e: 2 }
+        };
+      } else if (id === 'immune') {
+        S.immune = {
+          goal: 10,
+          p1: { hp: 100, pops: 0, shield: 0, germs: [], bursts: [] },
+          p2: { hp: 100, pops: 0, shield: 0, germs: [], bursts: [] },
+          spawnTimer: 0
+        };
+      } else if (id === 'heartbeat') {
+        S.heartbeat = {
+          p1: { dist: 0, bpm: 85, breath: 16, o2: 92, fatigue: 0 },
+          p2: { dist: 0, bpm: 85, breath: 16, o2: 92, fatigue: 0 }
+        };
+      } else if (id === 'photo') {
+        S.photo = {
+          p1: { sun: 40, water: 40, co2: 40, height: 10, bubbles: [] },
+          p2: { sun: 40, water: 40, co2: 40, height: 10, bubbles: [] }
+        };
+      } else if (id === 'pizza') {
+        const tgt = FRAC_POOL[rIdx % FRAC_POOL.length];
+        S.pizza = {
+          target: tgt,
+          p1: { num: 1, den: 4, rot: 0 },
+          p2: { num: 1, den: 4, rot: 0 }
+        };
+      } else if (id === 'laser') {
+        const tgt = ANGLE_POOL[rIdx % ANGLE_POOL.length];
+        S.laser = {
+          target: tgt,
+          p1: { ang: 30, fired: false, err: null, beamLife: 0 },
+          p2: { ang: 30, fired: false, err: null, beamLife: 0 }
+        };
+      } else if (id === 'algebra') {
+        const eq = ALG_POOL[rIdx % ALG_POOL.length];
+        S.algebra = {
+          eq,
+          p1: { a: eq.a, b: eq.b, c: eq.c, tilt: 0 },
+          p2: { a: eq.a, b: eq.b, c: eq.c, tilt: 0 }
+        };
+      }
+    }
+
+    LABS.forEach(l => initLabRoundState(l.id));
+
+    /* =====================================================================
+       5. NAVIGATION, SCOREBOARD, BOT TOGGLE & CONFETTI
+    ===================================================================== */
+    function spawnConfetti(cx = 450, cy = 150) {
+      for (let i = 0; i < 42; i++) {
+        confetti.push({
+          x: cx + (Math.random() - 0.5) * 140,
+          y: cy + (Math.random() - 0.5) * 50,
+          vx: (Math.random() - 0.5) * 7.5,
+          vy: -Math.random() * 5.8 - 1.5,
+          color: ['#2563eb', '#e11d48', '#22c55e', '#f59e0b', '#8b5cf6', '#06b6d4'][i % 6],
+          life: 75
+        });
+      }
+    }
+
+    function cancelDemoSolve() {
+      solveRunId++;
+      isAutoSolving = false;
+      animSpeed = 1.0;
+      const btn = document.getElementById('solveBtn');
+      if (btn) btn.disabled = false;
+      document.querySelectorAll('.pulse-target').forEach(el => el.classList.remove('pulse-target'));
+      VoiceEngine.stop();
+    }
+
+    function toggleBot() {
+      vsBot = !vsBot;
+      const btn = document.getElementById('botToggleBtn');
+      btn.classList.toggle('active', vsBot);
+      btn.textContent = vsBot ? '🤖 VS Bot: ON' : '🤖 VS Bot: OFF';
+      renderSplitControls();
+      setCoach('🤖', vsBot ? 'AI Bot Opponent Activated!' : '2-Player Human Mode Active!', vsBot ? 'Player 2 is now controlled by a friendly SharpStudy AI Bot. Good luck, Player 1!' : 'Both Player 1 (Blue) and Player 2 (Red) are ready for human head-to-head play!', 'state-info', true);
+    }
+
+    function filterSubject(subj) {
+      activeSubject = subj;
+      document.querySelectorAll('.subj-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderLabStrip();
+      const visible = LABS.filter(l => subj === 'all' || l.subject === subj);
+      if (!visible.some(l => l.id === activeLabId)) selectLab(visible[0].id, true);
+    }
+
+    function renderLabStrip() {
+      const strip = document.getElementById('labStrip');
+      const visible = LABS.filter(l => activeSubject === 'all' || l.subject === activeSubject);
+      strip.innerHTML = visible.map(l => `
+        <button class="lab-tab ${l.id === activeLabId ? 'active' : ''}" onclick="selectLab('${l.id}', true)">
+          <span>${l.icon}</span>
+          <span>${l.short}</span>
+          <span class="subj-tag">${l.subject.slice(0, 4)}</span>
+        </button>`).join('');
+    }
+
+    function selectLab(id, showBriefing = true) {
+      cancelDemoSolve();
+      activeLabId = id;
+      renderLabStrip();
+      updateScoreboardUI();
+      renderSplitControls();
+      updateQuickChips();
+      updateArenaUI(false);
+      if (showBriefing) openConceptModal();
+    }
+
+    function setDisplayMode(mode) {
+      displayMode = mode;
+      document.getElementById('kidModeBtn').classList.toggle('active', mode === 'kid');
+      document.getElementById('formulaModeBtn').classList.toggle('active', mode === 'formula');
+      document.getElementById('formulaPill').classList.toggle('show', mode === 'formula');
+      updateArenaUI(false);
+    }
+
+    function updateScoreboardUI() {
+      const m = matchState[activeLabId];
+      document.getElementById('p1ScoreEl').textContent = `🔵 P1: ${m.p1}`;
+      document.getElementById('roundEl').textContent = `🎯 Round ${m.round}`;
+      document.getElementById('p2ScoreEl').textContent = `🔴 ${vsBot ? 'Bot' : 'P2'}: ${m.p2}`;
+    }
+
+    function awardRound(player, reason) {
+      const m = matchState[activeLabId];
+      if (m.winner) return;
+      m.winner = player;
+      if (player === 1) m.p1++; else m.p2++;
+      updateScoreboardUI();
+      spawnConfetti(player === 1 ? 260 : 640, 145);
+      const who = player === 1 ? '🔵 Player 1' : (vsBot ? '🤖 AI Bot (P2)' : '🔴 Player 2');
+      setCoach('🏆', `${who} Wins Round ${m.round}!`, `${reason} Click 🆕 New Round to play the next challenge!`, player === 1 ? 'state-p1' : 'state-p2', !isAutoSolving);
+      updateLiveStateSummary();
+    }
+
+    function startNewRound() {
+      cancelDemoSolve();
+      matchState[activeLabId].round++;
+      initLabRoundState(activeLabId);
+      updateScoreboardUI();
+      renderSplitControls();
+      updateArenaUI(true);
+    }
+
+    function resetMatch() {
+      cancelDemoSolve();
+      matchState[activeLabId] = { p1: 0, p2: 0, round: 1, winner: null };
+      initLabRoundState(activeLabId);
+      updateScoreboardUI();
+      renderSplitControls();
+      updateArenaUI(true);
+    }
+
+    function setCoach(icon, title, text, stateClass = 'state-info', speak = false) {
+      document.getElementById('coachBar').className = `coach-bar ${stateClass}`;
+      document.getElementById('coachIcon').textContent = icon;
+      document.getElementById('coachTitle').textContent = title;
+      document.getElementById('coachText').textContent = text;
+      lastCoachSpeech = `${title}. ${text}`;
+      if (speak && !isAutoSolving) VoiceEngine.speak(lastCoachSpeech);
+    }
+
+    function replayCoachAudio() {
+      VoiceEngine.speak(lastCoachSpeech, { slow: false });
+    }
+
+    /* =====================================================================
+       6. SPLIT 2-PLAYER CONTROLS DECK FOR ALL 12 LABS
+    ===================================================================== */
+    function renderSplitControls() {
+      const box = document.getElementById('splitControls');
+      const shared = document.getElementById('sharedBar');
+      shared.style.display = 'none';
+      const p2Tag = vsBot ? '<span class="bot-badge">🤖 Bot Controlled</span>' : '<span class="kbd-hint">Keys: J / L / Enter</span>';
+      const p1Tag = '<span class="kbd-hint">Keys: A / D / Space</span>';
+
+      const wrapPanels = (p1Html, p2Html) => `
+        <div class="player-panel p1" id="panelP1">
+          <div class="player-panel-head">
+            <span class="player-label">🔵 PLAYER 1 (Blue)</span>
+            ${p1Tag}
+          </div>
+          ${p1Html}
+        </div>
+        <div class="player-panel p2" id="panelP2">
+          <div class="player-panel-head">
+            <span class="player-label">🔴 ${vsBot ? 'AI BOT (Red)' : 'PLAYER 2 (Red)'}</span>
+            ${p2Tag}
+          </div>
+          ${p2Html}
+        </div>`;
+
+      if (activeLabId === 'tugofwar') {
+        const t = S.tugofwar;
+        const sum1 = t.p1Pullers.reduce((a, b) => a + b, 0);
+        const sum2 = t.p2Pullers.reduce((a, b) => a + b, 0);
+        const mk = (pl, sum) => `
+          <div class="p-grid" style="margin-bottom:7px;">
+            <button class="p-btn" id="p${pl}Add50" onclick="tugAdd(${pl},50)">+50N<small>Small</small></button>
+            <button class="p-btn" id="p${pl}Add100" onclick="tugAdd(${pl},100)">+100N<small>Medium</small></button>
+            <button class="p-btn" id="p${pl}Add150" onclick="tugAdd(${pl},150)">+150N<small>Giant</small></button>
+          </div>
+          <div class="p-grid">
+            <button class="p-btn" onclick="tugRemove(${pl})">− Remove<small>Total: ${sum}N</small></button>
+            <button class="p-btn p${pl}-cta" id="p${pl}Boost" onclick="tugBoost(${pl})">💪 PULL BOOST!<small>+45N Burst</small></button>
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, sum1), mk(2, sum2));
+        shared.style.display = 'flex';
+        shared.innerHTML = `<span>🏔️ Ground Friction: <strong>${t.friction} N</strong></span>
+          <input type="range" style="flex:1;max-width:260px;accent-color:#0f172a;" min="0" max="120" step="10" value="${t.friction}" oninput="S.tugofwar.friction=+this.value; renderSplitControls(); updateArenaUI(false);" />`;
+      } else if (activeLabId === 'cannon') {
+        const c = S.cannon;
+        const mk = (pl, st) => `
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>Launch Angle (θ)</span><span>${st.ang}°</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}CanAng" min="15" max="75" step="1" value="${st.ang}" oninput="S.cannon.p${pl}.ang=+this.value; renderSplitControls(); updateArenaUI(false);" />
+          </div>
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>Launch Speed (v)</span><span>${st.spd} m/s</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}CanSpd" min="20" max="60" step="1" value="${st.spd}" oninput="S.cannon.p${pl}.spd=+this.value; renderSplitControls(); updateArenaUI(false);" />
+          </div>
+          <button class="p-btn p${pl}-cta" id="p${pl}FireCan" style="width:100%" onclick="fireDuelCannon(${pl})">🔥 FIRE CANNON!</button>`;
+        box.innerHTML = wrapPanels(mk(1, c.p1), mk(2, c.p2));
+      } else if (activeLabId === 'circuit') {
+        const c = S.circuit;
+        const mk = (pl, st) => `
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>Battery Voltage (V)</span><span>${st.v} V</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}CirV" min="2" max="24" step="1" value="${st.v}" oninput="setCircuitVal(${pl},'v',+this.value)" />
+          </div>
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>Resistor (Ω)</span><span>${st.r} Ω</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}CirR" min="1" max="12" step="1" value="${st.r}" oninput="setCircuitVal(${pl},'r',+this.value)" />
+          </div>
+          <div class="p-grid">
+            ${st.blown
+              ? `<button class="p-btn p${pl}-cta" onclick="S.circuit.p${pl}.blown=false; S.circuit.p${pl}.v=6; S.circuit.p${pl}.r=6; renderSplitControls();">🔧 Fix Blown Fuse!</button>`
+              : `<button class="p-btn p${pl}-cta" id="p${pl}CirCheck" onclick="checkCircuitWin(${pl})">⚡ Lock ${(st.v/st.r).toFixed(2)} A</button>`}
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, c.p1), mk(2, c.p2));
+      } else if (activeLabId === 'phduel') {
+        const d = S.phduel;
+        const mk = (pl, st) => `
+          <div class="p-grid" style="margin-bottom:7px;">
+            <button class="p-btn" id="p${pl}Acid" onclick="addPh(${pl},-1.0)">🧪 +Acid HCl<small>−1.0 pH</small></button>
+            <button class="p-btn" id="p${pl}Base" onclick="addPh(${pl},1.0)">🧼 +Base NaOH<small>+1.0 pH</small></button>
+          </div>
+          <div class="p-grid">
+            <button class="p-btn" onclick="addPh(${pl},-0.5)">−0.5</button>
+            <button class="p-btn" onclick="addPh(${pl},0.5)">+0.5</button>
+            <button class="p-btn p${pl}-cta" id="p${pl}LockPh" onclick="lockPh(${pl})">✅ Lock ${st.ph.toFixed(1)}</button>
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, d.p1), mk(2, d.p2));
+      } else if (activeLabId === 'eqbalance') {
+        const e = S.eqbalance;
+        const slots = e.eq.p2 ? [e.eq.r1, e.eq.r2, e.eq.p1, e.eq.p2] : [e.eq.r1, e.eq.r2, e.eq.p1];
+        const mk = (pl, st) => `
+          <div class="p-grid">
+            ${slots.map((lbl, i) => `
+              <div class="stepper-inline" id="p${pl}Eq${i}">
+                <button class="step-mini" onclick="adjEq(${pl},${i},-1)">−</button>
+                <div style="text-align:center;"><strong style="font-size:14px">${st.c[i]}</strong><small style="display:block;font-size:9.5px;color:#64748b">${lbl}</small></div>
+                <button class="step-mini" onclick="adjEq(${pl},${i},1)">+</button>
+              </div>`).join('')}
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, e.p1), mk(2, e.p2));
+      } else if (activeLabId === 'atomduel') {
+        const a = S.atomduel;
+        const mk = (pl, st) => `
+          <div class="p-grid" style="margin-bottom:7px;">
+            <div class="stepper-inline" id="p${pl}AtP">
+              <button class="step-mini" onclick="adjAtom(${pl},'p',-1)">−</button>
+              <div style="text-align:center;"><strong style="color:#dc2626">${st.p} p⁺</strong><small style="display:block;font-size:9px">Protons</small></div>
+              <button class="step-mini" onclick="adjAtom(${pl},'p',1)">+</button>
+            </div>
+            <div class="stepper-inline" id="p${pl}AtE">
+              <button class="step-mini" onclick="adjAtom(${pl},'e',-1)">−</button>
+              <div style="text-align:center;"><strong style="color:#2563eb">${st.e} e⁻</strong><small style="display:block;font-size:9px">Electrons</small></div>
+              <button class="step-mini" onclick="adjAtom(${pl},'e',1)">+</button>
+            </div>
+          </div>
+          <button class="p-btn p${pl}-cta" id="p${pl}CheckAtom" style="width:100%" onclick="checkAtom(${pl})">✅ Check Neutral ${a.target.name}!</button>`;
+        box.innerHTML = wrapPanels(mk(1, a.p1), mk(2, a.p2));
+      } else if (activeLabId === 'immune') {
+        const im = S.immune;
+        const mk = (pl, st) => `
+          <div class="p-grid">
+            <button class="p-btn" id="p${pl}AbTri" style="border-color:#f97316" onclick="fireAntibody(${pl},'tri')">▲ Flu<small>Triangle Ab</small></button>
+            <button class="p-btn" id="p${pl}AbCir" style="border-color:#8b5cf6" onclick="fireAntibody(${pl},'cir')">● Cold<small>Circle Ab</small></button>
+            <button class="p-btn" id="p${pl}AbSq"  style="border-color:#16a34a" onclick="fireAntibody(${pl},'sq')">■ Bact<small>Square Ab</small></button>
+            <button class="p-btn p${pl}-cta" id="p${pl}Vax" ${st.shield < 100 ? 'disabled' : ''} onclick="useVaccine(${pl})">💉 Shield<small>${Math.min(100, Math.round(st.shield))}%</small></button>
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, im.p1), mk(2, im.p2));
+      } else if (activeLabId === 'heartbeat') {
+        const hb = S.heartbeat;
+        const mk = (pl, st) => `
+          <div class="p-grid">
+            <button class="p-btn p${pl}-cta" id="p${pl}Pump" onclick="pumpHeart(${pl})">❤️ Pump Heart<small>${Math.round(st.bpm)} BPM</small></button>
+            <button class="p-btn" id="p${pl}Breathe" onclick="breatheIn(${pl})">🫁 Breathe O₂<small>O₂: ${Math.round(st.o2)}%</small></button>
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, hb.p1), mk(2, hb.p2));
+      } else if (activeLabId === 'photo') {
+        const ph = S.photo;
+        const mk = (pl, st) => `
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>☀️ Sunlight</span><span>${st.sun}%</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}PhSun" min="0" max="100" step="5" value="${st.sun}" oninput="S.photo.p${pl}.sun=+this.value; renderSplitControls();" />
+          </div>
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>💧 Water</span><span>${st.water}%</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}PhWat" min="0" max="100" step="5" value="${st.water}" oninput="S.photo.p${pl}.water=+this.value; renderSplitControls();" />
+          </div>
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>💨 CO₂</span><span>${st.co2}%</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}PhCo2" min="0" max="100" step="5" value="${st.co2}" oninput="S.photo.p${pl}.co2=+this.value; renderSplitControls();" />
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, ph.p1), mk(2, ph.p2));
+      } else if (activeLabId === 'pizza') {
+        const pz = S.pizza;
+        const mk = (pl, st) => `
+          <div class="p-grid" style="margin-bottom:7px;">
+            <div class="stepper-inline" id="p${pl}PzDen">
+              <button class="step-mini" onclick="adjPizza(${pl},'den',-1)">−</button>
+              <div style="text-align:center;"><strong>${st.den}</strong><small style="display:block;font-size:9px">Slices</small></div>
+              <button class="step-mini" onclick="adjPizza(${pl},'den',1)">+</button>
+            </div>
+            <div class="stepper-inline" id="p${pl}PzNum">
+              <button class="step-mini" onclick="adjPizza(${pl},'num',-1)">−</button>
+              <div style="text-align:center;"><strong>${st.num}</strong><small style="display:block;font-size:9px">Toppings</small></div>
+              <button class="step-mini" onclick="adjPizza(${pl},'num',1)">+</button>
+            </div>
+          </div>
+          <button class="p-btn p${pl}-cta" id="p${pl}ServePz" style="width:100%" onclick="serveDuelPizza(${pl})">🛎️ Serve ${st.num}/${st.den} Pizza!</button>`;
+        box.innerHTML = wrapPanels(mk(1, pz.p1), mk(2, pz.p2));
+      } else if (activeLabId === 'laser') {
+        const ls = S.laser;
+        const mk = (pl, st) => `
+          <div class="p-slider-row">
+            <div class="p-slider-head"><span>Laser Angle (θ)</span><span>${st.ang}°</span></div>
+            <input type="range" class="p${pl}-slider" id="p${pl}LasAng" min="5" max="175" step="1" value="${st.ang}" oninput="S.laser.p${pl}.ang=+this.value; renderSplitControls();" />
+          </div>
+          <div class="p-grid">
+            <button class="p-btn" onclick="S.laser.p${pl}.ang=Math.max(5,S.laser.p${pl}.ang-5); renderSplitControls();">−5°</button>
+            <button class="p-btn" onclick="S.laser.p${pl}.ang=Math.min(175,S.laser.p${pl}.ang+5); renderSplitControls();">+5°</button>
+            <button class="p-btn p${pl}-cta" id="p${pl}FireLas" onclick="fireLaser(${pl})">⚡ FIRE!</button>
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1, ls.p1), mk(2, ls.p2));
+      } else if (activeLabId === 'algebra') {
+        const al = S.algebra;
+        const mk = (pl) => `
+          <div class="p-grid">
+            <button class="p-btn" id="p${pl}AlgSub1" onclick="algMove(${pl},'sub1')">−1 Both</button>
+            <button class="p-btn" id="p${pl}AlgAdd1" onclick="algMove(${pl},'add1')">+1 Both</button>
+            <button class="p-btn p${pl}-cta" id="p${pl}AlgDiv2" onclick="algMove(${pl},'div2')">÷2 Both</button>
+            <button class="p-btn p${pl}-cta" id="p${pl}AlgDiv3" onclick="algMove(${pl},'div3')">÷3 Both</button>
+          </div>`;
+        box.innerHTML = wrapPanels(mk(1), mk(2));
+      }
+    }
+
+    /* =====================================================================
+       7. GAMEPLAY ACTIONS FOR ALL 12 2-PLAYER LABS
+    ===================================================================== */
+    function tugAdd(pl, n) {
+      if (matchState.tugofwar.winner) return;
+      const arr = pl === 1 ? S.tugofwar.p1Pullers : S.tugofwar.p2Pullers;
+      if (arr.length < 4) arr.push(n);
+      renderSplitControls(); updateArenaUI(false);
+    }
+    function tugRemove(pl) {
+      if (matchState.tugofwar.winner) return;
+      const arr = pl === 1 ? S.tugofwar.p1Pullers : S.tugofwar.p2Pullers;
+      if (arr.length > 0) arr.pop();
+      renderSplitControls(); updateArenaUI(false);
+    }
+    function tugBoost(pl) {
+      if (matchState.tugofwar.winner) return;
+      if (pl === 1) S.tugofwar.p1Boost = 45; else S.tugofwar.p2Boost = 45;
+    }
+
+    function fireDuelCannon(pl) {
+      if (matchState.cannon.winner) return;
+      const st = pl === 1 ? S.cannon.p1 : S.cannon.p2;
+      const rad = st.ang * Math.PI / 180;
+      const dir = pl === 1 ? 1 : -1;
+      st.ball = {
+        x: pl === 1 ? 115 : 785, y: 245,
+        vx: dir * Math.cos(rad) * (st.spd * 0.23),
+        vy: -Math.sin(rad) * (st.spd * 0.23)
+      };
+      st.trail = [{ x: st.ball.x, y: st.ball.y }];
+    }
+
+    function setCircuitVal(pl, key, val) {
+      const st = pl === 1 ? S.circuit.p1 : S.circuit.p2;
+      if (st.blown || matchState.circuit.winner) return;
+      st[key] = val;
+      if (st.v / st.r > 4.5) {
+        st.blown = true;
+        for (let i = 0; i < 14; i++) st.sparks.push({ x: pl === 1 ? 225 : 675, y: 95, vx: (Math.random()-0.5)*6, vy: (Math.random()-0.5)*6, life: 24 });
+        setCoach('💥', `Player ${pl} Blew Their Safety Fuse!`, 'Current exceeded 4.5A! Tap 🔧 Fix Blown Fuse to recover!', 'state-warn', !isAutoSolving);
+      }
+      renderSplitControls(); updateArenaUI(false);
+    }
+    function checkCircuitWin(pl) {
+      if (matchState.circuit.winner) return;
+      const st = pl === 1 ? S.circuit.p1 : S.circuit.p2;
+      const I = st.v / st.r;
+      if (!st.blown && Math.abs(I - S.circuit.targetI) <= 0.06) {
+        awardRound(pl, `Hit exact target ${S.circuit.targetI.toFixed(1)} A using ${st.v}V / ${st.r}Ω!`);
+      } else {
+        setCoach('⚡', `Player ${pl} at ${I.toFixed(2)} A (Target: ${S.circuit.targetI.toFixed(1)} A)`, 'Adjust Voltage or Resistance using I = V / R!', 'state-warn', false);
+      }
+    }
+
+    function addPh(pl, delta) {
+      if (matchState.phduel.winner) return;
+      const st = pl === 1 ? S.phduel.p1 : S.phduel.p2;
+      st.ph = Math.max(1.0, Math.min(14.0, +(st.ph + delta).toFixed(1)));
+      st.wave = 14;
+      renderSplitControls(); updateArenaUI(false);
+    }
+    function lockPh(pl) {
+      if (matchState.phduel.winner) return;
+      const st = pl === 1 ? S.phduel.p1 : S.phduel.p2;
+      if (Math.abs(st.ph - S.phduel.target.val) < 0.05) {
+        awardRound(pl, `Locked exact pH ${S.phduel.target.lbl}!`);
+      } else {
+        setCoach('🧪', `Player ${pl} is at pH ${st.ph.toFixed(1)}`, `Target is ${S.phduel.target.lbl}. Add Acid to lower pH or Base to raise pH!`, 'state-warn', false);
+      }
+    }
+
+    function adjEq(pl, idx, delta) {
+      if (matchState.eqbalance.winner) return;
+      const st = pl === 1 ? S.eqbalance.p1 : S.eqbalance.p2;
+      st.c[idx] = Math.max(1, Math.min(6, st.c[idx] + delta));
+      renderSplitControls();
+      const atoms = S.eqbalance.eq.atoms(st.c);
+      const balanced = Object.keys(atoms.L).every(k => atoms.L[k] === atoms.R[k]);
+      if (balanced) awardRound(pl, `Balanced ${S.eqbalance.eq.label} cleanly!`);
+      updateArenaUI(false);
+    }
+
+    function adjAtom(pl, k, d) {
+      if (matchState.atomduel.winner) return;
+      const st = pl === 1 ? S.atomduel.p1 : S.atomduel.p2;
+      st[k] = Math.max(1, Math.min(12, st[k] + d));
+      renderSplitControls(); updateArenaUI(false);
+    }
+    function checkAtom(pl) {
+      if (matchState.atomduel.winner) return;
+      const st = pl === 1 ? S.atomduel.p1 : S.atomduel.p2;
+      const z = S.atomduel.target.z;
+      if (st.p === z && st.e === z) {
+        awardRound(pl, `Built neutral ${S.atomduel.target.name} (${z} Protons, ${z} Electrons)!`);
+      } else {
+        setCoach('⚛️', `Player ${pl}: ${st.p}p⁺, ${st.e}e⁻`, `Target ${S.atomduel.target.name} needs ${z} Protons and ${z} Electrons for a neutral atom!`, 'state-warn', false);
+      }
+    }
+
+    function fireAntibody(pl, shape) {
+      if (matchState.immune.winner) return;
+      const st = pl === 1 ? S.immune.p1 : S.immune.p2;
+      const idx = st.germs.findIndex(g => g.shape === shape);
+      if (idx !== -1) {
+        const g = st.germs.splice(idx, 1)[0];
+        st.pops++; st.shield = Math.min(100, st.shield + 25);
+        st.bursts.push({ x: g.x, y: g.y, life: 22 });
+        if (st.pops >= S.immune.goal) awardRound(pl, `Neutralized ${S.immune.goal} pathogens with Lock-and-Key Antibodies!`);
+        renderSplitControls();
+      }
+    }
+    function useVaccine(pl) {
+      if (matchState.immune.winner) return;
+      const st = pl === 1 ? S.immune.p1 : S.immune.p2;
+      if (st.shield < 100) return;
+      st.shield = 0;
+      st.germs.forEach(g => { st.pops++; st.bursts.push({ x: g.x, y: g.y, life: 24 }); });
+      st.germs = [];
+      if (st.pops >= S.immune.goal) awardRound(pl, `Vaccine Shield cleared the bloodstream for victory!`);
+      renderSplitControls();
+    }
+
+    function pumpHeart(pl) {
+      if (matchState.heartbeat.winner) return;
+      const st = pl === 1 ? S.heartbeat.p1 : S.heartbeat.p2;
+      st.bpm = Math.min(200, st.bpm + 14);
+      if (st.bpm > 175) st.fatigue = Math.min(100, st.fatigue + 18);
+      else st.o2 = Math.min(100, st.o2 + 3.2);
+      renderSplitControls();
+    }
+    function breatheIn(pl) {
+      if (matchState.heartbeat.winner) return;
+      const st = pl === 1 ? S.heartbeat.p1 : S.heartbeat.p2;
+      st.o2 = Math.min(100, st.o2 + 6.5);
+      st.fatigue = Math.max(0, st.fatigue - 10);
+      renderSplitControls();
+    }
+
+    function adjPizza(pl, k, d) {
+      if (matchState.pizza.winner) return;
+      const st = pl === 1 ? S.pizza.p1 : S.pizza.p2;
+      if (k === 'den') { st.den = Math.max(2, Math.min(8, st.den + d)); st.num = Math.min(st.num, st.den); }
+      else st.num = Math.max(0, Math.min(st.den, st.num + d));
+      renderSplitControls(); updateArenaUI(false);
+    }
+    function serveDuelPizza(pl) {
+      if (matchState.pizza.winner) return;
+      const st = pl === 1 ? S.pizza.p1 : S.pizza.p2;
+      const tgt = S.pizza.target;
+      if (Math.abs((st.num / st.den) - (tgt.n / tgt.d)) < 0.005) {
+        awardRound(pl, `Served ${st.num}/${st.den} — exact match for ${tgt.lbl}!`);
+      } else {
+        setCoach('🍕', `Player ${pl} served ${st.num}/${st.den}`, `Target is ${tgt.lbl} (${(tgt.n/tgt.d*100).toFixed(0)}%). Adjust slices or toppings!`, 'state-warn', false);
+      }
+    }
+
+    function fireLaser(pl) {
+      if (matchState.laser.winner) return;
+      const st = pl === 1 ? S.laser.p1 : S.laser.p2;
+      st.fired = true; st.beamLife = 45;
+      st.err = Math.abs(st.ang - S.laser.target.deg);
+      if (st.err <= 3) {
+        awardRound(pl, `Direct Laser Hit at ${st.ang}° (only ${st.err}° off ${S.laser.target.deg}°)!`);
+      } else {
+        setCoach('📐', `Player ${pl} shot ${st.ang}° (Off by ${st.err}°)`, `Target is ${S.laser.target.lbl}. Adjust within ±3° and fire again!`, 'state-warn', false);
+      }
+    }
+
+    function algMove(pl, op) {
+      if (matchState.algebra.winner) return;
+      const st = pl === 1 ? S.algebra.p1 : S.algebra.p2;
+      if (op === 'sub1') { st.b -= 1; st.c -= 1; }
+      else if (op === 'add1') { st.b += 1; st.c += 1; }
+      else if (op === 'div2') {
+        if (st.b !== 0 || st.a % 2 !== 0 || st.c % 2 !== 0) { st.tilt = 0.16; return; }
+        st.a /= 2; st.c /= 2;
+      } else if (op === 'div3') {
+        if (st.b !== 0 || st.a % 3 !== 0 || st.c % 3 !== 0) { st.tilt = -0.16; return; }
+        st.a /= 3; st.c /= 3;
+      }
+      if (st.a === 1 && st.b === 0) awardRound(pl, `Isolated x = ${st.c} first!`);
+      updateArenaUI(false);
+    }
+
+    /* =====================================================================
+       8. KEYBOARD SHORTCUTS FOR 2-PLAYER LAPTOP DUELS
+    ===================================================================== */
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (document.getElementById('conceptModal').classList.contains('open')) return;
+      if (isAutoSolving) return;
+      const k = e.key.toLowerCase();
+
+      if (activeLabId === 'tugofwar') {
+        if (k === ' ') { e.preventDefault(); tugBoost(1); }
+        if (k === 'enter' && !vsBot) { e.preventDefault(); tugBoost(2); }
+      } else if (activeLabId === 'cannon') {
+        if (k === 'a') { S.cannon.p1.ang = Math.max(15, S.cannon.p1.ang - 2); renderSplitControls(); }
+        if (k === 'd') { S.cannon.p1.ang = Math.min(75, S.cannon.p1.ang + 2); renderSplitControls(); }
+        if (k === ' ') { e.preventDefault(); fireDuelCannon(1); }
+        if (!vsBot) {
+          if (k === 'j') { S.cannon.p2.ang = Math.max(15, S.cannon.p2.ang - 2); renderSplitControls(); }
+          if (k === 'l') { S.cannon.p2.ang = Math.min(75, S.cannon.p2.ang + 2); renderSplitControls(); }
+          if (k === 'enter') { e.preventDefault(); fireDuelCannon(2); }
+        }
+      } else if (activeLabId === 'heartbeat') {
+        if (k === 'a') pumpHeart(1);
+        if (k === 'd') breatheIn(1);
+        if (!vsBot && k === 'j') pumpHeart(2);
+        if (!vsBot && k === 'l') breatheIn(2);
+      } else if (activeLabId === 'laser') {
+        if (k === 'a') { S.laser.p1.ang = Math.max(5, S.laser.p1.ang - 3); renderSplitControls(); }
+        if (k === 'd') { S.laser.p1.ang = Math.min(175, S.laser.p1.ang + 3); renderSplitControls(); }
+        if (k === ' ') { e.preventDefault(); fireLaser(1); }
+        if (!vsBot) {
+          if (k === 'j') { S.laser.p2.ang = Math.max(5, S.laser.p2.ang - 3); renderSplitControls(); }
+          if (k === 'l') { S.laser.p2.ang = Math.min(175, S.laser.p2.ang + 3); renderSplitControls(); }
+          if (k === 'enter') { e.preventDefault(); fireLaser(2); }
+        }
+      }
+    });
+
+    /* =====================================================================
+       9. FRIENDLY SMART AI BOT OPPONENT (WHEN VS BOT IS ON)
+    ===================================================================== */
+    function runBotTick() {
+      if (!vsBot || isAutoSolving || matchState[activeLabId].winner) return;
+      if (document.getElementById('conceptModal').classList.contains('open')) return;
+
+      if (activeLabId === 'tugofwar') {
+        const s1 = S.tugofwar.p1Pullers.reduce((a, b) => a + b, 0);
+        const s2 = S.tugofwar.p2Pullers.reduce((a, b) => a + b, 0);
+        if (s2 <= s1 && S.tugofwar.p2Pullers.length < 4 && Math.random() < 0.45) tugAdd(2, 100);
+        else tugBoost(2);
+      } else if (activeLabId === 'cannon') {
+        S.cannon.p2.ang = 40 + Math.floor(Math.random() * 14);
+        S.cannon.p2.spd = Math.max(24, Math.min(56, 39 - S.cannon.wind * 2 + Math.floor((Math.random()-0.5)*8)));
+        fireDuelCannon(2); renderSplitControls();
+      } else if (activeLabId === 'circuit') {
+        const p2 = S.circuit.p2;
+        if (p2.blown) { p2.blown = false; p2.v = 6; p2.r = 6; renderSplitControls(); return; }
+        const tgtV = Math.round(S.circuit.targetI * p2.r);
+        if (p2.v < tgtV) setCircuitVal(2, 'v', Math.min(24, p2.v + 2));
+        else if (p2.v > tgtV) setCircuitVal(2, 'v', Math.max(2, p2.v - 2));
+        else checkCircuitWin(2);
+      } else if (activeLabId === 'phduel') {
+        const p2 = S.phduel.p2, tgt = S.phduel.target.val;
+        if (Math.abs(p2.ph - tgt) < 0.05) lockPh(2);
+        else addPh(2, p2.ph < tgt ? 1.0 : -1.0);
+      } else if (activeLabId === 'eqbalance') {
+        const eq = S.eqbalance.eq, p2 = S.eqbalance.p2;
+        const n = eq.p2 ? 4 : 3;
+        for (let i = 0; i < n; i++) {
+          if (p2.c[i] !== eq.ans[i]) { adjEq(2, i, p2.c[i] < eq.ans[i] ? 1 : -1); break; }
+        }
+      } else if (activeLabId === 'atomduel') {
+        const p2 = S.atomduel.p2, z = S.atomduel.target.z;
+        if (p2.p < z) adjAtom(2, 'p', 1);
+        else if (p2.p > z) adjAtom(2, 'p', -1);
+        else if (p2.e < z) adjAtom(2, 'e', 1);
+        else if (p2.e > z) adjAtom(2, 'e', -1);
+        else checkAtom(2);
+      } else if (activeLabId === 'immune') {
+        const p2 = S.immune.p2;
+        if (p2.shield >= 100) useVaccine(2);
+        else if (p2.germs.length) fireAntibody(2, p2.germs[0].shape);
+      } else if (activeLabId === 'heartbeat') {
+        const p2 = S.heartbeat.p2;
+        if (p2.o2 < 96) breatheIn(2);
+        if (p2.bpm < 145) pumpHeart(2);
+      } else if (activeLabId === 'photo') {
+        const p2 = S.photo.p2;
+        if (p2.sun < 80) p2.sun += 10;
+        if (p2.water < 80) p2.water += 10;
+        if (p2.co2 < 80) p2.co2 += 10;
+        renderSplitControls();
+      } else if (activeLabId === 'pizza') {
+        const p2 = S.pizza.p2, t = S.pizza.target;
+        if (p2.den !== t.d) adjPizza(2, 'den', p2.den < t.d ? 1 : -1);
+        else if (p2.num !== t.n) adjPizza(2, 'num', p2.num < t.n ? 1 : -1);
+        else serveDuelPizza(2);
+      } else if (activeLabId === 'laser') {
+        const p2 = S.laser.p2, t = S.laser.target.deg;
+        if (Math.abs(p2.ang - t) <= 3) fireLaser(2);
+        else { p2.ang += Math.sign(t - p2.ang) * Math.min(12, Math.abs(t - p2.ang)); renderSplitControls(); }
+      } else if (activeLabId === 'algebra') {
+        const p2 = S.algebra.p2;
+        if (p2.b > 0) algMove(2, 'sub1');
+        else if (p2.b < 0) algMove(2, 'add1');
+        else if (p2.a === 2) algMove(2, 'div2');
+        else if (p2.a === 3) algMove(2, 'div3');
+      }
+    }
+
+    /* =====================================================================
+       10. LIVE UI & REFEREE COACH UPDATES
+    ===================================================================== */
+    function updateArenaUI(shouldSpeak = false) {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('labTitle').textContent = lab.title;
+      const fPill = document.getElementById('formulaPill');
+      fPill.classList.toggle('show', displayMode === 'formula');
+
+      if (matchState[activeLabId].winner) { updateLiveStateSummary(); return; }
+
+      if (activeLabId === 'tugofwar') {
+        const t = S.tugofwar;
+        const f1 = t.p1Pullers.reduce((a, b) => a + b, 0), f2 = t.p2Pullers.reduce((a, b) => a + b, 0);
+        fPill.textContent = `F₁ = ${f1}N (Left)  |  F₂ = ${f2}N (Right)  |  ΣF = F₂ − F₁ = ${f2 - f1}N  |  Friction = ${t.friction}N`;
+        setCoach('🪢', 'Tug-of-War: Pull the Flag Past Your Line!', 'Add pullers or spam PULL BOOST! Beat ground friction to drag the rope to victory!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'cannon') {
+        const w = S.cannon.wind;
+        fPill.textContent = `R = v²·sin(2θ) / g  |  Live Wind: ${w === 0 ? 'Calm' : (w > 0 ? `+${w} Right →` : `${w} Left ←`)}`;
+        setCoach('🎯', 'Foam-Ball Trajectory Duel!', 'Adjust Launch Angle & Speed, compensate for Wind, and hit 🔥 FIRE to strike the rival castle!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'circuit') {
+        fPill.textContent = `Ohm's Law: I = V / R  |  Target Current = ${S.circuit.targetI.toFixed(1)} A  |  Fuse Max = 4.5 A`;
+        setCoach('⚡', `Target Current: ${S.circuit.targetI.toFixed(1)} Amps!`, 'Race to tune Voltage and Resistance so I = V / R matches the target without blowing your 4.5A fuse!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'phduel') {
+        fPill.textContent = `Target pH = ${S.phduel.target.lbl}  |  HCl lowers pH, NaOH raises pH  |  H⁺ + OH⁻ → H₂O`;
+        setCoach('🧪', `Target pH: ${S.phduel.target.lbl}!`, 'Add Acid (HCl) or Base (NaOH) drops and hit ✅ Lock pH! First exact match wins!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'eqbalance') {
+        fPill.textContent = `Conservation of Mass: Balance ${S.eqbalance.eq.label}`;
+        setCoach('⚖️', `Balance: ${S.eqbalance.eq.label}`, 'Adjust coefficients until Left Atoms = Right Atoms and your balance scale levels out!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'atomduel') {
+        const tgt = S.atomduel.target;
+        fPill.textContent = `Target Neutral Atom: ${tgt.name} (Z = ${tgt.z})  |  Protons = Electrons = ${tgt.z}`;
+        setCoach('⚛️', `Build Neutral ${tgt.name} (Atomic #${tgt.z})!`, 'Match Protons and Electrons to build the neutral Bohr model, then hit ✅ Check Atom!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'immune') {
+        fPill.textContent = `Lock-and-Key Immunity: Match ▲ ● ■ Antibodies  |  First to ${S.immune.goal} Neutralizations Wins!`;
+        setCoach('🦠', `Virus Blitz: First to ${S.immune.goal} Pops Wins!`, 'Click the matching Antibody shape (▲, ●, ■) before germs hit your healthy cell!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'heartbeat') {
+        fPill.textContent = `Optimal O₂ Zone: 95%–100%  |  Safe Heart Rate: 110–170 BPM  |  100m Sprint!`;
+        setCoach('❤️', '100m Oxygen Relay Race!', 'Pump Heart & Breathe O₂ rhythmically to stay in the 95–100% Green Zone without over-exerting!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'photo') {
+        fPill.textContent = `6CO₂ + 6H₂O + Sunlight → C₆H₁₂O₆ + 6O₂↑  |  Sweet Spot: 75–85%`;
+        setCoach('🌱', 'Photosynthesis Grow-Off: First to 100 cm Blooms!', 'Balance Sunlight, Water, and CO₂ near 80% for maximum growth rate and rising O₂ bubbles!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'pizza') {
+        fPill.textContent = `Target Fraction: ${S.pizza.target.lbl} (${(S.pizza.target.n/S.pizza.target.d*100).toFixed(0)}%)  |  Equivalent fractions win!`;
+        setCoach('🍕', `Order Up: Serve ${S.pizza.target.lbl} Pizza!`, 'Choose slice count and toppings to match the target fraction (or any equivalent fraction) and hit Serve!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'laser') {
+        fPill.textContent = `Target Angle: ${S.laser.target.lbl}  |  Tolerance: ±3°`;
+        setCoach('📐', `Laser Target: ${S.laser.target.lbl}!`, 'Rotate your protractor laser to the exact target angle and click ⚡ FIRE!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'algebra') {
+        fPill.textContent = `Solve for x: ${S.algebra.eq.lbl}  |  Golden Rule: Do the same to BOTH pans!`;
+        setCoach('⚖️', `Algebra Sprint: Solve ${S.algebra.eq.lbl}!`, 'Clear loose +1/−1 coins first, then divide both pans to isolate a single x fastest!', 'state-info', shouldSpeak);
+      }
+      updateLiveStateSummary();
+    }
+
+    /* =====================================================================
+       11. SLOW, GENTLE STEP-BY-STEP DEMO AUTO-SOLVE (ALL 12 LABS)
+    ===================================================================== */
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function runDemoSolve() {
+      if (isAutoSolving) return;
+      const myRun = ++solveRunId;
+      isAutoSolving = true;
+      animSpeed = 0.45;
+      document.getElementById('solveBtn').disabled = true;
+
+      if (matchState[activeLabId].winner) {
+        initLabRoundState(activeLabId);
+        renderSplitControls();
+      }
+
+      const alive = () => myRun === solveRunId;
+      const step = async (title, msg, highlightId = null) => {
+        if (!alive()) return false;
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.add('pulse-target');
+        }
+        setCoach('✨', title, msg, 'state-solving', false);
+        await VoiceEngine.speak(msg, { slow: true });
+        if (!alive()) return false;
+        await sleep(Math.max(850, LAB_CONFIG.SOLVE_STEP_DELAY_MS - 1200));
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.remove('pulse-target');
+        }
+        return alive();
+      };
+
+      if (activeLabId === 'tugofwar') {
+        if (!(await step('Demo Step 1: Add a Giant 150N Puller', 'Player 1 adds a 150 Newton Giant puller so Left Force exceeds Right Force plus ground friction!', 'p1Add150'))) return;
+        tugAdd(1, 150); tugAdd(1, 150);
+        if (!(await step('Demo Step 2: Pull Boost to Victory!', 'Because Net Force now points strongly left, the rope accelerates across Player 1’s victory line!', 'p1Boost'))) return;
+        tugBoost(1); await sleep(1600);
+      } else if (activeLabId === 'cannon') {
+        const idealSpd = Math.max(24, Math.min(58, Math.round(41 - S.cannon.wind * 1.8)));
+        if (!(await step('Demo Step 1: Aim at Optimal 45° Angle', '45 degrees maximizes range R equals v squared sin 2 theta divided by g!', 'p1CanAng'))) return;
+        S.cannon.p1.ang = 45; S.cannon.p1.spd = idealSpd; renderSplitControls();
+        if (!(await step('Demo Step 2: Fire Cannonball!', 'Adjusting speed for wind and firing scores a direct hit on the rival castle!', 'p1FireCan'))) return;
+        fireDuelCannon(1); await sleep(2000);
+      } else if (activeLabId === 'circuit') {
+        const tI = S.circuit.targetI;
+        const r = 4, v = Math.round(tI * r);
+        if (!(await step(`Demo Step 1: Use Ohm’s Law V = I × R`, `To reach ${tI} Amps with a ${r} Ohm resistor, we set Voltage to ${v} volts because ${v} divided by ${r} equals ${tI}!`, 'p1CirV'))) return;
+        S.circuit.p1.r = r; S.circuit.p1.v = v; S.circuit.p1.blown = false; renderSplitControls();
+        if (!(await step('Demo Step 2: Lock Target Current!', 'Player 1 locks the exact current and lights the green floodlight!', 'p1CirCheck'))) return;
+        checkCircuitWin(1);
+      } else if (activeLabId === 'phduel') {
+        const tgt = S.phduel.target.val;
+        if (!(await step(`Demo: Adjusting Beaker to pH ${tgt}`, `We add ${S.phduel.p1.ph < tgt ? 'Base NaOH' : 'Acid HCl'} step by step until Universal Indicator matches pH ${tgt}!`, S.phduel.p1.ph < tgt ? 'p1Base' : 'p1Acid'))) return;
+        S.phduel.p1.ph = tgt; renderSplitControls();
+        if (!(await step('Demo Step 2: Lock Exact pH!', 'Exact match locked — Player 1 wins the round!', 'p1LockPh'))) return;
+        lockPh(1);
+      } else if (activeLabId === 'eqbalance') {
+        const eq = S.eqbalance.eq;
+        if (!(await step(`Demo: Balancing ${eq.label}`, 'We match the exact number of atoms of each element on the Left and Right pans!', 'p1Eq0'))) return;
+        S.eqbalance.p1.c = [...eq.ans]; renderSplitControls();
+        awardRound(1, `Balanced ${eq.label} with equal atoms on both sides!`);
+      } else if (activeLabId === 'atomduel') {
+        const tgt = S.atomduel.target;
+        if (!(await step(`Demo Step 1: Set ${tgt.z} Protons for ${tgt.name}`, `Atomic number ${tgt.z} means ${tgt.name} needs exactly ${tgt.z} red Protons in its nucleus.`, 'p1AtP'))) return;
+        S.atomduel.p1.p = tgt.z; renderSplitControls();
+        if (!(await step(`Demo Step 2: Match ${tgt.z} Electrons`, `To make it electrically neutral, we match ${tgt.z} blue Electrons across the K, L, and M shells!`, 'p1AtE'))) return;
+        S.atomduel.p1.e = tgt.z; renderSplitControls();
+        checkAtom(1);
+      } else if (activeLabId === 'immune') {
+        if (!(await step('Demo: Matching Lock-and-Key Antibodies', 'Player 1 fires matching Triangle, Circle, and Square antibodies to neutralize incoming pathogens!', 'p1AbTri'))) return;
+        S.immune.p1.pops = S.immune.goal;
+        awardRound(1, 'Neutralized all pathogens with exact Lock-and-Key Antibodies!');
+      } else if (activeLabId === 'heartbeat') {
+        if (!(await step('Demo: Staying in the 95%–100% O₂ Green Zone', 'Pumping Heart and Breathing in smooth rhythm keeps Oxygen in the Green Zone for top sprint speed!', 'p1Pump'))) return;
+        S.heartbeat.p1.bpm = 145; S.heartbeat.p1.o2 = 99; S.heartbeat.p1.dist = 100;
+        awardRound(1, 'Crossed the 100m finish line in the optimal O₂ Green Zone!');
+      } else if (activeLabId === 'photo') {
+        if (!(await step('Demo: Tuning the 80% Sweet Spot', 'Setting Sunlight, Water, and CO2 to 80 percent maximizes chloroplast food production and O2 bubbles!', 'p1PhSun'))) return;
+        S.photo.p1.sun = 80; S.photo.p1.water = 80; S.photo.p1.co2 = 80; renderSplitControls();
+        await sleep(1600);
+      } else if (activeLabId === 'pizza') {
+        const t = S.pizza.target;
+        if (!(await step(`Demo Step 1: Cut ${t.d} Slices & Add ${t.n} Toppings`, `To build ${t.lbl}, we cut the pizza into ${t.d} equal slices and add ${t.n} tasty topping slices!`, 'p1PzDen'))) return;
+        S.pizza.p1.den = t.d; S.pizza.p1.num = t.n; renderSplitControls();
+        if (!(await step('Demo Step 2: Serve Pizza!', 'Serving the exact fraction wins the showdown!', 'p1ServePz'))) return;
+        serveDuelPizza(1);
+      } else if (activeLabId === 'laser') {
+        const t = S.laser.target;
+        if (!(await step(`Demo Step 1: Rotate Protractor to ${t.deg}°`, `Aligning the laser precisely to ${t.lbl} puts it dead center on target!`, 'p1LasAng'))) return;
+        S.laser.p1.ang = t.deg; renderSplitControls();
+        if (!(await step('Demo Step 2: Fire Laser!', 'Direct bullseye with 0 degrees error!', 'p1FireLas'))) return;
+        fireLaser(1);
+      } else if (activeLabId === 'algebra') {
+        const p1 = S.algebra.p1;
+        if (!(await step('Demo Step 1: Clear Loose Coins on Both Pans', 'Remember the Golden Rule: remove or cancel loose unit weights on BOTH sides first!', 'p1AlgSub1'))) return;
+        while (p1.b > 0) { algMove(1, 'sub1'); if (!alive()) return; await sleep(450); }
+        while (p1.b < 0) { algMove(1, 'add1'); if (!alive()) return; await sleep(450); }
+        const divId = p1.a === 3 ? 'p1AlgDiv3' : 'p1AlgDiv2';
+        if (!(await step(`Demo Step 2: Divide Both Pans by ${p1.a}`, `Dividing both sides by ${p1.a} isolates 1 mystery box x!`, divId))) return;
+        algMove(1, p1.a === 3 ? 'div3' : 'div2');
+      }
+
+      if (!alive()) return;
+      animSpeed = 1.0;
+      isAutoSolving = false;
+      document.getElementById('solveBtn').disabled = false;
+    }
+
+    /* =====================================================================
+       12. 60FPS HTML5 CANVAS RENDERERS FOR ALL 12 COMPETITIVE LABS
+    ===================================================================== */
+    const canvas = document.getElementById('arenaCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function rr(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+
+    function drawSplitHeader(titleLeft, titleRight) {
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(450, 12); ctx.lineTo(450, 338); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#eff6ff'; rr(ctx, 18, 12, 185, 28, 14); ctx.fill();
+      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`🔵 P1: ${titleLeft}`, 110, 30);
+      ctx.fillStyle = '#fff1f2'; rr(ctx, 697, 12, 185, 28, 14); ctx.fill();
+      ctx.fillStyle = '#e11d48';
+      ctx.fillText(`🔴 ${vsBot ? 'BOT' : 'P2'}: ${titleRight}`, 790, 30);
+    }
+
+    function drawArena() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (activeLabId === 'tugofwar') drawTugOfWar();
+      else if (activeLabId === 'cannon') drawCannon();
+      else if (activeLabId === 'circuit') drawCircuit();
+      else if (activeLabId === 'phduel') drawPhDuel();
+      else if (activeLabId === 'eqbalance') drawEqBalance();
+      else if (activeLabId === 'atomduel') drawAtomDuel();
+      else if (activeLabId === 'immune') drawImmune();
+      else if (activeLabId === 'heartbeat') drawHeartbeat();
+      else if (activeLabId === 'photo') drawPhoto();
+      else if (activeLabId === 'pizza') drawPizzaDuel();
+      else if (activeLabId === 'laser') drawLaserDuel();
+      else if (activeLabId === 'algebra') drawAlgebraSprint();
+
+      confetti.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+        ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 7, 7);
+      });
+      confetti = confetti.filter(p => p.life > 0);
+    }
+
+    /* ---------- 1. TUG-OF-WAR NET FORCE ARENA ---------- */
+    function drawTugOfWar() {
+      const t = S.tugofwar;
+      t.p1Boost = Math.max(0, t.p1Boost - 0.6);
+      t.p2Boost = Math.max(0, t.p2Boost - 0.6);
+      const f1 = t.p1Pullers.reduce((a, b) => a + b, 0) + t.p1Boost;
+      const f2 = t.p2Pullers.reduce((a, b) => a + b, 0) + t.p2Boost;
+      const rawNet = f2 - f1;
+      const effNet = Math.abs(rawNet) > t.friction ? rawNet - Math.sign(rawNet) * t.friction : 0;
+
+      if (!matchState.tugofwar.winner) {
+        t.ropeV = t.ropeV * 0.85 + effNet * 0.0045 * animSpeed;
+        t.ropeX += t.ropeV;
+        if (t.ropeX <= -155) awardRound(1, `Overpowered with ${Math.round(f1)}N Left Force!`);
+        if (t.ropeX >= 155) awardRound(2, `Overpowered with ${Math.round(f2)}N Right Force!`);
+      }
+
+      // Grass Field & Victory Lines
+      ctx.fillStyle = '#dcfce7'; ctx.fillRect(14, 245, 872, 92);
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 4; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(295, 165); ctx.lineTo(295, 335); ctx.stroke();
+      ctx.strokeStyle = '#e11d48';
+      ctx.beginPath(); ctx.moveTo(605, 165); ctx.lineTo(605, 335); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Rope & Center Flag
+      const cx = 450 + t.ropeX;
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(cx - 260, 215); ctx.lineTo(cx + 260, 215); ctx.stroke();
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(cx, 215); ctx.lineTo(cx - 12, 245); ctx.lineTo(cx + 12, 245); ctx.closePath(); ctx.fill();
+
+      // Animated Stick-Figure Pullers
+      const drawPuller = (x, size, col, dir) => {
+        const s = size === 50 ? 0.78 : (size === 100 ? 1.0 : 1.25);
+        const lean = dir * 10 + Math.sin(animT * 8 + x) * 2.5;
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 5 * s;
+        ctx.beginPath(); ctx.arc(x - lean, 175 - (s - 1) * 20, 12 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x - lean, 187 - (s - 1) * 16); ctx.lineTo(x, 225); ctx.lineTo(x - 14 * dir, 255);
+        ctx.moveTo(x, 225); ctx.lineTo(x + 12 * dir, 255);
+        ctx.moveTo(x - lean * 0.6, 200); ctx.lineTo(x + 16 * dir, 215); ctx.stroke();
+      };
+      t.p1Pullers.forEach((sz, i) => drawPuller(cx - 95 - i * 48, sz, '#2563eb', 1));
+      t.p2Pullers.forEach((sz, i) => drawPuller(cx + 95 + i * 48, sz, '#e11d48', -1));
+
+      // Live Force Vector Arrows at Top
+      const len1 = Math.min(180, f1 * 0.35), len2 = Math.min(180, f2 * 0.35);
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(450, 78); ctx.lineTo(450 - len1, 78); ctx.stroke();
+      ctx.strokeStyle = '#e11d48';
+      ctx.beginPath(); ctx.moveTo(450, 78); ctx.lineTo(450 + len2, 78); ctx.stroke();
+
+      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`← F₁ = ${Math.round(f1)} N`, 310, 62);
+      ctx.fillStyle = '#e11d48';
+      ctx.fillText(`F₂ = ${Math.round(f2)} N →`, 590, 62);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(`Net Force ΣF = ${Math.round(rawNet)} N  (Friction: ${t.friction} N)`, 450, 114);
+    }
+
+    /* ---------- 2. CANNONBALL TRAJECTORY DUEL ---------- */
+    function drawCannon() {
+      const c = S.cannon;
+      // Sky & Hills
+      ctx.fillStyle = '#eff6ff'; rr(ctx, 14, 12, 872, 275, 16); ctx.fill();
+      ctx.fillStyle = '#86efac';
+      ctx.beginPath(); ctx.moveTo(14, 336); ctx.lineTo(14, 250); ctx.quadraticCurveTo(130, 225, 220, 295); ctx.lineTo(680, 295); ctx.quadraticCurveTo(770, 225, 886, 250); ctx.lineTo(886, 336); ctx.closePath(); ctx.fill();
+
+      // Wind Indicator Pill
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; rr(ctx, 360, 22, 180, 34, 17); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(c.wind === 0 ? '🍃 Wind: Calm (0)' : (c.wind > 0 ? `💨 Wind: +${c.wind} Right →` : `💨 Wind: ${c.wind} Left ←`), 450, 44);
+
+      // Left (Blue) & Right (Red) Castles + Cannons
+      ctx.fillStyle = '#2563eb'; rr(ctx, 42, 200, 56, 65, 6); ctx.fill();
+      ctx.fillStyle = '#e11d48'; rr(ctx, 802, 200, 56, 65, 6); ctx.fill();
+      ctx.font = '26px sans-serif'; ctx.fillText('🏰', 70, 240); ctx.fillText('🏰', 830, 240);
+
+      // Draw Cannons
+      const drawBarrel = (x, y, ang, dir, col) => {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(dir === 1 ? -ang * Math.PI / 180 : (ang - 180) * Math.PI / 180);
+        ctx.fillStyle = col; rr(ctx, -6, -8, 42, 16, 5); ctx.fill(); ctx.restore();
+      };
+      drawBarrel(115, 248, c.p1.ang, 1, '#1d4ed8');
+      drawBarrel(785, 248, c.p2.ang, -1, '#be123c');
+
+      // Update & Draw Projectiles
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? c.p1 : c.p2;
+        const col = pl === 1 ? '#2563eb' : '#e11d48';
+        if (st.trail.length > 1) {
+          ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.setLineDash([5, 4]); ctx.beginPath();
+          st.trail.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+          ctx.stroke(); ctx.setLineDash([]);
+        }
+        if (st.ball) {
+          st.ball.vx += (c.wind * 0.004) * animSpeed;
+          st.ball.vy += 0.14 * animSpeed;
+          st.ball.x += st.ball.vx * animSpeed;
+          st.ball.y += st.ball.vy * animSpeed;
+          st.trail.push({ x: st.ball.x, y: st.ball.y });
+          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(st.ball.x, st.ball.y, 7, 0, Math.PI * 2); ctx.fill();
+
+          const tgtX = pl === 1 ? 830 : 70;
+          if (Math.hypot(st.ball.x - tgtX, st.ball.y - 235) < 42) {
+            c.explosions.push({ x: tgtX, y: 225, r: 10, life: 28 });
+            st.ball = null;
+            awardRound(pl, `Direct Cannonball Hit at ${st.ang}° & ${st.spd} m/s!`);
+          } else if (st.ball.y > 315 || st.ball.x < 10 || st.ball.x > 890) {
+            c.explosions.push({ x: st.ball.x, y: Math.min(295, st.ball.y), r: 6, life: 18 });
+            st.ball = null;
+          }
+        }
+      });
+
+      c.explosions.forEach(ex => {
+        ex.r += 2.2; ex.life--;
+        ctx.fillStyle = `rgba(249, 115, 22, ${ex.life / 28})`;
+        ctx.beginPath(); ctx.arc(ex.x, ex.y, ex.r, 0, Math.PI * 2); ctx.fill();
+      });
+      c.explosions = c.explosions.filter(ex => ex.life > 0);
+    }
+
+    /* ---------- 3. CIRCUIT VOLTAGE RACE (OHM'S LAW DUEL) ---------- */
+    function drawCircuit() {
+      const c = S.circuit;
+      drawSplitHeader(`I = ${(c.p1.v/c.p1.r).toFixed(2)}A`, `I = ${(c.p2.v/c.p2.r).toFixed(2)}A`);
+      ctx.fillStyle = '#0f172a'; rr(ctx, 365, 10, 170, 30, 15); ctx.fill();
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`TARGET: ${c.targetI.toFixed(1)} A`, 450, 29);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? c.p1 : c.p2;
+        const ox = pl === 1 ? 75 : 525;
+        const I = st.blown ? 0 : st.v / st.r;
+        const hit = !st.blown && Math.abs(I - c.targetI) <= 0.06;
+
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 5; ctx.strokeRect(ox, 95, 300, 175);
+
+        // Battery (Left)
+        ctx.fillStyle = pl === 1 ? '#1d4ed8' : '#be123c'; rr(ctx, ox - 28, 145, 56, 75, 10); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`${st.v}V`, ox, 188);
+
+        // Resistor (Bottom)
+        ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 3;
+        rr(ctx, ox + 95, 252, 110, 34, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#92400e'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(`R = ${st.r} Ω`, ox + 150, 274);
+
+        // Stadium Floodlight (Top)
+        if (I > 0) {
+          ctx.fillStyle = hit ? 'rgba(34,197,94,0.45)' : 'rgba(250,204,21,0.38)';
+          ctx.beginPath(); ctx.arc(ox + 150, 95, 34 + Math.min(20, I * 6), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = st.blown ? '#fee2e2' : (hit ? '#bbf7d0' : '#fef08a');
+        ctx.strokeStyle = st.blown ? '#dc2626' : (hit ? '#16a34a' : '#64748b'); ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(ox + 150, 95, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '22px sans-serif'; ctx.fillText(st.blown ? '💥' : '💡', ox + 150, 103);
+
+        // Ammeter (Right)
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = hit ? '#16a34a' : '#0f172a'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(ox + 300, 182, 36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px monospace';
+        ctx.fillText(st.blown ? 'BLOWN' : `${I.toFixed(2)}A`, ox + 300, 187);
+
+        // Flowing electrons
+        if (I > 0) {
+          for (let i = 0; i < 6; i++) {
+            const ex = ox + ((animT * I * 32 + i * 50) % 300);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ex, 95, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(ox + 300 - (ex - ox), 270, 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        st.sparks.forEach(s => { s.x += s.vx; s.y += s.vy; s.life--; ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(s.x, s.y, 4, 0, Math.PI * 2); ctx.fill(); });
+        st.sparks = st.sparks.filter(s => s.life > 0);
+      });
+    }
+
+    /* ---------- 4. pH NEUTRALIZATION DUEL ---------- */
+    function phColor(ph) {
+      if (ph < 3) return '#ef4444';
+      if (ph < 5) return '#f97316';
+      if (ph < 6.5) return '#eab308';
+      if (ph <= 7.5) return '#22c55e';
+      if (ph < 10) return '#06b6d4';
+      if (ph < 12) return '#3b82f6';
+      return '#7c3aed';
+    }
+    function drawPhDuel() {
+      const d = S.phduel;
+      drawSplitHeader(`pH ${d.p1.ph.toFixed(1)}`, `pH ${d.p2.ph.toFixed(1)}`);
+      ctx.fillStyle = '#0f172a'; rr(ctx, 345, 10, 210, 30, 15); ctx.fill();
+      ctx.fillStyle = phColor(d.target.val); ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`TARGET: pH ${d.target.lbl}`, 450, 29);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? d.p1 : d.p2;
+        st.disp += (st.ph - st.disp) * 0.1;
+        if (st.wave > 0) st.wave -= 0.4;
+        const cx = pl === 1 ? 225 : 675;
+
+        // Animated Liquid Beaker
+        ctx.fillStyle = phColor(st.disp); ctx.globalAlpha = 0.72;
+        ctx.beginPath(); ctx.moveTo(cx - 88, 285);
+        for (let x = cx - 88; x <= cx + 88; x += 6) {
+          ctx.lineTo(x, 158 + Math.sin(x * 0.06 + animT * 4) * (2.5 + st.wave * 0.35));
+        }
+        ctx.lineTo(cx + 88, 285); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(cx - 90, 95); ctx.lineTo(cx - 90, 287); ctx.lineTo(cx + 90, 287); ctx.lineTo(cx + 90, 95); ctx.stroke();
+
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`pH ${st.ph.toFixed(1)}`, cx, 232);
+
+        // Mini Rainbow Scale Bar
+        for (let i = 1; i <= 14; i++) {
+          ctx.fillStyle = phColor(i); ctx.fillRect(cx - 98 + (i - 1) * 14, 304, 13, 12);
+        }
+      });
+    }
+
+    /* ---------- 5. EQUATION BALANCER SPEED ARENA ---------- */
+    function drawEqBalance() {
+      const e = S.eqbalance;
+      drawSplitHeader('Balance Scale', 'Balance Scale');
+      ctx.fillStyle = '#0f172a'; rr(ctx, 325, 10, 250, 30, 15); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(e.eq.label, 450, 29);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? e.p1 : e.p2;
+        const cx = pl === 1 ? 225 : 675;
+        const atoms = e.eq.atoms(st.c);
+        const sumL = Object.values(atoms.L).reduce((a, b) => a + b, 0);
+        const sumR = Object.values(atoms.R).reduce((a, b) => a + b, 0);
+        const balanced = Object.keys(atoms.L).every(k => atoms.L[k] === atoms.R[k]);
+        const targetTilt = balanced ? 0 : Math.max(-0.22, Math.min(0.22, (sumR - sumL) * 0.04));
+        st.tilt += (targetTilt - st.tilt) * 0.12;
+
+        // Stand
+        ctx.fillStyle = '#64748b'; ctx.fillRect(cx - 8, 175, 16, 115); ctx.fillRect(cx - 50, 285, 100, 12);
+        ctx.save(); ctx.translate(cx, 178); ctx.rotate(st.tilt);
+        ctx.fillStyle = balanced ? '#16a34a' : (pl === 1 ? '#2563eb' : '#e11d48');
+        rr(ctx, -145, -6, 290, 12, 6); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+        rr(ctx, -165, 10, 115, 42, 8); ctx.fill(); ctx.stroke();
+        rr(ctx, 50, 10, 115, 42, 8); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(Object.entries(atoms.L).map(([k, v]) => `${k}:${v}`).join(' '), -107, 36);
+        ctx.fillText(Object.entries(atoms.R).map(([k, v]) => `${k}:${v}`).join(' '), 107, 36);
+        ctx.restore();
+
+        // Equation Readout
+        const eqTxt = e.eq.p2
+          ? `${st.c[0]}${e.eq.r1} + ${st.c[1]}${e.eq.r2} → ${st.c[2]}${e.eq.p1} + ${st.c[3]}${e.eq.p2}`
+          : `${st.c[0]}${e.eq.r1} + ${st.c[1]}${e.eq.r2} → ${st.c[2]}${e.eq.p1}`;
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(eqTxt, cx, 102);
+      });
+    }
+
+    /* ---------- 6. ATOM BUILDER BOHR DUEL ---------- */
+    function drawAtomDuel() {
+      const a = S.atomduel;
+      drawSplitHeader(`${a.p1.p}p⁺ ${a.p1.e}e⁻`, `${a.p2.p}p⁺ ${a.p2.e}e⁻`);
+      ctx.fillStyle = '#0f172a'; rr(ctx, 340, 10, 220, 30, 15); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`BUILD: ${a.target.name} (Z=${a.target.z})`, 450, 29);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? a.p1 : a.p2;
+        const cx = pl === 1 ? 225 : 675, cy = 190;
+        const radii = [44, 76, 108], caps = [2, 8, 8];
+
+        radii.forEach((r, idx) => {
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        });
+
+        // Nucleus
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${st.p}p⁺`, cx, cy + 5);
+
+        // Spinning Electrons
+        let rem = st.e;
+        radii.forEach((r, sIdx) => {
+          const cnt = Math.min(rem, caps[sIdx]); rem -= cnt;
+          for (let i = 0; i < cnt; i++) {
+            const ang = animT * (1.8 - sIdx * 0.4) + (i / cnt) * Math.PI * 2;
+            ctx.fillStyle = pl === 1 ? '#2563eb' : '#e11d48';
+            ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 6, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+        const chg = st.p - st.e;
+        ctx.fillStyle = chg === 0 ? '#16a34a' : '#d97706'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(chg === 0 ? 'Neutral (0)' : `Ion (${chg > 0 ? '+'+chg : chg})`, cx, 326);
+      });
+    }
+
+    /* ---------- 7. IMMUNE DEFENDER VS. VIRUS BLITZ ---------- */
+    function drawImmune() {
+      const im = S.immune;
+      drawSplitHeader(`Pops ${im.p1.pops}/${im.goal}`, `Pops ${im.p2.pops}/${im.goal}`);
+
+      if (!matchState.immune.winner && !isAutoSolving) {
+        im.spawnTimer += animSpeed;
+        if (im.spawnTimer > 55) {
+          im.spawnTimer = 0;
+          const shapes = ['tri', 'cir', 'sq'];
+          const sh = shapes[Math.floor(Math.random() * 3)];
+          const gy = 85 + Math.random() * 210;
+          im.p1.germs.push({ shape: sh, x: 430, y: gy, vx: -1.3 });
+          im.p2.germs.push({ shape: sh, x: 470, y: gy, vx: 1.3 });
+        }
+      }
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? im.p1 : im.p2;
+        const cellX = pl === 1 ? 62 : 838;
+
+        // Bloodstream Lane
+        ctx.fillStyle = 'rgba(254, 226, 226, 0.55)';
+        rr(ctx, pl === 1 ? 16 : 458, 52, 426, 275, 16); ctx.fill();
+
+        // Healthy Cell & HP Bar
+        ctx.fillStyle = pl === 1 ? '#bfdbfe' : '#fecdd3';
+        ctx.strokeStyle = pl === 1 ? '#2563eb' : '#e11d48'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cellX, 190, 36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`HP ${st.hp}%`, cellX, 194);
+
+        // Moving Pathogens
+        st.germs.forEach(g => {
+          g.x += g.vx * animSpeed;
+          ctx.fillStyle = g.shape === 'tri' ? '#f97316' : (g.shape === 'cir' ? '#8b5cf6' : '#16a34a');
+          if (g.shape === 'tri') {
+            ctx.beginPath(); ctx.moveTo(g.x, g.y - 14); ctx.lineTo(g.x - 13, g.y + 12); ctx.lineTo(g.x + 13, g.y + 12); ctx.closePath(); ctx.fill();
+          } else if (g.shape === 'cir') {
+            ctx.beginPath(); ctx.arc(g.x, g.y, 13, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillRect(g.x - 12, g.y - 12, 24, 24);
+          }
+          if ((pl === 1 && g.x < 92) || (pl === 2 && g.x > 808)) {
+            g.dead = true; st.hp = Math.max(0, st.hp - 15);
+            if (st.hp <= 0) awardRound(pl === 1 ? 2 : 1, `Opponent's healthy cell ran out of HP!`);
+          }
+        });
+        st.germs = st.germs.filter(g => !g.dead);
+
+        st.bursts.forEach(b => {
+          b.life--;
+          ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 15px sans-serif'; ctx.fillText('💥 POP!', b.x, b.y - (22 - b.life));
+        });
+        st.bursts = st.bursts.filter(b => b.life > 0);
+      });
+    }
+
+    /* ---------- 8. HEARTBEAT & OXYGEN RELAY RACE ---------- */
+    function drawHeartbeat() {
+      const hb = S.heartbeat;
+      // 100m Track Lanes
+      ctx.fillStyle = '#fef2f2'; rr(ctx, 20, 48, 860, 265, 16); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(20, 180); ctx.lineTo(880, 180); ctx.stroke();
+      // Finish Line
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6; ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.moveTo(815, 48); ctx.lineTo(815, 313); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏁 100m', 815, 38);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? hb.p1 : hb.p2;
+        const laneY = pl === 1 ? 115 : 245;
+
+        if (!matchState.heartbeat.winner && !isAutoSolving) {
+          st.bpm = Math.max(70, st.bpm - 0.14 * animSpeed);
+          st.o2 = Math.max(75, st.o2 - 0.055 * animSpeed);
+          st.fatigue = Math.max(0, st.fatigue - 0.12 * animSpeed);
+          const inGreen = st.o2 >= 95 && st.bpm <= 175;
+          const spd = inGreen ? 0.28 : (st.fatigue > 20 ? 0.06 : 0.12);
+          st.dist = Math.min(100, st.dist + spd * animSpeed);
+          if (st.dist >= 100) awardRound(pl, 'Sprinted 100m in the optimal 95%–100% Blood O₂ Green Zone!');
+        }
+
+        // Beating Heart + O2 Gauge on Left
+        const beat = 1 + 0.12 * Math.sin(animT * (st.bpm / 14));
+        ctx.save(); ctx.translate(65, laneY); ctx.scale(beat, beat);
+        ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('❤️', 0, 10); ctx.restore();
+
+        ctx.fillStyle = st.o2 >= 95 ? '#16a34a' : '#d97706'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
+        ctx.fillText(`O₂: ${Math.round(st.o2)}% • ${Math.round(st.bpm)} BPM`, 105, laneY - 22);
+
+        // Runner Sprite
+        const rx = 120 + (st.dist / 100) * 695;
+        ctx.fillStyle = pl === 1 ? '#2563eb' : '#e11d48';
+        ctx.beginPath(); ctx.arc(rx, laneY + 12, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🏃', rx, laneY + 18);
+      });
+    }
+
+    /* ---------- 9. PHOTOSYNTHESIS SUN & WATER GROW-OFF ---------- */
+    function drawPhoto() {
+      const ph = S.photo;
+      drawSplitHeader(`${Math.round(ph.p1.height)} cm`, `${Math.round(ph.p2.height)} cm`);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? ph.p1 : ph.p2;
+        const cx = pl === 1 ? 225 : 675;
+
+        // Optimal Sweet Spot at 80% for Sun, Water, CO2 (extreme 100% heat penalizes slightly)
+        const eff = v => Math.max(0, 1 - Math.abs(v - 80) / 80);
+        const rate = eff(st.sun) * eff(st.water) * eff(st.co2);
+
+        if (!matchState.photo.winner && !isAutoSolving) {
+          st.height = Math.min(100, st.height + rate * 0.22 * animSpeed);
+          if (st.height >= 100) awardRound(pl, 'Hit the Photosynthesis sweet spot and bloomed at 100 cm!');
+        }
+
+        // Glasshouse Dome
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.45)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+        rr(ctx, cx - 155, 52, 310, 268, 22); ctx.fill(); ctx.stroke();
+
+        // Sun & Soil
+        ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☀️', cx - 105, 96);
+        ctx.fillStyle = '#92400e'; ctx.fillRect(cx - 152, 285, 304, 33);
+
+        // Growing Green Plant Stem & Leaves
+        const hPx = (st.height / 100) * 185;
+        ctx.strokeStyle = '#15803d'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(cx, 285); ctx.lineTo(cx, 285 - hPx); ctx.stroke();
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.ellipse(cx - 22, 285 - hPx * 0.55, 22, 10, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 22, 285 - hPx * 0.75, 22, 10, 0.4, 0, Math.PI * 2); ctx.fill();
+        if (st.height >= 98) { ctx.font = '34px sans-serif'; ctx.fillText('🌻', cx, 285 - hPx); }
+
+        // Rising O2 Bubbles
+        if (rate > 0.2 && Math.random() < rate * 0.35) st.bubbles.push({ x: cx + (Math.random()-0.5)*50, y: 270 - hPx * 0.5, vy: 1.5 });
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 2;
+        st.bubbles.forEach(b => { b.y -= b.vy; ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+        st.bubbles = st.bubbles.filter(b => b.y > 60);
+
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(`Height: ${Math.round(st.height)} / 100 cm (Rate: ${Math.round(rate*100)}%)`, cx, 336);
+      });
+    }
+
+    /* ---------- 10. FRACTION PIZZA SHOWDOWN ---------- */
+    function drawPizzaDuel() {
+      const pz = S.pizza;
+      drawSplitHeader(`${pz.p1.num}/${pz.p1.den}`, `${pz.p2.num}/${pz.p2.den}`);
+      ctx.fillStyle = '#0f172a'; rr(ctx, 355, 10, 190, 30, 15); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`SERVE: ${pz.target.lbl} PIZZA`, 450, 30);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? pz.p1 : pz.p2;
+        st.rot += 0.006 * animSpeed;
+        const cx = pl === 1 ? 225 : 675, cy = 192, r = 96;
+
+        ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cx, cy, r + 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+
+        for (let i = 0; i < st.den; i++) {
+          const a0 = st.rot + (i / st.den) * Math.PI * 2;
+          const a1 = st.rot + ((i + 1) / st.den) * Math.PI * 2;
+          if (i < st.num) {
+            ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r - 8, a0, a1); ctx.closePath(); ctx.fill();
+            const mid = (a0 + a1) / 2;
+            ctx.fillStyle = pl === 1 ? '#2563eb' : '#e11d48';
+            ctx.beginPath(); ctx.arc(cx + Math.cos(mid) * 52, cy + Math.sin(mid) * 52, 8, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a0) * r, cy + Math.sin(a0) * r); ctx.stroke();
+        }
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${st.num} / ${st.den}`, cx, 326);
+      });
+    }
+
+    /* ---------- 11. ANGLE LASER SNIPER DUEL ---------- */
+    function drawLaserDuel() {
+      const ls = S.laser;
+      drawSplitHeader(`${ls.p1.ang}°`, `${ls.p2.ang}°`);
+      ctx.fillStyle = '#0f172a'; rr(ctx, 345, 10, 210, 30, 15); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`TARGET: ${ls.target.lbl}`, 450, 29);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? ls.p1 : ls.p2;
+        const cx = pl === 1 ? 225 : 675, cy = 278, R = 165;
+        if (st.beamLife > 0) st.beamLife--;
+
+        // Protractor
+        ctx.fillStyle = pl === 1 ? 'rgba(239,246,255,0.75)' : 'rgba(255,241,242,0.75)';
+        ctx.strokeStyle = pl === 1 ? '#2563eb' : '#e11d48'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Ticks every 30°
+        ctx.fillStyle = '#475569'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+        for (let d = 0; d <= 180; d += 30) {
+          const rad = -d * Math.PI / 180;
+          ctx.fillText(`${d}°`, cx + Math.cos(rad) * (R + 16), cy + Math.sin(rad) * (R + 16) + 3);
+        }
+
+        // Aimed Laser Beam
+        const rad = -st.ang * Math.PI / 180;
+        ctx.strokeStyle = st.beamLife > 0 ? '#facc15' : (pl === 1 ? '#2563eb' : '#e11d48');
+        ctx.lineWidth = st.beamLife > 0 ? 7 : 3.5;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(rad) * R, cy + Math.sin(rad) * R); ctx.stroke();
+
+        // Angle Arc
+        ctx.fillStyle = pl === 1 ? 'rgba(37,99,235,0.18)' : 'rgba(225,29,72,0.18)';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, 65, 0, rad, true); ctx.closePath(); ctx.fill();
+
+        if (st.err !== null) {
+          ctx.fillStyle = st.err <= 3 ? '#16a34a' : '#d97706'; ctx.font = 'bold 13px sans-serif';
+          ctx.fillText(st.err <= 3 ? `🎯 HIT! (${st.err}° err)` : `Off by ${st.err}°`, cx, 318);
+        }
+      });
+    }
+
+    /* ---------- 12. ALGEBRA BALANCE SCALE SPRINT ---------- */
+    function drawAlgebraSprint() {
+      const al = S.algebra;
+      drawSplitHeader('Isolate x!', 'Isolate x!');
+      ctx.fillStyle = '#0f172a'; rr(ctx, 345, 10, 210, 30, 15); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`SOLVE: ${al.eq.lbl}`, 450, 30);
+
+      [1, 2].forEach(pl => {
+        const st = pl === 1 ? al.p1 : al.p2;
+        st.tilt *= 0.88;
+        const cx = pl === 1 ? 225 : 675;
+
+        ctx.fillStyle = '#b45309'; ctx.fillRect(cx - 8, 170, 16, 115); ctx.fillRect(cx - 50, 280, 100, 12);
+        ctx.save(); ctx.translate(cx, 174); ctx.rotate(st.tilt);
+        ctx.fillStyle = '#f59e0b'; rr(ctx, -145, -6, 290, 12, 6); ctx.fill();
+
+        // Left Pan: Purple x boxes + loose coins
+        for (let i = 0; i < st.a; i++) {
+          ctx.fillStyle = '#7c3aed'; rr(ctx, -150 + i * 34, -44, 30, 34, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('x', -135 + i * 34, -22);
+        }
+        const absB = Math.abs(st.b);
+        for (let i = 0; i < Math.min(6, absB); i++) {
+          ctx.fillStyle = st.b > 0 ? '#facc15' : '#ef4444';
+          ctx.beginPath(); ctx.arc(-45 + (i % 2) * 20, -20 - Math.floor(i / 2) * 20, 8, 0, Math.PI * 2); ctx.fill();
+        }
+        // Right Pan: Gold unit coins
+        for (let i = 0; i < Math.min(15, Math.max(0, st.c)); i++) {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(62 + (i % 5) * 19, -18 - Math.floor(i / 5) * 19, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+
+        const sign = st.b >= 0 ? `+ ${st.b}` : `− ${Math.abs(st.b)}`;
+        const eqTxt = st.b === 0 ? `${st.a === 1 ? '' : st.a}x = ${st.c}` : `${st.a}x ${sign} = ${st.c}`;
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(eqTxt, cx, 322);
+      });
+    }
+
+    /* =====================================================================
+       13. LEARN FIRST 3-STEP CONCEPT MODAL & MAIN RENDER LOOP
+    ===================================================================== */
+    let modalStep = 0;
+    const miniCanvas = document.getElementById('miniConceptCanvas');
+    const miniCtx = miniCanvas.getContext('2d');
+
+    function openConceptModal() {
+      modalStep = 0;
+      document.getElementById('conceptModal').classList.add('open');
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function closeConceptModal() {
+      document.getElementById('conceptModal').classList.remove('open');
+      VoiceEngine.stop();
+    }
+    function renderConceptStep() {
+      document.getElementById('conceptPlay').textContent = '🔊 Play step ' + (modalStep + 1);
+      const lab = LABS.find(l => l.id === activeLabId);
+      const s = lab.concepts[modalStep];
+      document.getElementById('modalHeaderTitle').textContent = `📖 Learn First: ${lab.short}`;
+      document.getElementById('modalStepTitle').textContent = s.t;
+      document.getElementById('modalStepText').textContent = s.d;
+      document.getElementById('modalDots').innerHTML = lab.concepts.map((_, i) => `<div class="step-dot ${i <= modalStep ? 'active' : ''}"></div>`).join('');
+      document.getElementById('modalPrevBtn').style.visibility = modalStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('modalNextBtn').textContent = modalStep === 2 ? 'Start Match 🚀' : 'Next →';
+    }
+    function stepConcept(dir) {
+      if (dir > 0 && modalStep === 2) { closeConceptModal(); return; }
+      modalStep = Math.max(0, Math.min(2, modalStep + dir));
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function speakCurrentConcept() {
+      const s = LABS.find(l => l.id === activeLabId).concepts[modalStep];
+      VoiceEngine.speak(`${s.t}. ${s.d}`);
+    }
+
+    function drawMiniConcept() {
+      miniCtx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      const lab = LABS.find(l => l.id === activeLabId);
+      miniCtx.fillStyle = '#eff6ff'; rr(miniCtx, 12, 12, 536, 110, 14); miniCtx.fill();
+      miniCtx.font = '42px sans-serif'; miniCtx.textAlign = 'center';
+      miniCtx.fillText(lab.icon, 280 + Math.sin(animT * 3) * 18, 68);
+      miniCtx.fillStyle = '#1e3a8a'; miniCtx.font = 'bold 13px sans-serif';
+      miniCtx.fillText(lab.concepts[modalStep].t, 280, 104);
+    }
+
+    function mainLoop() {
+      animT += 0.03 * animSpeed;
+      botTimer++;
+      if (botTimer >= 42) { botTimer = 0; runBotTick(); }
+      drawArena();
+      if (document.getElementById('conceptModal').classList.contains('open')) drawMiniConcept();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =====================================================================
+       14. RIGHT-DOCKED GEMINI AI ARENA TUTOR & REFEREE
+    ===================================================================== */
+    function updateLiveStateSummary() {
+      const el = document.getElementById('liveStateSummary');
+      const lab = LABS.find(l => l.id === activeLabId);
+      const m = matchState[activeLabId];
+      el.textContent = `Live: ${lab.short} • P1:${m.p1} vs ${vsBot ? 'Bot' : 'P2'}:${m.p2} (Rd ${m.round})`;
+    }
+
+    function updateQuickChips() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('quickChips').innerHTML = lab.chips.map(c =>
+        `<button class="q-chip" onclick="askTutor('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+    }
+
+    function appendMsg(role, text) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.innerHTML = text.replace(/\n/g, '<br>');
+      if (role === 'bot') {
+        const btn = document.createElement('button');
+        btn.className = 'msg-speak';
+        btn.textContent = '🔊 Read Answer';
+        btn.onclick = () => VoiceEngine.speak(text);
+        div.appendChild(document.createElement('br'));
+        div.appendChild(btn);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askTutor(q);
+    }
+
+    async function askTutor(question) {
+      appendMsg('user', question);
+      const liveContext = document.getElementById('liveStateSummary').textContent;
+
+      if (LAB_CONFIG.GEMINI_PROXY_ENDPOINT) {
+        try {
+          const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question, liveContext }),
+            signal: AbortSignal.timeout(12000)
+          });
+          if (res.ok) { const { reply } = await res.json(); if (reply) { appendMsg('bot', reply); return; } }
+        } catch (_) {}
+      }
+
+      const q = question.toLowerCase();
+      let r = '';
+      if (q.includes('net force') || q.includes('friction') || q.includes('balanced')) r = 'Net Force ΣF = F₂ − F₁! If both teams pull with equal Newtons, forces are balanced and the rope stays still. Add Giant 150N pullers and tap PULL BOOST to beat ground friction!';
+      else if (q.includes('range') || q.includes('45°') || q.includes('wind')) r = 'Range R = v²·sin(2θ)/g is maximized at 45°! A tailwind pushes your shot farther (lower speed slightly), while a headwind slows it down (boost speed)!';
+      else if (q.includes('ohm') || q.includes('fuse') || q.includes('target current')) r = 'Ohm’s Law is I = V / R. To hit a target like 2.0 A cleanly, pick a Resistance (like 4 Ω) and set Voltage = Target × R (8 V). Stay below 4.5 A so your fuse never blows!';
+      else if (q.includes('ph') || q.includes('indicator') || q.includes('hcl') || q.includes('neutral')) r = 'Universal Indicator shows Red/Orange for Acids (pH 1–6), Emerald Green for Neutral (pH 7), and Blue/Purple for Bases (pH 8–14). HCl lowers pH and NaOH raises pH!';
+      else if (q.includes('conservation') || q.includes('subscript') || q.includes('h₂')) r = 'By Conservation of Mass, Left Atoms must equal Right Atoms! Changing subscripts alters the chemical itself, so we only adjust whole-number coefficients (like 2H₂ + 1O₂ → 2H₂O)!';
+      else if (q.includes('proton') || q.includes('shell') || q.includes('neutral')) r = 'Protons decide the element (Carbon=6, Oxygen=8, Sodium=11). Neutral atoms have equal Protons and Electrons, filling Bohr shells K=2, L=8, M=8!';
+      else if (q.includes('antibod') || q.includes('phagocytosis') || q.includes('vaccine')) r = 'Y-shaped Antibodies work like a Lock-and-Key, matching exact pathogen shapes (▲, ●, ■) for phagocytosis! A Vaccine Shield clears all germs in your lane!';
+      else if (q.includes('o₂') || q.includes('oxygen') || q.includes('fatigue')) r = 'Muscles need Blood O₂ in the 95%–100% Green Zone for peak sprint speed. Pump Heart and Breathe steadily without pushing past 175 BPM fatigue!';
+      else if (q.includes('photosynthesis') || q.includes('limiting') || q.includes('heat')) r = '6CO₂ + 6H₂O + Sunlight → Glucose + 6O₂. Aim for the 75%–85% sweet spot for all three sliders — too little starves growth and extreme heat slows plant enzymes!';
+      else if (q.includes('equivalent') || q.includes('numerator') || q.includes('6/8')) r = 'Denominator is total equal slices; Numerator is topped slices. 6/8 equals 3/4 because dividing top and bottom by 2 gives the exact same amount of pizza!';
+      else if (q.includes('acute') || q.includes('protractor') || q.includes('accurate')) r = 'Acute is <90°, Right is 90°, and Obtuse is 90°–180°. Aim your laser within ±3° of the target angle and hit FIRE LASER to score!';
+      else if (q.includes('algebra') || q.includes('isolate') || q.includes('coins')) r = 'Golden Rule of Algebra: apply every move to BOTH pans! Clear loose +1/−1 weights first so only x boxes remain on the left, then divide equally!';
+      else r = `Live Arena (${liveContext}) — try outsmarting your opponent using the science rule, or click "✨ Show Me How (Demo Solve)" to watch a slow guided winning play!`;
+
+      appendMsg('bot', r);
+    }
+
+    // SharpStudy standalone and embedded entry point.
+    const params = new URLSearchParams(location.search);
+    const embedded = params.get('embedded') === '1' && window.parent !== window;
+    if (embedded) document.documentElement.setAttribute('data-embedded', '');
+    else document.documentElement.removeAttribute('data-embedded');
+    const hasTopics = typeof activeTopic !== 'undefined';
+    const selectedLab = LABS.find(lab => lab.id === params.get('lab'));
+    if (selectedLab) activeLabId = selectedLab.id;
+    const groupKey = hasTopics ? 'topic' : 'subject';
+    const storedGroup = params.get(groupKey);
+    if (selectedLab && selectedLab[groupKey] === storedGroup) {
+      if (hasTopics) activeTopic = storedGroup;
+      else activeSubject = storedGroup;
+      document.querySelectorAll(hasTopics ? '.topic-btn' : '.subj-btn').forEach(button => {
+        button.classList.toggle('active', button.getAttribute('onclick').includes("'" + storedGroup + "'"));
+      });
+    }
+    const resizeReport = () => {
+      const workspace = document.querySelector('main');
+      if (embedded && workspace) parent.postMessage({ source: 'sharpstudy-lab', height: Math.max(500, Math.ceil(workspace.getBoundingClientRect().bottom + scrollY + 18)) }, location.origin);
+    };
+
+    function updateRangeBadge(input) {
+      const badge = input.closest('.control-box')?.querySelector('.badge');
+      if (!badge) return;
+      const text = badge.textContent;
+      badge.textContent = text.replace(/-?\d+(?:\.\d+)?/, input.value);
+    }
+
+    const unwrappedSelect = selectLab;
+    selectLab = (id, showBriefing) => {
+      if (!LABS.some(lab => lab.id === id)) return;
+      if (isAutoSolving) cancelDemoSolve();
+      if (hasTopics) cancelAutoSolve();
+      if (embedded && id !== activeLabId) {
+        parent.postMessage({ source: 'sharpstudy-lab', lab: id, [groupKey]: hasTopics ? activeTopic : activeSubject }, location.origin);
+        return;
+      }
+      unwrappedSelect(id, showBriefing);
+    };
+
+    const nativeClose = closeConceptModal;
+    closeConceptModal = () => {
+      nativeClose();
+      try { sessionStorage.setItem('sharpstudy-lab-guide-' + activeLabId, 'done'); } catch {}
+    };
+    try {
+      if (sessionStorage.getItem('sharpstudy-lab-guide-' + activeLabId) === 'done') document.getElementById('conceptModal').classList.remove('open');
+    } catch {}
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.getElementById('conceptModal').classList.contains('open')) closeConceptModal();
+    });
+    window.addEventListener('pagehide', () => {
+      VoiceEngine.stop();
+      if (typeof SoundAudio !== 'undefined') SoundAudio.stop?.();
+    });
+    if (embedded) {
+      const observer = new ResizeObserver(resizeReport);
+      observer.observe(document.body);
+      window.addEventListener('load', resizeReport, { once: true });
+    }
+
+    // Boot Application
+    {
+      renderLabStrip();
+      updateScoreboardUI();
+      renderSplitControls();
+      updateQuickChips();
+      updateArenaUI(false);
+      renderConceptStep();
+      if (document.getElementById('conceptModal').classList.contains('open')) speakCurrentConcept();
+      mainLoop();
+    }
+  </script>
+</body>
+</html>

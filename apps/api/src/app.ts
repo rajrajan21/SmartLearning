@@ -215,11 +215,16 @@ export function createApp(deps: AppDeps) {
 
   if (deps.classroom) app.use("/api/v1/classroom", classroomRoutes(deps.classroom, async () => (await deps.settings.all())["feature.classroom"] === true, catalogueAge, curriculum, rules));
 
-  app.use("/api/v1/practice", practiceRoutes(deps.practice, async () => Number((await deps.settings.all())["site.cache.maxAgeSeconds"]), async (req) => (deps.accounts ? (await deps.accounts.session(readCookie(req)))?.studentId ?? null : null), async (req) => {
+  app.use("/api/v1/practice", practiceRoutes(deps.practice, catalogueAge, async (req) => (deps.accounts ? (await deps.accounts.session(readCookie(req)))?.studentId ?? null : null), async (req) => {
     if (!deps.accounts) return false;
     const v = await deps.settings.all();
     return v["feature.worksheets"] === true && v["worksheets.answerKey"] === true && (await deps.accounts.session(readCookie(req))) !== null;
   }, {
+    curriculum,
+    allowHints: async () => {
+      const v = await deps.settings.all();
+      return v["practice.hints.enabled"] !== false && v["assessment.hints.enabled"] !== false;
+    },
     allowStudyKey: async () => {
       const v = await deps.settings.all();
       return v["feature.worksheets"] === true && v["worksheet.answerKey.allowToggle"] === true;

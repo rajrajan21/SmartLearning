@@ -1,4 +1,5 @@
 import { and, asc, eq, inArray } from "drizzle-orm";
+import { createHash } from "node:crypto";
 import { AnswerFeedback, AnswerRequest, PracticeSet, Question, QuestionImport, defaultMarksFor, type LocalizedText, type PublicQuestion, type QuestionTier } from "@studysmart/shared";
 import type { Db } from "../../db/client.js";
 import * as s from "../../db/schema.js";
@@ -26,6 +27,9 @@ export interface PracticeService {
   importQuestions(raw: unknown): Promise<{ topicId: string; added: number; updated: number; unchanged: number }>;
   getPractice(board: string, classLevel: number, subject: string, chapter: string, topic: string): Promise<PracticeSet | null>;
   getChapterQuestions(board: string, classLevel: number, subject: string, chapter: string): Promise<PublicQuestion[] | null>;
+  getPrintQuestions(topicIds: string[]): Promise<PublicQuestion[]>;
+  recordHint(studentId: string, questionId: string, attemptId: string, number: number): Promise<void>;
+  recordReveal(studentId: string, kind: "key" | "solution", questionIds: string[]): Promise<void>;
   publishedTopicIds(): Promise<string[]>;
   /** which rounds have published questions, per topic (used to measure mastery) */
   roundsByTopic(): Promise<Record<string, number[]>>;
@@ -48,6 +52,9 @@ export function createPracticeService(db: Db, curriculum: CurriculumRepository, 
     const payload = toPublic(row.id, question);
     const stem = pickAudio(audio, question.stem);
     return stem ? { ...payload, audio: { stem } } : payload;
+  };
+  const recordAssistance = async (studentId: string, topicId: string) => {
+    await db.insert(s.studentProgress).values({ studentId, kind: "assessment-help", topicId, dataJson: "{}" }).onConflictDoNothing();
   };
 
   return {
@@ -101,6 +108,28 @@ export function createPracticeService(db: Db, curriculum: CurriculumRepository, 
       if (!topics.length) return [];
       const rows = await published(topics.map(t => t.id));
       return rows.map(publicQuestion);
+    },
+
+    async getPrintQuestions(topicIds) {
+      if (!topicIds.length) return [];
+      const rows = await published(topicIds);
+      return rows.map(row => toPublic(row.id, Question.parse(JSON.parse(row.bodyJson))));
+    },
+
+    async recordHint(studentId, questionId, attemptId, number) {
+      const [row] = await db.select().from(s.questions).where(and(eq(s.questions.id, questionId), eq(s.questions.status, "published")));
+      if (row && toPublic(row.id, Question.parse(JSON.parse(row.bodyJson))).hints.length >= number) {
+        await recordAssistance(studentId, `hint:${attemptId}:${number}`);
+      }
+    },
+
+    async recordReveal(studentId, kind, questionIds) {
+      if (!questionIds.length) return;
+      // A retried request or reopening the same answer key on the same day counts once.
+      const ids = [...new Set(questionIds)].sort().join(",");
+      const key = createHash("sha256").update(ids).digest("hex");
+      const day = new Date().toISOString().slice(0, 10);
+      await recordAssistance(studentId, `${kind}:${day}:${key}`);
     },
 
     async publishedTopicIds() {

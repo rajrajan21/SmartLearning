@@ -3,11 +3,14 @@ import { z } from "zod";
 import { AnswerRequest } from "@studysmart/shared";
 import { rateLimit } from "../../http/rate-limit.js";
 import { PracticeError, type PracticeService } from "./service.js";
+import type { CurriculumRepository } from "../curriculum/repository.js";
 
 const code = z.string().regex(/^[A-Za-z0-9_-]{1,20}$/);
 const slug = z.string().regex(/^[a-z0-9-]{1,80}$/);
 
 export interface PracticeRouteOpts {
+  curriculum?: CurriculumRepository;
+  allowHints?: () => Promise<boolean>;
   allowStudyKey?: () => Promise<boolean>;
   allowRevealSolution?: () => Promise<boolean>;
 }
@@ -37,6 +40,20 @@ export function practiceRoutes(svc: PracticeService, maxAge: () => Promise<numbe
     res.set("Cache-Control", age > 0 ? `public, max-age=${age}` : "no-store").json({ questions });
   });
 
+  if (opts?.curriculum) r.get("/terms/:board/:classLevel/:subject", async (req, res) => {
+    const scope = z.object({ board: code, classLevel: z.coerce.number().int().min(1).max(12), subject: slug }).safeParse(req.params);
+    const chapters = z.array(slug).min(1).max(80).safeParse(typeof req.query.chapters === "string" ? req.query.chapters.split(",") : []);
+    if (!scope.success || !chapters.success) return void res.status(400).json({ error: { code: "bad_request", message: "Invalid term scope" } });
+    const tree = await opts.curriculum!.getBoard(scope.data.board);
+    const subject = tree?.classes.find(c => c.classLevel === scope.data.classLevel)?.subjects.find(s => s.slug === scope.data.subject);
+    if (!subject) return void res.status(404).json({ error: { code: "not_found", message: "Subject not found" } });
+    const selected = new Set(chapters.data);
+    const topics = subject.chapters.filter(chapter => selected.has(chapter.slug)).flatMap(chapter => chapter.topics.map(topic => topic.id));
+    const age = await maxAge();
+    const questions = await svc.getPrintQuestions(topics);
+    res.set("Cache-Control", age > 0 ? `public, max-age=${age}` : "no-store").json({ questions });
+  });
+
   // The revision set: questions the child answered before, fetched by id (at most 30 at a time).
   r.post("/by-ids", rateLimit({ windowMs: 60_000, max: 60 }), async (req, res) => {
     const b = z.object({ ids: z.array(z.string().uuid()).min(1).max(30) }).safeParse(req.body);
@@ -49,7 +66,10 @@ export function practiceRoutes(svc: PracticeService, maxAge: () => Promise<numbe
     if (!mayReadKey || !(await mayReadKey(req))) return void res.status(403).json({ error: { code: "forbidden", message: "Sign in as a parent to see the answer key." } });
     const b = z.object({ ids: z.array(z.string().uuid()).min(1).max(30) }).safeParse(req.body);
     if (!b.success) return void res.status(400).json({ error: { code: "bad_request", message: "Invalid ids" } });
-    res.set("Cache-Control", "no-store").json({ answers: await svc.answerKey(b.data.ids) });
+    const answers = await svc.answerKey(b.data.ids);
+    const student = await studentOf?.(req);
+    if (student) await svc.recordReveal(student, "key", answers.map(answer => answer.id));
+    res.set("Cache-Control", "no-store").json({ answers });
   });
 
   // Self-study worksheet Answer Key & Solutions toggle (gated by Admin > Tests > worksheet.answerKey.allowToggle).
@@ -59,7 +79,10 @@ export function practiceRoutes(svc: PracticeService, maxAge: () => Promise<numbe
     }
     const b = z.object({ ids: z.array(z.string().uuid()).min(1).max(50) }).safeParse(req.body);
     if (!b.success) return void res.status(400).json({ error: { code: "bad_request", message: "Invalid ids" } });
-    res.set("Cache-Control", "no-store").json({ answers: await svc.answerKey(b.data.ids) });
+    const answers = await svc.answerKey(b.data.ids);
+    const student = await studentOf?.(req);
+    if (student) await svc.recordReveal(student, "key", answers.map(answer => answer.id));
+    res.set("Cache-Control", "no-store").json({ answers });
   });
 
   // On-demand Step-by-Step Solution reveal in Practice mode (gated by Admin > Tests > assessment.solutions.allowRevealBefore).
@@ -71,7 +94,19 @@ export function practiceRoutes(svc: PracticeService, maxAge: () => Promise<numbe
     if (!id.success) return void res.status(400).json({ error: { code: "bad_request", message: "Invalid question id" } });
     const sol = await svc.getSolution(id.data);
     if (!sol) return void res.status(404).json({ error: { code: "not_found", message: "Question not found" } });
+    const student = await studentOf?.(req);
+    if (student) await svc.recordReveal(student, "solution", [id.data]);
     res.set("Cache-Control", "no-store").json(sol);
+  });
+
+  r.post("/hint", rateLimit({ windowMs: 60_000, max: 120 }), async (req, res) => {
+    const b = z.object({ questionId: z.string().uuid(), attemptId: z.string().uuid(), number: z.number().int().min(1).max(2) }).safeParse(req.body);
+    const student = await studentOf?.(req);
+    if (!b.success) return void res.status(400).json({ error: { code: "bad_request", message: "Invalid hint" } });
+    if (student && req.header("x-study-profile") === student && (!opts?.allowHints || await opts.allowHints())) {
+      await svc.recordHint(student, b.data.questionId, b.data.attemptId, b.data.number);
+    }
+    res.status(204).end();
   });
 
   // 120 answers a minute per IP is far more than a classroom behind one router needs per student, and stops scripts.

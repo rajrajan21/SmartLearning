@@ -785,7 +785,7 @@
     ===================================================================== */
     const LAB_CONFIG = {
       CUSTOM_TTS_ENDPOINT: "",      // e.g. "/api/tts" (Google Cloud en-IN-Neural2-A or Azure en-IN-NeerjaNeural)
-      GEMINI_PROXY_ENDPOINT: "",    // e.g. "/api/gemini-tutor"
+      GEMINI_PROXY_ENDPOINT: /^https?:$/.test(location.protocol) ? "/api/v1/tutor/lab" : "",    // e.g. "/api/gemini-tutor"
       NORMAL_SPEECH_RATE: 0.92,     // Calm, natural Indian classroom pace
       SOLVE_SPEECH_RATE: 0.80,      // Slow, gentle Auto-Solve pace
       SOLVE_PAUSE_MS: 1200          // Breathing pause after each Auto-Solve voice step
@@ -882,6 +882,40 @@
         });
       }
     };
+    // The same Malar narration used in the SharpStudy site tour.
+    {
+      const clips = {"1. Electricity Makes a Magnet. When current from a battery flows through coiled copper wire, it creates a magnetic field around the coil \u2014 an electromagnet that you can switch on and off!":"03b6736193b2ecce","2. Soft Iron Supercharges the Pull. An Air Core produces a very weak field. Sliding a soft Iron Nail inside concentrates the magnetic lines dramatically, letting it snatch up lots of paperclips!":"2dda8a9518707287","1. White Sunlight Hides 7 Colors. White sunlight is a mix of 7 colors: Violet, Indigo, Blue, Green, Yellow, Orange, and Red (VIBGYOR)!":"b74466c4aacdf37e","2. Refraction Splits the Rainbow. Inside a Glass, Water, or Diamond prism, Violet slows down and bends the MOST, while Red bends the LEAST \u2014 fanning out into a bright rainbow!":"014261443dc42ed2","1. Vibrating Speaker Pushes Air Molecules. A vibrating speaker cone squeezes air molecules together (compressions) and spreads them apart (rarefactions) in a longitudinal wave!":"2db6448e5c06ffeb","2. Frequency = Pitch (Hz). Higher frequency (up to 900 Hz) packs waves tightly together, making a high squeaky pitch. Low frequency (150 Hz) makes a deep bass hum!":"010d78a8967e629a","1. Applied Force vs. Surface Friction. When you push the lab cart forward, surface friction pushes backward. The leftover Net Force (F_net = F_applied \u2212 f_friction) moves the cart!":"a66c4f8d45382acf","2. Newton\u2019s 2nd Law: F_net = m \u00d7 a. Acceleration equals Net Force divided by Mass. Lighter carts accelerate faster; heavier carts resist speeding up!":"402e0d61e1532e1a","1. Splitting Water with Electricity. Each water molecule (H\u2082O) has 2 Hydrogen atoms and 1 Oxygen atom. Direct current (DC) splits water back into pure H\u2082 and O\u2082 gases!":"9d3c344693f0530e","2. Electrolyte Unlocks Conductivity. Pure water conducts electricity poorly. Adding Dilute Acid provides free ions so bubbles immediately stream off both electrodes!":"ec67df6bd27c2420","1. Protons = Atomic Number (Z). The number of red Protons in the nucleus identifies the element! 1 is Hydrogen, 6 is Carbon, 11 is Sodium, and 12 is Magnesium.":"3e0027e4a0001d35","2. Mass Number (A) & Stability. Mass Number A = Protons + Neutrons. Grey Neutrons act like nuclear glue keeping the nucleus stable.":"beb71a040208f596","1. The Metal Reactivity Series. Some metals are bullies! Magnesium (Mg) > Zinc (Zn) > Iron (Fe) > Copper (Cu). A more reactive metal kicks a weaker metal out of its salt solution!":"fdcef53bb0241cd9","2. Watching Displacement Live. Dip Zinc or Iron into blue Copper Sulphate (CuSO\u2084). The blue color fades as Copper metal gets pushed out and coats the strip in reddish-brown crystals!":"7e87aae2800a02a1","1. Diaphragm & Ribcage Mechanics. When your dome-shaped diaphragm pulls DOWN and flattens, your ribcage expands, lung volume increases, and air pressure inside drops \u2014 pulling air in!":"294df3a678cf5c52","2. Exhalation Pushes CO\u2082 Out. When the diaphragm relaxes UP into a dome, chest space shrinks, pressure rises, and amber CO\u2082 waste gas is pushed out!":"78ac827f1d543cd3","1. Mouth & Esophagus. Chewing breaks food physically while Salivary Amylase begins turning Starch into sweet sugars. The Esophagus glides the bolus down!":"e167a7905bbcecba","2. Stomach Acid & Pepsin. Inside the Stomach, Hydrochloric Acid (HCl) kills germs and Pepsin enzymes chop Proteins into smaller peptides!":"10316347b92fe87a","1. Water Crosses the Semi-Permeable Membrane. Osmosis is the movement of water molecules from a region of high water concentration to low water concentration across a semi-permeable membrane!":"88683fbbbbc6901a","2. Pure Water (Hypotonic) \u2192 Turgid Cell. In Pure Water, water rushes INTO the central vacuole, swelling it until the cell presses firmly against its rigid Cell Wall \u2014 crisp and Turgid!":"2c56557c154cb26d"};
+      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
+      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
+      let playing = null;
+      VoiceEngine.stop = function () {
+        if (playing) playing.finish(false);
+        browserStop();
+      };
+      VoiceEngine.speak = function (text, options = {}) {
+        if (!this.enabled || !text) return Promise.resolve();
+        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
+        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
+        this.stop();
+        return new Promise(resolve => {
+          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
+          player.playbackRate = options.slow ? 0.86 : 1;
+          const playback = { finish: fallback => {
+            if (playing !== playback) return;
+            playing = null;
+            player.onended = player.onerror = null;
+            player.pause();
+            player.removeAttribute('src');
+            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
+            else resolve();
+          } };
+          playing = playback;
+          player.onended = () => playback.finish(false);
+          player.onerror = () => playback.finish(true);
+          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
+        });
+      };
+    }
     VoiceEngine.init();
 
     function toggleVoice() {
@@ -2615,9 +2649,10 @@
           const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, liveContext })
+            body: JSON.stringify({ question, liveContext }),
+            signal: AbortSignal.timeout(12000)
           });
-          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+          if (res.ok) { const { reply } = await res.json(); if (reply) { appendMsg('bot', reply); return; } }
         } catch (_) {}
       }
 

@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, inArray, lt } from "drizzle-orm";
+import { and, desc, eq, gt, gte, inArray, lt } from "drizzle-orm";
 import { emptySync, mergeSync, SyncData, type ChildReport, type Me, type PublicProfile } from "@studysmart/shared";
 import type { Db } from "../../db/client.js";
 import * as s from "../../db/schema.js";
@@ -40,6 +40,9 @@ export interface AccountService {
 
 export function createAccountService(db: Db): AccountService {
   const lockouts = new Map<string, { n: number; until: number }>();
+  const progressKinds = ["lesson", "practice", "revision", "note", "mistake"];
+  const progressFor = (studentId: string) => and(eq(s.studentProgress.studentId, studentId), inArray(s.studentProgress.kind, progressKinds));
+  const assistanceFor = (studentId: string) => and(eq(s.studentProgress.studentId, studentId), eq(s.studentProgress.kind, "assessment-help"));
   const profilesOf = async (userId: string): Promise<PublicProfile[]> => {
     const rows = await db.select({ p: s.studentProfiles }).from(s.guardianships).innerJoin(s.studentProfiles, eq(s.guardianships.studentId, s.studentProfiles.id)).where(eq(s.guardianships.parentId, userId));
     return rows.map(({ p }) => ({ id: p.id, nickname: p.nickname, classLevel: p.classLevel, boardCode: p.boardCode, classes: [p.classLevel, ...(JSON.parse(p.extraClasses) as number[])], avatar: p.avatar, language: p.language, hasPin: !!p.pinHash, secretQuestion: p.secretQuestion ?? null })).sort((a, b) => a.nickname.localeCompare(b.nickname));
@@ -61,7 +64,7 @@ export function createAccountService(db: Db): AccountService {
     return !!g;
   };
   const readProgress = async (studentId: string): Promise<SyncData> => {
-    const rows = await db.select().from(s.studentProgress).where(eq(s.studentProgress.studentId, studentId));
+    const rows = await db.select().from(s.studentProgress).where(progressFor(studentId));
     const out = emptySync();
     for (const r of rows) {
       try {
@@ -207,21 +210,35 @@ export function createAccountService(db: Db): AccountService {
       const children: ChildReport[] = [];
       for (const p of profiles) {
         const progress = await readProgress(p.id);
-        const rows = await db.select({ q: s.questionAttempts.questionId, ok: s.questionAttempts.correct, at: s.questionAttempts.createdAt }).from(s.questionAttempts).where(eq(s.questionAttempts.studentId, p.id)).orderBy(desc(s.questionAttempts.createdAt)).limit(5000);
+        const rows = await db.select({ q: s.questionAttempts.questionId, ok: s.questionAttempts.correct, hints: s.questionAttempts.hintsUsed, attempt: s.questionAttempts.attemptId, at: s.questionAttempts.createdAt }).from(s.questionAttempts).where(eq(s.questionAttempts.studentId, p.id)).orderBy(desc(s.questionAttempts.createdAt)).limit(5000);
         const daily: Record<string, { n: number; right: number }> = {};
         const perQ = new Map<string, { wrong: number; total: number }>();
         const active = new Set<number>();
+        const recordedHints = new Map<string, number>();
+        const assessmentHelp = { hints: 0, answerKeys: 0, solutions: 0 };
         let attempts = 0, correct = 0;
         for (const r of rows) {
           const d = day(r.at.getTime());
           if (d < from) continue;
+          if (r.hints > 0) { assessmentHelp.hints += r.hints; recordedHints.set(r.attempt, r.hints); }
           const slot = (daily[d] ??= { n: 0, right: 0 }); slot.n++; if (r.ok) slot.right++;
           attempts++; if (r.ok) correct++; active.add(d);
           const q = perQ.get(r.q) ?? { wrong: 0, total: 0 }; q.total++; if (!r.ok) q.wrong++; perQ.set(r.q, q);
         }
+        const fromDate = new Date(from * 86_400_000 + tz * 60_000);
+        const opened = await db.select({ event: s.studentProgress.topicId, at: s.studentProgress.updatedAt }).from(s.studentProgress)
+          .where(and(assistanceFor(p.id), gte(s.studentProgress.updatedAt, fromDate)));
+        for (const row of opened) {
+          const [kind, reference, ordinal] = row.event.split(":");
+          if (kind === "hint") {
+            if (Number(ordinal) > (recordedHints.get(reference!) ?? 0)) assessmentHelp.hints++;
+          } else if (kind === "key") assessmentHelp.answerKeys++;
+          else if (kind === "solution") assessmentHelp.solutions++;
+          active.add(day(row.at.getTime()));
+        }
         for (const l of Object.values(progress.lesson)) { const d = day(l.updatedAt); if (d >= from && d <= today) active.add(d); }
         const weak = [...perQ.entries()].filter(([, v]) => v.total >= 2 && v.wrong / v.total > 0.4).sort((a, b) => b[1].wrong - a[1].wrong || b[1].total - a[1].total).slice(0, 10).map(([questionId, v]) => ({ questionId, ...v }));
-        children.push({ profile: p, progress, activeDays: [...active].sort((a, b) => a - b), daily, attempts, correct, weak });
+        children.push({ profile: p, progress, activeDays: [...active].sort((a, b) => a - b), daily, attempts, correct, assessmentHelp, weak });
       }
       return { children };
     },
@@ -234,14 +251,15 @@ export function createAccountService(db: Db): AccountService {
       for (const p of profiles) {
         const attempts = await db.select({ questionId: s.questionAttempts.questionId, correct: s.questionAttempts.correct, hintsUsed: s.questionAttempts.hintsUsed, at: s.questionAttempts.createdAt }).from(s.questionAttempts).where(eq(s.questionAttempts.studentId, p.id));
         const consents = await db.select({ purpose: s.consents.purpose, textVersion: s.consents.textVersion, grantedAt: s.consents.grantedAt, revokedAt: s.consents.revokedAt }).from(s.consents).where(eq(s.consents.studentId, p.id));
-        kids.push({ profile: p, progress: await readProgress(p.id), attempts, consents });
+        const assistance = await db.select({ event: s.studentProgress.topicId, at: s.studentProgress.updatedAt }).from(s.studentProgress).where(assistanceFor(p.id));
+        kids.push({ profile: p, progress: await readProgress(p.id), attempts, assistance, consents });
       }
       return { exportedAt: new Date().toISOString(), parent: { email: u.email, createdAt: u.createdAt }, children: kids };
     },
 
     async getSync(sess) {
       if (!sess.studentId) throw new AccountError("Choose who is learning first.", 400);
-      const rows = await db.select().from(s.studentProgress).where(eq(s.studentProgress.studentId, sess.studentId));
+      const rows = await db.select().from(s.studentProgress).where(progressFor(sess.studentId));
       const out = emptySync();
       for (const r of rows) {
         try {
@@ -259,7 +277,7 @@ export function createAccountService(db: Db): AccountService {
       if (!sess.studentId) throw new AccountError("Choose who is learning first.", 400);
       const studentId = sess.studentId;
       return db.transaction(async (tx) => {
-        const rows = await tx.select().from(s.studentProgress).where(eq(s.studentProgress.studentId, studentId));
+        const rows = await tx.select().from(s.studentProgress).where(progressFor(studentId));
         const have = emptySync();
         for (const r of rows) { try { if (r.kind === "lesson") have.lesson[r.topicId] = JSON.parse(r.dataJson); else if (r.kind === "practice") have.practice[r.topicId] = JSON.parse(r.dataJson); else if (r.kind === "revision") have.revision[r.topicId] = JSON.parse(r.dataJson); else if (r.kind === "mistake") have.mistakes[r.topicId] = JSON.parse(r.dataJson); else if (r.kind === "note") have.notes[r.topicId] = JSON.parse(r.dataJson); } catch { /* ignore */ } }
         const merged = mergeSync(have, incoming);

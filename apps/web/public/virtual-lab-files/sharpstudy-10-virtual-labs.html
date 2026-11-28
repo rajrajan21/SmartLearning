@@ -766,7 +766,7 @@
     ===================================================================== */
     const LAB_CONFIG = {
       CUSTOM_TTS_ENDPOINT: "",      // e.g. "/api/tts" (Google Cloud en-IN-Neural2-A / Azure NeerjaNeural)
-      GEMINI_PROXY_ENDPOINT: "",    // e.g. "/api/gemini-tutor"
+      GEMINI_PROXY_ENDPOINT: /^https?:$/.test(location.protocol) ? "/api/v1/tutor/lab" : "",    // e.g. "/api/gemini-tutor"
       NORMAL_SPEECH_RATE: 0.92,     // Clear Indian classroom pace
       SOLVE_SPEECH_RATE: 0.80,      // Slow, gentle Auto-Solve pace
       SOLVE_PAUSE_MS: 1100          // Breathing pause after each Auto-Solve narration
@@ -846,6 +846,40 @@
         });
       }
     };
+    // The same Malar narration used in the SharpStudy site tour.
+    {
+      const clips = {"1. Wiggle Power (AC) vs. Flat Power (DC). AC pushes electricity back and forth like ocean waves, creating moving magnetic waves. DC flows flat in one direction, so magnetic waves freeze and transformers stop!":"29f596f181250fa3","2. The Magic Iron Bridge. The Left Sender Coil turns wiggling AC into magnetic waves that travel through the iron core and wake up the Right Receiver Coil without touching!":"4dce27e68552c1d2","3. Step-Up vs. Step-Down. More copper loops on the Right Coil boosts voltage (Step-Up for Giant Robot). Fewer loops shrinks voltage safely (Step-Down for Phone).":"f0c2e5882302bf1c","1. Voltage (V) is the Push. A battery provides Voltage (V) \u2014 the electrical push that drives tiny electrons around the copper wire loop.":"9bcd488b9fc54e41","2. Resistance (R) is the Squeeze. A resistor squeezes the path like a narrow pipe. Higher resistance slows electrons down; lower resistance lets more current rush through.":"2b6967aab1329418","3. Current I = V / R & Safety Fuse. Current (Amps) equals Voltage divided by Resistance. If current goes above 3 Amps, our safety fuse trips to protect the bulb!":"a6be133105f9ea4a","1. How a Convex Lens Bends Light. A convex lens is thicker in the middle. Parallel rays of light bend inward and meet at a special point called the Focus (F).":"289235389d9c74ac","2. Real & Inverted Image (u > f). When the candle is farther than the focal length, light rays actually cross on the other side, forming an upside-down (inverted) real image!":"fe3638afa2ae1e07","3. Magnifying Glass Magic (u \u003c f). Bring the candle closer than the focal length! Rays spread apart and trace back to form a giant, upright virtual image \u2014 just like a magnifying glass!":"4452573705991fd3","1. What is Time Period (T)?. Time Period is the exact number of seconds a pendulum takes to complete one full swing \u2014 from left to right and back to left.":"e276e8a717c40c7e","2. String Length (L) Controls Speed. A shorter string swings back and forth rapidly. A longer string takes much more time for each swing!":"39bb33e005f983ee","1. Meet Reactive Metals (Li, Na, K, Ca). Group 1 metals like Lithium, Sodium, and Potassium love reacting with water \u2014 fizzing, darting around, and even sparking lilac flames!":"e435928037dec48e","2. Phenolphthalein Turns Pink. Metal + Water creates an alkaline base (hydroxide) plus Hydrogen gas. Phenolphthalein indicator stays clear in plain water and turns bright pink in a base!":"87be8ff823e337f1","3. Heating & Boiling at 100\u00b0C. Turn on the Bunsen burner to watch water temperature rise to 100\u00b0C as fast steam bubbles boil to the top.":"15824358433bb8cd","1. The Rainbow pH Scale (0 to 14). Acids (like Lemon Juice or HCl) have low pH 0\u20136 (red/orange). Bases (like Baking Soda or NaOH) have high pH 8\u201314 (blue/purple).":"4e4af1f27e0815fd","2. Neutral Water is Green (pH 7.0). Pure water sits right in the middle at pH 7.0, turning Universal Indicator a calm emerald green.":"15537ee0e9ae082c","1. Solid Ice (Below 0\u00b0C). When water is freezing cold, molecules lock tightly into a neat crystal grid and only wiggle gently in place.":"fe86f4d4a947c448","2. Liquid Water (0\u00b0C to 100\u00b0C). Add heat and molecules gain energy! They break free from the grid and slide smoothly past one another as flowing liquid.":"98d845ec94f3b8c9","1. Plants Are Solar Food Factories. Green leaves use Chlorophyll to trap Sunlight and combine Water (H\u2082O) + Carbon Dioxide (CO\u2082) to make Glucose sugar!":"5b2ec171c08cc685","2. Counting Oxygen (O\u2082) Bubbles. As the plant makes food, it releases pure Oxygen gas as tiny rising bubbles. Faster bubbles = faster photosynthesis!":"c7711873b5c4778d","1. Four Muscular Chambers. Your heart has two upper receiving rooms (Right & Left Atrium) and two strong lower pumping rooms (Right & Left Ventricle).":"9dd867e81dcdfc91","2. Blue vs. Red Blood Flow. The Right side pumps oxygen-poor blood (shown blue) to the Lungs to pick up fresh oxygen. The Left side pumps oxygen-rich blood (red) to your whole body!":"646c4803d2a0ed86","1. Cells Are the Building Blocks of Life. Every plant and animal is made of microscopic cells, each packed with tiny organs called organelles doing special jobs.":"beb64ad68c3fa398","2. Shared Organelles. Both Plant and Animal cells have a Nucleus (control center), Mitochondria (energy powerhouse), and Cell Membrane (gatekeeper).":"86e3666cc26a3424"};
+      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
+      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
+      let playing = null;
+      VoiceEngine.stop = function () {
+        if (playing) playing.finish(false);
+        browserStop();
+      };
+      VoiceEngine.speak = function (text, options = {}) {
+        if (!this.enabled || !text) return Promise.resolve();
+        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
+        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
+        this.stop();
+        return new Promise(resolve => {
+          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
+          player.playbackRate = options.slow ? 0.86 : 1;
+          const playback = { finish: fallback => {
+            if (playing !== playback) return;
+            playing = null;
+            player.onended = player.onerror = null;
+            player.pause();
+            player.removeAttribute('src');
+            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
+            else resolve();
+          } };
+          playing = playback;
+          player.onended = () => playback.finish(false);
+          player.onerror = () => playback.finish(true);
+          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
+        });
+      };
+    }
     VoiceEngine.init();
 
     function toggleVoice() {
@@ -2259,9 +2293,10 @@
           const res = await fetch(LAB_CONFIG.GEMINI_PROXY_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, liveContext })
+            body: JSON.stringify({ question, liveContext }),
+            signal: AbortSignal.timeout(12000)
           });
-          if (res.ok) { appendMsg('bot', (await res.json()).reply); return; }
+          if (res.ok) { const { reply } = await res.json(); if (reply) { appendMsg('bot', reply); return; } }
         } catch (_) {}
       }
 

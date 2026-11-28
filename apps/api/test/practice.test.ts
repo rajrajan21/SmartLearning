@@ -143,6 +143,21 @@ describe("practice API", () => {
     await request(app).post("/api/v1/practice/by-ids").send({ ids: [] }).expect(400);
     await request(app).post("/api/v1/practice/by-ids").send({ ids: ["nope"] }).expect(400);
   });
+  it("loads selected term chapters in a single request and respects curriculum visibility", async () => {
+    const term = "/api/v1/practice/terms/cbse/3/maths";
+    const chapter = "fun-with-shapes";
+    const pool = await request(app).get(term).query({ chapters: chapter + ",no-such-chapter" }).expect(200);
+    expect(pool.body.questions).toHaveLength(questionCount);
+    expect(JSON.stringify(pool.body)).not.toMatch(/whyWrong|"correct"|explanation|accepted/);
+    await request(app).get(term).expect(400);
+    await request(app).get(term).query({ chapters: "toy-joy" }).expect(200, { questions: [] });
+    await m.settings.update({ "catalog.hiddenContent": "cbse/3/maths/fun-with-shapes" }, "test");
+    try {
+      await request(app).get(term).query({ chapters: chapter }).expect(200, { questions: [] });
+    } finally {
+      await m.settings.update({ "catalog.hiddenContent": "" }, "test");
+    }
+  });
   it("grades a wrong answer with the specific reason, and records it once even if sent twice", async () => {
     const set = await get();
     const q = set.questions.find((x) => x.key === "r1-no-corners")!;
