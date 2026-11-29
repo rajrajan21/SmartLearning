@@ -7,8 +7,10 @@ const STATUS: Record<InviteCode["status"], string> = { active: "Working", revoke
 export function AccessCodes({ defaultMaxUses, defaultExpiryDays, mode }: { defaultMaxUses: number; defaultExpiryDays: number; mode: string }) {
   const [codes, setCodes] = useState<InviteCode[] | null>(null);
   const [label, setLabel] = useState("");
-  const [maxUses, setMaxUses] = useState(String(defaultMaxUses));
-  const [days, setDays] = useState(String(defaultExpiryDays));
+  const [maxUses, setMaxUses] = useState(String(defaultMaxUses || 10));
+  const [days, setDays] = useState(String(defaultExpiryDays || 30));
+  const [unlimited, setUnlimited] = useState(defaultMaxUses === 0);
+  const [neverExpires, setNeverExpires] = useState(defaultExpiryDays === 0);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -21,7 +23,7 @@ export function AccessCodes({ defaultMaxUses, defaultExpiryDays, mode }: { defau
     e.preventDefault();
     setBusy(true); setMsg(null);
     try {
-      const r = await admin.createCode({ label: label.trim() || undefined, maxUses: Math.max(0, Math.floor(Number(maxUses) || 0)), expiresInDays: Math.max(0, Math.floor(Number(days) || 0)) });
+      const r = await admin.createCode({ label: label.trim() || undefined, maxUses: unlimited ? 0 : Number(maxUses), expiresInDays: neverExpires ? 0 : Number(days) });
       setMsg({ kind: "ok", text: `New code: ${r.code.code}` }); setLabel(""); await load();
     } catch (x) { setMsg({ kind: "err", text: x instanceof Error ? x.message : "Could not make the code." }); } finally { setBusy(false); }
   };
@@ -37,8 +39,10 @@ export function AccessCodes({ defaultMaxUses, defaultExpiryDays, mode }: { defau
       <p>{mode === "invite" ? "The site is closed: visitors need one of the working codes below." : "The site is open to everyone right now. Codes only matter when you choose \"Invitation only\" above and save."}</p>
       <form onSubmit={create} className="codeform">
         <label>Note to yourself (optional)<input value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Class 3 parents" /></label>
-        <label>How many people can use it (0 = no limit)<input type="number" min={0} value={maxUses} onChange={(e) => setMaxUses(e.target.value)} /></label>
-        <label>Stops working after this many days (0 = never)<input type="number" min={0} value={days} onChange={(e) => setDays(e.target.value)} /></label>
+        <label><input type="checkbox" checked={neverExpires} onChange={(e) => setNeverExpires(e.target.checked)} /> Never expires</label>
+        {!neverExpires && <label>Expires after this many days<input type="number" min={1} max={3650} required value={days} onChange={(e) => setDays(e.target.value)} /></label>}
+        <label><input type="checkbox" checked={unlimited} onChange={(e) => setUnlimited(e.target.checked)} /> Unlimited uses</label>
+        {!unlimited && <label>Maximum number of uses<input type="number" min={1} max={10000} required value={maxUses} onChange={(e) => setMaxUses(e.target.value)} /></label>}
         <button className="btn" disabled={busy}>{busy ? "Making…" : "Make a new code"}</button>
       </form>
       {msg && <p role="status" className={msg.kind === "err" ? "err" : "ok"}><b>{msg.text}</b></p>}
@@ -48,7 +52,7 @@ export function AccessCodes({ defaultMaxUses, defaultExpiryDays, mode }: { defau
           <tbody>{codes.map((c) => (
             <tr key={c.id}>
               <td><code>{c.code}</code></td><td>{c.label ?? ""}</td>
-              <td>{c.uses}{c.maxUses === null ? "" : ` of ${c.maxUses}`}</td>
+              <td>{c.uses}{c.maxUses === null ? " · unlimited" : ` of ${c.maxUses}`}</td>
               <td>{c.expiresAt ? new Date(c.expiresAt).toLocaleDateString() : "Never"}</td>
               <td>{STATUS[c.status]}</td>
               <td>

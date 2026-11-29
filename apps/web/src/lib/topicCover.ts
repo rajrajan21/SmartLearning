@@ -28,6 +28,10 @@ const topics: [RegExp, string][] = [
 ];
 
 export function topicCover(subject: string, chapter: string, topic: string, title: string): string {
+  if (chapter === "toy-joy" && !topic) return lab("volume-nets");
+  if (chapter === "fair-share" && !topic) return lab("fraction-pizza");
+  if (chapter === "fun-with-shapes" && !topic) return cover("geometry");
+  if (chapter === "time-goes-on" && !topic) return lab("pendulum");
   if (chapter === "filling-and-lifting") {
     if (/compare|compar/i.test(topic)) return cover("compare-weights");
     if (/estimat/i.test(topic)) return cover("estimate-weights");

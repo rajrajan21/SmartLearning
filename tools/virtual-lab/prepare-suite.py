@@ -20,7 +20,7 @@ assert html.count("<script>") == 1 and html.count("</script>") == 1
 assert "CUSTOM_TTS_ENDPOINT: \"\"" in html and "GEMINI_PROXY_ENDPOINT: \"\"" in html
 assert not re.search(r'<(?:script|iframe)[^>]+src=|document\.cookie|\beval\(', html, re.I)
 html = html.replace("<meta charset=\"UTF-8\" />", """<meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />""", 1)
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'" />""", 1)
 assert "Content-Security-Policy" in html
 html = re.sub(r"Gemini AI (?:Lab|Maths|Arena|Viva(?: &amp; Lab)?) Tutor|SharpStudy (?:AI Maths|Lab) Tutor", "Sharp Teacher AI", html)
 if arena:

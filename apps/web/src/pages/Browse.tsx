@@ -33,14 +33,18 @@ import "./topic-covers.css";
 
 const LessonPlayer = lazy(() => import("../components/LessonPlayer").then(module => ({ default: module.LessonPlayer })));
 
-function useCurriculum() {
+function useCurriculumScope() {
   const { board = "cbse", cls = "0" } = useParams<{ board: string; cls: string }>();
-  const [attempt, retry] = useRetry();
-  const state = useBoard(board, attempt);
   const s = useSettings();
   const level = Number(cls);
   const allowed = Number.isInteger(level) && (s.get<number[]>("catalog.openClasses")).includes(level);
-  return { board, level, allowed, state, retry };
+  return { board, level, allowed };
+}
+
+function useCurriculum() {
+  const scope = useCurriculumScope();
+  const [attempt, retry] = useRetry();
+  return { ...scope, state: useBoard(scope.board, attempt), retry };
 }
 
 function ColourTiles() {
@@ -290,11 +294,15 @@ export function ChapterPage() {
 export function TopicPage() {
   const s = useSettings();
   const { subject = "", chapter = "", topic = "" } = useParams<{ subject: string; chapter: string; topic: string }>();
-  const { board, level, allowed } = useCurriculum();
+  const { board, level, allowed } = useCurriculumScope();
   const state = useTopic(board, level, subject, chapter, topic);
   const lessonOn = s.get("feature.lessons");
-  const lesson = useLesson(board, level, subject, chapter, topic, lessonOn);
-  const [prog] = useTopicProgress(lesson.status === "ready" ? lesson.data?.topicId : undefined);
+  const lessonIds = useLessonTopicIds(lessonOn);
+  const topicId = state.status === "ready" ? state.data.topic.id : undefined;
+  const lessonListed = !!topicId && lessonIds.has(topicId);
+  const fallbackLesson = useLesson(board, level, subject, chapter, topic, lessonOn && !!topicId && !lessonListed);
+  const hasLesson = lessonOn && (lessonListed || (fallbackLesson.status === "ready" && !!fallbackLesson.data));
+  const [prog] = useTopicProgress(topicId);
   const practiceOn = s.get("feature.practice");
   const classOn = s.get("feature.classroom") === true;
   const classIdx = useClassroomIndex(classOn);
@@ -312,14 +320,14 @@ export function TopicPage() {
     <div className="paper" style={{ ["--cover" as string]: subjectVar(d.subject.slug) }}>
       <Crumbs items={[{ href: "/", label: ui("home", s.lang) }, { href: base, label: s.name(d.subject.name) }, { href: `${base}/${d.chapter.slug}`, label: s.name(d.chapter.name) }, { label: s.name(d.topic.name) }]} />
       <h1 className="cover-title"><Title name={d.topic.name} /></h1>
-      {lesson.status === "ready" && lesson.data && s.get("feature.aiTutor") === true && s.get("tutor.inLessons") === true &&
-        <AskTeacher key={lesson.data.topicId} topicId={lesson.data.topicId} about={s.name(d.topic.name)} />}
-      <TopicTabs base={base} chapter={d.chapter.slug} topic={d.topic.slug} board={board} level={level} subject={d.subject.slug} current="learn" has={{ learn: (lessonOn && lesson.status === "ready" && !!lesson.data) || hasClass }} />
+      {hasLesson && s.get("feature.aiTutor") === true && s.get("tutor.inLessons") === true &&
+        <AskTeacher key={d.topic.id} topicId={d.topic.id} about={s.name(d.topic.name)} />}
+      <TopicTabs base={base} chapter={d.chapter.slug} topic={d.topic.slug} board={board} level={level} subject={d.subject.slug} current="learn" has={{ learn: hasLesson || hasClass }} />
       {s.get("notebook.enabled") === true && <p className="actions"><button type="button" className="link heart" aria-pressed={!!notes[d.topic.id]} onClick={() => toggleNote({ id: d.topic.id.slice(0, 60), href: `${base}/${d.chapter.slug}/${d.topic.slug}`, title: d.topic.name, subject: d.subject.name })}><span aria-hidden="true">{notes[d.topic.id] ? "❤️" : "🤍"}</span> {notes[d.topic.id] ? ui("nbSaved", s.lang) : ui("nbSave", s.lang)}</button></p>}
-      {hasClass && <p className="actions"><Link className="btn" href={`/classroom/${board}/${level}/${subject}/${chapter}/${topic}`}>🎓 {preferClass ? ui("startLesson", s.lang) : ui("classroomOpen", s.lang)}</Link></p>}
-      {lessonOn && lesson.status === "ready" && lesson.data && (
+      {hasClass && <p className="actions"><Link className="btn" href={`/classroom/${board}/${level}/${subject}/${chapter}/${topic}`}>🎓 {preferClass || !hasLesson ? ui("startLesson", s.lang) : ui("classroomOpen", s.lang)}</Link></p>}
+      {hasLesson && (
         <p className="actions">
-          <Link className="btn" href={`${link({ classLevel: level, subjectSlug: d.subject.slug, chapterSlug: d.chapter.slug, topicSlug: d.topic.slug })}/learn${preferClass ? "?steps" : ""}`}>
+          <Link className="btn" href={`${link({ classLevel: level, subjectSlug: d.subject.slug, chapterSlug: d.chapter.slug, topicSlug: d.topic.slug })}/learn${s.get("lesson.preferClassroom") === true ? "?steps" : ""}`}>
             {preferClass ? ui("stepLesson", s.lang) : prog?.done ? ui("reviewLesson", s.lang) : prog && prog.step > 0 ? ui("continueLesson", s.lang) : ui("startLesson", s.lang)}
           </Link>
           {prog?.done && s.get("lesson.progress.showTicks") && <span className="tick" role="img" aria-label={ui("lessonTick", s.lang)}>✓</span>}
@@ -345,7 +353,7 @@ export function TopicPage() {
 export function LessonPage() {
   const s = useSettings();
   const { subject = "", chapter = "", topic = "" } = useParams<{ subject: string; chapter: string; topic: string }>();
-  const { board, level, allowed } = useCurriculum();
+  const { board, level, allowed } = useCurriculumScope();
   const detail = useTopic(board, level, subject, chapter, topic);
   const lessonOn = s.get("feature.lessons");
   const lesson = useLesson(board, level, subject, chapter, topic, lessonOn);

@@ -6,6 +6,7 @@ import { publicResource, readPublicJson } from "./publicResource";
 
 const boards = publicResource<BoardCurriculum>();
 const lessonIds = publicResource<string[]>();
+const topics = publicResource<TopicDetail>();
 
 export type Load<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "error" };
 
@@ -41,18 +42,27 @@ export function useRetry(): [number, () => void] {
   return [n, useCallback(() => setN((x) => x + 1), [])];
 }
 
+const topicUrl = (board: string, scope: readonly (string | number)[]) =>
+  `/api/v1/curriculum/boards/${encodeURIComponent(board.toLowerCase())}/topics/${scope.map(encodeURIComponent).join("/")}`;
+
+export function requestTopic(board: string, cls: number, subject: string, chapter: string, topic: string) {
+  const url = topicUrl(board, [cls, subject, chapter, topic]);
+  return topics.read(url, () => readPublicJson<unknown>(url).then(TopicDetail.parse));
+}
+
 export function useTopic(board: string, cls: number, subject: string, chapter: string, topic: string): Load<TopicDetail> {
-  const [state, setState] = useState<Load<TopicDetail>>({ status: "loading" });
+  const url = topicUrl(board, [cls, subject, chapter, topic]);
+  const [response, setResponse] = useState<{ url: string; state: Load<TopicDetail> }>();
   useEffect(() => {
     let alive = true;
-    setState({ status: "loading" });
-    fetch(`/api/v1/curriculum/boards/${board}/topics/${cls}/${subject}/${chapter}/${topic}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((raw) => { if (alive) setState({ status: "ready", data: TopicDetail.parse(raw) }); })
-      .catch(() => { if (alive) setState({ status: "error" }); });
+    requestTopic(board, cls, subject, chapter, topic)
+      .then(data => { if (alive) setResponse({ url, state: { status: "ready", data } }); })
+      .catch(() => { if (alive) setResponse({ url, state: { status: "error" } }); });
     return () => { alive = false; };
-  }, [board, cls, subject, chapter, topic]);
-  return state;
+  }, [url, board, cls, subject, chapter, topic]);
+  if (response?.url === url) return response.state;
+  const cached = topics.peek(url);
+  return cached ? { status: "ready", data: cached } : { status: "loading" };
 }
 
 export function useSearch(board: string, query: string, limit: number, minChars: number) {
@@ -101,7 +111,7 @@ export function useLessonTopicIds(enabled: boolean): Set<string> {
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
-    lessonIds.read("all", () => fetch("/api/v1/lessons/available").then((r) => (r.ok ? r.json() : Promise.reject(new Error("x"))))
+    lessonIds.read("all", () => readPublicJson<{ topicIds: string[] }>("/api/v1/lessons/available")
       .then((d: { topicIds: string[] }) => { store.setJson("ss_lesson_ids", d.topicIds); return d.topicIds; }))
       .then(ids => { if (alive) setIds(new Set(ids)); })
       .catch(() => { /* keep saved list */ });

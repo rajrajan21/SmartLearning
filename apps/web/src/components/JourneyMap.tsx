@@ -2,6 +2,9 @@ import { Link, useLocation } from "wouter";
 import type { Progress } from "../lib/progress";
 import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
+import { useId } from "react";
+import { topicCover } from "../lib/topicCover";
+import "./learning-path-art.css";
 
 interface Topic { id: string; slug: string; name: { en: string; ta?: string } }
 interface Chapter { id: string; slug: string; position: number; name: { en: string; ta?: string }; topics: Topic[] }
@@ -31,6 +34,13 @@ const ICON: Record<JourneyState, string> = { done: "✓", doing: "●", todo: "�
 
 export interface RoadStop { id: string; href: string; name: { en: string; ta?: string }; state: JourneyState; num: number; here?: boolean }
 
+function stopPicture(stop: RoadStop): string {
+  const path = stop.href.split("?")[0]!.split("/").filter(Boolean);
+  if (path[0] === "classroom") path.shift();
+  const [, , subject = "", chapter = "", topic = ""] = path;
+  return topicCover(subject, chapter, topic === "learn" ? "" : topic, stop.name.en);
+}
+
 /** One road through a subject or a learning path: every stop coloured by how far the child has got. */
 export function JourneyMap({ chapters, base, progress, lessonIds }: { chapters: Chapter[]; base: string; progress: Record<string, Progress>; lessonIds: Set<string> }) {
   const stops: RoadStop[] = chapters.map((c) => ({ id: c.id, href: `${base}/${c.slug}`, name: c.name, state: journeyState(c, progress, lessonIds), num: c.position }));
@@ -39,6 +49,7 @@ export function JourneyMap({ chapters, base, progress, lessonIds }: { chapters: 
 
 export function JourneyRoad({ stops, title, streak = 0 }: { stops: RoadStop[]; title: Parameters<typeof ui>[0]; streak?: number }) {
   const s = useSettings();
+  const clipId = useId();
   const [, go] = useLocation();
   const L = (k: Parameters<typeof ui>[0]) => ui(k, s.lang);
   const chapters = stops;
@@ -76,14 +87,17 @@ export function JourneyRoad({ stops, title, streak = 0 }: { stops: RoadStop[]; t
               {isNow && <circle cx={p.x} cy={p.y} r={50} fill={k.fill} opacity=".35" filter="url(#jnGlow)" className="jn-pulse" />}
               <circle cx={p.x} cy={p.y} r={44} fill={k.ring} />
               <circle cx={p.x} cy={p.y} r={34} fill={k.fill} stroke="#fff" strokeWidth={4} />
-              <text x={p.x} y={p.y + 9} textAnchor="middle" fontSize={26} fontWeight={800} fill={k.ink}>{st === "done" || st === "soon" ? ICON[st] : c.num}</text>
+              <clipPath id={`${clipId}-${i}`}><circle cx={p.x} cy={p.y} r={32} /></clipPath>
+              <image href={stopPicture(c)} x={p.x - 32} y={p.y - 32} width={64} height={64} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId}-${i})`} aria-hidden="true" />
+              <circle cx={p.x} cy={p.y + 23} r={11} fill={k.fill} stroke="#fff" strokeWidth={1.5} />
+              <text x={p.x} y={p.y + 27} textAnchor="middle" fontSize={12} fontWeight={800} fill={k.ink}>{c.num}</text>
               <circle cx={p.x + 30} cy={p.y - 30} r={13} fill="#fff" stroke={k.fill} strokeWidth={3} /><text x={p.x + 30} y={p.y - 25} textAnchor="middle" fontSize={14} fontWeight={800} fill={k.fill}>{st === "done" ? "✓" : st === "doing" ? "…" : st === "todo" ? "▶" : "·"}</text>
               {lines.map((t, j) => <text key={j} x={p.x} y={p.y + 68 + j * 19} textAnchor="middle" fontSize={16} fontWeight={700} className="jn-name">{t}</text>)}
               {isNow && <text x={p.x} y={p.y - 56} textAnchor="middle" fontSize={15} fontWeight={800} fill={k.fill}>{L("jnYouAreHere")}</text>}
             </a>
           );
         })}
-        <text x={pos[chapters.length - 1]!.x} y={pos[chapters.length - 1]!.y + 120} textAnchor="middle" fontSize={20} aria-hidden="true">🏁</text>
+        {pos.at(-1) && <text x={pos.at(-1)!.x} y={pos.at(-1)!.y + 120} textAnchor="middle" fontSize={20} aria-hidden="true">🏁</text>}
       </svg>
     </section>
   );
@@ -103,7 +117,10 @@ export function SimplePath({ stops, title, streak = 0 }: { stops: RoadStop[]; ti
         {stops.map((x, i) => (
           <li key={x.id} className={`sp-${x.state}${i === now ? " sp-now" : ""}`}>
             <Link href={x.href} aria-current={i === now ? "step" : undefined} aria-label={`${x.num}: ${s.name(x.name)}. ${lab(x.state)}`}>
-              <span className="sp-dot" aria-hidden="true">{x.state === "done" ? "✓" : i === now ? "▶" : x.num}</span>
+              <span className="sp-dot sp-picture" aria-hidden="true">
+                <img src={stopPicture(x)} width="40" height="40" alt="" loading="lazy" decoding="async" />
+                <span className="sp-number">{x.state === "done" ? "✓" : i === now ? "▶" : x.num}</span>
+              </span>
               <span className="sp-name">{s.name(x.name)}</span>
               <span className="sp-state">{i === now ? L("jnYouAreHere") : lab(x.state)}</span>
             </Link>

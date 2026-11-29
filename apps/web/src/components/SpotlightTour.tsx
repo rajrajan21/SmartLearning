@@ -394,10 +394,6 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
             <SharpAiPanel board={board} page={path} close={() => setAiOpen(false)} />
           </Suspense>}
           <div className="help-hub-buttons">
-          {showSharpAi && <button type="button" className={`help-hub-fab sharp-ai-fab${aiOpen ? " open" : ""}`} aria-label="Sharp AI" title="Sharp AI"
-            aria-expanded={aiOpen} aria-haspopup="dialog" onClick={() => { setHelpOpen(false); setAiOpen(value => !value); }}>
-            <span aria-hidden="true"><Logo size={24} /></span>
-          </button>}
           {showHelpHub && <button
             type="button"
             className={`help-hub-fab${helpOpen ? " open" : ""}`}
@@ -407,6 +403,10 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
             onClick={() => { setAiOpen(false); setHelpOpen((v) => !v); }}
           >
             ?
+          </button>}
+          {showSharpAi && <button type="button" className={`help-hub-fab sharp-ai-fab${aiOpen ? " open" : ""}`} aria-label="Sharp AI" title="Sharp AI"
+            aria-expanded={aiOpen} aria-haspopup="dialog" onClick={() => { setHelpOpen(false); setAiOpen(value => !value); }}>
+            <span aria-hidden="true"><Logo size={24} /></span>
           </button>}
           </div>
         </div>

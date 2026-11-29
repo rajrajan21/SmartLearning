@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { type SearchHit, type TopicDetail } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { readPublicJson } from "../lib/publicResource";
+import { requestTopic } from "../lib/curriculum";
 import { AskTeacher } from "./AskTeacher";
 
 type Destination = { href: string; label: string; terms: RegExp };
@@ -37,7 +38,7 @@ export default function SharpAiPanel({ board, page, close }: { board: string; pa
     setBusy(true);
     setAnswer(undefined);
     try {
-      setTopic(await readPublicJson<TopicDetail>(`/api/v1/curriculum/boards/${code}/topics/${grade}/${subject}/${chapter}/${slug}`));
+      setTopic(await requestTopic(code!, Number(grade), subject!, chapter!, slug!));
     } catch {
       setAnswer({ text: ta ? "பாடத்தை இப்போது திறக்க இயலவில்லை." : "The lesson couldn’t be opened. Try again.", links: [] });
     } finally { setBusy(false); }
