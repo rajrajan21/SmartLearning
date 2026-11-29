@@ -1,5 +1,5 @@
 import { Route, Switch, Router, useLocation } from "wouter";
-import { Component, lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, type ComponentType, type ReactNode } from "react";
 import type { ReactElement } from "react";
 /** Pages that most visitors never open are loaded the first time they are visited, so the first page opens faster. */
 function named<M extends Record<string, unknown>>(load: () => Promise<M>, name: keyof M & string) { return lazy(() => load().then((m) => ({ default: m[name] as ComponentType<any> }))); }
@@ -28,13 +28,17 @@ import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } 
 import { Layout } from "./components/Layout";
 import { NotFound } from "./components/bits";
 import { readBoard } from "./lib/curriculum";
-import { readClassroomIndex } from "./lib/classroom";
+import { preloadModelLesson, readClassroomIndex } from "./lib/classroom";
+import { useActiveBoard } from "./lib/activeBoard";
+import { matchesSample } from "./lib/sampleLesson";
+import { preloadPapers } from "./lib/paperIndex";
 import { preloadRevisionQuestions } from "./lib/revisionQuestions";
 import { Home } from "./pages/Home";
 import { ClassPage, SubjectPage, ChapterPage, TopicPage, LessonPage } from "./pages/Browse";
 const loadClassroomHub = () => import("./pages/ClassroomHub");
 const ClassroomHub = named(loadClassroomHub, "ClassroomHub");
-const ClassroomPage = named(() => import("./pages/Classroom"), "ClassroomPage");
+const loadClassroomPage = () => import("./pages/Classroom");
+const ClassroomPage = named(loadClassroomPage, "ClassroomPage");
 const ExamPage = named(() => import("./pages/Exam"), "ExamPage");
 const WorksheetPage = named(() => import("./pages/Worksheet"), "WorksheetPage");
 const loadPapers = () => import("./pages/Papers");
@@ -89,7 +93,8 @@ function warmPage(path: string) {
     return void loadClassroomHub().catch(() => {});
   }
 
-  if (path === "/papers") return void loadPapers().then(m => m.preloadPapers()).catch(() => {});
+  if (path === "/papers") return void loadPapers().catch(() => {});
+  if (path.startsWith("/classroom/")) return void loadClassroomPage().catch(() => {});
   if (path === "/notebook") return void loadNotebook().catch(() => {});
   const load = interactiveRoutes["/" + path.split("/")[1]];
   if (load) return void load().catch(() => {});
@@ -163,11 +168,44 @@ export function Routes() {
 export function Site() {
   const [path] = useLocation();
   const s = useSettings();
-  const preparePage = (target: string, active: string) => {
+  const activeBoard = useActiveBoard();
+  const preloadData = (target: string, active: string) => {
     if (target === "/revise" && s.get("feature.mastery") === true && s.get("mastery.revision.enabled") === true) {
       void preloadRevisionQuestions(s.get<number>("mastery.revision.dailyLimit")).catch(() => {});
     }
-    if (target === "/progress") void readBoard(active).catch(() => {});
+    if (target === "/progress" && s.get("feature.mastery") === true && s.get("mastery.progressPage") === true) void readBoard(active).catch(() => {});
+    if (target === "/papers" && s.get("feature.papers") === true) void preloadPapers().catch(() => {});
+    const [prefix, board, cls, subject, chapter, topic] = target.split("/").filter(Boolean);
+    if (prefix !== "classroom" || !board || !cls || !subject || !chapter || !topic
+      || s.get("feature.classroom") !== true || s.get("classroom.model3.enabled") === false) return;
+    const key = catalogKey(board, cls, subject, chapter, topic);
+    const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
+    const textbook = !catalogIsHidden(hidden, key, "2");
+    const sharp = !catalogIsHidden(hidden, key, "3");
+    const sample = textbook && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
+    if ((textbook || sharp) && (sample || s.get<string>("classroom.model3.defaultMode") !== "model1")) {
+      void preloadModelLesson(board, cls, subject, chapter, topic).catch(() => {});
+    }
+  };
+  useEffect(() => {
+    preloadData(path, activeBoard);
+    if (path !== "/") return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || connection?.effectiveType?.includes("2g")) return;
+    const warm = () => {
+      warmPage("/revise");
+      warmPage("/progress");
+      warmPage("/papers");
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(warm);
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(warm, 1000);
+    return () => window.clearTimeout(timer);
+  }, [path, activeBoard, s]);
+  const preparePage = (target: string, active: string) => {
+    preloadData(target, active);
     const [board, level] = target.split("/").filter(Boolean);
     if (board?.toUpperCase() === active.toUpperCase() && /^\d+$/.test(level ?? "")) void readBoard(active).catch(() => {});
     warmPage(target);

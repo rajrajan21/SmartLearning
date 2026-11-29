@@ -25,6 +25,20 @@ export const Manifest = z.object({ version: z.literal(1), entries: z.record(z.st
 export type Manifest = z.infer<typeof Manifest>;
 export const emptyManifest = (): Manifest => ({ version: 1, entries: {} });
 
+// Keep the runtime index in its original JSON representation. Parsing the full
+// schema would copy every word-timing array before the first clip could play.
+const runtimeManifest = z.object({ version: z.literal(1), entries: z.custom<Record<string, unknown>>(
+  value => typeof value === "object" && value !== null && !Array.isArray(value),
+) });
+
+function readRuntimeEntries(path: string): Record<string, unknown> | undefined {
+  try {
+    const parsed = runtimeManifest.safeParse(JSON.parse(readFileSync(path, "utf8")));
+    if (parsed.success) return parsed.data.entries;
+  } catch { /* Keep serving the last readable index while generation publishes a new copy. */ }
+  console.error("invalid_audio_manifest", path);
+}
+
 /** Same sentence + voice + speed + language always gives the same key, so unchanged sentences are never regenerated. */
 export const audioKey = (p: { lang: Lang; voice: string; speed: number; text: string }): string =>
   createHash("sha1").update([p.lang, p.voice, p.speed.toFixed(2), p.text].join("|")).digest("hex").slice(0, 16);
@@ -68,27 +82,29 @@ export interface AudioStore {
 export function createAudioStore(opts: { manifestPath: string; voicesPath: string; phrasesPath: string; filesDir: string; urlBase?: string }): AudioStore {
   const base = opts.urlBase ?? "/api/v1/audio";
   const supplementalPath = join(dirname(opts.manifestPath), "foundation-manifest.json");
-  let manifest = emptyManifest(), supplemental = emptyManifest(), voices: VoiceMap = {};
+  let manifest: Record<string, unknown> = {}, supplemental: Record<string, unknown> = {}, voices: VoiceMap = {};
   let mTime = -1, fTime = -1, vTime = -1;
   let lastCheck = 0;
   const fresh = () => {
     // Pick up newly generated audio without restarting the server. The files are looked at most once per "file check" interval (Admin > Site and performance).
     const every = perf().fileCheckSeconds * 1000, now = Date.now();
-    if (every > 0 && mTime !== -1 && now - lastCheck < every) return;
+    if (every > 0 && now - lastCheck < every) return;
     lastCheck = now;
     if (existsSync(opts.manifestPath)) {
       const t = statSync(opts.manifestPath).mtimeMs;
-      if (t !== mTime) { const r = Manifest.safeParse(JSON.parse(readFileSync(opts.manifestPath, "utf8"))); if (r.success) { manifest = r.data; mTime = t; } else console.error("invalid_audio_manifest"); }
+      if (t !== mTime) {
+        const entries = readRuntimeEntries(opts.manifestPath);
+        if (entries) { manifest = entries; mTime = t; }
+      }
     }
     if (existsSync(supplementalPath)) {
       const t = statSync(supplementalPath).mtimeMs;
       if (t !== fTime) {
-        const result = Manifest.safeParse(JSON.parse(readFileSync(supplementalPath, "utf8")));
-        if (result.success) { supplemental = result.data; fTime = t; }
-        else console.error("invalid_foundation_audio_manifest");
+        const entries = readRuntimeEntries(supplementalPath);
+        if (entries) { supplemental = entries; fTime = t; }
       }
     } else if (fTime !== -1) {
-      supplemental = emptyManifest();
+      supplemental = {};
       fTime = -1;
     }
     if (existsSync(opts.voicesPath)) {
@@ -103,8 +119,13 @@ export function createAudioStore(opts: { manifestPath: string; voicesPath: strin
     const cfg = voices[teacher]?.[lang];
     if (!cfg || !text?.trim()) return undefined;
     const key = audioKey({ lang, voice: cfg.voice, speed: cfg.speed, text: speechText(text, lang) });
-    const e = supplemental.entries[key] ?? manifest.entries[key];
-    return e && hasFile(e.file) ? { url: `${base}/${e.file}`, durationMs: e.durationMs, words: e.words } : undefined;
+    const extra = supplemental[key];
+    const baseEntry = manifest[key];
+    if (!extra && !baseEntry) return undefined;
+    // A bad supplemental entry must not mask a usable clip from the base manifest.
+    const supplementalEntry = extra ? ManifestEntry.safeParse(extra).data : undefined;
+    const entry = supplementalEntry ?? (baseEntry ? ManifestEntry.safeParse(baseEntry).data : undefined);
+    return entry && hasFile(entry.file) ? { url: `${base}/${entry.file}`, durationMs: entry.durationMs, words: entry.words } : undefined;
   };
   const refs = (teacher: string, text: { en?: string; ta?: string; hi?: string } | undefined): LangAudio | undefined => {
     if (!text) return undefined;
@@ -147,8 +168,15 @@ export function createAudioStore(opts: { manifestPath: string; voicesPath: strin
     fresh();
     const s = `${mTime}:${fTime}:${vTime}`;
     if (s !== voiceSetStamp) {
-      voiceSet = new Set(Object.values(manifest.entries).map((e) => e.voice));
-      for (const entry of Object.values(supplemental.entries)) voiceSet.add(entry.voice);
+      voiceSet = new Set();
+      for (const entries of [manifest, supplemental]) {
+        for (const key in entries) {
+          const entry = entries[key];
+          if (entry && typeof entry === "object" && "voice" in entry && typeof entry.voice === "string") {
+            voiceSet.add(entry.voice);
+          }
+        }
+      }
       voiceSetStamp = s;
     }
     return voiceSet;

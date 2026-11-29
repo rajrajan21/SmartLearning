@@ -1,12 +1,30 @@
 import { useEffect, useMemo, useState } from "react";
-import { ClassroomIndex, PublicClassroom, catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys, teachingModels } from "@studysmart/shared";
-import { useLessonRequest, type Load } from "./curriculum";
+import { ClassroomIndex, PublicClassroom, catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys, teachingModels, type Model3Lesson } from "@studysmart/shared";
+import { readLessonJson, useLessonRequest, type Load } from "./curriculum";
 import { publicResource, readPublicJson } from "./publicResource";
 
 import { store } from "./storage";
 import { useSettings } from "./settings";
 
 const index = publicResource<ClassroomIndex>();
+const modelLessons = publicResource<unknown>();
+const readClassroomLesson = (url: string) => readLessonJson(url, true);
+const readModelLesson = (url: string, refresh = false) => modelLessons.read(url, () => readClassroomLesson(url), refresh);
+const modelUrl = (board: string, cls: string, subject: string, chapter: string, topic: string) =>
+  `/api/v1/classroom/model3/${[board, cls, subject, chapter].map(encodeURIComponent).join("/")}?topic=${encodeURIComponent(topic)}`;
+const parseModelLesson = (raw: unknown) => {
+  const lesson = raw as Model3Lesson;
+  if (lesson?.model !== "3.0") throw new Error("Invalid classroom model");
+  return lesson;
+};
+
+export function preloadModelLesson(board: string, cls: string, subject: string, chapter: string, topic: string) {
+  return readModelLesson(modelUrl(board, cls, subject, chapter, topic));
+}
+
+export function useModelLesson(board: string, cls: string, subject: string, chapter: string, topic: string, enabled: boolean, attempt: number) {
+  return useLessonRequest(modelUrl(board, cls, subject, chapter, topic), parseModelLesson, enabled, attempt, readModelLesson);
+}
 const catalogCacheKey = "ss_classroom_catalog_v1";
 const requestUrl = (catalogOnly: boolean) => "/api/v1/classroom/index" + (catalogOnly ? "?catalog=1" : "");
 export function readClassroomIndex(retry = false, catalogOnly = true) {
@@ -20,7 +38,7 @@ export function readClassroomIndex(retry = false, catalogOnly = true) {
 
 export function useClassroom(board: string, cls: string, subject: string, chapter: string, topic: string, enabled: boolean, attempt = 0, voice = ""): Load<PublicClassroom | null> {
   const url = `/api/v1/classroom/${board}/${cls}/${subject}/${chapter}/${topic}${voice ? `?voice=${encodeURIComponent(voice)}` : ""}`;
-  return useLessonRequest(url, PublicClassroom.parse, enabled, attempt);
+  return useLessonRequest(url, PublicClassroom.parse, enabled, attempt, readClassroomLesson);
 }
 
 export function useClassroomIndex(enabled: boolean, attempt = 0, catalogOnly = true): Load<ClassroomIndex> {
@@ -33,7 +51,7 @@ export function useClassroomIndex(enabled: boolean, attempt = 0, catalogOnly = t
     return saved && saved.success ? { status: "ready", data: saved.data } : { status: "loading" };
   });
   useEffect(() => {
-    if (!enabled) { setState({ status: "ready", data: { items: [], voices: [], defaultVoice: "malar" } }); return; }
+    if (!enabled) return;
     let alive = true;
     readClassroomIndex(attempt > 0, catalogOnly)
       .then((data) => { if (alive) setState({ status: "ready", data }); })

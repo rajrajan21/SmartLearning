@@ -78,16 +78,17 @@ export function requestTopic(board: string, cls: number, subject: string, chapte
   return topics.read(url, () => readPublicJson<unknown>(url).then(TopicDetail.parse));
 }
 
-export function useTopic(board: string, cls: number, subject: string, chapter: string, topic: string): Load<TopicDetail> {
+export function useTopic(board: string, cls: number, subject: string, chapter: string, topic: string, enabled = true): Load<TopicDetail> {
   const url = topicUrl(board, [cls, subject, chapter, topic]);
   const [response, setResponse] = useState<{ url: string; state: Load<TopicDetail> }>();
   useEffect(() => {
+    if (!enabled) return;
     let alive = true;
     requestTopic(board, cls, subject, chapter, topic)
       .then(data => { if (alive) setResponse({ url, state: { status: "ready", data } }); })
       .catch(() => { if (alive) setResponse({ url, state: { status: "error" } }); });
     return () => { alive = false; };
-  }, [url, board, cls, subject, chapter, topic]);
+  }, [url, board, cls, subject, chapter, topic, enabled]);
   if (response?.url === url) return response.state;
   const cached = topics.peek(url);
   return cached ? { status: "ready", data: cached } : { status: "loading" };
@@ -112,18 +113,33 @@ export function useSearch(board: string, query: string, limit: number, minChars:
   return { hits, busy };
 }
 
+export async function readLessonJson(url: string, retryTransient = false): Promise<unknown> {
+  const fetchLesson = () => fetch(url, { signal: AbortSignal.timeout(12_000) });
+  let response = await fetchLesson().catch(error => {
+    if (!retryTransient) throw error;
+    return null;
+  });
+  if (retryTransient && (!response || [502, 503, 504].includes(response.status))) {
+    response = await fetchLesson();
+  }
+  if (response?.status === 404) return null;
+  if (!response?.ok) throw new Error(String(response?.status));
+  return response.json();
+}
+
+const readDefaultLesson = (url: string) => readLessonJson(url);
+
 /** Keep a response tied to its request, including route changes and retries. */
-export function useLessonRequest<T>(url: string, parse: (raw: unknown) => T, enabled: boolean, attempt = 0): Load<T | null> {
+export function useLessonRequest<T>(url: string, parse: (raw: unknown) => T, enabled: boolean, attempt = 0, load: (url: string, refresh: boolean) => Promise<unknown> = readDefaultLesson): Load<T | null> {
   const [response, setResponse] = useState<{ url: string; attempt: number; state: Load<T | null> } | null>(null);
   useEffect(() => {
     if (!enabled) { setResponse(null); return; }
     let alive = true;
-    fetch(url, { signal: AbortSignal.timeout(12_000) })
-      .then((r) => r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+    load(url, attempt > 0)
       .then((raw) => { if (alive) setResponse({ url, attempt, state: { status: "ready", data: raw === null ? null : parse(raw) } }); })
       .catch(() => { if (alive) setResponse({ url, attempt, state: { status: "error" } }); });
     return () => { alive = false; };
-  }, [url, parse, enabled, attempt]);
+  }, [url, parse, enabled, attempt, load]);
   if (!enabled) return { status: "ready", data: null };
   return response?.url === url && response.attempt === attempt ? response.state : { status: "loading" };
 }

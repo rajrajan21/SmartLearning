@@ -1,11 +1,12 @@
 import { VoiceSearchInput } from "../components/VoiceSearchInput";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { keyedPaperAnswer, qKey, scoreByChapter, scorePaper, type Paper, type PaperAttempt, type PaperIndex, type PaperIndexEntry } from "@studysmart/shared";
+import { keyedPaperAnswer, qKey, scoreByChapter, scorePaper, type Paper, type PaperAttempt, type PaperIndexEntry } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
 import { publicResource, readPublicJson } from "../lib/publicResource";
+import { paperIndex, paperListUrl } from "../lib/paperIndex";
 
 const HISTORY = "papers.history";
 type Hist = Record<string, { total: number; of: number; at: string }>;
@@ -13,10 +14,6 @@ const sorter = (m: string) => (a: PaperIndexEntry, b: PaperIndexEntry) => (m ===
 const BOARD_NAME: Record<string, string> = { cbse: "CBSE", matric: "Matric", stateboard: "State Board", ncert: "NCERT" };
 const KIND_NAME: Record<string, string> = { sample: "Sample paper", previous: "Previous year", model: "Model paper", quiz: "Quiz", worksheet: "Worksheet", test: "Test paper" };
 const T = (lang: string, en: string, ta: string) => (lang === "ta" ? ta : en);
-
-const paperIndex = publicResource<PaperIndex>();
-const paperListUrl = "/api/v1/papers";
-export const preloadPapers = () => paperIndex.read(paperListUrl, () => readPublicJson<PaperIndex>(paperListUrl));
 
 function useFetch<T>(url: string, resource?: ReturnType<typeof publicResource<T>>) {
   const [st, setSt] = useState<{ status: "loading" } | { status: "error" } | { status: "ready"; data: T }>(() => {

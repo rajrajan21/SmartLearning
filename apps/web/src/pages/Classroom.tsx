@@ -9,14 +9,14 @@ import { getProgress, saveProgress } from "../lib/progress";
 import { dayNumber } from "../lib/streak";
 import { recordLessonOpened } from "../lib/lesson-guide";
 import { Link, useParams } from "wouter";
-import { catalogIsHidden, catalogKey, catalogVisibilityKey, estimateDurationMs, hiddenCatalogKeys, sceneAt, type Model3Lesson, type PublicClassroom, type VoiceInfo } from "@studysmart/shared";
+import { catalogIsHidden, catalogKey, catalogVisibilityKey, estimateDurationMs, hiddenCatalogKeys, sceneAt, type PublicClassroom, type VoiceInfo } from "@studysmart/shared";
 import { Model3Player } from "../components/Model3Player";
 import { useSettings } from "../lib/settings";
 import { visualsPolicy, withoutGeneratedSteps, withoutVisualSteps } from "../lib/visuals";
 import { ui } from "../lib/i18n";
-import { useRetry } from "../lib/curriculum";
+import { useRetry, useTopic } from "../lib/curriculum";
 import { matchesSample, sample } from "../lib/sampleLesson";
-import { useClassroom, useClassroomIndex } from "../lib/classroom";
+import { useClassroom, useClassroomIndex, useModelLesson } from "../lib/classroom";
 import { usePhrases } from "../lib/practice";
 import { ClassBoard, type BoardStyle } from "../components/ClassBoard";
 import { LessonAssessments, type LessonTab } from "../components/LessonAssessments";
@@ -42,38 +42,34 @@ export function ClassroomPage() {
   const textbook = advanced && !catalogIsHidden(hidden, key, "2");
   const sharp = advanced && !catalogIsHidden(hidden, key, "3");
   const [attempt, retry] = useRetry();
-  const idx = useClassroomIndex(on, 0, false);
-  const voices = idx.status === "ready" ? idx.data.voices : [];
   const demo = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sample")
     && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
-  const [voice, setVoice] = useState(() => demo ? "kani" : store.get("ss_class_voice") ?? "");
-  const chosen = idx.status === "ready" && !voices.some(v => v.id === voice && v.ready) ? "" : voice;
-  const st = useClassroom(board, cls, subject, chapter, topic, on && foundation, attempt, chosen);
-  const [model, setModel] = useState<{ key: string; data: Model3Lesson | null }>();
   const [mode, setMode] = useState<"foundation" | "advanced">();
-  const modelKey = JSON.stringify([board, cls, subject, chapter, topic, textbook, sharp, attempt]);
-  const modelRequested = on && (textbook || sharp) && (!demo || !foundation);
-  const m3 = modelRequested && model?.key === modelKey ? model.data : null;
-  useEffect(() => {
-    if (!modelRequested) return;
-    let alive = true;
-    fetch(`/api/v1/classroom/model3/${board}/${cls}/${subject}/${chapter}?topic=${encodeURIComponent(topic)}`, { signal: AbortSignal.timeout(12_000) })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: Model3Lesson | null) => { if (alive) setModel({ key: modelKey, data: d?.model === "3.0" ? d : null }); })
-      .catch(() => { if (alive) setModel({ key: modelKey, data: null }); });
-    return () => { alive = false; };
-  }, [modelRequested, modelKey, board, cls, subject, chapter, topic]);
-  if (!on) return <NotFound />;
+  const prefersAdvanced = (demo && textbook) || s.get<string>("classroom.model3.defaultMode") !== "model1";
+  const preferred = mode ?? (prefersAdvanced ? "advanced" : "foundation");
+  const model = useModelLesson(board, cls, subject, chapter, topic, on && (textbook || sharp), attempt);
+  const m3 = model.status === "ready" ? model.data : null;
+  const waitingForModel = preferred === "advanced" && model.status === "loading";
+  const showModel = !!m3 && (!foundation || preferred === "advanced");
+  const loadFoundation = on && foundation && !waitingForModel && !showModel;
+  const [voice, setVoice] = useState(() => demo ? "kani" : store.get("ss_class_voice") ?? "");
+  const st = useClassroom(board, cls, subject, chapter, topic, loadFoundation, attempt, voice);
+  const foundationReady = st.status === "ready" && !!st.data;
+  const idx = useClassroomIndex(foundationReady, 0, false);
+  const voices = foundationReady && idx.status === "ready" ? idx.data.voices : [];
+  const tutor = s.get("feature.aiTutor") === true && s.get("tutor.inLessons") === true;
+  const modelTopic = useTopic(board, Number(cls), subject, chapter, topic, on && showModel && tutor);
   const currentLesson = st.status === "ready" ? st.data : null;
-  const teacher = currentLesson?.topicId && s.get("feature.aiTutor") === true && s.get("tutor.inLessons") === true
-    ? <AskTeacher key={currentLesson.topicId} topicId={currentLesson.topicId} about={s.name(currentLesson.title)} />
-    : null;
-  const chosenMode = mode ?? (s.get<string>("classroom.model3.defaultMode") === "model1" ? "foundation" : "advanced");
-  if (m3 && (!foundation || chosenMode === "advanced")) {
-    return <><Model3Player lesson={m3} topic={topic} back={`/${board}/${cls}/${subject}/${chapter}/${topic}`} showTextbook={textbook} showSharp={sharp} onSwitchModel1={foundation ? () => setMode("foundation") : undefined} />{teacher}</>;
+  const topicId = showModel && modelTopic.status === "ready" ? modelTopic.data.topic.id : currentLesson?.topicId;
+  const title = showModel ? m3?.title : currentLesson && s.name(currentLesson.title);
+  const teacher = tutor && topicId && title ? <AskTeacher key={topicId} topicId={topicId} about={title} /> : null;
+  const back = `/${board}/${cls}/${subject}/${chapter}/${topic}`;
+  if (!on) return <NotFound />;
+  if (m3 && showModel) {
+    return <><Model3Player lesson={m3} topic={topic} back={back} showTextbook={textbook} showSharp={sharp && !(demo && textbook)} onSwitchModel1={foundation ? () => setMode("foundation") : undefined} />{teacher}</>;
   }
-  if ((!foundation && modelRequested && model?.key !== modelKey) || st.status === "loading") return <Loading />;
-  if (st.status === "error") return <ErrorBox onRetry={retry} />;
+  if (waitingForModel || (!foundation && model.status === "loading") || st.status === "loading") return <Loading />;
+  if (st.status === "error" || (!st.data && model.status === "error")) return <ErrorBox onRetry={retry} />;
   if (!st.data) return <NotFound />;
   const sameSubject = idx.status === "ready"
     ? idx.data.items.filter((i) => i.board.toLowerCase() === board.toLowerCase() && String(i.classLevel) === String(cls) && i.subject === subject)
@@ -82,7 +78,7 @@ export function ClassroomPage() {
   const nextItem = curIdx >= 0 ? sameSubject[curIdx + 1] : undefined;
   const nextHref = nextItem ? `/classroom/${nextItem.board.toLowerCase()}/${nextItem.classLevel}/${nextItem.subject}/${nextItem.chapter}/${nextItem.topic}` : null;
   const nextLabel = nextItem ? s.name(nextItem.title) : null;
-  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={st.data} voices={voices} voice={chosen} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={`/${board}/${cls}/${subject}/${chapter}/${topic}`} nextHref={nextHref} nextLabel={nextLabel} hasModel3={!!m3} modelLabel={textbook ? "📖 Model 2.0 · Textbook" : "🎓 Model 3.0 · Sharp"} onSwitchModel3={() => setMode("advanced")} />{teacher}</>;
+  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={st.data} voices={voices} voice={st.data.voiceUsed ?? voice} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={back} nextHref={nextHref} nextLabel={nextLabel} hasModel3={!!m3} modelLabel={textbook ? "📖 Model 2.0 · Textbook" : "🎓 Model 3.0 · Sharp"} onSwitchModel3={() => setMode("advanced")} />{teacher}</>;
 }
 
 const recording = (step: PublicClassroom["steps"][number], lang: "en" | "ta" | "hi", mute: boolean) => mute ? undefined : step.audio?.[lang] ?? step.audio?.en;

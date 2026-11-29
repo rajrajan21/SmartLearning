@@ -7,6 +7,8 @@ import { AccountProvider } from "./lib/account";
 import { Layout } from "./components/Layout";
 import { Routes } from "./App";
 import { useClassroom } from "./lib/classroom";
+import { sample } from "./lib/sampleLesson";
+import sampleModel from "../../../content/model3/cbse-6-science-exploring-magnets.json";
 
 import { getProgress } from "./lib/progress";
 import { dayNumber } from "./lib/streak";
@@ -22,9 +24,11 @@ const lesson = {
   ],
 };
 let settings: Record<string, unknown> = {};
-function mount(path: string) {
+function mount(path: string, respond?: (url: string) => Response | undefined) {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     const ok = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status });
+    const response = respond?.(url);
+    if (response) return response;
     if (url.includes("/settings/public")) return ok({ values: settings });
     if (url.includes("/practice/boards")) return ok({ topicId, questions: [{ id: topicId, key: "q", round: 1, type: "true_false", stem: { en: "Four quarters make a whole." }, hints: [] }] });
     if (url.includes("/classroom/index")) return ok({ items: [{ board: "CBSE", classLevel: 3, subject: "maths", chapter: "fair-share", topic: "halves-and-quarters", title: lesson.title, steps: 2 }] });
@@ -37,6 +41,26 @@ function mount(path: string) {
 beforeEach(() => { cleanup(); localStorage.clear(); settings = { "classroom.browserVoice": false }; vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce"), addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })); });
 
 describe("classroom", () => {
+  it("retries the sample after a gateway error and opens directly in Model 2.0", async () => {
+    settings["classroom.model3.defaultMode"] = "model1";
+    window.history.replaceState(null, "", sample.href);
+    const path = sample.href.split("?")[0]!;
+    const url = "/api/v1/classroom/model3/cbse/6/science/exploring-magnets?topic=magnetic-and-non-magnetic";
+    let requests = 0;
+    try {
+      mount(path, target => target === url
+        ? (++requests === 1 ? new Response(null, { status: 504 }) : Response.json(sampleModel))
+        : undefined);
+      const textbook = await screen.findByRole("button", { name: /Model 2.0/ });
+      expect(textbook.getAttribute("aria-current")).toBe("true");
+      expect(requests).toBe(2);
+      expect(vi.mocked(fetch).mock.calls.some(([target]) => String(target).startsWith("/api/v1" + path))).toBe(false);
+      expect(vi.mocked(fetch).mock.calls.some(([target]) => target === "/api/v1/classroom/index")).toBe(false);
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
+  });
+
   it("loads a newly enabled request and does not show a previous lesson's missing result", async () => {
     const fetchLesson = vi.fn((url: string) => {
       if (url.endsWith("/missing")) return Promise.resolve(new Response(null, { status: 404 }));
