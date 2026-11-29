@@ -8,7 +8,6 @@ import { LessonAssessments, type LessonTab } from "./LessonAssessments";
 
 type LevelKey = "1" | "2";
 type VoiceMode = "tanglish" | "en" | "en-ta" | "ta";
-type BoardEdition = "2.0" | "3.0";
 
 function pickCloudVoices(): SpeechSynthesisVoice[] {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
@@ -96,20 +95,16 @@ function ChalkLab({ step, onContinue }: { step: Model3Step; onContinue: () => vo
   );
 }
 
-export function Model3Player({
+export function TextbookPlayer({
   lesson,
   topic,
   back,
   onSwitchModel1,
-  showTextbook = true,
-  showSharp = true,
 }: {
   lesson: Model3Lesson;
   topic?: string;
   back: string;
   onSwitchModel1?: () => void;
-  showTextbook?: boolean;
-  showSharp?: boolean;
 }) {
   const s = useSettings();
   const [level, setLevel] = useState<LevelKey>("1");
@@ -119,8 +114,6 @@ export function Model3Player({
   const [playing, setPlaying] = useState(false);
   const [done, setDone] = useState(false);
   const [lightBoard, setLightBoard] = useState(s.get("classroom.model3.darkBoard") === false);
-  const [selectedEdition, setEdition] = useState<BoardEdition>(showSharp ? "3.0" : "2.0");
-  const edition = !showSharp ? "2.0" : !showTextbook ? "3.0" : selectedEdition;
   const [wide, setWide] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const [tourIdx, setTourIdx] = useState(0);
@@ -290,8 +283,7 @@ export function Model3Player({
           <span className="m3-crumb">{lesson.board.toUpperCase()} Class {lesson.classLevel} · {lesson.subject}</span>
           <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
             {onSwitchModel1 && <button type="button" className="m3-mode-btn" onClick={() => { stopSpeech(); onSwitchModel1(); }}>📚 Foundation</button>}
-            {showTextbook && <button type="button" className={`m3-mode-btn${edition === "2.0" ? " active" : ""}`} aria-current={edition === "2.0" ? "true" : undefined} onClick={() => setEdition("2.0")}>📖 Model 2.0 · Textbook</button>}
-            {showSharp && <button type="button" className={`m3-mode-btn${edition === "3.0" ? " active" : ""}`} aria-current={edition === "3.0" ? "true" : undefined} onClick={() => setEdition("3.0")}>🎓 Model 3.0 · Sharp</button>}
+            <span className="m3-mode-btn active" aria-current="true">📖 Model 2.0 · Textbook</span>
           </div>
         </div>
         <div className="m3-level-bar" role="group" aria-label="Lesson Level">
@@ -409,7 +401,7 @@ export function Model3Player({
 
           <div className="m3-timeline-wrap no-print">
             <div className="m3-timeline-head">
-              <span>Chalkboard timeline ({edition === "3.0" ? "live diagrams & equations" : "equations & visuals"} synced to teacher voice)</span>
+              <span>Chalkboard timeline (diagrams & equations synced to teacher voice)</span>
               <span>Level {level} · {step.pill} ({stepIdx + 1}/{steps.length})</span>
             </div>
             <input

@@ -181,9 +181,8 @@ export function Site() {
     const key = catalogKey(board, cls, subject, chapter, topic);
     const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
     const textbook = !catalogIsHidden(hidden, key, "2");
-    const sharp = !catalogIsHidden(hidden, key, "3");
     const sample = textbook && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
-    if ((textbook || sharp) && (sample || s.get<string>("classroom.model3.defaultMode") !== "model1")) {
+    if (textbook && (sample || s.get<string>("classroom.model3.defaultMode") !== "model1")) {
       void preloadModelLesson(board, cls, subject, chapter, topic).catch(() => {});
     }
   };

@@ -1,5 +1,5 @@
 export const catalogVisibilityKey = "catalog.hiddenContent";
-export const teachingModels = ["1", "2", "3"] as const;
+export const teachingModels = ["1", "2"] as const;
 export type TeachingModel = typeof teachingModels[number];
 
 export function catalogKey(...parts: (string | number | undefined)[]): string {

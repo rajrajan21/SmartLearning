@@ -11,7 +11,7 @@ const modelLessons = publicResource<unknown>();
 const readClassroomLesson = (url: string) => readLessonJson(url, true);
 const readModelLesson = (url: string, refresh = false) => modelLessons.read(url, () => readClassroomLesson(url), refresh);
 const modelUrl = (board: string, cls: string, subject: string, chapter: string, topic: string) =>
-  `/api/v1/classroom/model3/${[board, cls, subject, chapter].map(encodeURIComponent).join("/")}?topic=${encodeURIComponent(topic)}`;
+  `/api/v1/classroom/textbook/${[board, cls, subject, chapter].map(encodeURIComponent).join("/")}?topic=${encodeURIComponent(topic)}`;
 const parseModelLesson = (raw: unknown) => {
   const lesson = raw as Model3Lesson;
   if (lesson?.model !== "3.0") throw new Error("Invalid classroom model");

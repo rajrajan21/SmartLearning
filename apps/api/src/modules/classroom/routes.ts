@@ -10,7 +10,7 @@ import { classroomDir } from "../../server-paths.js";
 const code = z.string().regex(/^[A-Za-z0-9_-]{1,20}$/);
 const slug = z.string().regex(/^[a-z0-9-]{1,80}$/);
 
-export function classroomRoutes(svc: ClassroomService, enabled: () => Promise<boolean>, maxAge: () => Promise<number>, curriculum: CurriculumRepository, rules: () => Promise<ReadonlySet<string>> = async () => new Set()): Router {
+export function classroomRoutes(svc: ClassroomService, enabled: () => Promise<boolean>, maxAge: () => Promise<number>, curriculum: CurriculumRepository, rules: () => Promise<ReadonlySet<string>> = async () => new Set(), textbookEnabled: () => Promise<boolean> = async () => true): Router {
   const r = Router();
   r.use(async (_req, res, next) => {
     if (!(await enabled())) return void res.status(404).json({ error: { code: "disabled", message: "Classroom lessons are switched off" } });
@@ -23,21 +23,23 @@ export function classroomRoutes(svc: ClassroomService, enabled: () => Promise<bo
     const index = svc.index(req.query.catalog === "1");
     res.json(hidden.size ? { ...index, items: index.items.filter(item => teachingModels.some(model => !catalogIsHidden(hidden, catalogKey(item.board, item.classLevel, item.subject, item.chapter, item.topic), model))) } : index);
   });
-  r.get("/model3/:board/:classLevel/:subject/:chapter", async (req, res) => {
+  // The older URL stays valid for installed clients and saved links.
+  r.get(["/textbook/:board/:classLevel/:subject/:chapter", "/model3/:board/:classLevel/:subject/:chapter"], async (req, res) => {
+    if (!(await textbookEnabled())) return void res.status(404).json({ error: { code: "disabled", message: "Textbook lessons are switched off" } });
     const q = z.object({ board: code, classLevel: z.coerce.number().int().min(1).max(12), subject: slug, chapter: slug }).safeParse(req.params);
     if (!q.success) return void res.status(400).json({ error: { code: "bad_request", message: "Invalid path" } });
     const topic = slug.safeParse(req.query.topic);
     const hidden = await rules();
     const key = catalogKey(q.data.board, q.data.classLevel, q.data.subject, q.data.chapter, topic.success ? topic.data : undefined);
-    if (catalogIsHidden(hidden, key, "2") && catalogIsHidden(hidden, key, "3")) return void res.status(404).json({ error: { code: "not_found", message: "Model lesson not found" } });
+    if (catalogIsHidden(hidden, key, "2")) return void res.status(404).json({ error: { code: "not_found", message: "Textbook lesson not found" } });
     const file = join(resolve(classroomDir, "../model3"), `${q.data.board.toLowerCase()}-${q.data.classLevel}-${q.data.subject}-${q.data.chapter}.json`);
-    if (!existsSync(file)) return void res.status(404).json({ error: { code: "not_found", message: "Model 3.0 lesson not found" } });
+    if (!existsSync(file)) return void res.status(404).json({ error: { code: "not_found", message: "Textbook lesson not found" } });
     try {
       const parsed = Model3Lesson.safeParse(JSON.parse(readFileSync(file, "utf8")));
-      if (!parsed.success) return void res.status(500).json({ error: { code: "invalid_model3", message: "Invalid Model 3.0 lesson" } });
+      if (!parsed.success) return void res.status(500).json({ error: { code: "invalid_model3", message: "Invalid textbook lesson" } });
       return void res.json(parsed.data);
     } catch {
-      return void res.status(404).json({ error: { code: "not_found", message: "Model 3.0 lesson not found" } });
+      return void res.status(404).json({ error: { code: "not_found", message: "Textbook lesson not found" } });
     }
   });
   r.get("/:board/:classLevel/:subject/:chapter/:topic", async (req, res, next) => {
