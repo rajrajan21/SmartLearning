@@ -11,9 +11,9 @@ export function publicResource<T>(freshFor = 30_000) {
   const saved = new Map<string, { data: T; at: number }>();
   const pending = new Map<string, Promise<T>>();
   return {
-    peek(key: string) {
+    peek(key: string, allowStale = false) {
       const entry = saved.get(key);
-      return entry && Date.now() - entry.at < freshFor ? entry.data : undefined;
+      return entry && (allowStale || Date.now() - entry.at < freshFor) ? entry.data : undefined;
     },
     read(key: string, fetchData: () => Promise<T>, retry = false): Promise<T> {
       const inflight = pending.get(key);

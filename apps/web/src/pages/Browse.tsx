@@ -62,10 +62,11 @@ export function ClassPage() {
   const { app } = useApp();
   const progress = useAllProgress();
   const { board, level, allowed, state, retry } = useCurriculum();
-  if (state.status === "loading") return <Loading />;
+  if (!allowed) return <NotFound />;
+  if (state.status === "loading") return <div className="paper"><h1>{ui("classWord", s.lang)} {level}</h1><Loading /></div>;
   if (state.status === "error") return <ErrorBox onRetry={retry} />;
   const cls = state.data.classes.find((c) => c.classLevel === level);
-  if (!allowed || !cls) return <NotFound />;
+  if (!cls) return <NotFound />;
   return (
     <div className="paper">
       <Crumbs items={[{ href: "/", label: ui("home", s.lang) }, { label: `${state.data.boardCode} · ${ui("classWord", s.lang)} ${level}` }]} />

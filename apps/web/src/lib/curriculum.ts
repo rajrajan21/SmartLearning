@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-import { BoardCurriculum, TopicDetail, SearchHit, TopicLesson } from "@studysmart/shared";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { BoardCurriculum, TopicDetail, SearchHit, TopicLesson, catalogKey, catalogIsHidden, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 import { store } from "./storage";
+import { useSettings } from "./settings";
 
 import { publicResource, readPublicJson } from "./publicResource";
 
@@ -10,31 +11,58 @@ const topics = publicResource<TopicDetail>();
 
 export type Load<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "error" };
 
-/** Curriculum tree: memory, then network (refreshing the saved copy), then the saved copy when offline. */
+function visibleBoard(tree: BoardCurriculum, rules: unknown): BoardCurriculum {
+  const hidden = hiddenCatalogKeys(rules);
+  if (!hidden.size) return tree;
+  const code = tree.boardCode;
+  const visible = (...scope: (string | number)[]) => !catalogIsHidden(hidden, catalogKey(code, ...scope));
+  return { ...tree, classes: visible() ? tree.classes.filter(cls => visible(cls.classLevel)).map(cls => ({
+    ...cls,
+    subjects: cls.subjects.filter(sub => visible(cls.classLevel, sub.slug)).map(sub => ({
+      ...sub,
+      chapters: sub.chapters.filter(ch => visible(cls.classLevel, sub.slug, ch.slug)).map(ch => ({
+        ...ch, topics: ch.topics.filter(t => visible(cls.classLevel, sub.slug, ch.slug, t.slug)),
+      })),
+    })),
+  })) : [] };
+}
+
+export function readBoard(board: string, retry = false) {
+  const key = board.toUpperCase();
+  return boards.read(key, () => readPublicJson<unknown>(`/api/v1/curriculum/boards/${encodeURIComponent(board.toLowerCase())}`)
+    .then(raw => {
+      const tree = BoardCurriculum.parse(raw);
+      store.setJson(`ss_tree_${key}`, tree);
+      return tree;
+    }), retry);
+}
+
+/** Use the validated catalogue already on this device while a fresh copy loads. */
 export function useBoard(board: string, attempt = 0): Load<BoardCurriculum> {
   const key = board.toUpperCase();
+  const rules = useSettings().get(catalogVisibilityKey);
+  const saved = useMemo(() => {
+    const cached = boards.peek(key, true);
+    if (cached) return cached;
+    const parsed = BoardCurriculum.safeParse(store.getJson<unknown>(`ss_tree_${key}`));
+    return parsed.success ? parsed.data : undefined;
+  }, [key]);
   const [response, setResponse] = useState<{ key: string; state: Load<BoardCurriculum> }>();
   useEffect(() => {
     let alive = true;
-    boards.read(key, () => readPublicJson<unknown>(`/api/v1/curriculum/boards/${encodeURIComponent(board)}`)
-      .then((raw) => {
-        const tree = BoardCurriculum.parse(raw);
-        store.setJson(`ss_tree_${key}`, tree);
-        return tree;
-      }), attempt > 0)
+    readBoard(board, attempt > 0)
       .then((data) => { if (alive) setResponse({ key, state: { status: "ready", data } }); })
       .catch(() => {
         if (!alive) return;
-        const recent = boards.peek(key);
-        const saved = recent ?? store.getJson<unknown>(`ss_tree_${key}`);
-        const parsed = BoardCurriculum.safeParse(saved);
-        setResponse({ key, state: parsed.success ? { status: "ready", data: parsed.data } : { status: "error" } });
+        const cached = boards.peek(key, true) ?? saved;
+        setResponse({ key, state: cached ? { status: "ready", data: cached } : { status: "error" } });
       });
     return () => { alive = false; };
-  }, [board, key, attempt]);
-  if (response?.key === key) return response.state;
-  const cached = boards.peek(key);
-  return cached ? { status: "ready", data: cached } : { status: "loading" };
+  }, [board, key, attempt, saved]);
+  const state = response?.key === key ? response.state : undefined;
+  const source = state?.status === "ready" ? state.data : boards.peek(key, true) ?? saved;
+  const visible = useMemo(() => source && visibleBoard(source, rules), [source, rules]);
+  return visible ? { status: "ready", data: visible } : state ?? { status: "loading" };
 }
 
 export function useRetry(): [number, () => void] {

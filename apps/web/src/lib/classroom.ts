@@ -1,11 +1,21 @@
-import { useEffect, useState } from "react";
-import { ClassroomIndex, PublicClassroom } from "@studysmart/shared";
+import { useEffect, useMemo, useState } from "react";
+import { ClassroomIndex, PublicClassroom, catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys, teachingModels } from "@studysmart/shared";
 import { useLessonRequest, type Load } from "./curriculum";
 import { publicResource, readPublicJson } from "./publicResource";
 
+import { store } from "./storage";
+import { useSettings } from "./settings";
+
 const index = publicResource<ClassroomIndex>();
-export function readClassroomIndex(retry = false) {
-  return index.read("index", () => readPublicJson<unknown>("/api/v1/classroom/index").then(raw => ClassroomIndex.parse(raw)), retry);
+const catalogCacheKey = "ss_classroom_catalog_v1";
+const requestUrl = (catalogOnly: boolean) => "/api/v1/classroom/index" + (catalogOnly ? "?catalog=1" : "");
+export function readClassroomIndex(retry = false, catalogOnly = true) {
+  const url = requestUrl(catalogOnly);
+  return index.read(url, () => readPublicJson<unknown>(url).then(raw => {
+    const data = ClassroomIndex.parse(raw);
+    if (catalogOnly) store.setJson(catalogCacheKey, data);
+    return data;
+  }), retry);
 }
 
 export function useClassroom(board: string, cls: string, subject: string, chapter: string, topic: string, enabled: boolean, attempt = 0, voice = ""): Load<PublicClassroom | null> {
@@ -13,22 +23,35 @@ export function useClassroom(board: string, cls: string, subject: string, chapte
   return useLessonRequest(url, PublicClassroom.parse, enabled, attempt);
 }
 
-export function useClassroomIndex(enabled: boolean, attempt = 0): Load<ClassroomIndex> {
+export function useClassroomIndex(enabled: boolean, attempt = 0, catalogOnly = true): Load<ClassroomIndex> {
+  const rules = useSettings().get(catalogVisibilityKey);
+  const url = requestUrl(catalogOnly);
   const [state, setState] = useState<Load<ClassroomIndex>>(() => {
-    const cached = enabled ? index.peek("index") : undefined;
-    return cached ? { status: "ready", data: cached } : { status: "loading" };
+    const cached = enabled ? index.peek(url, true) : undefined;
+    if (cached) return { status: "ready", data: cached };
+    const saved = enabled && catalogOnly && ClassroomIndex.safeParse(store.getJson(catalogCacheKey));
+    return saved && saved.success ? { status: "ready", data: saved.data } : { status: "loading" };
   });
   useEffect(() => {
     if (!enabled) { setState({ status: "ready", data: { items: [], voices: [], defaultVoice: "malar" } }); return; }
     let alive = true;
-    readClassroomIndex(attempt > 0)
+    readClassroomIndex(attempt > 0, catalogOnly)
       .then((data) => { if (alive) setState({ status: "ready", data }); })
       .catch(() => {
         if (!alive) return;
-        const cached = index.peek("index");
-        setState(cached ? { status: "ready", data: cached } : { status: "error" });
+        const cached = index.peek(url, true);
+        setState(previous => cached ? { status: "ready", data: cached } : previous.status === "ready" ? previous : { status: "error" });
       });
     return () => { alive = false; };
-  }, [enabled, attempt]);
-  return state;
+  }, [enabled, attempt, catalogOnly, url]);
+  return useMemo(() => {
+    if (state.status !== "ready") return state;
+    const hidden = hiddenCatalogKeys(rules);
+    if (!hidden.size) return state;
+    const items = state.data.items.filter(item => {
+      const key = catalogKey(item.board, item.classLevel, item.subject, item.chapter, item.topic);
+      return teachingModels.some(model => !catalogIsHidden(hidden, key, model));
+    });
+    return { status: "ready", data: { ...state.data, items } };
+  }, [state, rules]);
 }

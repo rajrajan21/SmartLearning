@@ -29,12 +29,10 @@ export function ProgressPage() {
   const open = s.get<number[]>("catalog.openClasses");
   const [tab, setTab] = useState<number | null>(null);
   if (s.get("feature.mastery") !== true || s.get("mastery.progressPage") !== true) return <NotFound />;
-  if (state.status === "loading") return <Loading />;
-  if (state.status === "error") return <ErrorBox onRetry={retry} />;
-  const allClasses = state.data.classes.filter((c) => open.includes(c.classLevel));
+  const allClasses = state.status === "ready" ? state.data.classes.filter((c) => open.includes(c.classLevel)) : [];
   const cards = (s.get("progress.layout") as unknown) !== "list";
   const tabs = s.get("progress.classTabs") !== false && allClasses.length > 1;
-  const cur = tab ?? allClasses[0]?.classLevel;
+  const cur = allClasses.some(c => c.classLevel === tab) ? tab : allClasses[0]?.classLevel;
   const classes = tabs ? allClasses.filter((c) => c.classLevel === cur) : allClasses;
   const showEmpty = s.get("progress.showEmptyChapters") === true;
   let any = false;
@@ -45,9 +43,11 @@ export function ProgressPage() {
       <p className="lead">{ui("progressIntro", lang)}</p>
       {s.get("mastery.revision.enabled") === true && due > 0 && <p className="actions"><Link className="btn" href="/revise">{ui("reviseToday", lang)} ({due})</Link></p>}
       {(s.get("rewards.level.show") === true || s.get("rewards.certificate.show") === true) && <LevelCard level={s.get("rewards.level.show") === true} cert={s.get("rewards.certificate.show") === true} />}
-      {s.get("progress.nextSuggestion.show") === true && <NextSuggestion tree={state.data as never} board={board} />}
+      {s.get("progress.nextSuggestion.show") === true && state.status === "ready" && <NextSuggestion tree={state.data} board={board} />}
       {s.get("rewards.weekCalendar.show") === true && <WeekCalendar />}
       {s.get("rewards.badges.enabled") === true && <Badges />}
+      {state.status === "loading" && <Loading />}
+      {state.status === "error" && <ErrorBox onRetry={retry} />}
       {tabs && <div className="p-tabs" role="tablist">{allClasses.map((c) => <button key={c.classLevel} type="button" role="tab" aria-selected={c.classLevel === cur} className={`p-tab${c.classLevel === cur ? " on" : ""}`} onClick={() => setTab(c.classLevel)}>{ui("classWord", lang)} {c.classLevel}</button>)}</div>}
       {cards && s.get("progress.legend.show") !== false && <ul className="p-key" aria-label="Colour key">{(["new", "learning", "practising", "strong", "mastered"] as MasteryLevel[]).map((l) => <li key={l}><i className={`m-${l}`} />{ui(LEVEL_KEY[l], lang)}</li>)}</ul>}
       {cards && classes.map((c) => (
@@ -116,7 +116,7 @@ export function ProgressPage() {
           })}
         </section>
       ))}
-      {!any && <p className="soon-note">{ui("progressNone", lang)}</p>}
+      {state.status === "ready" && !any && <p className="soon-note">{ui("progressNone", lang)}</p>}
     </div>
   );
 }

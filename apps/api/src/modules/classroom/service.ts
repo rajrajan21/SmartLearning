@@ -7,7 +7,7 @@ import { throttled } from "../perf/throttle.js";
 import { composeAll, composeIncremental, emptyComposeCache, type ComposeCache } from "./compose-all.js";
 
 export interface ClassroomService {
-  index(): ClassroomIndex;
+  index(catalogOnly?: boolean): ClassroomIndex;
   get(board: string, classLevel: number, subject: string, chapter: string, topic: string, voice?: string): PublicClassroom | null;
   /** build everything now (called shortly after start so the first visitor does not wait) */
   warm?(): { lessons: number; ms: number; reused: number; built: number };
@@ -104,8 +104,10 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
     })),
   });
   return {
-    index() {
+    index(catalogOnly = false) {
       const all = load();
+      // Catalogue browsing does not need to load or revalidate audio manifests.
+      if (catalogOnly) return { items, voices: [], defaultVoice: DEFAULT_VOICE };
       // a voice is "ready" when it has been recorded for at least one lesson (checking either English or Tamil tracks); worked out again only when the lessons or the recordings change
       const vk = `${stamp}#${audio?.version?.() ?? Date.now()}`;
       if (vk !== voicesKey) { voices = (audio?.teachers() ?? []).map((t) => ({ ...t, ready: audio?.hasVoice ? audio.hasVoice(t.id) : all.some((l) => l.steps.some((st) => !!audio?.refs(t.id, st.narration))) })); voicesKey = vk; }

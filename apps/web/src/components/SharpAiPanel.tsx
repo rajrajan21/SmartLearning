@@ -1,13 +1,13 @@
 import { useId, useState, type FormEvent } from "react";
 import { Link } from "wouter";
-import { type SearchHit, type TopicDetail } from "@studysmart/shared";
+import { type TopicDetail } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
-import { readPublicJson } from "../lib/publicResource";
+import { useVisibleBoards } from "../lib/boards";
+import { sections, type Result } from "../lib/sharpAiSections";
 import { requestTopic } from "../lib/curriculum";
 import { AskTeacher } from "./AskTeacher";
 
-type Destination = { href: string; label: string; terms: RegExp };
-type Answer = { text: string; links: { href: string; label: string }[] };
+type Answer = { text: string; links: Result[] };
 
 export default function SharpAiPanel({ board, page, close }: { board: string; page: string; close: () => void }) {
   const s = useSettings();
@@ -22,14 +22,8 @@ export default function SharpAiPanel({ board, page, close }: { board: string; pa
   const academic = parts[0] === "classroom" ? parts.slice(1) : parts;
   const tutorPlacement = /\/(practice|quiz)$/.test(page) ? "tutor.inPractice" : "tutor.inLessons";
   const hasTopic = academic.length >= 5 && /^\d+$/.test(academic[1] ?? "") && s.get(tutorPlacement) === true;
-  const links: Destination[] = [
-    ...(s.get("feature.classroom") === true ? [{ href: "/classroom", label: "Sharp Classroom", terms: /classroom|lesson videos|teacher voice|வகுப்பறை/i }] : []),
-    ...(s.get("feature.virtualLab") === true ? [{ href: "/virtual-lab", label: "Virtual Lab", terms: /virtual lab|experiments?|arena|ஆய்வகம்/i }] : []),
-    ...(s.get("feature.papers") === true && s.get("papers.nav.show") !== false ? [{ href: "/papers", label: "Question Papers", terms: /question papers?|sample papers?|previous year|வினாத்தாள்/i }] : []),
-    ...(s.get("feature.mastery") === true && s.get("mastery.revision.enabled") === true ? [{ href: "/revise", label: "Revise", terms: /revis(e|ion)|review mistakes|மீள்பார்வை/i }] : []),
-    ...(s.get("feature.library") === true ? [{ href: "/library", label: "E-Library", terms: /e.library|story\s?books?|e.books?|நூலகம்/i }] : []),
-    ...(s.get("feature.gk") === true ? [{ href: "/gk", label: "General Knowledge", terms: /general knowledge|\bgk\b|பொது அறிவு/i }] : []),
-  ];
+  const { ready } = useVisibleBoards();
+  const links = sections(s, board);
 
   async function openTutor() {
     setMode("ask");
@@ -47,26 +41,19 @@ export default function SharpAiPanel({ board, page, close }: { board: string; pa
   async function find(event: FormEvent) {
     event.preventDefault();
     if (busy || !query.trim()) return;
-    const q = query.trim();
-    const matches = links.filter(destination => destination.terms.test(q));
-    if (matches.length) {
-      setAnswer({ text: ta ? "இங்கே தொடங்கலாம்." : "Start here.", links: matches });
-      return;
-    }
-    const words = q.replace(/^(?:can you |please )?(?:where (?:can|do) i (?:find|study)|show me|help me (?:find|with)|find|what is|tell me about)\s+/i, "").trim().replace(/[?!]+$/g, "").slice(0, 80);
-    if (!words) return;
     setBusy(true);
+    setAnswer(undefined);
     try {
-      let hits: SearchHit[] = [];
-      if (s.get("feature.search") === true) {
-        const result = await readPublicJson<{ hits: SearchHit[] }>(`/api/v1/curriculum/boards/${encodeURIComponent(board)}/search?q=${encodeURIComponent(words)}&limit=5`);
-        hits = result.hits;
-      }
-      const matched = hits.map(hit => ({
-        href: ["", board.toLowerCase(), hit.classLevel, hit.subjectSlug, hit.chapterSlug, hit.topicSlug].filter(part => part !== undefined).join("/"),
-        label: s.name(hit.name) + " · " + (ta ? "வகுப்பு " : "Class ") + hit.classLevel,
-      }));
-      setAnswer({ text: matched.length ? (ta ? "பொருந்தும் பாடங்கள்." : "Here are the closest matches.") : (ta ? "ஒரு பாடத் தலைப்பைத் தேடுங்கள்." : "Try a chapter name or a topic such as fractions."), links: matched });
+      const { findOnSite } = await import("../lib/sharpAiSiteSearch");
+      const { results, partial } = await findOnSite(query, board, ready, s);
+      setAnswer({
+        text: partial
+          ? (ta ? "சில பட்டியல்களைத் தேட முடியவில்லை." : "Some catalogues didn’t respond. Try again for more results.")
+          : results.length
+            ? (ta ? "பொருந்தும் முடிவுகள்." : "Here’s what I found on SharpStudy.")
+            : (ta ? "பொருத்தம் இல்லை. ஒரு தலைப்பு அல்லது பக்கத்தின் பெயரை முயலுங்கள்." : "I couldn’t find a match. Try a title, a subject or a shorter keyword."),
+        links: results,
+      });
     } catch {
       setAnswer({ text: ta ? "இப்போது தேட இயலவில்லை." : "Search couldn’t finish. Try again.", links: [] });
     } finally { setBusy(false); }
@@ -82,14 +69,14 @@ export default function SharpAiPanel({ board, page, close }: { board: string; pa
       mode === "find" && <>
         <form className="sharp-ai-form" onSubmit={find}>
           <label className="sr" htmlFor={id + "-query"}>{ta ? "தலைப்பைத் தேடு" : "Ask where to find something"}</label>
-          <input id={id + "-query"} type="search" autoFocus value={query} maxLength={140} autoComplete="off" onChange={event => setQuery(event.target.value)} placeholder={ta ? "தலைப்பு அல்லது பக்கம்" : "Try fractions or question papers"} />
+          <input id={id + "-query"} type="search" autoFocus value={query} maxLength={140} autoComplete="off" onChange={event => setQuery(event.target.value)} placeholder={ta ? "தலைப்பு அல்லது கேள்வியை உள்ளிடுங்கள்" : "Try a keyword or a question"} />
           <button type="submit" className="btn" disabled={busy || !query.trim()}>{ta ? "தேடு" : "Find"}</button>
         </form>
         {!answer && !busy && <ul className="sharp-ai-links">{links.slice(0, 3).map(link => <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>)}</ul>}
       </>}
     {busy && <p role="status">{ta ? "தேடுகிறது…" : "Looking that up…"}</p>}
     {answer && <div aria-live="polite"><p>{answer.text}</p>
-      {answer.links.length > 0 && <ul className="sharp-ai-links">{answer.links.map(link => <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link></li>)}</ul>}
+      {answer.links.length > 0 && <ul className="sharp-ai-links">{answer.links.map(link => <li key={link.href}><Link href={link.href} onClick={close}>{link.label}</Link>{link.detail && <div className="small">{link.detail}</div>}</li>)}</ul>}
     </div>}
   </section>;
 }

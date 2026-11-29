@@ -27,6 +27,9 @@ import { SettingsProvider, useSettings } from "./lib/settings";
 import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 import { Layout } from "./components/Layout";
 import { NotFound } from "./components/bits";
+import { readBoard } from "./lib/curriculum";
+import { readClassroomIndex } from "./lib/classroom";
+import { preloadRevisionQuestions } from "./lib/revisionQuestions";
 import { Home } from "./pages/Home";
 import { ClassPage, SubjectPage, ChapterPage, TopicPage, LessonPage } from "./pages/Browse";
 const loadClassroomHub = () => import("./pages/ClassroomHub");
@@ -81,7 +84,11 @@ const interactiveRoutes: Record<string, () => Promise<unknown>> = {
 };
 
 function warmPage(path: string) {
-  if (path === "/classroom") return void loadClassroomHub().then(m => m.preloadClassroomHub()).catch(() => {});
+  if (path === "/classroom") {
+    void readClassroomIndex().catch(() => {});
+    return void loadClassroomHub().catch(() => {});
+  }
+
   if (path === "/papers") return void loadPapers().then(m => m.preloadPapers()).catch(() => {});
   if (path === "/notebook") return void loadNotebook().catch(() => {});
   const load = interactiveRoutes["/" + path.split("/")[1]];
@@ -155,13 +162,23 @@ export function Routes() {
 /** The whole site: the book reader fills the screen by itself, every other page sits inside the normal layout. */
 export function Site() {
   const [path] = useLocation();
+  const s = useSettings();
+  const preparePage = (target: string, active: string) => {
+    if (target === "/revise" && s.get("feature.mastery") === true && s.get("mastery.revision.enabled") === true) {
+      void preloadRevisionQuestions(s.get<number>("mastery.revision.dailyLimit")).catch(() => {});
+    }
+    if (target === "/progress") void readBoard(active).catch(() => {});
+    const [board, level] = target.split("/").filter(Boolean);
+    if (board?.toUpperCase() === active.toUpperCase() && /^\d+$/.test(level ?? "")) void readBoard(active).catch(() => {});
+    warmPage(target);
+  };
   return (
     <PageBoundary key={path.startsWith("/books/") ? path : "site"}>
     <Suspense fallback={<Loading />}>
     <Switch>
       <Route path="/books/:cls/:file" component={BookReaderPage} />
       <Route path="/books/:cls/:file/:chapter" component={BookReaderPage} />
-      <Route><Layout onPageIntent={warmPage}><Routes /></Layout></Route>
+      <Route><Layout onPageIntent={preparePage}><Routes /></Layout></Route>
     </Switch>
     </Suspense>
     </PageBoundary>

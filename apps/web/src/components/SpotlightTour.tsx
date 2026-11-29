@@ -1,6 +1,7 @@
-import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { Logo } from "./Logo";
+import SharpAiPanel from "./SharpAiPanel";
 import { useSettings } from "../lib/settings";
 import { previewFrame } from "../lib/sitePresets";
 import {
@@ -42,7 +43,6 @@ interface SpotlightContextValue {
 }
 
 const SpotlightContext = createContext<SpotlightContextValue | null>(null);
-const SharpAiPanel = lazy(() => import("./SharpAiPanel"));
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
@@ -390,9 +390,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
               )}
             </div>
           )}
-          {showSharpAi && aiOpen && <Suspense fallback={<p className="help-hub-menu" role="status">{ta ? "திறக்கிறது…" : "Opening Sharp AI…"}</p>}>
-            <SharpAiPanel board={board} page={path} close={() => setAiOpen(false)} />
-          </Suspense>}
+          {showSharpAi && aiOpen && <SharpAiPanel key={path} board={board} page={path} close={() => setAiOpen(false)} />}
           <div className="help-hub-buttons">
           {showHelpHub && <button
             type="button"

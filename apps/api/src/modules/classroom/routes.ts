@@ -18,9 +18,9 @@ export function classroomRoutes(svc: ClassroomService, enabled: () => Promise<bo
     res.set("Cache-Control", age > 0 ? `public, max-age=${Math.min(age, 60)}` : "no-store");
     next();
   });
-  r.get("/index", async (_req, res) => {
+  r.get("/index", async (req, res) => {
     const hidden = await rules();
-    const index = svc.index();
+    const index = svc.index(req.query.catalog === "1");
     res.json(hidden.size ? { ...index, items: index.items.filter(item => teachingModels.some(model => !catalogIsHidden(hidden, catalogKey(item.board, item.classLevel, item.subject, item.chapter, item.topic), model))) } : index);
   });
   r.get("/model3/:board/:classLevel/:subject/:chapter", async (req, res) => {

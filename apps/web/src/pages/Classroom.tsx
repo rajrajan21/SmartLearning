@@ -42,7 +42,7 @@ export function ClassroomPage() {
   const textbook = advanced && !catalogIsHidden(hidden, key, "2");
   const sharp = advanced && !catalogIsHidden(hidden, key, "3");
   const [attempt, retry] = useRetry();
-  const idx = useClassroomIndex(on);
+  const idx = useClassroomIndex(on, 0, false);
   const voices = idx.status === "ready" ? idx.data.voices : [];
   const demo = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sample")
     && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });

@@ -6,9 +6,7 @@ import { ErrorBox, Loading, NotFound } from "../components/bits";
 import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
 import { useRetry } from "../lib/curriculum";
-import { readClassroomIndex, useClassroomIndex } from "../lib/classroom";
-
-export const preloadClassroomHub = () => readClassroomIndex();
+import { useClassroomIndex } from "../lib/classroom";
 
 function ClassroomGroup({ label, count, initiallyOpen, children }: { label: string; count: number; initiallyOpen: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(initiallyOpen);

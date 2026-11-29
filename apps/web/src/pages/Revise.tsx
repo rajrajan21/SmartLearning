@@ -1,24 +1,26 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "wouter";
-import { PublicQuestion } from "@studysmart/shared";
+import type { PublicQuestion } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
 import { dueIds, readAllRevision } from "../lib/revision";
 import { shuffled } from "../lib/practice";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
-import { publicResource } from "../lib/publicResource";
+import { peekRevisionQuestions, readRevisionQuestions } from "../lib/revisionQuestions";
 
 const loadCard = () => import("../components/QuestionCard");
 const QuestionCard = lazy(() => loadCard().then(module => ({ default: module.QuestionCard })));
 const Groups = lazy(() => import("../components/TryIt").then(module => ({ default: module.Groups })));
-const questions = publicResource<PublicQuestion[]>();
 
 export function RevisePage() {
   const s = useSettings();
   const { lang } = s;
   const on = s.get("feature.mastery") === true && s.get("mastery.revision.enabled") === true;
   const limit = s.get<number>("mastery.revision.dailyLimit");
-  const [qs, setQs] = useState<PublicQuestion[] | null | "error">(() => dueIds(readAllRevision(), limit).length ? null : []);
+  const [qs, setQs] = useState<PublicQuestion[] | null | "error">(() => {
+    const ids = dueIds(readAllRevision(), limit);
+    return ids.length ? peekRevisionQuestions(ids) ?? null : [];
+  });
   const [i, setI] = useState(0), [right, setRight] = useState(0);
   const [tries, setTries] = useState(0);
   const [explore, setExplore] = useState(false);
@@ -28,13 +30,12 @@ export function RevisePage() {
     const ids = dueIds(readAllRevision(), limit); // fixed for this session, so answering does not reshuffle the list
     if (ids.length === 0) { setQs([]); return; }
     let alive = true;
-    setQs(null); setI(0); setRight(0);
+    const cached = tries > 0 ? undefined : peekRevisionQuestions(ids);
+    if (cached) setQs(shuffled(cached));
+    else setQs(null);
+    setI(0); setRight(0);
     void loadCard().catch(() => {});
-    questions.read(ids.join(","), async () => {
-      const response = await fetch("/api/v1/practice/by-ids", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ids }), signal: AbortSignal.timeout(12_000) });
-      if (!response.ok) throw new Error(String(response.status));
-      return PublicQuestion.array().parse((await response.json()).questions);
-    }, tries > 0)
+    readRevisionQuestions(ids, tries > 0)
       .then(data => { if (alive) setQs(shuffled(data)); })
       .catch(() => { if (alive) setQs("error"); });
     return () => { alive = false; };

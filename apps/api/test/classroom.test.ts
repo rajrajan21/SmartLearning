@@ -72,6 +72,16 @@ describe("the real phrases file", () => {
 });
 
 describe("voice list 'recorded' flag", () => {
+  it("returns the same catalogue without reading audio metadata", () => {
+    const fake = { version: () => { throw Error("The catalogue must not read audio metadata"); } };
+    const dirs = { lessonsDir, questionsDir, classroomDir };
+    const full = createClassroomService(dirs).index();
+    const catalogue = createClassroomService(dirs, fake as never).index(true);
+    expect(catalogue.items.length).toBeGreaterThan(0);
+    expect(catalogue.items).toEqual(full.items);
+    expect(catalogue.voices).toEqual([]);
+  });
+
   it("marks a voice ready when ANY lesson has it, not only the first lesson", () => {
     const plain = createClassroomService({ lessonsDir, questionsDir, classroomDir });
     const items = plain.index().items;

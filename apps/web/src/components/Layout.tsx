@@ -35,7 +35,7 @@ function ScrollToTop() {
   return null;
 }
 
-export function Layout({ children, onPageIntent }: { children: ReactNode; onPageIntent?: (path: string) => void }) {
+export function Layout({ children, onPageIntent }: { children: ReactNode; onPageIntent?: (path: string, board: string) => void }) {
   const s = useSettings();
   const activeBoard = useActiveBoard();
   const { lang } = s;
@@ -64,7 +64,7 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
     if (maintenance || !(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>("a[href]");
     if (!link || link.origin !== window.location.origin || link.pathname === loc || link.target || link.hasAttribute("download")) return;
-    onPageIntent?.(link.pathname);
+    onPageIntent?.(link.pathname, activeBoard);
   };
   return (
     <PresetContext.Provider value={preset}>
