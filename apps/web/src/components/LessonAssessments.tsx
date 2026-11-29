@@ -2,12 +2,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { defaultMarksFor, type AnswerFeedback, type AnswerResponse, type PublicQuestion, type QuestionTier } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
-import { fetchStudyKey, formatStudentAnswer, sendAnswer, shuffled, usePractice, type StudyKeyItem } from "../lib/practice";
+import { fetchStudyKey, formatStudentAnswer, sendAnswer, usePractice, type StudyKeyItem } from "../lib/practice";
 import { saveScore, scopeKey, useChapterPool } from "../lib/chapterTools";
 import { recordMistake } from "../lib/mistakes";
 import { useAccount } from "../lib/account";
+import { pickWorksheetQuestions, TIER_ORDER } from "../lib/paperSelection";
 import { QuestionCard } from "./QuestionCard";
 import { Loading } from "./bits";
+
+const EMPTY_POOL: PublicQuestion[] = [];
 
 type Attempts = Map<string, { response: string; id: string }>;
 function useGradingAttempts() {
@@ -34,29 +37,11 @@ async function gradeAll<T>(pending: Promise<T>[]): Promise<T[]> {
 
 export type LessonTab = "lesson" | "practice" | "worksheet" | "exam";
 
-const TIER_ORDER: Record<string, number> = { textbook: 0, exam: 1, advanced: 2 };
 const TIER_META: Record<QuestionTier, { badge: string; heading: string; sub: string }> = {
   textbook: { badge: "📘 Textbook", heading: "Part A — Textbook Questions", sub: "Core textbook & NCERT exercises" },
   exam: { badge: "📝 Exam Extra", heading: "Part B — Extra Exam & Online Questions", sub: "School test & board-style practice" },
   advanced: { badge: "🚀 Advanced", heading: "Part C — Level 2 Challenge / HOTS", sub: "Reverse & multi-step thinking problems" },
 };
-
-function pickBalanced(all: PublicQuestion[], count: number): PublicQuestion[] {
-  const hasTiers = all.some((q) => q.tier);
-  if (!hasTiers) return shuffled(all).slice(0, count);
-  const tb = shuffled(all.filter((q) => (q.tier ?? "textbook") === "textbook"));
-  const ex = shuffled(all.filter((q) => q.tier === "exam"));
-  const adv = shuffled(all.filter((q) => q.tier === "advanced"));
-  const wTb = Math.min(tb.length, Math.max(2, Math.ceil(count * 0.45)));
-  const wEx = Math.min(ex.length, Math.max(1, Math.ceil(count * 0.35)));
-  const wAdv = Math.min(adv.length, Math.max(1, count - wTb - wEx));
-  let picked = [...tb.slice(0, wTb), ...ex.slice(0, wEx), ...adv.slice(0, wAdv)];
-  if (picked.length < Math.min(count, all.length)) {
-    const used = new Set(picked.map((q) => q.id));
-    picked = [...picked, ...shuffled(all.filter((q) => !used.has(q.id))).slice(0, count - picked.length)];
-  }
-  return picked.sort((a, b) => (TIER_ORDER[a.tier ?? "textbook"] ?? 0) - (TIER_ORDER[b.tier ?? "textbook"] ?? 0));
-}
 
 export function LessonAssessments({
   tab,
@@ -87,7 +72,7 @@ export function LessonAssessments({
     return <PracticeSheetPanel questions={qs} />;
   }
   if (pool.status === "loading") return <Loading />;
-  const all = pool.status === "ready" ? pool.data : [];
+  const all = pool.status === "ready" ? pool.data : EMPTY_POOL;
   if (tab === "worksheet") return <WorksheetPanel all={all} count={s.get<number>("worksheets.questionCount") || 12} lang={lang} />;
   return <ChapterTestPanel all={all} count={s.get<number>("exams.questionCount") || 10} board={board} cls={String(cls)} subject={subject} chapter={chapter} />;
 }
@@ -153,14 +138,14 @@ function WorksheetPanel({ all, count, lang }: { all: PublicQuestion[]; count: nu
   const rebuild = () => {
     grader.reset();
     setGradingError(false);
-    setPaper(pickBalanced(all, count));
+    setPaper(pickWorksheetQuestions(all, count, paper));
     setDrafts({});
     setTexts({});
     setGraded(null);
     setStudyKey(null);
   };
 
-  useEffect(() => { if (all.length > 0) rebuild(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [all.length]);
+  useEffect(() => { if (all.length > 0) rebuild(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [all, count]);
 
   const toggleAnswerKey = async () => {
     if (studyKey) { setStudyKey(null); return; }
@@ -209,10 +194,11 @@ function WorksheetPanel({ all, count, lang }: { all: PublicQuestion[]; count: nu
           <button type="button" className="btn" onClick={() => void checkAll()} disabled={busy || paper.length === 0}>{busy ? "Checking…" : "✓ Check Worksheet"}</button>
           <button type="button" className="btn ghost" onClick={() => void toggleAnswerKey()}>{studyKey ? "🙈 Hide Answer Key" : "👁 Show Answer Key"}</button>
           <button type="button" className="btn ghost" onClick={() => window.print()}>🖨 {ui("print", lang)}</button>
-          <button type="button" className="btn ghost" onClick={rebuild}>↻ New Mix</button>
+          <button type="button" className="btn ghost" onClick={rebuild} disabled={busy || paper.length >= all.length}>↻ New Mix</button>
         </div>
       </div>
 
+      {paper.length > 0 && paper.length >= all.length && <p className="small no-print">This worksheet already includes every available question.</p>}
       {gradingError && <p role="alert">We could not check the worksheet. Your answers are still here. Try again.</p>}
       {graded && (
         <div className="score-banner">
@@ -311,12 +297,12 @@ function ChapterTestPanel({ all, count, board, cls, subject, chapter }: { all: P
   const rebuild = () => {
     grader.reset();
     setGradingError(false);
-    setPaper(pickBalanced(all, count));
+    setPaper(pickWorksheetQuestions(all, count, paper));
     setDrafts({});
     setTexts({});
     setMarked(null);
   };
-  useEffect(() => { if (all.length > 0) rebuild(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [all.length]);
+  useEffect(() => { if (all.length > 0) rebuild(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [all, count]);
 
   const submitTest = async () => {
     if (!paper.length || busy) return;
@@ -341,6 +327,8 @@ function ChapterTestPanel({ all, count, board, cls, subject, chapter }: { all: P
     }
   };
 
+  const report = useRef<HTMLElement>(null);
+  useEffect(() => { if (marked) report.current?.focus(); }, [marked]);
   const totalMarks = paper.reduce((sum, q) => sum + defaultMarksFor(q), 0);
 
   if (marked) {
@@ -355,7 +343,7 @@ function ChapterTestPanel({ all, count, board, cls, subject, chapter }: { all: P
     }).filter((x) => x.count > 0);
 
     return (
-      <section className="assess-panel" aria-label="Chapter Test Report Card">
+      <section ref={report} tabIndex={-1} className="assess-panel" aria-label="Chapter Test Report Card">
         <div className="score-banner">
           <div>
             <h2>Chapter Test Complete · {badge}</h2>
@@ -378,7 +366,7 @@ function ChapterTestPanel({ all, count, board, cls, subject, chapter }: { all: P
                 <strong>Q{idx + 1}. {s.name(m.q.stem)}</strong>
                 <span className="q-badge marks">{m.fb?.marksAwarded ?? (m.fb?.correct ? defaultMarksFor(m.q) : 0)}/{defaultMarksFor(m.q)}</span>
               </div>
-              <p className="small"><b>Your answer:</b> {m.response ? formatStudentAnswer(m.q, m.response, s.name) : "Skipped"}{m.fb && !m.fb.correct ? ` · Correct: ${s.name(m.fb.correctAnswer)}` : ""}</p>
+              <p className="small"><b>Your answer:</b> {m.response ? formatStudentAnswer(m.q, m.response, s.name) : "Skipped"}{m.fb ? ` · Correct: ${s.name(m.fb.correctAnswer)}` : ""}</p>
               {m.fb && <p className="small">{s.name(m.fb.explanation)}</p>}
               {m.fb?.solutionSteps?.length ? <ol className="solution-steps">{m.fb.solutionSteps.map((st, i) => <li key={i}>{s.name(st)}</li>)}</ol> : null}
             </article>

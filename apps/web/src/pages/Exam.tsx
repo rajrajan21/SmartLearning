@@ -54,6 +54,7 @@ export function ExamPage() {
   const [paper, setPaper] = useState<PublicQuestion[]>([]);
   const [at, setAt] = useState(0);
   const answers = useRef<Record<string, AnswerResponse>>({});
+  const report = useRef<HTMLDivElement>(null);
   const [left, setLeft] = useState(0);
   const [timeUp, setTimeUp] = useState(false);
   const [marked, setMarked] = useState<Marked[]>([]);
@@ -65,6 +66,8 @@ export function ExamPage() {
   const scope = scopeKey("exam", sc.board, sc.cls, sc.subject, sc.chapter);
   const timed = s.get("exams.timed") === true;
   const marksByTier = s.get("exam.marks.byTier") !== false;
+
+  useEffect(() => { if (phase === "done" && !failed) report.current?.focus(); }, [phase, failed]);
 
   const questions = pool.status === "ready" ? pool.data : [];
   const count = Math.min(s.get("exams.studentChoosesLength") === true && pick ? pick : s.get<number>("exams.questionCount"), questions.length);
@@ -179,7 +182,7 @@ export function ExamPage() {
   return (
     <div className="paper exam">
       <h1>{ui("chapterTest", lang)}: {name}</h1>
-      <div className="report-card" role="region" aria-label="Chapter Test Report Card">
+      <div ref={report} tabIndex={-1} className="report-card" role="region" aria-label="Chapter Test Report Card">
         <div className="report-head">
           <p className="lead" role="status" data-tour={s.get("exams.showReview") === true ? undefined : "results-review"}>
             {ui("testScore", lang).replace("{a}", String(right)).replace("{b}", String(marked.length))} ({pct}%)
@@ -224,7 +227,7 @@ export function ExamPage() {
                   <>
                     <p><b>{m.fb.correct ? `✓ ${ui("correct", lang)}` : ui("notQuite", lang)}</b></p>
                     <p className="small"><b>Your answer:</b> {formatStudentAnswer(m.q, m.response, s.name)}</p>
-                    {!m.fb.correct && <p><b>{ui("rightAnswerIs", lang)}:</b> {s.name(m.fb.correctAnswer)}</p>}
+                    <p><b>{ui("rightAnswerIs", lang)}:</b> {s.name(m.fb.correctAnswer)}</p>
                     <p className="small">{s.name(m.fb.explanation)}</p>
                     {m.fb.solutionSteps && m.fb.solutionSteps.length > 0 && (
                       <ol className="solution-steps">{m.fb.solutionSteps.map((st, idx) => <li key={idx}>{s.name(st)}</li>)}</ol>

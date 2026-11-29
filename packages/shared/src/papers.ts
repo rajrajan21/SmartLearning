@@ -74,15 +74,26 @@ export interface PaperAttempt {
 export const qKey = (si: number, qi: number) => `${si}.${qi}`;
 
 export interface PaperScore { auto: number; autoOf: number; reviewer: number; reviewerOf: number; total: number; of: number; unanswered: number; wrong: string[]; right: string[] }
-/** MCQ / true-false with a key are marked automatically; every other question is marked by the reviewer (given marks). */
+/** A supplied fill-in key is compared as text. Written explanations still use reviewer marks. */
+export function keyedPaperAnswer(q: PaperQuestion): string | undefined {
+  return q.type === "mcq" || q.type === "tf" || q.type === "fill" ? q.answer?.trim() || undefined : undefined;
+}
+
+function matchesPaperKey(answer: string, key: string): boolean {
+  const normalize = (value: string) => value.normalize("NFC").trim().replace(/\s+/g, " ").toUpperCase();
+  return normalize(answer) === normalize(key);
+}
+
+/** Questions with an objective key are marked automatically. */
 export function scorePaper(p: Paper, a: Pick<PaperAttempt, "answers" | "given">, opt: { negative?: number } = {}): PaperScore {
   const r: PaperScore = { auto: 0, autoOf: 0, reviewer: 0, reviewerOf: 0, total: 0, of: 0, unanswered: 0, wrong: [], right: [] };
   p.sections.forEach((s, si) => s.questions.forEach((q, qi) => {
     const k = qKey(si, qi); const m = q.marks ?? 1; const ans = (a.answers[k] ?? "").trim();
     if (!ans) r.unanswered++;
-    if ((q.type === "mcq" || q.type === "tf") && q.answer) {
+    const key = keyedPaperAnswer(q);
+    if (key) {
       r.autoOf += m;
-      if (ans && ans.toUpperCase() === q.answer.toUpperCase()) { r.auto += m; r.right.push(k); } else if (ans) { r.wrong.push(k); r.auto -= m * Math.min(1, Math.max(0, opt.negative ?? 0)); }
+      if (ans && matchesPaperKey(ans, key)) { r.auto += m; r.right.push(k); } else if (ans) { r.wrong.push(k); r.auto -= m * Math.min(1, Math.max(0, opt.negative ?? 0)); }
     } else {
       r.reviewerOf += m;
       r.reviewer += Math.min(m, Math.max(0, a.given[k] ?? 0));
@@ -100,7 +111,8 @@ export function scoreByChapter(p: Paper, a: Pick<PaperAttempt, "answers" | "give
     const k = qKey(si, qi); const max = q.marks ?? 1; const c = q.chapter ?? "Other";
     const row = m.get(c) ?? m.set(c, { chapter: c, got: 0, of: 0 }).get(c)!;
     row.of += max;
-    if ((q.type === "mcq" || q.type === "tf") && q.answer) { if ((a.answers[k] ?? "").trim().toUpperCase() === q.answer.toUpperCase()) row.got += max; }
+    const key = keyedPaperAnswer(q);
+    if (key) { if (matchesPaperKey(a.answers[k] ?? "", key)) row.got += max; }
     else row.got += Math.min(max, Math.max(0, a.given[k] ?? 0));
   }));
   return [...m.values()].sort((x, y) => x.got / x.of - y.got / y.of || x.chapter.localeCompare(y.chapter));

@@ -4,19 +4,20 @@ import { defaultMarksFor, type AnswerFeedback, type AnswerResponse, type PublicQ
 import { useSettings } from "../lib/settings";
 import { useAccount } from "../lib/account";
 import { ui } from "../lib/i18n";
-import { fetchStudyKey, formatStudentAnswer, sendAnswer, shuffled, type StudyKeyItem } from "../lib/practice";
+import { fetchStudyKey, formatStudentAnswer, sendAnswer, type StudyKeyItem } from "../lib/practice";
 import { recordMistake } from "../lib/mistakes";
 import { useChapterPool } from "../lib/chapterTools";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
+import { pickWorksheetQuestions } from "../lib/paperSelection";
 import { useChapterScope } from "./Exam";
+
+const EMPTY_POOL: PublicQuestion[] = [];
 
 const PART_INFO: Record<string, { title: string; subtitle: string }> = {
   textbook: { title: "Part A — Textbook Questions", subtitle: "Core textbook & NCERT exercises" },
   exam: { title: "Part B — Extra Exam & Online Questions", subtitle: "School test & board-style practice" },
   advanced: { title: "Part C — Advanced Challenge", subtitle: "Multi-step HOTS & Olympiad problems" },
 };
-
-const TIER_ORDER: Record<string, number> = { textbook: 0, exam: 1, advanced: 2 };
 
 export function WorksheetPage() {
   const s = useSettings();
@@ -42,29 +43,11 @@ export function WorksheetPage() {
   const [checking, setChecking] = useState(false);
   const [checkErr, setCheckErr] = useState(false);
 
-  const all = pool.status === "ready" ? pool.data : [];
+  const all = pool.status === "ready" ? pool.data : EMPTY_POOL;
   const n = s.get<number>("worksheets.questionCount");
 
   const make = () => {
-    const hasTiers = all.some((q) => q.tier);
-    let picked: PublicQuestion[];
-    if (hasTiers) {
-      const tb = shuffled(all.filter((q) => (q.tier ?? "textbook") === "textbook"));
-      const ex = shuffled(all.filter((q) => q.tier === "exam"));
-      const adv = shuffled(all.filter((q) => q.tier === "advanced"));
-      const wantTb = Math.min(tb.length, Math.max(2, Math.ceil(n * 0.45)));
-      const wantEx = Math.min(ex.length, Math.max(1, Math.ceil(n * 0.35)));
-      const wantAdv = Math.min(adv.length, Math.max(1, n - wantTb - wantEx));
-      picked = [...tb.slice(0, wantTb), ...ex.slice(0, wantEx), ...adv.slice(0, wantAdv)];
-      if (picked.length < Math.min(n, all.length)) {
-        const used = new Set(picked.map((q) => q.id));
-        picked = [...picked, ...shuffled(all.filter((q) => !used.has(q.id))).slice(0, n - picked.length)];
-      }
-      picked.sort((a, b) => (TIER_ORDER[a.tier ?? "textbook"] ?? 0) - (TIER_ORDER[b.tier ?? "textbook"] ?? 0));
-    } else {
-      picked = shuffled(all).slice(0, n);
-    }
-    setPaper(picked);
+    setPaper(pickWorksheetQuestions(all, n, paper));
     setKey(null);
     setStudyKey(null);
     setKeyErr(false);
@@ -73,7 +56,7 @@ export function WorksheetPage() {
     setGraded(null);
     setCheckErr(false);
   };
-  useEffect(() => { if (pool.status === "ready" && all.length > 0) make(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [pool.status, all.length]);
+  useEffect(() => { if (pool.status === "ready" && all.length > 0) make(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [pool.status, all, n]);
 
   const showKey = async () => {
     setKeyErr(false);
@@ -167,7 +150,7 @@ export function WorksheetPage() {
     <div className="paper worksheet">
       <div className="actions noprint">
         <Link className="btn ghost" href={backTo}>← {backLabel}</Link>
-        <button type="button" className="btn ghost" onClick={make}>{ui("newWorksheet", lang)}</button>
+        <button type="button" className="btn ghost" onClick={make} disabled={checking || paper.length >= all.length}>{ui("newWorksheet", lang)}</button>
         {studyKeyOn && (
           <button type="button" className="btn ghost" onClick={() => void toggleStudyKey()}>
             👁 {studyKey ? "Hide Answer Key & Solutions" : "Show Answer Key & Solutions"}
@@ -176,6 +159,7 @@ export function WorksheetPage() {
         {keyOn && acct.me && (key ? <button type="button" className="btn ghost" onClick={() => setKey(null)}>{ui("hideKey", lang)}</button> : <button type="button" className="btn ghost" onClick={() => void showKey()}>{ui("showKey", lang)}</button>)}
         {paperOn && <button type="button" className="btn ghost" aria-pressed={asPaper} onClick={() => setAsPaper((v) => !v)}>{asPaper ? ui("worksheetBack", lang) : ui("examPaperWord", lang)}</button>}
       </div>
+      {paper.length >= all.length && <p className="small noprint">{lang === "ta" ? "இந்தத் தாளில் கிடைக்கும் அனைத்து வினாக்களும் உள்ளன." : "This worksheet already includes every available question."}</p>}
       {keyOn && !acct.me && <p className="small noprint">{ui("keySignIn", lang)}</p>}
       {keyErr && <p className="err noprint" role="alert">{ui("keySignIn", lang)}</p>}
 
@@ -326,7 +310,7 @@ export function WorksheetPage() {
       )}
       {interactiveOn && graded && (
         <div className="actions noprint">
-          <button type="button" className="btn" onClick={make}>Try New Worksheet</button>
+          <button type="button" className="btn" onClick={make} disabled={paper.length >= all.length}>Try New Worksheet</button>
           <button type="button" className="btn ghost" onClick={() => { setGraded(null); setDrafts({}); setTexts({}); }}>Reset Answers</button>
         </div>
       )}

@@ -1,7 +1,7 @@
 import { VoiceSearchInput } from "../components/VoiceSearchInput";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { qKey, scoreByChapter, scorePaper, type Paper, type PaperAttempt, type PaperIndex, type PaperIndexEntry } from "@studysmart/shared";
+import { keyedPaperAnswer, qKey, scoreByChapter, scorePaper, type Paper, type PaperAttempt, type PaperIndex, type PaperIndexEntry } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
@@ -105,9 +105,16 @@ export function PaperPage({ params }: { params: { id: string } }) {
   const [a, setA] = useState<PaperAttempt>(() => store.getJson<PaperAttempt>(sk) ?? blank(params.id));
   useEffect(() => { setA(store.getJson<PaperAttempt>(sk) ?? blank(params.id)); }, [sk, params.id]);
   const save = useCallback((n: PaperAttempt) => { setA(n); store.setJson(sk, n); }, [sk]);
+  const review = useRef<HTMLElement>(null);
+  const focusReview = useRef(false);
+  useEffect(() => {
+    if (!a.submittedAt || !focusReview.current) return;
+    focusReview.current = false;
+    review.current?.focus();
+  }, [a.submittedAt]);
   if (!on) return <NotFound />;
   if (st.status === "loading") return <Loading />;
-  if (st.status === "error") return <NotFound />;
+  if (st.status === "error") return <ErrorBox onRetry={retry} />;
   const p = st.data;
   const done = !!a.submittedAt;
   const reviewOn = s.get("papers.review.enabled") !== false;
@@ -122,6 +129,7 @@ export function PaperPage({ params }: { params: { id: string } }) {
   const setNote = (k: string, v: string) => save({ ...a, notes: { ...a.notes, [k]: v } });
   const submit = () => {
     if (s.get("papers.taking.confirmSubmit") !== false && sc.unanswered > 0 && !window.confirm(T(lang, `${sc.unanswered} questions are not answered. Submit anyway?`, `${sc.unanswered} கேள்விகளுக்குப் பதில் இல்லை. சமர்ப்பிக்கவா?`))) return;
+    focusReview.current = true;
     const n = { ...a, submittedAt: new Date().toISOString() }; save(n);
     const t = scorePaper(p, n, { negative: Number(s.get("papers.marking.negative") ?? 0) }); store.setJson(HISTORY, { ...(store.getJson<Hist>(HISTORY) ?? {}), [p.id]: { total: t.total, of: t.of, at: n.submittedAt } });
   };
@@ -143,10 +151,10 @@ export function PaperPage({ params }: { params: { id: string } }) {
       <p className="muted">{BOARD_NAME[p.board]} · {T(lang, "Class", "வகுப்பு")} {p.cls} · {p.subject}{p.year ? ` · ${p.year}` : ""}{p.maxMarks ? ` · ${p.maxMarks} ${T(lang, "marks", "மதிப்பெண்")}` : ""}{p.minutes ? ` · ${p.minutes} min` : ""}</p>
       <p className="papers-source">{T(lang, "Source", "மூலம்")}: <a href={p.source.url} target="_blank" rel="noopener noreferrer">{p.source.site}</a>{p.source.license ? ` — ${p.source.license}` : ""}</p>
       {done && reviewOn && (
-        <section className="papers-score" aria-live="polite">
+        <section ref={review} tabIndex={-1} className="papers-score" aria-live="polite">
           <h2>{T(lang, "Your marks", "உங்கள் மதிப்பெண்")}: {sc.total} / {sc.of}</h2>
           {sc.of > 0 && <p><b>{sc.total / sc.of * 100 >= passPct ? T(lang, "Well done!", "நன்று!") : T(lang, "Keep practising, you will get there.", "தொடர்ந்து பயிற்சி செய்யுங்கள்.")}</b> {Math.round((sc.total / sc.of) * 100)}%</p>}
-          <p>{sc.autoOf > 0 && <>{T(lang, "Multiple choice (marked automatically)", "பல தேர்வு (தானாகத் திருத்தம்)")}: {sc.auto} / {sc.autoOf}. </>}{sc.reviewerOf > 0 && <>{T(lang, "Written answers (marked by a parent or teacher)", "எழுத்து விடைகள் (பெற்றோர்/ஆசிரியர் திருத்தம்)")}: {sc.reviewer} / {sc.reviewerOf}. </>}{sc.unanswered > 0 && <>{sc.unanswered} {T(lang, "not answered", "பதிலில்லை")}.</>}</p>
+          <p>{sc.autoOf > 0 && <>{T(lang, "Questions marked automatically", "தானாகத் திருத்தப்பட்ட வினாக்கள்")}: {sc.auto} / {sc.autoOf}. </>}{sc.reviewerOf > 0 && <>{T(lang, "Written answers (marked by a parent or teacher)", "எழுத்து விடைகள் (பெற்றோர்/ஆசிரியர் திருத்தம்)")}: {sc.reviewer} / {sc.reviewerOf}. </>}{sc.unanswered > 0 && <>{sc.unanswered} {T(lang, "not answered", "பதிலில்லை")}.</>}</p>
           {minutes !== null && <p className="muted">{T(lang, "Time taken", "எடுத்த நேரம்")}: {minutes} {T(lang, "min", "நிமி")}</p>}
           {byChapter.length > 1 && (
             <div className="papers-chapters">
@@ -170,7 +178,8 @@ export function PaperPage({ params }: { params: { id: string } }) {
           <ol className="papers-qs" start={1}>
             {sec.questions.map((q, qi) => {
               const k = qKey(si, qi); const ans = a.answers[k] ?? ""; const choice = q.type === "mcq" || q.type === "tf";
-              const correct = choice && q.answer ? ans.toUpperCase() === q.answer.toUpperCase() : null;
+              const key = keyedPaperAnswer(q);
+              const correct = key && ans.trim() ? sc.right.includes(k) : null;
               const letter = (i: number) => String.fromCharCode(65 + i);
               const opts = q.type === "tf" && !q.options ? ["True", "False"] : q.options ?? [];
               return (
@@ -179,7 +188,7 @@ export function PaperPage({ params }: { params: { id: string } }) {
                   {choice && opts.length > 0 ? (
                     <div role="radiogroup" aria-label={`Question ${q.n}`} className="papers-opts">
                       {opts.map((o, i) => (
-                        <label key={i} className={`papers-opt${done && q.answer?.toUpperCase() === letter(i) ? " is-key" : ""}${done && ans === letter(i) && correct === false ? " is-bad" : ""}`}>
+                        <label key={i} className={`papers-opt${done && reviewOn && key?.toUpperCase() === letter(i) ? " is-key" : ""}${done && reviewOn && ans === letter(i) && correct === false ? " is-bad" : ""}`}>
                           <input type="radio" name={k} disabled={done} checked={ans === letter(i)} onChange={() => setAns(k, letter(i))} /> <b>{letter(i)}.</b> {o}
                         </label>
                       ))}
@@ -190,10 +199,12 @@ export function PaperPage({ params }: { params: { id: string } }) {
                   {!done && showNotes && <input className="papers-note" aria-label={`Notes for question ${q.n}`} value={a.notes[k] ?? ""} placeholder={T(lang, "Your notes (optional)", "குறிப்பு (விரும்பினால்)")} onChange={(e) => setNote(k, e.target.value)} />}
                   {done && reviewOn && (
                     <div className="papers-review">
-                      {choice && q.answer && <p>{correct ? "✔" : "✘"} {T(lang, "Your answer", "உங்கள் பதில்")}: <b>{ans || "—"}</b> · {T(lang, "Correct answer", "சரியான விடை")}: <b>{q.answer}</b></p>}
+                      <p>{correct === true ? "✔ " : correct === false ? "✘ " : ""}{T(lang, "Your answer", "உங்கள் பதில்")}: <b>{(choice ? opts[ans.toUpperCase().charCodeAt(0) - 65] ?? ans : ans) || T(lang, "Unanswered", "பதிலில்லை")}</b></p>
+                      {(key || q.answer) && <p>{T(lang, "Correct answer", "சரியான விடை")}: <b>{choice && key ? opts[key.toUpperCase().charCodeAt(0) - 65] ?? key : key ?? q.answer}</b></p>}
+                      {!q.answer && !q.model && <p className="muted">{T(lang, "No answer key was supplied for this question.", "இந்த வினாவுக்கு விடைக்குறிப்பு வழங்கப்படவில்லை.")}</p>}
                       {a.notes[k] && <p>{T(lang, "Your notes", "உங்கள் குறிப்பு")}: {a.notes[k]}</p>}
                       {modelOn && q.model && <p className="papers-model"><b>{T(lang, "Marking scheme answer", "மதிப்பீட்டு விடை")}:</b> {q.model}</p>}
-                      {!choice && reviewerOn && (
+                      {!key && reviewerOn && (
                         <div className="papers-mark" role="group" aria-label={`Marks for question ${q.n}`}>
                           <span>{T(lang, "Marks (you or a parent/teacher)", "மதிப்பெண் (நீங்கள் அல்லது பெற்றோர்/ஆசிரியர்)")}:</span>
                           <button type="button" className="chip" onClick={() => setGivenAndHist(k, 0)}>{T(lang, "None", "இல்லை")}</button>

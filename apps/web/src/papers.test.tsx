@@ -13,6 +13,7 @@ const paper: Paper = {
   sections: [{ title: "Section A", questions: [
     { n: "1", text: "Which gas is released in photosynthesis?", marks: 1, type: "mcq", options: ["CO2", "Oxygen", "N2", "H2"], answer: "B", model: "Oxygen" },
     { n: "2", text: "Explain respiration.", marks: 4, type: "long", model: "Glucose is broken down." },
+    { n: "3", text: "The green pigment is ____.", marks: 1, type: "fill", answer: "chlorophyll" },
   ] }],
 };
 function mount(path: string, settings: Record<string, unknown> = {}) {
@@ -40,12 +41,15 @@ describe("question papers pages", () => {
     await screen.findByText("Which gas is released in photosynthesis?");
     fireEvent.click(screen.getByLabelText(/Oxygen/));
     fireEvent.change(screen.getByLabelText("Answer to question 2"), { target: { value: "Plants use oxygen" } });
+    fireEvent.change(screen.getByLabelText("Answer to question 3"), { target: { value: "  CHLOROPHYLL  " } });
     fireEvent.click(screen.getByRole("button", { name: /Submit and check/ }));
-    await screen.findByText(/Your marks: 1 \/ 5/);
-    expect(screen.getByText(/Correct answer/)).toBeTruthy();
+    await screen.findByText(/Your marks: 2 \/ 6/);
+    expect(document.activeElement?.classList.contains("papers-score")).toBe(true);
+    expect(screen.getAllByText(/Correct answer/)).toHaveLength(2);
+    expect(screen.getByText("chlorophyll", { exact: true })).toBeTruthy();
     expect(screen.getByText(/Glucose is broken down/)).toBeTruthy();
     fireEvent.change(await screen.findByLabelText("Marks given for question 2"), { target: { value: "3" } });
-    await screen.findByText(/Your marks: 4 \/ 5/);
+    await screen.findByText(/Your marks: 5 \/ 6/);
     expect(JSON.parse(localStorage.getItem("papers.attempt.cbse-10-science-sample-abc123") ?? "{}").given["0.1"]).toBe(3);
   });
   it("is not found when the feature is switched off", async () => {

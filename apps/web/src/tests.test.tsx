@@ -29,9 +29,16 @@ function mount(path: string, settings: Record<string, unknown> = {}) {
       return ok({ attemptId: body.attemptId, questionId: body.questionId, correct: true, explanation: { en: "Because of the shape." }, correctAnswer: { en: "the right one" }, replay: false });
     }
     if (url.includes("/practice/available")) return ok({ topicIds: ["t1"], rounds: {} });
+    if (url.endsWith("/maths/shapes-variety")) {
+      const extra = [4, 5, 6].map((n) => ({ ...qs[0], id: id(n), key: `extra-${n}`, stem: { en: `Extra question ${n}` } }));
+      return ok({ topicId: "t1", questions: [...qs, ...extra] });
+    }
     if (url.includes("/practice/boards")) return ok({ topicId: "t1", questions: qs });
     if (url.includes("/lessons/")) return new Response("{}", { status: 404 });
-    if (url.includes("/curriculum/boards/")) return ok(tree);
+    if (url.includes("/curriculum/boards/")) {
+      const subject = tree.classes[0]!.subjects[0]!;
+      return ok({ ...tree, classes: [{ ...tree.classes[0], subjects: [{ ...subject, chapters: [...subject.chapters, { ...subject.chapters[0], id: "variety", slug: "shapes-variety" }] }] }] });
+    }
     return new Response("{}", { status: 404 });
   }));
   const { hook } = memoryLocation({ path, static: false });
@@ -93,6 +100,25 @@ describe("chapter tests, worksheets and games", () => {
     expect(screen.getByText("Sign in as a parent to see the answer key.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Show answer key" })).toBeNull();
     expect(screen.queryByText(/KEY-/)).toBeNull();
+  });
+
+  it("uses a different set for the next worksheet when unused questions exist", async () => {
+    mount("/worksheet/cbse/3/maths/shapes-variety", { "worksheets.questionCount": 5 });
+    const newSheet = await screen.findByRole("button", { name: "New worksheet" });
+    const questions = () => Array.from(document.querySelectorAll(".sheet .problem"), (el) => el.textContent).sort();
+    await waitFor(() => expect(questions()).toHaveLength(5));
+    for (let i = 0; i < 4; i++) {
+      const before = questions();
+      fireEvent.click(newSheet);
+      expect(questions()).toHaveLength(5);
+      expect(questions()).not.toEqual(before);
+    }
+  });
+
+  it("explains when a worksheet already contains all published questions", async () => {
+    mount("/worksheet/cbse/3/maths/shapes");
+    await screen.findByText("This worksheet already includes every available question.");
+    expect((screen.getByRole("button", { name: "New worksheet" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it("a signed-in parent can show and hide the answer key", async () => {

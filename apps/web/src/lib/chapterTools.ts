@@ -2,17 +2,16 @@ import { useEffect, useState } from "react";
 import { PublicQuestion } from "@studysmart/shared";
 import type { Load } from "./curriculum";
 import { store } from "./storage";
+import { publicResource } from "./publicResource";
 
-const pendingPools = new Map<string, Promise<PublicQuestion[]>>();
+const pools = publicResource<PublicQuestion[]>();
 function chapterQuestions(url: string): Promise<PublicQuestion[]> {
-  const pending = pendingPools.get(url);
-  if (pending) return pending;
-  const request = fetch(url)
-    .then(r => r.status === 404 ? { questions: [] } : r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
-    .then(raw => PublicQuestion.array().parse(raw.questions))
-    .finally(() => pendingPools.delete(url));
-  pendingPools.set(url, request);
-  return request;
+  return pools.read(url, async () => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(12_000) });
+    if (response.status === 404) return [];
+    if (!response.ok) throw new Error(String(response.status));
+    return PublicQuestion.array().parse((await response.json()).questions);
+  });
 }
 
 /** Every published practice question in a chapter (all its topics together). */
@@ -29,7 +28,9 @@ export function useChapterPool(board: string, cls: string, subject: string, chap
     return () => { alive = false; };
   }, [url, enabled]);
   if (!enabled) return { status: "ready", data: [] };
-  return result?.url === url ? result.state : { status: "loading" };
+  if (result?.url === url) return result.state;
+  const cached = pools.peek(url);
+  return cached ? { status: "ready", data: cached } : { status: "loading" };
 }
 
 export interface BestScore { best: number; last: number; tries: number }
