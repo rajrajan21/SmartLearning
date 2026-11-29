@@ -10,7 +10,7 @@ import { dayNumber } from "../lib/streak";
 import { recordLessonOpened } from "../lib/lesson-guide";
 import { Link, useParams } from "wouter";
 import { catalogIsHidden, catalogKey, catalogVisibilityKey, estimateDurationMs, hiddenCatalogKeys, sceneAt, type PublicClassroom, type VoiceInfo } from "@studysmart/shared";
-import { Model3Player } from "../components/Model3Player";
+import { TextbookPlayer } from "../components/Model3Player";
 import { useSettings } from "../lib/settings";
 import { visualsPolicy, withoutGeneratedSteps, withoutVisualSteps } from "../lib/visuals";
 import { ui } from "../lib/i18n";
@@ -40,14 +40,13 @@ export function ClassroomPage() {
   const foundation = !catalogIsHidden(hidden, key, "1");
   const advanced = s.get("classroom.model3.enabled") !== false;
   const textbook = advanced && !catalogIsHidden(hidden, key, "2");
-  const sharp = advanced && !catalogIsHidden(hidden, key, "3");
   const [attempt, retry] = useRetry();
   const demo = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sample")
     && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
   const [mode, setMode] = useState<"foundation" | "advanced">();
   const prefersAdvanced = (demo && textbook) || s.get<string>("classroom.model3.defaultMode") !== "model1";
   const preferred = mode ?? (prefersAdvanced ? "advanced" : "foundation");
-  const model = useModelLesson(board, cls, subject, chapter, topic, on && (textbook || sharp), attempt);
+  const model = useModelLesson(board, cls, subject, chapter, topic, on && textbook, attempt);
   const m3 = model.status === "ready" ? model.data : null;
   const waitingForModel = preferred === "advanced" && model.status === "loading";
   const showModel = !!m3 && (!foundation || preferred === "advanced");
@@ -66,7 +65,7 @@ export function ClassroomPage() {
   const back = `/${board}/${cls}/${subject}/${chapter}/${topic}`;
   if (!on) return <NotFound />;
   if (m3 && showModel) {
-    return <><Model3Player lesson={m3} topic={topic} back={back} showTextbook={textbook} showSharp={sharp && !(demo && textbook)} onSwitchModel1={foundation ? () => setMode("foundation") : undefined} />{teacher}</>;
+    return <><TextbookPlayer lesson={m3} topic={topic} back={back} onSwitchModel1={foundation ? () => setMode("foundation") : undefined} />{teacher}</>;
   }
   if (waitingForModel || (!foundation && model.status === "loading") || st.status === "loading") return <Loading />;
   if (st.status === "error" || (!st.data && model.status === "error")) return <ErrorBox onRetry={retry} />;
@@ -78,7 +77,7 @@ export function ClassroomPage() {
   const nextItem = curIdx >= 0 ? sameSubject[curIdx + 1] : undefined;
   const nextHref = nextItem ? `/classroom/${nextItem.board.toLowerCase()}/${nextItem.classLevel}/${nextItem.subject}/${nextItem.chapter}/${nextItem.topic}` : null;
   const nextLabel = nextItem ? s.name(nextItem.title) : null;
-  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={st.data} voices={voices} voice={st.data.voiceUsed ?? voice} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={back} nextHref={nextHref} nextLabel={nextLabel} hasModel3={!!m3} modelLabel={textbook ? "📖 Model 2.0 · Textbook" : "🎓 Model 3.0 · Sharp"} onSwitchModel3={() => setMode("advanced")} />{teacher}</>;
+  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={st.data} voices={voices} voice={st.data.voiceUsed ?? voice} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={back} nextHref={nextHref} nextLabel={nextLabel} hasTextbook={!!m3} onSwitchTextbook={() => setMode("advanced")} />{teacher}</>;
 }
 
 const recording = (step: PublicClassroom["steps"][number], lang: "en" | "ta" | "hi", mute: boolean) => mute ? undefined : step.audio?.[lang] ?? step.audio?.en;
@@ -88,7 +87,7 @@ function timeIndex<T>(entries: readonly T[], at: number, start: (entry: T) => nu
 }
 const timelineTime = (ms: number) => { const seconds = Math.floor(ms / 1000); return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`; };
 
-function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profile, nextHref, nextLabel, hasModel3, modelLabel, onSwitchModel3 }: { profile: string; lesson: PublicClassroom; back: string; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasModel3?: boolean; modelLabel?: string; onSwitchModel3?: () => void }) {
+function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profile, nextHref, nextLabel, hasTextbook, onSwitchTextbook }: { profile: string; lesson: PublicClassroom; back: string; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasTextbook?: boolean; onSwitchTextbook?: () => void }) {
   const s = useSettings();
   const { lang } = s;
   const L = (k: Parameters<typeof ui>[0]) => ui(k, lang);
@@ -394,10 +393,10 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
       <p className="small"><Link href={back}>← {L("backToTopic")}</Link>{noteOn && <> <button type="button" className="link heart" aria-pressed={noteSaved} onClick={() => toggleNote({ id: noteId, href: `/classroom${back}`, title: lesson.title, subject: { en: subjectSlug.replace(/-/g, " ") } })}><span aria-hidden="true">{noteSaved ? "❤️" : "🤍"}</span> {noteSaved ? L("nbSaved") : L("nbSave")}</button></>}</p>
       <div className="lesson-title-row no-print">
         <h1>{s.name(related ? sample.title : lesson.title)}</h1>
-        {hasModel3 && s.get("classroom.model3.enabled") !== false && !related && onSwitchModel3 && (
+        {hasTextbook && s.get("classroom.model3.enabled") !== false && !related && onSwitchTextbook && (
           <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
             <button type="button" className="m3-mode-btn active" aria-current="true">📚 Foundation</button>
-            <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchModel3(); }}>{modelLabel}</button>
+            <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchTextbook(); }}>📖 Model 2.0 · Textbook</button>
           </div>
         )}
         {!related && s.get("feature.practice") === true && (
@@ -454,10 +453,10 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
           {phase === "idle" && (
             <div className="class-start-wrap">
               <button type="button" className="class-start" onClick={play}><span aria-hidden>▶</span> {L("classroomStart")}</button>
-              {hasModel3 && s.get("classroom.model3.enabled") !== false && !related && onSwitchModel3 && (
+              {hasTextbook && s.get("classroom.model3.enabled") !== false && !related && onSwitchTextbook && (
                 <div className="m3-mode-switch" role="group" aria-label="Choose teaching mode before starting">
                   <button type="button" className="m3-mode-btn active" aria-current="true">📚 Foundation</button>
-                  <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchModel3(); }}>{modelLabel}</button>
+                  <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchTextbook(); }}>📖 Model 2.0 · Textbook</button>
                 </div>
               )}
             </div>

@@ -45,13 +45,13 @@ describe("classroom", () => {
     settings["classroom.model3.defaultMode"] = "model1";
     window.history.replaceState(null, "", sample.href);
     const path = sample.href.split("?")[0]!;
-    const url = "/api/v1/classroom/model3/cbse/6/science/exploring-magnets?topic=magnetic-and-non-magnetic";
+    const url = "/api/v1/classroom/textbook/cbse/6/science/exploring-magnets?topic=magnetic-and-non-magnetic";
     let requests = 0;
     try {
       mount(path, target => target === url
         ? (++requests === 1 ? new Response(null, { status: 504 }) : Response.json(sampleModel))
         : undefined);
-      const textbook = await screen.findByRole("button", { name: /Model 2.0/ });
+      const textbook = await screen.findByText(/Model 2\.0 · Textbook/, {}, { timeout: 5000 });
       expect(textbook.getAttribute("aria-current")).toBe("true");
       expect(requests).toBe(2);
       expect(vi.mocked(fetch).mock.calls.some(([target]) => String(target).startsWith("/api/v1" + path))).toBe(false);
@@ -59,6 +59,16 @@ describe("classroom", () => {
     } finally {
       window.history.replaceState(null, "", "/");
     }
+  });
+
+  it("shows only Textbook and Foundation on the regular classroom route", async () => {
+    const path = "/classroom/cbse/6/science/exploring-magnets/poles-of-a-magnet";
+    const url = "/api/v1/classroom/textbook/cbse/6/science/exploring-magnets?topic=poles-of-a-magnet";
+    mount(path, target => target === url ? Response.json(sampleModel) : undefined);
+    const textbook = await screen.findByText(/Model 2\.0 · Textbook/, {}, { timeout: 5000 });
+    expect(textbook.getAttribute("aria-current")).toBe("true");
+    expect(screen.getByRole("button", { name: /Foundation/ })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Model 3\.0|Sharp$/ })).toBeNull();
   });
 
   it("loads a newly enabled request and does not show a previous lesson's missing result", async () => {

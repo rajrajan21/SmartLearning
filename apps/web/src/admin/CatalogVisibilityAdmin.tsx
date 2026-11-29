@@ -3,7 +3,7 @@ import { catalogIsHidden, catalogKey, hiddenCatalogKeys, teachingModels, type Bo
 import { admin } from "./api";
 
 const types = ["Board", "Class", "Subject", "Chapter", "Lesson"] as const;
-const names = { "1": "Model 1.0 · Foundation", "2": "Model 2.0 · Textbook", "3": "Model 3.0 · Sharp" };
+const names = { "1": "Model 1.0 · Foundation", "2": "Model 2.0 · Textbook" };
 type Kind = typeof types[number] | "Model";
 type Row = { key: string; name: string; context: string; board: string; grade?: number; kind: Kind };
 

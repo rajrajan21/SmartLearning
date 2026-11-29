@@ -213,7 +213,7 @@ export function createApp(deps: AppDeps) {
 
   app.use("/api/v1/lessons", lessonRoutes(deps.lessons, catalogueAge, rules));
 
-  if (deps.classroom) app.use("/api/v1/classroom", classroomRoutes(deps.classroom, async () => (await deps.settings.all())["feature.classroom"] === true, catalogueAge, curriculum, rules));
+  if (deps.classroom) app.use("/api/v1/classroom", classroomRoutes(deps.classroom, async () => (await deps.settings.all())["feature.classroom"] === true, catalogueAge, curriculum, rules, async () => (await deps.settings.all())["classroom.model3.enabled"] !== false));
 
   app.use("/api/v1/practice", practiceRoutes(deps.practice, catalogueAge, async (req) => (deps.accounts ? (await deps.accounts.session(readCookie(req)))?.studentId ?? null : null), async (req) => {
     if (!deps.accounts) return false;
