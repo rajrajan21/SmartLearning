@@ -21,6 +21,7 @@ import { usePhrases } from "../lib/practice";
 import { ClassBoard, type BoardStyle } from "../components/ClassBoard";
 import { LessonAssessments, type LessonTab } from "../components/LessonAssessments";
 import { store } from "../lib/storage";
+import { withMalarPilot } from "../lib/malarPilot";
 import { toggleNote, useNotebook } from "../lib/tier2";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
 
@@ -43,16 +44,19 @@ export function ClassroomPage() {
   const [attempt, retry] = useRetry();
   const demo = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sample")
     && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
+  const malarPilot = demo && new URLSearchParams(window.location.search).has("malar-pilot");
   const [mode, setMode] = useState<"foundation" | "advanced">();
   const prefersAdvanced = (demo && textbook) || s.get<string>("classroom.model3.defaultMode") !== "model1";
-  const preferred = mode ?? (prefersAdvanced ? "advanced" : "foundation");
-  const model = useModelLesson(board, cls, subject, chapter, topic, on && textbook, attempt);
+  const preferred = mode ?? (prefersAdvanced && !malarPilot ? "advanced" : "foundation");
+  const model = useModelLesson(board, cls, subject, chapter, topic, on && textbook && !malarPilot, attempt);
   const m3 = model.status === "ready" ? model.data : null;
   const waitingForModel = preferred === "advanced" && model.status === "loading";
   const showModel = !!m3 && (!foundation || preferred === "advanced");
   const loadFoundation = on && foundation && !waitingForModel && !showModel;
-  const [voice, setVoice] = useState(() => demo ? "kani" : store.get("ss_class_voice") ?? "");
+  const [voice, setVoice] = useState(() => demo ? (malarPilot ? "malar" : "kani") : store.get("ss_class_voice") ?? "");
   const st = useClassroom(board, cls, subject, chapter, topic, loadFoundation, attempt, voice);
+  const pilotLesson = useMemo(() =>
+    malarPilot && st.status === "ready" && st.data ? withMalarPilot(st.data) : undefined, [malarPilot, st]);
   const foundationReady = st.status === "ready" && !!st.data;
   const idx = useClassroomIndex(foundationReady, 0, false);
   const voices = foundationReady && idx.status === "ready" ? idx.data.voices : [];
@@ -77,7 +81,7 @@ export function ClassroomPage() {
   const nextItem = curIdx >= 0 ? sameSubject[curIdx + 1] : undefined;
   const nextHref = nextItem ? `/classroom/${nextItem.board.toLowerCase()}/${nextItem.classLevel}/${nextItem.subject}/${nextItem.chapter}/${nextItem.topic}` : null;
   const nextLabel = nextItem ? s.name(nextItem.title) : null;
-  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={st.data} voices={voices} voice={st.data.voiceUsed ?? voice} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={back} nextHref={nextHref} nextLabel={nextLabel} hasTextbook={!!m3} onSwitchTextbook={() => setMode("advanced")} />{teacher}</>;
+  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={pilotLesson ?? st.data} malarPilot={malarPilot} voices={voices} voice={st.data.voiceUsed ?? voice} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={back} nextHref={nextHref} nextLabel={nextLabel} hasTextbook={!!m3} onSwitchTextbook={() => setMode("advanced")} />{teacher}</>;
 }
 
 const recording = (step: PublicClassroom["steps"][number], lang: "en" | "ta" | "hi", mute: boolean) => mute ? undefined : step.audio?.[lang] ?? step.audio?.en;
@@ -87,7 +91,7 @@ function timeIndex<T>(entries: readonly T[], at: number, start: (entry: T) => nu
 }
 const timelineTime = (ms: number) => { const seconds = Math.floor(ms / 1000); return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`; };
 
-function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profile, nextHref, nextLabel, hasTextbook, onSwitchTextbook }: { profile: string; lesson: PublicClassroom; back: string; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasTextbook?: boolean; onSwitchTextbook?: () => void }) {
+function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profile, nextHref, nextLabel, hasTextbook, onSwitchTextbook, malarPilot }: { malarPilot: boolean; profile: string; lesson: PublicClassroom; back: string; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasTextbook?: boolean; onSwitchTextbook?: () => void }) {
   const s = useSettings();
   const { lang } = s;
   const L = (k: Parameters<typeof ui>[0]) => ui(k, lang);
@@ -114,7 +118,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
   const [tab, setTab] = useState<LessonTab>("lesson");
   const [phase, setPhase] = useState<Phase>("idle");
   const [t, setT] = useState(0);
-  const [rate, setRate] = useState(() => Number(store.get("ss_class_speed")) || Number(s.get<string>("classroom.speed")) || 0.85);
+  const [rate, setRate] = useState(() => malarPilot ? 1 : Number(store.get("ss_class_speed")) || Number(s.get<string>("classroom.speed")) || 0.85);
   const [rateSaved, setRateSaved] = useState(false);
   const [darkBoard, setDarkBoard] = useState(style === "chalk");
   const [mute, setMute] = useState(false);
@@ -511,7 +515,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
             <option value={0.7}>0.7×</option><option value={0.8}>0.8×</option><option value={0.85}>0.85×</option><option value={0.9}>0.9×</option><option value={1}>1×</option><option value={1.1}>1.1×</option><option value={1.25}>1.25×</option><option value={1.5}>1.5×</option>
           </select>
         </label>
-        <button type="button" className="btn ghost" onClick={() => { store.set("ss_class_speed", String(rate)); setRateSaved(true); }}>{rateSaved ? "✓ Default speed" : "Set default"}</button>
+        {!malarPilot && <button type="button" className="btn ghost" onClick={() => { store.set("ss_class_speed", String(rate)); setRateSaved(true); }}>{rateSaved ? "✓ Default speed" : "Set default"}</button>}
         <button type="button" className="btn ghost" onClick={() => setDarkBoard((d) => !d)}>{darkBoard ? "☀️ Light board" : "🌙 Dark board"}</button>
         <label className="class-rate">{L("classroomLanguage")}
           <select value={langMode} onChange={(e) => setLangMode(e.target.value as ClassLangMode)}>
@@ -531,6 +535,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
             )}
           </select>
         </label>
+        {malarPilot && <span className="class-rate">Teacher · Malar</span>}
         {!related && s.get("classroom.voicePicker") === true && (
           <label className="class-rate">{L("classroomTeacher")}
             <select value={pickable.some(v => v.id === voice && recordedVoices.includes(v.id)) ? voice : ""} onChange={(e) => { stopVoice(); setPhase((p) => (p === "playing" ? "paused" : p)); onVoice(e.target.value); }}>

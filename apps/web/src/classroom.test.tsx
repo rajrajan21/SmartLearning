@@ -41,6 +41,32 @@ function mount(path: string, respond?: (url: string) => Response | undefined) {
 beforeEach(() => { cleanup(); localStorage.clear(); vi.stubGlobal("scrollTo", vi.fn()); Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() }); settings = { "classroom.browserVoice": false }; vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce"), addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })); });
 
 describe("classroom", () => {
+
+  it("opens the Foundation Malar pilot and plays the Oracle recording at 1×", async () => {
+    const path = sample.href.split("?")[0]!;
+    window.history.replaceState(null, "", sample.href + "&malar-pilot");
+    localStorage.setItem("ss_class_speed", "0.7");
+    const plays: Array<{ url: string; rate: number }> = [];
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+      plays.push({ url: this.src, rate: this.playbackRate });
+      return Promise.resolve();
+    });
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    try {
+      mount(path, url => url === "/api/v1" + path + "?voice=malar" ? Response.json({
+        ...lesson, ...sample, voiceUsed: "malar",
+        steps: [{ id: "intro", narration: { en: "Hello! Today's lesson is Magnetic and non-magnetic things. Let us begin." }, actions: [] }],
+      }) : undefined);
+      const label = await screen.findByText("Teacher · Malar");
+      fireEvent.click(label.closest(".classroom")!.querySelector(".class-start")!);
+      expect(plays.some(item => item.rate === 1 && item.url.endsWith("/classroom-pilot/malar/702567858019711d.mp3"))).toBe(true);
+      expect(localStorage.getItem("ss_class_speed")).toBe("0.7");
+    } finally {
+      play.mockRestore();
+      pause.mockRestore();
+      window.history.replaceState(null, "", "/");
+    }
+  });
   it("retries the sample after a gateway error and opens directly in Model 2.0", async () => {
     settings["classroom.model3.defaultMode"] = "model1";
     window.history.replaceState(null, "", sample.href);
