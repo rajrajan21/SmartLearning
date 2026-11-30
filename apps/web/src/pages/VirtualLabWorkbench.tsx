@@ -194,6 +194,9 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow || event.data?.source !== "sharpstudy-lab") return;
+      if (event.data.briefingOpened === true && window.matchMedia("(max-width: 720px)").matches) {
+        frame.current?.scrollIntoView({ block: "start" });
+      }
       const measured = event.data.height;
       if (typeof measured === "number" && Number.isInteger(measured) && measured >= 300 && measured <= 5000) setHeight(measured);
       const target = workbenches.find(candidate => candidate.pack === entry.pack && candidate.simulation === event.data.lab);

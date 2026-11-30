@@ -3094,6 +3094,7 @@
       modalStep = 0;
       document.getElementById('conceptModal').classList.add('open');
       renderConceptStep();
+      if (embedded) parent.postMessage({ source: 'sharpstudy-lab', briefingOpened: true }, location.origin);
       speakCurrentConcept();
     }
     function closeConceptModal() {
