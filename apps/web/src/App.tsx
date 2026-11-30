@@ -40,6 +40,7 @@ const loadClassroomHub = () => import("./pages/ClassroomHub");
 const ClassroomHub = named(loadClassroomHub, "ClassroomHub");
 const loadClassroomPage = () => import("./pages/Classroom");
 const ClassroomPage = named(loadClassroomPage, "ClassroomPage");
+const TextbookReviewPage = named(() => import("./pages/TextbookReview"), "TextbookReviewPage");
 const ExamPage = named(() => import("./pages/Exam"), "ExamPage");
 const WorksheetPage = named(() => import("./pages/Worksheet"), "WorksheetPage");
 const loadPapers = () => import("./pages/Papers");
@@ -130,6 +131,8 @@ export function Routes() {
       <Route path="/gk/:id" component={GkLessonPage} />
       <Route path="/account" component={AccountPage} />
       <Route path="/classroom" component={ClassroomHub} />
+      <Route path="/classroom/review" component={TextbookReviewPage} />
+      <Route path="/classroom/review/:slug" component={TextbookReviewPage} />
       <Route path="/classroom/:board/:cls/:subject/:chapter/:topic" component={ClassroomPage} />
       <Route path="/exam/:board/:cls/:subject/:chapter" component={ExamPage} />
       <Route path="/worksheet/:board/:cls/:subject/:chapter" component={WorksheetPage} />

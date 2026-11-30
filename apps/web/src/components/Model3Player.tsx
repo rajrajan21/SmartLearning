@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import type { Model3Lesson, Model3Step } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
@@ -102,6 +102,7 @@ export function TextbookPlayer({
   onSwitchModel1,
   foundationLoading = false,
   foundationUnavailable = false,
+  review,
 }: {
   lesson: Model3Lesson;
   topic?: string;
@@ -109,6 +110,7 @@ export function TextbookPlayer({
   onSwitchModel1?: () => void;
   foundationLoading?: boolean;
   foundationUnavailable?: boolean;
+  review?: { questions: ReactNode; tamil?: boolean };
 }) {
   const s = useSettings();
   const [level, setLevel] = useState<LevelKey>("1");
@@ -124,7 +126,7 @@ export function TextbookPlayer({
   const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v2")) || 0.78);
   const [speedSaved, setSpeedSaved] = useState(false);
   const stepPauseMs = s.get<number>("classroom.stepPauseMs") || 1000;
-  const [voiceMode, setVoiceMode] = useState<VoiceMode>("en");
+  const [voiceMode, setVoiceMode] = useState<VoiceMode>(review?.tamil ? "ta" : "en");
   const [mute, setMute] = useState(false);
   const [beatProg, setBeatProg] = useState(0);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -138,7 +140,7 @@ export function TextbookPlayer({
 
   useEffect(() => {
     const load = () => {
-      const list = pickCloudVoices();
+      const list = review?.tamil ? window.speechSynthesis?.getVoices().filter((voice) => /^ta(?:-|$)/i.test(voice.lang)) ?? [] : pickCloudVoices();
       setVoices(list);
       if (!voiceUri && list.length) {
         const pref = list.find((v) => /AvaMultilingual|Neerja|Sonia/i.test(v.name)) ?? list[0]!;
@@ -151,7 +153,7 @@ export function TextbookPlayer({
       return () => window.speechSynthesis.removeEventListener("voiceschanged", load);
     }
     return undefined;
-  }, [voiceUri]);
+  }, [voiceUri, review?.tamil]);
 
   const stopSpeech = useCallback(() => {
     runRef.current++;
@@ -283,13 +285,13 @@ export function TextbookPlayer({
     <div className={`m3-shell${lightBoard ? " light-board" : ""}${wide ? " board-wide" : ""}`}>
       <div className="m3-topbar no-print">
         <div className="m3-top-left">
-          <Link href={back} className="m3-back">← Topic</Link>
+          <Link href={back} className="m3-back">{review ? "← Pilot chapters" : "← Topic"}</Link>
           <span className="m3-crumb">{lesson.board.toUpperCase()} Class {lesson.classLevel} · {lesson.subject}</span>
           <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
             {onSwitchModel1 && <button type="button" className="m3-mode-btn" disabled={foundationLoading} onClick={() => { stopSpeech(); setPlaying(false); onSwitchModel1(); }}>
               {foundationLoading ? "Loading Foundation…" : foundationUnavailable ? "Retry Foundation" : "📚 Foundation"}
             </button>}
-            <span className="m3-mode-btn active" aria-current="true">📖 Model 2.0 · Textbook</span>
+            <span className="m3-mode-btn active" aria-current="true">{review ? "📖 Textbook pilot" : "📖 Model 2.0 · Textbook"}</span>
           </div>
         </div>
         <div className="m3-level-bar" role="group" aria-label="Lesson Level">
@@ -306,13 +308,13 @@ export function TextbookPlayer({
             ["practice", "📝 Practice"],
             ["worksheet", "📄 Worksheet"],
             ["exam", "🏆 Chapter Test"],
-          ] as const).map(([id, label]) => (
+          ] as const).filter(([id]) => !review || id === "lesson" || id === "practice").map(([id, label]) => (
             <button key={id} type="button" className={`lesson-tab${tab === id ? " active" : ""}`} onClick={() => { if (id !== "lesson") { stopSpeech(); setPlaying(false); } setTab(id); }}>{label}</button>
           ))}
         </nav>
       </div>
 
-      {tab !== "lesson" ? (
+      {tab !== "lesson" ? (review ? review.questions :
         <LessonAssessments tab={tab} board={lesson.board} cls={lesson.classLevel} subject={lesson.subject} chapter={lesson.chapter} topic={topic ?? lesson.chapter} />
       ) : (
         <>
@@ -354,7 +356,7 @@ export function TextbookPlayer({
                     <div className="m3-done-actions">
                       {level === "1" && <button type="button" className="btn" onClick={() => { setLevel("2"); setStepIdx(0); setBeatIdx(0); setDone(false); }}>🔵 Try Level 2 Advanced</button>}
                       <button type="button" className="btn" onClick={() => setTab("practice")}>📝 Start Practice</button>
-                      <button type="button" className="btn ghost" onClick={() => setTab("exam")}>🏆 Chapter Test</button>
+                      {!review && <button type="button" className="btn ghost" onClick={() => setTab("exam")}>🏆 Chapter Test</button>}
                       <button type="button" className="btn ghost" onClick={() => jumpTo(0, 0, true)}>↺ Replay Level</button>
                     </div>
                   </div>
@@ -375,12 +377,17 @@ export function TextbookPlayer({
                           {c.text}{!c.done && <span className="m3-cursor">✎</span>}
                         </div>
                       ))}
-                      {visibleCues.length === 0 && !step.visual && (
-                        <div className="m3-chalk-line chalk-yellow">{step.beats[beatIdx]?.en}</div>
+                      {visibleCues.length === 0 && !step.visual && !(review && step.kind === "interactive-lab") && (
+                        <div className="m3-chalk-line chalk-yellow">{review?.tamil ? step.beats[beatIdx]?.ta : step.beats[beatIdx]?.en}</div>
                       )}
                     </div>
                     {step.kind === "interactive-lab" && (
-                      <ChalkLab step={step} onContinue={() => jumpTo(stepIdx + 1, 0, true)} />
+                      review ? <div className="m3-lab-gate">
+                        <p>{review.tamil ? step.beats[beatIdx]?.ta : step.beats[beatIdx]?.en}</p>
+                        <button type="button" className="btn" onClick={() => jumpTo(stepIdx + 1, 0, true)}>
+                          {review.tamil ? "தொடரவும்" : "Done — Continue"}
+                        </button>
+                      </div> : <ChalkLab step={step} onContinue={() => jumpTo(stepIdx + 1, 0, true)} />
                     )}
                   </div>
                 )}
@@ -395,9 +402,9 @@ export function TextbookPlayer({
               <div className="m3-beat-viewport" ref={viewportRef}>
                 {step.beats.map((b, i) => (
                   <button key={i} type="button" className={`m3-beat${i === beatIdx ? " active" : ""}`} onClick={() => jumpTo(stepIdx, i, true)}>
-                    <div className="m3-beat-main">{b.en}</div>
+                    <div className="m3-beat-main">{review?.tamil ? b.ta : b.en}</div>
                     {(voiceMode === "tanglish" || voiceMode === "en-ta") && b.tanglish && <div className="m3-beat-sub">{b.tanglish}</div>}
-                    {voiceMode === "ta" && b.ta && <div className="m3-beat-sub">{b.ta}</div>}
+                    {!review?.tamil && voiceMode === "ta" && b.ta && <div className="m3-beat-sub">{b.ta}</div>}
                   </button>
                 ))}
               </div>
@@ -442,14 +449,14 @@ export function TextbookPlayer({
             <button type="button" className="btn ghost" onClick={() => { store.set("ss_class_speed_v2", String(speed)); setSpeedSaved(true); }}>
               {speedSaved ? "✓ Saved default" : "Set as default"}
             </button>
-            <label className="m3-ctrl">Mode
+            {!review?.tamil && <label className="m3-ctrl">Mode
               <select value={voiceMode} onChange={(e) => setVoiceMode(e.target.value as VoiceMode)}>
                 <option value="en">English Only</option>
                 <option value="tanglish">Chennai Classroom (Tanglish)</option>
                 <option value="en-ta">English + Tamil</option>
                 <option value="ta">Tamil Only</option>
               </select>
-            </label>
+            </label>}
             {voices.length > 0 && (
               <label className="m3-ctrl">Teacher
                 <select value={voiceUri} onChange={(e) => { stopSpeech(); setVoiceUri(e.target.value); }}>
