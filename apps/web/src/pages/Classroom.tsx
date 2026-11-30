@@ -42,6 +42,7 @@ export function ClassroomPage() {
   const advanced = s.get("classroom.model3.enabled") !== false;
   const textbook = advanced && !catalogIsHidden(hidden, key, "2");
   const [attempt, retry] = useRetry();
+  const [foundationAttempt, retryFoundation] = useRetry();
   const demo = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sample")
     && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
   const malarPilot = demo && new URLSearchParams(window.location.search).has("malar-pilot");
@@ -51,14 +52,15 @@ export function ClassroomPage() {
   const model = useModelLesson(board, cls, subject, chapter, topic, on && textbook && !malarPilot, attempt);
   const m3 = model.status === "ready" ? model.data : null;
   const waitingForModel = preferred === "advanced" && model.status === "loading";
-  const showModel = !!m3 && (!foundation || preferred === "advanced");
-  const loadFoundation = on && foundation && !waitingForModel && !showModel;
+  const loadFoundation = on && foundation && !waitingForModel;
   const [voice, setVoice] = useState(() => demo ? (malarPilot ? "malar" : "kani") : store.get("ss_class_voice") ?? "");
-  const st = useClassroom(board, cls, subject, chapter, topic, loadFoundation, attempt, voice);
+  const st = useClassroom(board, cls, subject, chapter, topic, loadFoundation, foundationAttempt, voice);
   const pilotLesson = useMemo(() =>
     malarPilot && st.status === "ready" && st.data ? withMalarPilot(st.data) : undefined, [malarPilot, st]);
   const foundationReady = st.status === "ready" && !!st.data;
-  const idx = useClassroomIndex(foundationReady, 0, false);
+  const switchingToFoundation = !!m3 && mode === "foundation" && !foundationReady;
+  const showModel = !!m3 && (!foundation || preferred === "advanced" || switchingToFoundation);
+  const idx = useClassroomIndex(foundationReady && !showModel, 0, false);
   const voices = foundationReady && idx.status === "ready" ? idx.data.voices : [];
   const tutor = s.get("feature.aiTutor") === true && s.get("tutor.inLessons") === true;
   const modelTopic = useTopic(board, Number(cls), subject, chapter, topic, on && showModel && tutor);
@@ -69,10 +71,15 @@ export function ClassroomPage() {
   const back = `/${board}/${cls}/${subject}/${chapter}/${topic}`;
   if (!on) return <NotFound />;
   if (m3 && showModel) {
-    return <><TextbookPlayer lesson={m3} topic={topic} back={back} onSwitchModel1={foundation ? () => setMode("foundation") : undefined} />{teacher}</>;
+    return <><TextbookPlayer lesson={m3} topic={topic} back={back} foundationLoading={switchingToFoundation && st.status === "loading"}
+      foundationUnavailable={switchingToFoundation && st.status !== "loading"}
+      onSwitchModel1={foundation ? () => {
+        if (st.status === "error" || (st.status === "ready" && !st.data)) retryFoundation();
+        setMode("foundation");
+      } : undefined} />{teacher}</>;
   }
   if (waitingForModel || (!foundation && model.status === "loading") || st.status === "loading") return <Loading />;
-  if (st.status === "error" || (!st.data && model.status === "error")) return <ErrorBox onRetry={retry} />;
+  if (st.status === "error" || (!st.data && model.status === "error")) return <ErrorBox onRetry={st.status === "error" ? retryFoundation : retry} />;
   if (!st.data) return <NotFound />;
   const sameSubject = idx.status === "ready"
     ? idx.data.items.filter((i) => i.board.toLowerCase() === board.toLowerCase() && String(i.classLevel) === String(cls) && i.subject === subject)

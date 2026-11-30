@@ -27,7 +27,8 @@ import { SettingsProvider, useSettings } from "./lib/settings";
 import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 import { Layout } from "./components/Layout";
 import { NotFound } from "./components/bits";
-import { readBoard } from "./lib/curriculum";
+import { readBoard, requestTopic } from "./lib/curriculum";
+import { preloadPractice } from "./lib/practice";
 import { preloadModelLesson, readClassroomIndex } from "./lib/classroom";
 import { useActiveBoard } from "./lib/activeBoard";
 import { matchesSample } from "./lib/sampleLesson";
@@ -58,7 +59,8 @@ const loadProgress = () => import("./pages/Progress");
 const ProgressPage = named(loadProgress, "ProgressPage");
 const AccountPage = named(() => import("./pages/Account"), "AccountPage");
 import { AccountProvider } from "./lib/account";
-const PracticePage = named(() => import("./pages/Practice"), "PracticePage");
+const loadPractice = () => import("./pages/Practice");
+const PracticePage = named(loadPractice, "PracticePage");
 import { AccessGuard } from "./components/AccessGate";
 const AdminApp = named(() => import("./admin/AdminApp"), "AdminApp");
 
@@ -88,6 +90,7 @@ const interactiveRoutes: Record<string, () => Promise<unknown>> = {
 };
 
 function warmPage(path: string) {
+  if (/^\/[^/]+\/\d+\/[^/]+\/[^/]+\/[^/]+\/practice$/.test(path)) return void loadPractice().catch(() => {});
   if (path === "/classroom") {
     void readClassroomIndex().catch(() => {});
     return void loadClassroomHub().catch(() => {});
@@ -176,6 +179,12 @@ export function Site() {
     if (target === "/progress" && s.get("feature.mastery") === true && s.get("mastery.progressPage") === true) void readBoard(active).catch(() => {});
     if (target === "/papers" && s.get("feature.papers") === true) void preloadPapers().catch(() => {});
     const [prefix, board, cls, subject, chapter, topic] = target.split("/").filter(Boolean);
+    if (prefix && board && /^\d+$/.test(board) && cls && subject && chapter && topic === "practice"
+      && s.get("feature.practice") === true && s.get<number[]>("catalog.openClasses").includes(Number(board))
+      && !catalogIsHidden(hiddenCatalogKeys(s.get(catalogVisibilityKey)), catalogKey(prefix, board, cls, subject, chapter))) {
+      void preloadPractice(prefix, Number(board), cls, subject, chapter).catch(() => {});
+      void requestTopic(prefix, Number(board), cls, subject, chapter).catch(() => {});
+    }
     if (prefix !== "classroom" || !board || !cls || !subject || !chapter || !topic
       || s.get("feature.classroom") !== true || s.get("classroom.model3.enabled") === false) return;
     const key = catalogKey(board, cls, subject, chapter, topic);

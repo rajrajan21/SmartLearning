@@ -8,6 +8,7 @@ import { ClassroomHub } from "./pages/ClassroomHub";
 import { ProgressPage } from "./pages/Progress";
 import { RevisePage } from "./pages/Revise";
 import { preloadRevisionQuestions } from "./lib/revisionQuestions";
+import { preloadPractice, usePractice } from "./lib/practice";
 import { SettingsProvider } from "./lib/settings";
 import type { ReactNode } from "react";
 import { Route } from "wouter";
@@ -71,4 +72,29 @@ it("opens the Sharp AI form immediately while all catalogue requests are pending
   fireEvent.click(screen.getByRole("button", { name: "Sharp AI" }));
   expect(screen.getByRole("dialog", { name: "Sharp AI" })).toBeTruthy();
   expect(screen.getByRole("searchbox")).toBeTruthy();
+});
+
+
+it("reuses an in-flight Practice preload and shows its questions on arrival", async () => {
+  const args = ["cbse", 6, "science", "exploring-magnets", "magnet-prefetch-test"] as const;
+  const url = "/api/v1/practice/boards/" + args.join("/");
+  const id = "11b87e18-500d-4ac9-9c1a-547ab94d358a";
+  let respond!: (res: Response) => void;
+  const pending = new Promise<Response>(resolve => { respond = resolve; });
+  const fetcher = vi.fn((target: string) => target === url ? pending : Promise.resolve(Response.json({ values: {} })));
+  vi.stubGlobal("fetch", fetcher);
+  const prefetched = preloadPractice(...args);
+  function PracticeQuestion() {
+    const set = usePractice(...args);
+    return <p>{set.status === "ready" ? set.data?.questions[0]?.stem.en : "Loading questions"}</p>;
+  }
+  mount("/sample", <PracticeQuestion />);
+  expect(screen.getByText("Loading questions")).toBeTruthy();
+  expect(fetcher.mock.calls.filter(([target]) => target === url)).toHaveLength(1);
+  await act(async () => {
+    respond(Response.json({ topicId: id, questions: [{ id, key: "magnet", type: "true_false", round: 1, stem: { en: "Iron is magnetic." }, hints: [] }] }));
+    await prefetched;
+  });
+  expect(screen.getByText("Iron is magnetic.")).toBeTruthy();
+  expect(fetcher.mock.calls.filter(([target]) => target === url)).toHaveLength(1);
 });

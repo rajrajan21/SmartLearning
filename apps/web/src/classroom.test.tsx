@@ -24,7 +24,7 @@ const lesson = {
   ],
 };
 let settings: Record<string, unknown> = {};
-function mount(path: string, respond?: (url: string) => Response | undefined) {
+function mount(path: string, respond?: (url: string) => Response | Promise<Response> | undefined) {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     const ok = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status });
     const response = respond?.(url);
@@ -80,11 +80,33 @@ describe("classroom", () => {
       const textbook = await screen.findByText(/Model 2\.0 · Textbook/, {}, { timeout: 5000 });
       expect(textbook.getAttribute("aria-current")).toBe("true");
       expect(requests).toBe(2);
-      expect(vi.mocked(fetch).mock.calls.some(([target]) => String(target).startsWith("/api/v1" + path))).toBe(false);
+      expect(vi.mocked(fetch).mock.calls.some(([target]) => String(target).startsWith("/api/v1" + path))).toBe(true);
       expect(vi.mocked(fetch).mock.calls.some(([target]) => target === "/api/v1/classroom/index")).toBe(false);
     } finally {
       window.history.replaceState(null, "", "/");
     }
+  });
+
+  it("keeps Textbook visible while Foundation loads and switches when it is ready", async () => {
+    const path = "/classroom/cbse/6/science/exploring-magnets/poles-of-a-magnet";
+    const textbook = "/api/v1/classroom/textbook/cbse/6/science/exploring-magnets?topic=poles-of-a-magnet";
+    let respondToFoundation!: (response: Response) => void;
+    const foundation = new Promise<Response>(resolve => { respondToFoundation = resolve; });
+    mount(path, target => {
+      if (target === textbook) return Response.json(sampleModel);
+      if (target === "/api/v1" + path) return foundation;
+      if (target === "/api/v1/classroom/index") return new Response(null, { status: 404 });
+      return undefined;
+    });
+    const switchButton = await screen.findByRole("button", { name: /Foundation/ });
+    expect(vi.mocked(fetch).mock.calls.filter(([target]) => target === "/api/v1" + path)).toHaveLength(1);
+    fireEvent.click(switchButton);
+    expect(screen.getByText(/Model 2\.0 · Textbook/)).toBeTruthy();
+    expect((screen.getByRole("button", { name: /Loading Foundation/ }) as HTMLButtonElement).disabled).toBe(true);
+    await act(async () => { respondToFoundation(Response.json({ ...lesson, title: { en: "Poles of a magnet" } })); });
+    const board = await screen.findByRole("img", { name: "Poles of a magnet" });
+    expect(board).toBeTruthy();
+    expect(vi.mocked(fetch).mock.calls.filter(([target]) => target === "/api/v1" + path)).toHaveLength(1);
   });
 
   it("shows only Textbook and Foundation on the regular classroom route", async () => {

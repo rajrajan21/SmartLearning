@@ -78,7 +78,7 @@ describe("practice", () => {
     mount("/cbse/3/maths/shapes/sides/practice", { "practice.unlock": "open", "practice.hints.enabled": false });
     await screen.findAllByRole("button", { name: "Start" });
     const start = screen.getAllByRole("button", { name: "Start" });
-    expect((start[1] as HTMLButtonElement).disabled).toBe(false);
+    await waitFor(() => expect((start[1] as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(start[0]!);
     await screen.findByText("A square has 4 corners.");
     expect(screen.queryByRole("button", { name: /hint/i })).toBeNull();

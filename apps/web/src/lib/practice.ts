@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnswerFeedback, PhraseSet, PracticeSet, type AnswerResponse, type LocalizedText, type PublicQuestion, type QuestionTier } from "@studysmart/shared";
 import { store } from "./storage";
 import { useSettings } from "./settings";
-import type { Load } from "./curriculum";
+import { readLessonJson, useLessonRequest, type Load } from "./curriculum";
+import { publicResource } from "./publicResource";
 
 export interface StudyKeyItem {
   id: string;
@@ -65,22 +66,31 @@ export function anonId(): string {
   return id;
 }
 
+const practiceSets = publicResource<PracticeSet | null>();
+const practiceUrl = (board: string, cls: number, subject: string, chapter: string, topic: string) =>
+  "/api/v1/practice/boards/" + [board.toLowerCase(), cls, subject, chapter, topic].map(encodeURIComponent).join("/");
+const readPractice = (url: string, refresh = false) =>
+  practiceSets.read(url, async () => {
+    const raw = await readLessonJson(url, true);
+    return raw === null ? null : PracticeSet.parse(raw);
+  }, refresh);
+const parsedPractice = (raw: unknown) => raw as PracticeSet;
+
+export function preloadPractice(board: string, cls: number, subject: string, chapter: string, topic: string) {
+  return readPractice(practiceUrl(board, cls, subject, chapter, topic));
+}
+
 /** The practice set for a topic: null when the topic has no questions yet. */
-export function usePractice(board: string, cls: number, subject: string, chapter: string, topic: string, enabled = true): Load<PracticeSet | null> {
-  const [raw0, setState] = useState<Load<PracticeSet | null>>({ status: "loading" });
-  const st = useSettings();
-  const state = useMemo<Load<PracticeSet | null>>(() => (raw0.status === "ready" && raw0.data ? { status: "ready", data: { ...raw0.data, questions: allowedTypes(raw0.data.questions, (k) => st.get(k)) } } : raw0), [raw0, st]);
-  useEffect(() => {
-    if (!enabled) { setState({ status: "ready", data: null }); return; }
-    let alive = true;
-    setState({ status: "loading" });
-    fetch(`/api/v1/practice/boards/${board}/${cls}/${subject}/${chapter}/${topic}`)
-      .then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((raw) => { if (alive) setState({ status: "ready", data: raw ? PracticeSet.parse(raw) : null }); })
-      .catch(() => { if (alive) setState({ status: "error" }); });
-    return () => { alive = false; };
-  }, [board, cls, subject, chapter, topic, enabled]);
-  return state;
+export function usePractice(board: string, cls: number, subject: string, chapter: string, topic: string, enabled = true, attempt = 0): Load<PracticeSet | null> {
+  const url = practiceUrl(board, cls, subject, chapter, topic);
+  const response = useLessonRequest(url, parsedPractice, enabled, attempt, readPractice);
+  const settings = useSettings();
+  const cached = enabled && response.status === "loading" && attempt === 0 ? practiceSets.peek(url) : undefined;
+  const data = response.status === "ready" ? response.data : cached;
+  return useMemo(() => {
+    if (data === undefined) return response;
+    return { status: "ready", data: data && { ...data, questions: allowedTypes(data.questions, key => settings.get(key)) } };
+  }, [data, response, settings]);
 }
 
 export function usePracticeTopicIds(enabled: boolean): Set<string> {

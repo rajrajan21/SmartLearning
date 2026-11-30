@@ -22,9 +22,9 @@ export function PracticePage() {
   const [attempt, retry] = useRetry();
   const tree = useBoard(board, attempt);
   const allowed = s.get<number[]>("catalog.openClasses").includes(level);
-  const detail = useTopic(board, level, subject, chapter, topic);
   const on = s.get("feature.practice");
-  const set = usePractice(board, level, subject, chapter, topic, on);
+  const detail = useTopic(board, level, subject, chapter, topic, allowed && on, attempt);
+  const set = usePractice(board, level, subject, chapter, topic, allowed && on, attempt);
   const results = usePracticeResults(set.status === "ready" ? set.data?.topicId : undefined);
   const [round, setRoundState] = useState<number | null>(null);
   const [tierFilter, setTierFilter] = useState<"all" | QuestionTier>("all");
@@ -46,11 +46,18 @@ export function PracticePage() {
   }, [board, chapter, level, next, s, subject]);
   usePageTour(allowed && on && detail.status === "ready" && set.status === "ready" && set.data && round === null ? { pageType: "results", tourActive: false, quickJumps } : null);
   if (!allowed || !on) return <NotFound />;
-  if (detail.status === "loading" || set.status === "loading") return <Loading />;
-  if (detail.status === "error" || set.status === "error") return <ErrorBox onRetry={retry} />;
+  if (detail.status === "loading") return <Loading />;
+  if (detail.status === "error") return <ErrorBox onRetry={retry} />;
   const d = detail.data, base = `/${board}/${level}/${d.subject.slug}`, topicHref = `${base}/${d.chapter.slug}/${d.topic.slug}`;
   const crumbs = [{ href: "/", label: ui("home", s.lang) }, { href: base, label: s.name(d.subject.name) }, { href: `${base}/${d.chapter.slug}`, label: s.name(d.chapter.name) }, { href: topicHref, label: s.name(d.topic.name) }, { label: ui("practiceTitle", s.lang) }];
-  if (!set.data) return <div className="paper"><Crumbs items={crumbs} /><h1 className="cover-title"><Title name={d.topic.name} /></h1><p className="soon-note">{ui("practiceSoon", s.lang)}</p></div>;
+  if (set.status !== "ready" || !set.data) {
+    return <div className="paper">
+      <Crumbs items={crumbs} />
+      <h1 className="cover-title"><Title name={d.topic.name} /></h1>
+      <TopicTabs base={base} chapter={d.chapter.slug} topic={d.topic.slug} board={board} level={level} subject={d.subject.slug} current="practice" has={{ learn: true }} />
+      {set.status === "loading" ? <Loading /> : set.status === "error" ? <ErrorBox onRetry={retry} /> : <p className="soon-note">{ui("practiceSoon", s.lang)}</p>}
+    </div>;
+  }
 
   const pass = s.get<number>("practice.passMark"), per = s.get<number>("practice.questionsPerRound");
   const allQs = set.data.questions;

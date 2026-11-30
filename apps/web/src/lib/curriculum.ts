@@ -73,23 +73,23 @@ export function useRetry(): [number, () => void] {
 const topicUrl = (board: string, scope: readonly (string | number)[]) =>
   `/api/v1/curriculum/boards/${encodeURIComponent(board.toLowerCase())}/topics/${scope.map(encodeURIComponent).join("/")}`;
 
-export function requestTopic(board: string, cls: number, subject: string, chapter: string, topic: string) {
+export function requestTopic(board: string, cls: number, subject: string, chapter: string, topic: string, retry = false) {
   const url = topicUrl(board, [cls, subject, chapter, topic]);
-  return topics.read(url, () => readPublicJson<unknown>(url).then(TopicDetail.parse));
+  return topics.read(url, () => readPublicJson<unknown>(url).then(TopicDetail.parse), retry);
 }
 
-export function useTopic(board: string, cls: number, subject: string, chapter: string, topic: string, enabled = true): Load<TopicDetail> {
+export function useTopic(board: string, cls: number, subject: string, chapter: string, topic: string, enabled = true, attempt = 0): Load<TopicDetail> {
   const url = topicUrl(board, [cls, subject, chapter, topic]);
-  const [response, setResponse] = useState<{ url: string; state: Load<TopicDetail> }>();
+  const [response, setResponse] = useState<{ url: string; attempt: number; state: Load<TopicDetail> }>();
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
-    requestTopic(board, cls, subject, chapter, topic)
-      .then(data => { if (alive) setResponse({ url, state: { status: "ready", data } }); })
-      .catch(() => { if (alive) setResponse({ url, state: { status: "error" } }); });
+    requestTopic(board, cls, subject, chapter, topic, attempt > 0)
+      .then(data => { if (alive) setResponse({ url, attempt, state: { status: "ready", data } }); })
+      .catch(() => { if (alive) setResponse({ url, attempt, state: { status: "error" } }); });
     return () => { alive = false; };
-  }, [url, board, cls, subject, chapter, topic, enabled]);
-  if (response?.url === url) return response.state;
+  }, [url, board, cls, subject, chapter, topic, enabled, attempt]);
+  if (response?.url === url && (response.attempt === attempt || response.state.status === "ready")) return response.state;
   const cached = topics.peek(url);
   return cached ? { status: "ready", data: cached } : { status: "loading" };
 }

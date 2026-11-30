@@ -100,11 +100,15 @@ export function TextbookPlayer({
   topic,
   back,
   onSwitchModel1,
+  foundationLoading = false,
+  foundationUnavailable = false,
 }: {
   lesson: Model3Lesson;
   topic?: string;
   back: string;
   onSwitchModel1?: () => void;
+  foundationLoading?: boolean;
+  foundationUnavailable?: boolean;
 }) {
   const s = useSettings();
   const [level, setLevel] = useState<LevelKey>("1");
@@ -282,7 +286,9 @@ export function TextbookPlayer({
           <Link href={back} className="m3-back">← Topic</Link>
           <span className="m3-crumb">{lesson.board.toUpperCase()} Class {lesson.classLevel} · {lesson.subject}</span>
           <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
-            {onSwitchModel1 && <button type="button" className="m3-mode-btn" onClick={() => { stopSpeech(); onSwitchModel1(); }}>📚 Foundation</button>}
+            {onSwitchModel1 && <button type="button" className="m3-mode-btn" disabled={foundationLoading} onClick={() => { stopSpeech(); setPlaying(false); onSwitchModel1(); }}>
+              {foundationLoading ? "Loading Foundation…" : foundationUnavailable ? "Retry Foundation" : "📚 Foundation"}
+            </button>}
             <span className="m3-mode-btn active" aria-current="true">📖 Model 2.0 · Textbook</span>
           </div>
         </div>
