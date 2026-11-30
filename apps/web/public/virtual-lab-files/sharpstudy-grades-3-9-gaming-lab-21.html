@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharpStudy Virtual Lab · Grades 3–9 Gaming Edition (21 Labs)</title>
+  <style>
+    /* =====================================================================
+       1. DARK-NEON SCIENCE ARCADE DESIGN TOKENS (ZERO EXTERNAL CDN)
+    ===================================================================== */
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #11192e;
+      --surface: #162038;
+      --surface-2: #1d2a48;
+      --border: #2a3b63;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --mint: #34d399;
+      --amber: #fbbf24;
+      --violet: #a78bfa;
+      --purple: #7c3aed;
+      --coral: #f87171;
+      --blue: #3b82f6;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #172554 0%, #0b1120 52%, #060a14 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* ==================== TOP STICKY NAVIGATION ==================== */
+    .topbar {
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6 52%, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .xp-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+      color: #fde047;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.16);
+    }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #263861; border-color: var(--cyan); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); border-color: #38bdf8; color: #fff; }
+    .btn-voice.active { background: rgba(52, 211, 153, 0.16); border-color: var(--mint); color: #6ee7b7; }
+    .btn-sfx.active { background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); color: #7dd3fc; }
+    .btn-save {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: #a78bfa;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+    }
+    .btn-save:hover { filter: brightness(1.1); }
+
+    /* Grade Filter Row + Search */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .grade-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .grade-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .grade-btn:hover { border-color: var(--cyan); color: #fff; }
+    .grade-btn.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+    }
+    .search-input {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      width: 220px;
+      max-width: 100%;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+
+    /* Horizontal 21-Lab Selector Strip */
+    .lab-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    .lab-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .lab-tab:hover { border-color: var(--cyan); background: var(--surface-2); color: #fff; }
+    .lab-tab.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #7dd3fc;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+    .mini-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(11, 17, 32, 0.7);
+      color: #93c5fd;
+    }
+    .subj-mini {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.18);
+      color: #ddd6fe;
+    }
+    .lab-tab.active .mini-badge, .lab-tab.active .subj-mini {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .done-check {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    /* ==================== MAIN 2-COLUMN WORKSPACE ==================== */
+    .workspace {
+      max-width: 1500px;
+      margin: 14px auto;
+      padding: 0 16px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 345px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(11, 17, 32, 0.55);
+    }
+    .lab-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lab-title-group h2 { font-size: 16px; font-weight: 800; color: #fff; }
+    .class-subj-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.18);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+    }
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .status-badge.good { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.45); }
+    .status-badge.warn { background: rgba(251, 191, 36, 0.18); color: #fde047; border-color: rgba(251, 191, 36, 0.45); }
+    .status-badge.danger { background: rgba(248, 113, 113, 0.2); color: #fca5a5; border-color: rgba(248, 113, 113, 0.5); }
+
+    .header-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .mode-switch {
+      display: inline-flex;
+      background: #0b1120;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+
+    /* Expandable Deep Concept & Exam Trap Drawer */
+    .deep-drawer {
+      display: none;
+      background: #0d1528;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .deep-drawer.open { display: grid; }
+    .deep-card {
+      background: rgba(22, 32, 56, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .deep-card h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--cyan); }
+    .deep-card p { color: #cbd5e1; }
+    .deep-rule {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #fde047;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .trap-card {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .trap-card h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #fca5a5; }
+    .trap-card p { color: #fecaca; }
+
+    /* Mission Bar */
+    .mission-bar {
+      padding: 9px 18px;
+      background: #11192e;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mission-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .mission-pill.done { color: #6ee7b7; }
+    .mission-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .mission-pill.done .mission-tag {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    /* 60fps Dark Neon Canvas Stage */
+    .stage-wrap {
+      position: relative;
+      background: #070b16;
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+    }
+    .formula-pill {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 17, 32, 0.94);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 15px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      z-index: 4;
+      white-space: nowrap;
+      max-width: 94%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none;
+    }
+    .formula-pill.show { display: block; }
+
+    canvas.lab-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 900 / 340;
+      max-height: 365px;
+      display: block;
+      border-radius: 12px;
+      background: #0b1120;
+      border: 1px solid #1e293b;
+    }
+
+    /* Dedicated Inline Live Coach & Explanation Bar (NEVER overlaps buttons) */
+    .coach-bar {
+      padding: 12px 18px;
+      background: rgba(37, 99, 235, 0.13);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 70px;
+      transition: background 0.25s ease;
+    }
+    .coach-bar.state-info { background: rgba(37, 99, 235, 0.13); }
+    .coach-bar.state-success { background: rgba(52, 211, 153, 0.15); }
+    .coach-bar.state-warn { background: rgba(251, 191, 36, 0.14); }
+    .coach-bar.state-danger { background: rgba(248, 113, 113, 0.16); }
+    .coach-bar.state-solving { background: rgba(139, 92, 246, 0.2); }
+
+    .coach-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .coach-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .coach-title { font-size: 13.5px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+    .coach-text { font-size: 12.5px; color: #cbd5e1; }
+    .coach-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .btn-solve {
+      background: linear-gradient(135deg, #8b5cf6, #2563eb);
+      color: #fff;
+      border: 1px solid #a78bfa;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.42);
+      animation: softPulse 2s infinite;
+    }
+    .btn-solve:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-solve:disabled { opacity: 0.55; cursor: not-allowed; animation: none; }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); }
+    }
+
+    /* Interactive Controls Deck */
+    .controls-deck {
+      padding: 14px 18px;
+      background: var(--bg-soft);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .control-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+    .control-box.span-2 { grid-column: span 2; }
+    .control-box.span-3 { grid-column: span 3; }
+
+    .pulse-target {
+      border-color: #a78bfa !important;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.48) !important;
+      background: #231b46 !important;
+      transform: scale(1.015);
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .control-head .badge {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      gap: 7px;
+    }
+    .choice-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      color: var(--text);
+    }
+    .choice-card:hover { border-color: var(--cyan); background: var(--surface-2); transform: translateY(-1px); }
+    .choice-card.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.18); color: #fff; }
+    .choice-card.cta-go { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: #60a5fa; color: #fff; }
+    .choice-card.cta-green { background: linear-gradient(135deg, #16a34a, #059669); border-color: #4ade80; color: #fff; }
+    .choice-card.cta-warn { background: linear-gradient(135deg, #ea580c, #dc2626); border-color: #fb923c; color: #fff; }
+    .choice-card strong { display: block; font-size: 11.8px; margin-top: 2px; }
+    .choice-card small { display: block; font-size: 10px; color: var(--muted); }
+    .choice-card.cta-go small, .choice-card.cta-green small, .choice-card.cta-warn small { color: rgba(255,255,255,0.88); }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 5px 8px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-btn:hover { background: #2d406b; border-color: var(--cyan); }
+    .step-val { font-size: 16px; font-weight: 900; color: var(--cyan); min-width: 34px; text-align: center; }
+
+    input[type="range"].lab-slider {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+      margin: 5px 0 3px;
+    }
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* ==================== RIGHT GEMINI AI LAB TUTOR ==================== */
+    .tutor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 140px);
+      max-height: 780px;
+      min-height: 540px;
+      position: sticky;
+      top: 124px;
+      overflow: hidden;
+    }
+    .tutor-header {
+      padding: 13px 15px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8 60%, #7c3aed);
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .tutor-header h3 { font-size: 14px; font-weight: 800; }
+    .tutor-header p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+    .live-state-pill {
+      padding: 8px 12px;
+      background: #0d1528;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: #93c5fd;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--bg-soft);
+    }
+    .msg {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .msg.bot { align-self: flex-start; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+    .msg-speak {
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .quick-chips {
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: var(--cyan); color: #fff; background: var(--surface-2); }
+    .chat-input-row {
+      padding: 9px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      background: var(--surface);
+    }
+    .chat-input-row input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--cyan); }
+
+    /* ==================== LEARN FIRST 3-STEP MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .modal-top {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #172554, #312e81);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-top h3 { font-size: 16px; font-weight: 800; color: #fff; }
+    .modal-body { padding: 18px 20px; }
+    .step-dots { display: flex; gap: 6px; margin-bottom: 12px; }
+    .step-dot { height: 6px; flex: 1; border-radius: 999px; background: #26355d; }
+    .step-dot.active { background: var(--cyan); }
+    .mini-visual {
+      width: 100%;
+      height: 132px;
+      border-radius: 14px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .modal-body h4 { font-size: 15.5px; font-weight: 800; color: #fff; margin-bottom: 5px; }
+    .modal-body p { font-size: 13px; color: #cbd5e1; }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-soft);
+    }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .tutor-panel { position: static; height: 460px; min-height: 420px; }
+      .controls-deck { grid-template-columns: 1fr; }
+      .control-box.span-2, .control-box.span-3 { grid-column: span 1; }
+      .deep-drawer { grid-template-columns: 1fr; }
+    }
+    html[data-embedded] .modal-backdrop { align-items: flex-start; padding-top: clamp(16px, 7vw, 92px); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <div class="brand-icon">🚀</div>
+        <div>
+          <h1>
+            SharpStudy Virtual Lab · Grades 3–9 Gaming Edition
+            <span class="xp-pill" id="xpDisplay">🏆 0 / 21 Mastered • 0 XP</span>
+          </h1>
+          <p>CBSE &amp; TN Matric Classes 3–9 • 21 Deep 60fps Science, EVS &amp; Maths Labs with Guided Auto-Solve</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
+        <button class="btn btn-sfx active" id="sfxToggleBtn" onclick="toggleSfx()">🎵 SFX On</button>
+        <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
+        <button class="btn btn-save" onclick="saveHtmlFile()" title="Download complete 21-Lab Grades 3–9 Gaming Edition">⬇️ Save HTML</button>
+      </div>
+    </div>
+
+    <!-- Grade Filter Row + Quick Search -->
+    <div class="filter-row">
+      <div class="grade-pills" id="gradeFilters">
+        <button class="grade-btn active" onclick="filterGrade('all')">All (21)</button>
+        <button class="grade-btn" onclick="filterGrade(3)">Class 3</button>
+        <button class="grade-btn" onclick="filterGrade(4)">Class 4</button>
+        <button class="grade-btn" onclick="filterGrade(5)">Class 5</button>
+        <button class="grade-btn" onclick="filterGrade(6)">Class 6</button>
+        <button class="grade-btn" onclick="filterGrade(7)">Class 7</button>
+        <button class="grade-btn" onclick="filterGrade(8)">Class 8</button>
+        <button class="grade-btn" onclick="filterGrade(9)">Class 9</button>
+      </div>
+      <input type="text" class="search-input" id="labSearch" placeholder="🔍 Search 21 labs (e.g. Pizza, Bohr, Osmosis)..." oninput="renderLabStrip()" />
+    </div>
+
+    <!-- Horizontal Scrollable 21-Lab Selector Strip -->
+    <nav class="lab-strip" id="labStrip" aria-label="Select Virtual Lab"></nav>
+  </header>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT MAIN LAB CARD -->
+    <section class="lab-card">
+      <!-- 1. Lab Header -->
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <h2 id="labTitle">🌱 Seed Germination &amp; Plant Needs</h2>
+          <span class="class-subj-badge" id="labClassSubj">Class 3 • EVS</span>
+          <span class="status-badge" id="labBadge">Ready</span>
+        </div>
+        <div class="header-controls">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="kidModeBtn" onclick="setDisplayMode('kid')">🧒 Kid Mode</button>
+            <button class="mode-btn" id="formulaModeBtn" onclick="setDisplayMode('formula')">🎓 Formula Mode (CBSE/Matric)</button>
+          </div>
+          <button class="btn" onclick="toggleDeepDrawer()">📘 Deep Concept &amp; Exam Trap</button>
+          <button class="btn" onclick="resetCurrentLab()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- 2. Expandable Deep Concept & Exam Trap Drawer -->
+      <div class="deep-drawer" id="deepDrawer">
+        <div class="deep-card">
+          <h4>📘 CBSE / TN Matric Deep Concept &amp; Real-Life Indian Connection</h4>
+          <p id="deepConceptText"></p>
+          <p id="indianConnText" style="color:#93c5fd; font-size:12px;"></p>
+          <div class="deep-rule" id="deepRuleText"></div>
+        </div>
+        <div class="trap-card">
+          <h4>⚠️ Common Exam Trap</h4>
+          <p id="examTrapText"></p>
+        </div>
+      </div>
+
+      <!-- 3. Playable Mission Bar -->
+      <div class="mission-bar">
+        <div class="mission-pill" id="missionPill">
+          <span class="mission-tag" id="missionTag">🎯 Mission (+50 XP)</span>
+          <span id="missionText">Grow a full blooming plant!</span>
+        </div>
+      </div>
+
+      <!-- 4. 60fps HTML5 Canvas Arena Stage -->
+      <div class="stage-wrap">
+        <div class="formula-pill" id="formulaPill">Key Rule</div>
+        <canvas id="labCanvas" class="lab-canvas" width="900" height="340"></canvas>
+      </div>
+
+      <!-- 5. Dedicated Inline Live Coach & Explanation Bar (NEVER overlaps buttons!) -->
+      <div class="coach-bar state-info" id="coachBar">
+        <div class="coach-left">
+          <div class="coach-icon" id="coachIcon">💡</div>
+          <div>
+            <div class="coach-title" id="coachTitle">Welcome to SharpStudy Grades 3–9 Gaming Lab!</div>
+            <div class="coach-text" id="coachText">Try the controls below to beat the mission, or tap Show Me How for a slow guided walkthrough.</div>
+          </div>
+        </div>
+        <div class="coach-actions">
+          <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
+          <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
+        </div>
+      </div>
+
+      <!-- 6. Clean Interactive Controls Deck -->
+      <div class="controls-deck" id="controlsDeck"></div>
+    </section>
+
+    <!-- RIGHT-DOCKED GEMINI AI LAB TUTOR SIDEBAR -->
+    <aside class="tutor-panel">
+      <div class="tutor-header">
+        <h3>✨ Lab Tutor</h3>
+        <p>Live Telemetry • CBSE &amp; TN Matric Concept Helper</p>
+      </div>
+      <div class="live-state-pill">
+        <span class="live-dot"></span>
+        <span id="liveStateSummary">Live Lab: Ready</span>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">
+          Hello, Explorer! I am your SharpStudy Lab Tutor. Pick any of the 21 labs from Class 3 to Class 9 and ask me how anything works!
+          <br />
+          <button class="msg-speak" onclick="VoiceEngine.speak('Hello, Explorer! I am your SharpStudy Lab Tutor. Pick any of the 21 labs from Class 3 to Class 9 and ask me how anything works!')">🔊 Read Answer</button>
+        </div>
+      </div>
+      <div class="quick-chips" id="quickChips"></div>
+      <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+        <input type="text" id="chatInput" placeholder="Ask Gemini about this lab..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- LEARN FIRST 3-STEP CONCEPT BRIEFING MODAL -->
+  <div class="modal-backdrop open" id="conceptModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalHeaderTitle">
+      <div class="modal-top">
+        <h3 id="modalHeaderTitle">📖 Learn First</h3>
+        <button class="btn" onclick="closeConceptModal()">Skip ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots" id="modalDots"></div>
+        <canvas id="miniConceptCanvas" class="mini-visual" width="560" height="132"></canvas>
+        <h4 id="modalStepTitle">Step 1</h4>
+        <p id="modalStepText"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="modalPrevBtn" onclick="stepConcept(-1)">← Back</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="conceptPlay" onclick="speakCurrentConcept()">🔊 Play step 1</button>
+          <button class="btn btn-primary" id="modalNextBtn" onclick="stepConcept(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION & SITE INTEGRATION HOOKS
+    ===================================================================== */
+    const LAB_CONFIG = {
+
+
+      NORMAL_SPEECH_RATE: 0.92,     // Calm, clear Indian classroom pace
+      SOLVE_SPEECH_RATE: 0.80,      // Slow, gentle Auto-Solve pace
+      SOLVE_PAUSE_MS: 1200          // Breathing pause after each Auto-Solve narration
+    };
+
+    /* =====================================================================
+       2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE + WEB AUDIO SFX
+    ===================================================================== */
+    const VoiceEngine = {
+      enabled: true,
+      selectedVoice: null,
+      currentAudio: null,
+
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices.length) return;
+          const preferred = [
+            'microsoft neerja online (natural)',
+            'neerja',
+            'veena',
+            'heera',
+            'kavya',
+            'ananya',
+            'priya',
+            'google english (india)',
+            'samantha',
+            'aria online (natural)'
+          ];
+          let best = null, bestScore = -1;
+          for (const v of voices) {
+            const name = v.name.toLowerCase();
+            const lang = (v.lang || '').toLowerCase();
+            let score = lang.includes('en-in') ? 70 : (lang.startsWith('en') ? 20 : 0);
+            preferred.forEach((p, idx) => {
+              if (name.includes(p)) score += (110 - idx * 9);
+            });
+            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
+            if (name.includes('female') || name.includes('woman')) score += 12;
+            if (/(male|ravi|prabhat|david|mark|daniel|george|alex|guy|richard)/i.test(name)) score -= 95;
+            if (score > bestScore) { bestScore = score; best = v; }
+          }
+          this.selectedVoice = best;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+
+      stop() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (this.currentAudio) {
+          this.currentAudio.pause();
+          this.currentAudio = null;
+        }
+      },
+
+      async speak(text, { slow = false } = {}) {
+        if (!this.enabled || !text) return;
+        this.stop();
+        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
+
+
+        if (!('speechSynthesis' in window)) return;
+        return new Promise(resolve => {
+          const u = new SpeechSynthesisUtterance(text);
+          if (this.selectedVoice) u.voice = this.selectedVoice;
+          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
+          u.rate = rate;
+          u.pitch = 1.02;
+          u.onend = resolve;
+          u.onerror = resolve;
+          window.speechSynthesis.speak(u);
+        });
+      }
+    };
+    VoiceEngine.init();
+
+    // Web Audio API SFX & Optional Sound Waves Lab Tone
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      toneOsc: null,
+      toneGain: null,
+      toneOn: false,
+      ensureCtx() {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      play(type) {
+        if (!this.enabled) return;
+        try {
+          this.ensureCtx();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.connect(g); g.connect(this.ctx.destination);
+          if (type === 'win') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523, now);
+            osc.frequency.setValueAtTime(659, now + 0.09);
+            osc.frequency.setValueAtTime(784, now + 0.18);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            osc.start(now); osc.stop(now + 0.38);
+          } else if (type === 'buzz') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(145, now);
+            g.gain.setValueAtTime(0.11, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now); osc.stop(now + 0.24);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(460, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+            g.gain.setValueAtTime(0.07, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now); osc.stop(now + 0.09);
+          }
+        } catch (_) {}
+      },
+      startTone(freq, amp) {
+        try {
+          this.ensureCtx();
+          this.stopTone();
+          this.toneOsc = this.ctx.createOscillator();
+          this.toneGain = this.ctx.createGain();
+          this.toneOsc.type = 'sine';
+          this.toneOsc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          this.toneGain.gain.setValueAtTime((amp / 100) * 0.12, this.ctx.currentTime);
+          this.toneOsc.connect(this.toneGain);
+          this.toneGain.connect(this.ctx.destination);
+          this.toneOsc.start();
+          this.toneOn = true;
+        } catch (_) {}
+      },
+      updateTone(freq, amp) {
+        if (!this.toneOn || !this.toneOsc || !this.toneGain) return;
+        this.toneOsc.frequency.setTargetAtTime(freq, this.ctx.currentTime, 0.03);
+        this.toneGain.gain.setTargetAtTime((amp / 100) * 0.12, this.ctx.currentTime, 0.03);
+      },
+      stopTone() {
+        try {
+          if (this.toneOsc) { this.toneOsc.stop(); this.toneOsc.disconnect(); this.toneOsc = null; }
+          if (this.toneGain) { this.toneGain.disconnect(); this.toneGain = null; }
+        } catch (_) {}
+        this.toneOn = false;
+      }
+    };
+
+    function toggleVoice() {
+      VoiceEngine.enabled = !VoiceEngine.enabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      btn.classList.toggle('active', VoiceEngine.enabled);
+      btn.textContent = VoiceEngine.enabled ? '🔊 Voice On' : '🔇 Voice Off';
+      if (!VoiceEngine.enabled) VoiceEngine.stop();
+    }
+
+    function toggleSfx() {
+      SFX.enabled = !SFX.enabled;
+      const btn = document.getElementById('sfxToggleBtn');
+      btn.classList.toggle('active', SFX.enabled);
+      btn.textContent = SFX.enabled ? '🎵 SFX On' : '🔇 SFX Off';
+      if (!SFX.enabled) SFX.stopTone();
+    }
+
+    function saveHtmlFile() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sharpstudy-grades-3-9-gaming-lab-21.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       3. ALL 21 DEEP INTERACTIVE GAMING LABS CATALOG (CLASSES 3–9)
+    ===================================================================== */
+    const LABS = [
+      // ==================== CLASS 3 ====================
+      {
+        id: 'seed', grade: 3, subject: 'EVS', icon: '🌱', short: 'Seed Germination',
+        title: '🌱 Seed Germination & Plant Needs',
+        mission: 'Grow a full blooming plant with healthy Sunlight, Water & Soil!',
+        deep: 'A seed contains a tiny baby plant (embryo). With the right balance of Sunlight, Water, and nutrient-rich Soil, it germinates: roots grow downward to absorb water and minerals, while the stem and green leaves grow upward to make food!',
+        indian: '🇮🇳 Indian Connection: Just like soaking green moong dal overnight in the kitchen to make sprouts, seeds wake up when they get moisture and warmth!',
+        rule: 'Healthy Growth = Balanced Sunlight (60–90%) + Water (45–80%) + Rich Soil (≥ 60%)',
+        trap: 'Common Exam Trap: Too much water (90–100% flooding) is NOT better! Over-watering drowns roots by cutting off soil air, causing the plant to rot.',
+        chips: ['Why did my seed rot when water was 100%?', 'What grows first: root or shoot?', 'Why do green leaves need sunlight?'],
+        concepts: [
+          { t: '1. Waking Up a Seed', d: 'Every seed has a tiny baby plant sleeping inside. Give it gentle Water and good Soil so roots sprout downward!' },
+          { t: '2. Sunlight Powers Green Leaves', d: 'Once the stem pokes out, Sunlight helps green leaves cook food so the plant grows tall and strong!' },
+          { t: '3. Balance Beats Extremes', d: 'Too dry or dark makes the plant wilt, and flooding (>85% water) drowns the roots. Find the sweet spot to bloom!' }
+        ]
+      },
+      {
+        id: 'clock', grade: 3, subject: 'Maths', icon: '⏰', short: 'Clock Master',
+        title: '⏰ Clock Master & Time Travel',
+        mission: 'Set the clock to 3:45 PM (quarter to four)!',
+        deep: 'An analog clock has a short Hour Hand and a long Minute Hand. Each big number (1 to 12) equals 5 minutes! When the minute hand reaches 9, it means 9 × 5 = 45 minutes ("quarter to the next hour"). AM is midnight to noon; PM is noon to midnight.',
+        indian: '🇮🇳 Indian Connection: School bell at 8:30 AM, lunch at 12:30 PM, and evening cricket at 4:45 PM all follow the 12-hour AM/PM clock!',
+        rule: 'Minutes = Big Number × 5  |  45 min = "Quarter to" the next hour',
+        trap: 'Common Exam Trap: At 3:45 PM, the short Hour Hand is almost pointing at 4, NOT stuck on 3! Students often misread 3:45 as 4:45.',
+        chips: ['Why is the hour hand near 4 at 3:45?', 'What does quarter to four mean?', 'Difference between AM and PM?'],
+        concepts: [
+          { t: '1. Short Hand vs. Long Hand', d: 'The short cyan hand tells the Hour; the long amber hand counts Minutes in jumps of 5 around the dial!' },
+          { t: '2. Quarter Past, Half Past & Quarter To', d: '15 minutes is Quarter Past, 30 is Half Past, and 45 is Quarter To the next hour!' },
+          { t: '3. Watch the Sky Change (AM vs PM)', d: 'Toggle AM and PM to watch the glowing sun rise, shine bright at 3:45 PM, and turn into a starry night sky!' }
+        ]
+      },
+      {
+        id: 'thali', grade: 3, subject: 'EVS', icon: '🍎', short: 'Balanced Thali',
+        title: '🍎 Balanced Thali & Food Groups',
+        mission: 'Hit 100% Balanced Plate (Energy, Growth & Immunity) without Junk Food overload!',
+        deep: 'A balanced diet includes Carbohydrates (Energy-giving: Roti/Rice), Proteins (Body-building: Dal/Sprouts), Vitamins & Minerals (Protective: Veggies/Fruits), and small amounts of Healthy Fats (Ghee/Nuts) — while keeping sugary/fried junk food low!',
+        indian: '🇮🇳 Indian Connection: A traditional Indian Thali with roti/rice, dal, sabzi, salad, and a spoon of ghee is naturally designed as a complete balanced meal!',
+        rule: 'Balanced Thali = Carbs (Energy) + Protein (Growth) + Vitamins (Immunity) + Healthy Fats',
+        trap: 'Common Exam Trap: Students sometimes think Fats should be 0% or Carbs alone give immunity. Every nutrient has a unique job — only excess junk food harms health!',
+        chips: ['Which food group builds muscles?', 'Why do veggies boost immunity?', 'Why does junk food lower the balance score?'],
+        concepts: [
+          { t: '1. Energy & Body-Building Foods', d: 'Roti and Rice pack Carbohydrates for playtime energy, while Dal and Paneer give Proteins to grow taller and stronger!' },
+          { t: '2. Protective Vitamins & Healthy Fats', d: 'Colorful Veggies & Fruits shield you from germs (Immunity), and a little Ghee/Nuts keeps your brain sharp!' },
+          { t: '3. Watch Out for Junk Food!', d: 'Adding oily chips or sugary soda spikes Junk Overload and drops your Balanced Thali score!' }
+        ]
+      },
+
+      // ==================== CLASS 4 ====================
+      {
+        id: 'states', grade: 4, subject: 'Science', icon: '💧', short: 'States of Water',
+        title: '💧 States of Water & Matter Changer',
+        mission: 'Boil solid ice all the way into fast-moving Steam (> 100°C)!',
+        deep: 'Matter exists in three main states: Solid (Ice, ≤ 0°C) where H₂O molecules lock in a vibrating crystal grid; Liquid (Water, 1–99°C) where molecules slide past one another; and Gas (Steam, ≥ 100°C) where heated molecules zoom freely in every direction!',
+        indian: '🇮🇳 Indian Connection: Watch boiling water in a pressure cooker whistle as steam, or kulfi freezing solid in a freezer at below 0°C!',
+        rule: 'Melting / Freezing Point = 0°C  |  Boiling Point of Pure Water = 100°C',
+        trap: 'Common Exam Trap: Molecules in Solid Ice are NOT completely frozen still — they still vibrate gently in fixed positions!',
+        chips: ['Do molecules move in solid ice?', 'What happens at 0°C and 100°C?', 'Why does steam fill the whole container?'],
+        concepts: [
+          { t: '1. Solid Ice (Below 0°C)', d: 'Cold water molecules hold hands tightly in a neat grid, only shivering gently in place!' },
+          { t: '2. Flowing Liquid Water (1°C–99°C)', d: 'Warming breaks the rigid grid so molecules slide and flow smoothly at the bottom of the tank.' },
+          { t: '3. Zooming Steam (Above 100°C)', d: 'Past 100°C, molecules burst with heat energy and bounce wildly across the entire container as steam!' }
+        ]
+      },
+      {
+        id: 'pizza', grade: 4, subject: 'Maths', icon: '🍕', short: 'Fraction Pizza',
+        title: '🍕 Fraction Pizza Chef',
+        mission: 'Build an equivalent fraction to 1/2 using 8 slices (4/8)!',
+        deep: 'A fraction has a Numerator (top: slices selected) and a Denominator (bottom: total equal slices). Equivalent fractions like 1/2, 2/4, 3/6, and 4/8 have different numbers of slices but cover the EXACT same amount of pizza!',
+        indian: '🇮🇳 Indian Connection: Sharing half a round paratha cut into 2 big pieces (1/2) gives the exact same amount as cutting it into 8 triangles and eating 4 (4/8)!',
+        rule: 'Equivalent Fractions: 1/2 = 2/4 = 3/6 = 4/8  (Multiply top & bottom by same number)',
+        trap: 'Common Exam Trap: Many kids think 4/8 is BIGGER than 1/2 because 4 and 8 are bigger numbers — always compare the actual shaded area!',
+        chips: ['Why is 4/8 equal to 1/2?', 'What do Numerator and Denominator mean?', 'Can I make 1/2 using 3 slices?'],
+        concepts: [
+          { t: '1. Equal Slices (Denominator)', d: 'The bottom number tells how many equal slices your pizza is cut into (2, 3, 4, 6, or 8).' },
+          { t: '2. Selected Slices (Numerator)', d: 'The top number counts how many glowing cheese slices are on your plate!' },
+          { t: '3. Equivalent Fraction Magic', d: 'Compare your pizza right beside the Target 1/2 pizza — 4/8 matches 1/2 identically!' }
+        ]
+      },
+      {
+        id: 'teeth', grade: 4, subject: 'EVS', icon: '🦷', short: 'Teeth Defender',
+        title: '🦷 Teeth Explorer & Cavity Defender',
+        mission: 'Reach 100% Sparkle Health by boosting Brushing and lowering Sugar!',
+        deep: 'Humans have 4 types of teeth: Incisors (front cutting), Canines (sharp tearing), Premolars (crushing), and Molars (flat grinding). Sticky sugars feed mouth bacteria that make acids, dissolving enamel into cavities — prevented by twice-daily brushing!',
+        indian: '🇮🇳 Indian Connection: Biting a crisp apple uses Incisors, while chewing crunchy chikki or roti uses strong back Molars!',
+        rule: '4 Tooth Types: Incisors (Cut) • Canines (Tear) • Premolars (Crush) • Molars (Grind)',
+        trap: 'Common Exam Trap: Don’t mix up Canines and Incisors! Incisors are the flat front 4 teeth for biting; Canines are the pointed ones right next to them for tearing.',
+        chips: ['What is the job of Molars vs Incisors?', 'How does sugar cause tooth cavities?', 'How does brushing protect tooth enamel?'],
+        concepts: [
+          { t: '1. Four Specialized Tooth Shapes', d: 'Tap Incisors, Canines, Premolars, and Molars to see how each shape matches its chewing job!' },
+          { t: '2. Sugar Feeds Cavity Germs', d: 'High sweets attract green acid-making plaque bacteria that attack shiny white enamel.' },
+          { t: '3. Brush to 100% Sparkle!', d: 'Lower sugar and boost Brushing level to blast away plaque germs and make the tooth sparkle!' }
+        ]
+      },
+
+      // ==================== CLASS 5 ====================
+      {
+        id: 'lever', grade: 5, subject: 'Science', icon: '⚖️', short: 'Lever Crane',
+        title: '⚖️ Simple Machines: Lever Crane',
+        mission: 'Lift the heavy 60N crate using ≤ 20N of effort force!',
+        deep: 'A Class-1 Lever balances Load and Effort around a pivot called the Fulcrum. Moving the Fulcrum closer to the heavy Load makes the Effort Arm longer, multiplying your strength (Mechanical Advantage = Effort Arm ÷ Load Arm)!',
+        indian: '🇮🇳 Indian Connection: A playground seesaw, a crowbar lifting a heavy stone, and a pair of scissors are all Class-1 Levers!',
+        rule: 'Effort Needed = Load × (Load Arm / Effort Arm)  |  MA = Effort Arm / Load Arm',
+        trap: 'Common Exam Trap: Moving the fulcrum closer to YOURSELF makes lifting HARDER! Always slide the fulcrum closer to the heavy LOAD to gain mechanical advantage.',
+        chips: ['Where should I move the fulcrum to lift easily?', 'What is Mechanical Advantage?', 'Give 2 daily examples of Class-1 levers'],
+        concepts: [
+          { t: '1. Load, Fulcrum & Effort', d: 'A heavy 60N crate sits on the left. You push down on the right end to lift it over the triangular Fulcrum.' },
+          { t: '2. Longer Effort Arm = Super Strength!', d: 'Slide the Fulcrum closer to the crate! Now your Effort Arm is 3× longer, so just 20N lifts 60N!' },
+          { t: '3. Watch Mechanical Advantage Live', d: 'When your Effort exceeds the Required Effort, the crate rises smoothly into the air!' }
+        ]
+      },
+      {
+        id: 'angle', grade: 5, subject: 'Maths', icon: '📐', short: 'Angle Archer',
+        title: '📐 Angle Archer Arena',
+        mission: 'Aim your neon laser to hit the 120° Obtuse Star target!',
+        deep: 'Angles measure turn in degrees (°) around a point up to 360°: Acute (< 90°), Right (= 90°), Obtuse (90°–180°), Straight (= 180°), Reflex (180°–360°), and Complete (= 360°).',
+        indian: '🇮🇳 Indian Connection: The corners of your textbook are Right Angles (90°), while an open fan or laptop screen forms an Obtuse Angle (120°)!',
+        rule: 'Acute < 90° • Right = 90° • Obtuse (90°–180°) • Straight = 180° • Reflex (180°–360°)',
+        trap: 'Common Exam Trap: Students often call 210° an Obtuse angle! Any angle strictly greater than 180° (and less than 360°) is a REFLEX angle.',
+        chips: ['Difference between Obtuse and Reflex angles?', 'What angle is a Straight Line?', 'How do I hit the 120° Star?'],
+        concepts: [
+          { t: '1. Measuring Turn in Degrees (°)', d: 'A full circle is 360°. Sweep the neon laser arm around the protractor to see the glowing angle sector grow!' },
+          { t: '2. Five Angle Families', d: 'Watch the live badge classify your angle as Acute, Right, Obtuse, Straight, or Reflex!' },
+          { t: '3. Lock onto the 120° Obtuse Star', d: 'Dial your laser right onto 120° (within ±2°) to zap the glowing golden star!' }
+        ]
+      },
+      {
+        id: 'seasons', grade: 5, subject: 'EVS', icon: '🌍', short: "Earth's Seasons",
+        title: "🌍 Earth's Tilt & Seasons Orbit",
+        mission: 'Set Earth to June (Summer Solstice in India) with 23.5° axial tilt!',
+        deep: 'Earth’s axis is tilted at 23.5° as it revolves around the Sun. In June, the Northern Hemisphere (including India) tilts TOWARD the Sun, receiving direct, concentrated sunlight (Summer). In December, it tilts AWAY (Winter). Without the 23.5° tilt, there would be NO seasons!',
+        indian: '🇮🇳 Indian Connection: June 21 is the longest summer day in India (Summer Solstice), while December 21 brings cool winter days!',
+        rule: 'Seasons are caused by Earth’s 23.5° Axial Tilt + Revolution around the Sun',
+        trap: 'Common Exam Trap: Summer does NOT happen because Earth moves closer to the Sun! In fact, Earth is slightly farther from the Sun in July — the 23.5° TILT causes seasons.',
+        chips: ['Why does India have Summer in June?', 'What happens if Earth’s tilt were 0°?', 'Does distance from the Sun cause seasons?'],
+        concepts: [
+          { t: '1. Earth’s 23.5° Tilt', d: 'Earth spins like a slightly tilted top at 23.5° as it orbits the Sun every 365 days.' },
+          { t: '2. Direct Rays = Summer, Slanted Rays = Winter', d: 'In June, the Northern Hemisphere leans toward the Sun for hot direct rays; in December, it leans away!' },
+          { t: '3. Test 0° Tilt!', d: 'Toggle Tilt to 0° to see why seasons vanish completely without Earth’s tilt!' }
+        ]
+      },
+
+      // ==================== CLASS 6 ====================
+      {
+        id: 'magnet', grade: 6, subject: 'Science', icon: '🧲', short: 'Magnet Poles',
+        title: '🧲 Magnet Poles & Compass Navigator',
+        mission: 'Make the two magnets REPEL strongly (Like poles facing + close distance)!',
+        deep: 'Every magnet has a North (N) and South (S) pole. Like poles (N–N or S–S) REPEL each other, while unlike poles (N–S) ATTRACT! Only magnetic materials (Iron, Nickel, Cobalt) are attracted; Copper and Wood are non-magnetic.',
+        indian: '🇮🇳 Indian Connection: A magnetic compass needle always aligns North–South, helping sailors across the Indian Ocean navigate for centuries!',
+        rule: 'Like Poles (N–N, S–S) REPEL  |  Unlike Poles (N–S) ATTRACT  |  Repulsion is the sure test!',
+        trap: 'Common Exam Trap: Attraction alone cannot prove an object is a magnet (an iron nail also attracts!). REPULSION is the only sure test of a magnet.',
+        chips: ['Why is repulsion the sure test of a magnet?', 'Why does Copper not stick to a magnet?', 'How does a magnetic compass work?'],
+        concepts: [
+          { t: '1. North & South Poles', d: 'Magnetic field lines loop out from North (red) and curve back into South (blue).' },
+          { t: '2. Attract vs. Repel', d: 'Flip Magnet B so two South or two North poles face each other — watch the field lines push apart!' },
+          { t: '3. Magnetic vs. Non-Magnetic Materials', d: 'Test Iron, Copper, and Wood in the field to see which material responds!' }
+        ]
+      },
+      {
+        id: 'circuit', grade: 6, subject: 'Science', icon: '💡', short: 'Torch Circuit',
+        title: '💡 Torch Circuit & Conductors Lab',
+        mission: 'Light the bulb brightly using a NON-METAL conductor (Graphite)!',
+        deep: 'Electric current flows only through a closed loop made of Conductors (Copper, Iron, and the non-metal Graphite!). Insulators like Plastic and Wood block electron flow completely. More batteries increase Voltage and bulb brightness!',
+        indian: '🇮🇳 Indian Connection: Inside every wooden pencil is a dark grey Graphite rod — a rare non-metal that conducts electricity just like a wire!',
+        rule: 'Closed Switch + Conductive Path + Battery Voltage = Glowing Bulb',
+        trap: 'Common Exam Trap: Students often assume ALL non-metals are insulators! Graphite (carbon in pencil lead) is a famous non-metal CONDUCTOR.',
+        chips: ['Why does Graphite conduct electricity?', 'What happens when the switch is OFF?', 'Why are wire coverings made of plastic?'],
+        concepts: [
+          { t: '1. Closed Loop & Switch', d: 'Electrons only march around the wire when the switch is closed ON!' },
+          { t: '2. Conductors vs. Insulators', d: 'Drop Copper, Iron, Graphite, Plastic, or Wood into the circuit gap to test what lets electrons pass!' },
+          { t: '3. Non-Metal Surprise: Graphite!', d: 'Try Graphite with the switch ON and watch the bulb shine brightly!' }
+        ]
+      },
+      {
+        id: 'area', grade: 6, subject: 'Maths', icon: '📏', short: 'Area & Perimeter',
+        title: '📏 Area & Perimeter Garden Architect',
+        mission: 'Design a garden with Area = 24 sq m AND Perimeter = 20 m!',
+        deep: 'Area counts the 1m × 1m square tiles covering the INSIDE of a rectangle (Area = L × B). Perimeter measures the total fence length around the OUTSIDE boundary (Perimeter = 2 × (L + B)).',
+        indian: '🇮🇳 Indian Connection: Buying grass carpet for a school ground uses Area (sq m), while buying fencing wire around the border uses Perimeter (m)!',
+        rule: 'Area = L × B (sq m)  |  Perimeter = 2 × (L + B) (m)',
+        trap: 'Common Exam Trap: Two gardens can have the EXACT same Area (e.g., 6×4=24 and 8×3=24) yet DIFFERENT Perimeters (20 m vs 22 m)! Always check units: sq m vs m.',
+        chips: ['Difference between Area and Perimeter?', 'How can two 24 sq m gardens have different perimeters?', 'What dimensions give Area 24 and Perimeter 20?'],
+        concepts: [
+          { t: '1. Area = Inside Tiles (L × B)', d: 'Every glowing cyan square tile inside the garden is 1 square metre.' },
+          { t: '2. Perimeter = Glowing Border Fence', d: 'Walk all 4 sides around the outside: L + B + L + B = 2(L + B).' },
+          { t: '3. Architect Challenge!', d: 'Find the exact Length and Breadth that give Area = 24 sq m AND Perimeter = 20 m!' }
+        ]
+      },
+
+      // ==================== CLASS 7 ====================
+      {
+        id: 'indicators', grade: 7, subject: 'Science', icon: '🧪', short: 'Natural Indicators',
+        title: '🧪 Natural Indicators Lab',
+        mission: 'Turn Turmeric indicator bright Reddish-Brown using a Base!',
+        deep: 'Indicators change color to reveal Acids and Bases! Acids (Lemon Juice, Vinegar) turn Blue Litmus Red and China Rose dark Magenta. Bases (Soap Water, Baking Soda) turn Red Litmus Blue, China Rose Green, and yellow Turmeric bright Reddish-Brown!',
+        indian: '🇮🇳 Indian Connection: Ever notice how a yellow haldi (turmeric) curry stain on a white shirt turns reddish-brown when washed with soap? Soap is a Base!',
+        rule: 'Turmeric + Base → Reddish-Brown  |  China Rose + Acid → Magenta, + Base → Green',
+        trap: 'Common Exam Trap: Turmeric stays YELLOW in both Acids AND Neutral water — it ONLY turns reddish-brown in Bases!',
+        chips: ['Why does turmeric stain turn red with soap?', 'What does China Rose turn in acid vs base?', 'What happens to litmus in Pure Water?'],
+        concepts: [
+          { t: '1. Acids, Bases & Neutral', d: 'Lemon juice and vinegar are sour Acids; soap water and baking soda are soapy Bases; pure water is Neutral.' },
+          { t: '2. Kitchen & Garden Indicators', d: 'Test Blue Litmus, Red Litmus, yellow Turmeric, and pink China Rose petals inside the glowing test tube!' },
+          { t: '3. Spot the Haldi Reaction!', d: 'Mix a Base with Turmeric to watch the famous reddish-brown color change!' }
+        ]
+      },
+      {
+        id: 'heat', grade: 7, subject: 'Science', icon: '🔥', short: 'Heat Transfer',
+        title: '🔥 Heat Transfer Arena',
+        mission: 'Test Radiation mode and observe why the Black cup heats faster than Silver!',
+        deep: 'Heat travels in 3 ways: Conduction through touching solids (metals like Copper conduct fast; Glass is slow), Convection via rising hot fluid & sinking cool fluid, and Radiation via infrared waves needing no medium (Black absorbs fastest; shiny Silver reflects)!',
+        indian: '🇮🇳 Indian Connection: We wear light white cotton clothes in hot Indian summers to reflect solar radiation, and dark woollens in winter to absorb warmth!',
+        rule: 'Conduction (Solids) • Convection (Liquids/Gases) • Radiation (Infrared Waves, No Medium)',
+        trap: 'Common Exam Trap: Radiation is the ONLY heat transfer mode that can travel through the vacuum of space (how Sunlight reaches Earth)!',
+        chips: ['Why does the Black cup heat faster than Silver?', 'Why do wax pins fall faster on Copper than Glass?', 'Which heat transfer works in outer space?'],
+        concepts: [
+          { t: '1. Conduction (Solid Rod)', d: 'Watch heat race along a Copper rod and melt wax pins much faster than on an insulating Glass rod!' },
+          { t: '2. Convection (Water Currents)', d: 'Hot red water expands and rises in the center while cool blue water sinks along the sides.' },
+          { t: '3. Radiation (Black vs. Silver)', d: 'Infrared rays warm the matte Black cup rapidly while the shiny Silver cup reflects heat away!' }
+        ]
+      },
+      {
+        id: 'triangle', grade: 7, subject: 'Maths', icon: '🔺', short: 'Triangle Angle-Sum',
+        title: '🔺 Triangle Angle-Sum Proof',
+        mission: 'Build a Right-Angled Isosceles Triangle (90°, 45°, 45°)!',
+        deep: 'In EVERY triangle, the three interior angles ALWAYS add up to exactly 180° (∠A + ∠B + ∠C = 180°). Also, the Exterior Angle at any vertex equals the sum of the two opposite interior angles (∠Ext = ∠A + ∠B)!',
+        indian: '🇮🇳 Indian Connection: Roof trusses, railway bridges, and geometry set-squares (90°–45°–45°) rely on triangle angle rigidity!',
+        rule: '∠A + ∠B + ∠C = 180°  |  Exterior Angle at C = ∠A + ∠B',
+        trap: 'Common Exam Trap: A triangle can NEVER have two Right Angles (90° + 90° = 180° leaves 0° for the third angle) or two Obtuse Angles!',
+        chips: ['Why do triangle angles always sum to 180°?', 'What is the Exterior Angle Property?', 'What is a Right-Angled Isosceles Triangle?'],
+        concepts: [
+          { t: '1. Locked at 180° Always!', d: 'Drag Angle A and Angle B — Angle C automatically adjusts so A + B + C stays locked at 180°!' },
+          { t: '2. Exterior Angle Super-Rule', d: 'Notice the glowing pink Exterior Angle outside C is ALWAYS equal to Angle A + Angle B!' },
+          { t: '3. Build 90°–45°–45°!', d: 'Set Angle A = 90° and Angle B = 45° to create a perfect Right-Angled Isosceles Triangle!' }
+        ]
+      },
+
+      // ==================== CLASS 8 ====================
+      {
+        id: 'pressure', grade: 8, subject: 'Science', icon: '🌊', short: 'Pressure & Area',
+        title: '🌊 Pressure, Force & Area Lab',
+        mission: 'Pop the foam barrier by reaching Pressure ≥ 50 N/cm²!',
+        deep: 'Pressure is Force acting per unit Area (P = F / A). For the SAME Force, shrinking the contact Area (like a Sharp Pin) multiplies Pressure enormously, while spreading Force over a Wide Block reduces Pressure!',
+        indian: '🇮🇳 Indian Connection: School bags have WIDE padded straps to increase shoulder area and reduce pressure, while knives have thin sharp edges to maximize pressure!',
+        rule: 'Pressure P = Force (F) ÷ Area (A)  |  Smaller Area = Higher Pressure!',
+        trap: 'Common Exam Trap: High Force does NOT always mean high Pressure! 100 N on a wide 10 cm² block gives only 10 N/cm², while 50 N on a 1 cm² sharp pin gives 50 N/cm²!',
+        chips: ['Why do school bags have wide straps?', 'How does a sharp pin pop the foam easily?', 'State the formula for Pressure'],
+        concepts: [
+          { t: '1. Force Divided by Area', d: 'Pressure tells how concentrated a push is: P = Force ÷ Area.' },
+          { t: '2. Wide Block vs. Sharp Pin', d: 'Switch from Wide Block (10 cm²) to Sharp Pin (1 cm²) — watch Pressure jump 10× higher!' },
+          { t: '3. Pop the Foam Barrier!', d: 'Push Pressure to 50 N/cm² or higher to break right through the squishy foam pad!' }
+        ]
+      },
+      {
+        id: 'sound', grade: 8, subject: 'Science', icon: '🎵', short: 'Sound Waves',
+        title: '🎵 Sound Waves: Pitch & Loudness',
+        mission: 'Create a High-Pitch, Soft sound (Frequency ≥ 600 Hz, Amplitude ≤ 30%)!',
+        deep: 'Sound is produced by vibrations. Frequency (vibrations per second, in Hz) determines PITCH (high Hz = shrill bird/whistle; low Hz = deep drum). Amplitude (wave height) determines LOUDNESS (proportional to Amplitude²)!',
+        indian: '🇮🇳 Indian Connection: A tabla’s tight small dayan drum vibrates at high frequency (high pitch), while the big bayan vibrates slower for a deep bass note!',
+        rule: 'Frequency (Hz) → Pitch  |  Amplitude (%) → Loudness (∝ A²)',
+        trap: 'Common Exam Trap: Students often confuse Loudness with Pitch! A soft mosquito buzz is HIGH pitch + LOW amplitude, while a lion’s roar is LOW pitch + HIGH amplitude.',
+        chips: ['Difference between Pitch and Loudness?', 'Which has higher pitch: lion roar or bird chirp?', 'How does Amplitude affect Loudness?'],
+        concepts: [
+          { t: '1. Vibrating Guitar String', d: 'Watch the glowing string vibrate and trace a live neon sine wave on the oscilloscope!' },
+          { t: '2. Frequency = Pitch (Tightness of Waves)', d: 'Slide Frequency up past 600 Hz to pack waves tightly for a high, squeaky pitch.' },
+          { t: '3. Amplitude = Loudness (Height of Waves)', d: 'Keep Amplitude ≤ 30% for a gentle, soft wave — and optionally preview the safe tone!' }
+        ]
+      },
+      {
+        id: 'microbe', grade: 8, subject: 'Science', icon: '🔬', short: 'Microorganisms',
+        title: '🔬 Microorganism Friend or Foe Lab',
+        mission: 'Inflate the CO₂ balloon using Yeast + Sugar at warm 35°C!',
+        deep: 'Microorganisms can be Friends or Foes! Friendly Yeast ferments sugar into CO₂ gas (making soft idlis & bread rise), and Lactobacillus turns warm milk into curd. Harmful Bacteria are treated with Antibiotics, while Viruses are prevented by Vaccines!',
+        indian: '🇮🇳 Indian Connection: Fermentation by friendly microbes makes fluffy South Indian idli/dosa batter and thick homemade dahi (curd) at warm 35°C!',
+        rule: 'Yeast + Sugar (35°C) → Alcohol + CO₂↑ (Fermentation)  |  Antibiotics work on Bacteria, NOT Viruses',
+        trap: 'Common Exam Trap: Antibiotics kill ONLY Bacteria — they do NOT cure Viral infections like common cold or flu! Vaccines build preventive immunity against viruses.',
+        chips: ['Why does yeast inflate the balloon?', 'Why do antibiotics not work on viruses?', 'What temperature is best for fermentation?'],
+        concepts: [
+          { t: '1. Friendly Microbes in Our Kitchen', d: 'Yeast releases CO₂ bubbles during fermentation; Lactobacillus turns milk into tasty curd!' },
+          { t: '2. Temperature Matters!', d: 'Cold 5°C makes microbes sleepy, and boiling 75°C kills them — warm 35°C is the sweet spot!' },
+          { t: '3. Fighting Foe Microbes', d: 'Test Antibiotics against Bacteria and Vaccines against Viruses right in the petri dish!' }
+        ]
+      },
+
+      // ==================== CLASS 9 ====================
+      {
+        id: 'newton', grade: 9, subject: 'Physics', icon: '🚀', short: "Newton's 2nd Law",
+        title: "🚀 Newton's 2nd Law & Rocket Thrust",
+        mission: 'Achieve Rocket Acceleration a ≥ 10 m/s²!',
+        deep: 'Newton’s Second Law states that Net Force equals Mass times Acceleration (F_net = m × a), so a = (Thrust − Friction) / m. Increasing Thrust or reducing Rocket Mass & Drag skyrockets acceleration!',
+        indian: '🇮🇳 Indian Connection: ISRO’s LVM3 rockets shed empty booster stages mid-flight to DROP mass (m) so the same thrust gives massive acceleration!',
+        rule: 'F_net = Thrust − Friction  |  Acceleration a = F_net / m (m/s²)',
+        trap: 'Common Exam Trap: Never use raw Thrust as F_net! Always subtract opposing Friction/Drag first: F_net = F_applied − f_friction.',
+        chips: ['State Newton’s Second Law (F = ma)', 'Why do ISRO rockets drop empty fuel stages?', 'How does Friction affect Net Force?'],
+        concepts: [
+          { t: '1. Net Force = Thrust − Friction', d: 'Thrust pushes the rocket forward while Friction/Drag pulls backward. Leftover Net Force drives acceleration!' },
+          { t: '2. Lighter Mass = Faster Acceleration', d: 'By a = F_net / m, cutting Mass in half doubles your rocket’s acceleration!' },
+          { t: '3. Hit 10 m/s² Blast-Off!', d: 'Tune Thrust, Mass, and Friction to smash past 10 m/s² with fiery exhaust particles!' }
+        ]
+      },
+      {
+        id: 'bohr', grade: 9, subject: 'Chemistry', icon: '⚛️', short: 'Bohr Atom & Valency',
+        title: '⚛️ Bohr Atom & Valency Builder',
+        mission: 'Build a stable Noble Gas with 2 full shells (Neon, Z = 10)!',
+        deep: 'In Bohr’s atomic model, electrons fill shells around the nucleus following the 2n² rule: K-shell holds max 2, L-shell max 8, and M-shell up to 8 (for Z ≤ 18). Atoms with full outer shells (He: 2, Ne: 2,8, Ar: 2,8,8) have Valency = 0 and are Noble Gases!',
+        indian: '🇮🇳 Indian Connection: Bright glowing Neon (Z = 10) signboards in Indian markets use stable Neon gas whose full 2, 8 shells never react!',
+        rule: 'Shell Capacity = 2n² (K=2, L=8, M=8)  |  Valency = outer e⁻ (if ≤4) or (8 − outer e⁻)',
+        trap: 'Common Exam Trap: Valency is NOT always equal to valence electrons! Chlorine (2, 8, 7) has 7 valence electrons, so its Valency is 8 − 7 = 1 (not 7!).',
+        chips: ['Why is Neon (Z=10) a Noble Gas with Valency 0?', 'Difference between Valence Electrons and Valency?', 'How do K, L, M shells fill?'],
+        concepts: [
+          { t: '1. Atomic Number (Z) = Protons = Electrons', d: 'Tap + and − to build every element from Hydrogen (Z=1) to Argon (Z=18)!' },
+          { t: '2. Filling K(2), L(8), M(8) Shells', d: 'Watch glowing cyan electrons orbit in concentric Bohr shells as you add protons.' },
+          { t: '3. Discover Noble Gas Stability!', d: 'Build Neon (Z=10 → 2, 8) to unlock the glowing Noble Gas badge (Valency = 0)!' }
+        ]
+      },
+      {
+        id: 'osmosis', grade: 9, subject: 'Biology', icon: '🌿', short: 'Osmosis & Turgidity',
+        title: '🌿 Osmosis & Cell Turgidity Microscope',
+        mission: 'Observe Plasmolysis in a Plant Cell using a Hypertonic (salty) solution!',
+        deep: 'Osmosis is the diffusion of water across a semi-permeable membrane from high water concentration to low water concentration. In Hypotonic (pure water), Plant cells swell Turgid (Animal cells can burst!). In Hypertonic (salty water), water rushes OUT and the Plant cell membrane shrinks away from its Cell Wall — Plasmolysis!',
+        indian: '🇮🇳 Indian Connection: Soaking wrinkled dry kishmish (raisins) in water makes them plump (endosmosis), while salting raw mango pieces for pickle draws water out (exosmosis)!',
+        rule: 'Hypotonic → Water IN (Turgid)  |  Isotonic → Balanced  |  Hypertonic → Water OUT (Plasmolysis)',
+        trap: 'Common Exam Trap: Only PLANT cells show Plasmolysis because they have a rigid outer Cell Wall that stays boxy while the inner membrane shrinks away!',
+        chips: ['What is Plasmolysis in a plant cell?', 'Why do animal cells burst in pure water while plant cells do not?', 'Give a kitchen example of Osmosis'],
+        concepts: [
+          { t: '1. Water Crosses the Semi-Permeable Membrane', d: 'Water always moves toward the saltier side (lower water concentration) through the cell membrane.' },
+          { t: '2. Plant Cell Wall vs. Flexible Animal Cell', d: 'In Pure Water (Hypotonic), the rigid Cell Wall keeps Plant cells Turgid, while Animal cells swell to bursting!' },
+          { t: '3. Trigger Plasmolysis!', d: 'Place a Plant Cell in Hypertonic (salty) water and watch water rush OUT as the membrane pulls away from the wall!' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       4. GLOBAL & PER-LAB INTERACTIVE STATE
+    ===================================================================== */
+    let activeGrade = 'all';
+    let activeLabId = 'seed';
+    let displayMode = 'kid';
+    let isAutoSolving = false;
+    let solveToken = 0;
+    let animSpeed = 1.0;
+    let animT = 0;
+    let shakeFrames = 0;
+    let lastCoachSpeech = '';
+    const masteredLabs = new Set();
+    const seenBriefings = new Set(['seed']);
+    let confetti = [];
+    let totalXP = 0;
+    let scoringEnabled = false;
+
+    const ELEMENTS_18 = [
+      null,
+      ['H','Hydrogen'],['He','Helium'],['Li','Lithium'],['Be','Beryllium'],['B','Boron'],['C','Carbon'],
+      ['N','Nitrogen'],['O','Oxygen'],['F','Fluorine'],['Ne','Neon'],['Na','Sodium'],['Mg','Magnesium'],
+      ['Al','Aluminium'],['Si','Silicon'],['P','Phosphorus'],['S','Sulfur'],['Cl','Chlorine'],['Ar','Argon']
+    ];
+
+    function makeInitialStates() {
+      const stateMols = Array.from({ length: 30 }, (_, i) => ({
+        gx: 295 + (i % 6) * 58, gy: 105 + Math.floor(i / 6) * 38,
+        x: 295 + (i % 6) * 58, y: 105 + Math.floor(i / 6) * 38,
+        vx: (Math.random() - 0.5) * 3.5, vy: (Math.random() - 0.5) * 3.5
+      }));
+      const convP = Array.from({ length: 20 }, () => ({
+        x: 320 + Math.random() * 260, y: 120 + Math.random() * 130, hot: Math.random() > 0.5
+      }));
+      const osmMols = Array.from({ length: 26 }, () => ({
+        x: 160 + Math.random() * 580, y: 55 + Math.random() * 230,
+        vx: (Math.random() - 0.5) * 2.2, vy: (Math.random() - 0.5) * 2.2
+      }));
+      return {
+        seed: { sun: 30, water: 25, soil: 40, growth: 0.1 },
+        clock: { hour: 12, min: 0, ampm: 'AM' },
+        thali: { carbs: true, protein: false, vitamins: false, fats: false, junk: true },
+        states: { temp: -10, mols: stateMols },
+        pizza: { den: 4, num: 1 },
+        teeth: { type: 'Incisors', sugar: 70, brush: 20 },
+        lever: { fulcrum: 50, effort: 20, lift: 0 }, // fulcrum % from left (load at 10%, effort at 90%)
+        angle: { deg: 45, hit: false },
+        seasons: { month: 0, tilt: true }, // 0=Jan ... 5=Jun ... 11=Dec
+        magnet: { poleB: 'S', dist: 140, mat: 'Magnet' }, // Magnet A right pole is N; Magnet B left pole is poleB
+        circuit: { sw: false, bat: 2, mat: 'Plastic' },
+        area: { L: 5, B: 4 },
+        indicators: { sub: 'Lemon', ind: 'Turmeric' },
+        heat: { mode: 'Conduction', rod: 'Copper', prog: 0, wax: [false,false,false,false], convP, blackT: 25, silverT: 25 },
+        triangle: { A: 60, B: 60 },
+        pressure: { force: 30, tool: 'Block', popped: false }, // Block=10cm2, Pin=1cm2
+        sound: { freq: 320, amp: 60, toneOn: false },
+        microbe: { type: 'Yeast', temp: 20, progress: 0 },
+        newton: { thrust: 50, mass: 10, friction: 20, vel: 0, exhaust: [] },
+        bohr: { z: 6 },
+        osmosis: { cell: 'Plant', sol: 'Isotonic', turgor: 0.6, mols: osmMols }
+      };
+    }
+
+    let S = makeInitialStates();
+
+    /* =====================================================================
+       5. NAVIGATION, XP MASTERY, GRADE FILTERING & CONFETTI
+    ===================================================================== */
+    function spawnConfetti(cx = 450, cy = 140) {
+      for (let i = 0; i < 36; i++) {
+        confetti.push({
+          x: cx + (Math.random() - 0.5) * 120,
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: (Math.random() - 0.5) * 7,
+          vy: -Math.random() * 5.5 - 1.5,
+          color: ['#38bdf8', '#34d399', '#fbbf24', '#a78bfa', '#f472b6'][i % 5],
+          life: 68
+        });
+      }
+    }
+
+    function updateXpHeader() {
+      document.getElementById('xpDisplay').textContent = `🏆 ${masteredLabs.size} / 21 Mastered • ${totalXP} XP`;
+    }
+
+    function markMastered(labId) {
+      if (!scoringEnabled) return;
+      if (!masteredLabs.has(labId)) {
+        masteredLabs.add(labId);
+        totalXP += 50;
+        saveProgress();
+        SFX.play('win');
+        updateXpHeader();
+        renderLabStrip();
+        updateMissionBarUI();
+        spawnConfetti(450, 140);
+      }
+    }
+
+    function cancelAutoSolve() {
+      solveToken++;
+      isAutoSolving = false;
+      animSpeed = 1.0;
+      const btn = document.getElementById('solveBtn');
+      if (btn) btn.disabled = false;
+      document.querySelectorAll('.pulse-target').forEach(el => el.classList.remove('pulse-target'));
+      VoiceEngine.stop();
+    }
+
+    function filterGrade(g) {
+      activeGrade = g;
+      document.querySelectorAll('.grade-btn').forEach(b => {
+        const arg = g === 'all' ? "'all'" : `(${g})`;
+        b.classList.toggle('active', b.getAttribute('onclick').includes(arg));
+      });
+      renderLabStrip();
+      const visible = getVisibleLabs();
+      if (visible.length && !visible.some(l => l.id === activeLabId)) selectLab(visible[0].id);
+    }
+
+    function getVisibleLabs() {
+      const q = (document.getElementById('labSearch')?.value || '').trim().toLowerCase();
+      return LABS.filter(l => {
+        const gOk = activeGrade === 'all' || l.grade === activeGrade;
+        const qOk = !q || l.title.toLowerCase().includes(q) || l.short.toLowerCase().includes(q) || l.subject.toLowerCase().includes(q) || (`class ${l.grade}`).includes(q);
+        return gOk && qOk;
+      });
+    }
+
+    function renderLabStrip() {
+      const strip = document.getElementById('labStrip');
+      const visible = getVisibleLabs();
+      strip.innerHTML = visible.map(l => `
+        <button class="lab-tab ${l.id === activeLabId ? 'active' : ''}" onclick="selectLab('${l.id}')">
+          <span>${l.icon}</span>
+          <span>${l.short}</span>
+          <span class="mini-badge">Cl ${l.grade}</span>
+          <span class="subj-mini">${l.subject}</span>
+          ${masteredLabs.has(l.id) ? '<span class="done-check">✓</span>' : ''}
+        </button>`).join('');
+    }
+
+    function selectLab(id) {
+      cancelAutoSolve();
+      SFX.stopTone();
+      S.sound.toneOn = false;
+      if (embedded && id !== activeLabId) {
+        parent.postMessage({ source: 'sharpstudy-lab', lab: id }, location.origin);
+        return;
+      }
+      activeLabId = id;
+      SFX.play('click');
+      renderLabStrip();
+      updateDeepDrawerContent();
+      updateMissionBarUI();
+      renderControls();
+      updateQuickChips();
+      scoringEnabled = false;
+      updateLabState(false);
+      scoringEnabled = true;
+      if (!seenBriefings.has(id)) {
+        seenBriefings.add(id);
+        openConceptModal();
+      }
+    }
+
+    function setDisplayMode(mode) {
+      displayMode = mode;
+      document.getElementById('kidModeBtn').classList.toggle('active', mode === 'kid');
+      document.getElementById('formulaModeBtn').classList.toggle('active', mode === 'formula');
+      document.getElementById('formulaPill').classList.toggle('show', mode === 'formula');
+      updateLabState(false);
+    }
+
+    function toggleDeepDrawer() {
+      document.getElementById('deepDrawer').classList.toggle('open');
+    }
+
+    function updateDeepDrawerContent() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('deepConceptText').textContent = lab.deep;
+      document.getElementById('indianConnText').textContent = lab.indian;
+      document.getElementById('deepRuleText').textContent = `Formula / Key Rule: ${lab.rule}`;
+      document.getElementById('examTrapText').textContent = lab.trap;
+    }
+
+    function updateMissionBarUI() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      const done = masteredLabs.has(activeLabId);
+      document.getElementById('missionPill').classList.toggle('done', done);
+      document.getElementById('missionTag').textContent = done ? '✅ Mastered (+50 XP)' : '🎯 Mission (+50 XP)';
+      document.getElementById('missionText').textContent = lab.mission;
+    }
+
+    function setCoach(icon, title, text, stateClass = 'state-info', speak = false) {
+      document.getElementById('coachBar').className = `coach-bar ${stateClass}`;
+      document.getElementById('coachIcon').textContent = icon;
+      document.getElementById('coachTitle').textContent = title;
+      document.getElementById('coachText').textContent = text;
+      lastCoachSpeech = `${title}. ${text}`;
+      if (speak && !isAutoSolving) VoiceEngine.speak(lastCoachSpeech);
+    }
+
+    function replayCoachAudio() {
+      VoiceEngine.speak(lastCoachSpeech, { slow: false });
+    }
+
+    function resetCurrentLab() {
+      cancelAutoSolve();
+      SFX.stopTone();
+      const fresh = makeInitialStates();
+      S[activeLabId] = fresh[activeLabId];
+      renderControls();
+      updateLabState(true);
+    }
+
+    /* =====================================================================
+       6. SCIENTIFIC & MATH HELPER FUNCTIONS
+    ===================================================================== */
+    function getLeverMetrics() {
+      const lv = S.lever;
+      const loadArm = Math.max(10, lv.fulcrum - 10);
+      const effortArm = Math.max(10, 90 - lv.fulcrum);
+      const ma = +(effortArm / loadArm).toFixed(2);
+      const reqEffort = +(60 / ma).toFixed(1);
+      const lifted = lv.effort >= reqEffort;
+      return { loadArm, effortArm, ma, reqEffort, lifted };
+    }
+
+    function getBohrInfo(z) {
+      const k = Math.min(2, z);
+      const l = Math.min(8, Math.max(0, z - 2));
+      const m = Math.max(0, z - 10);
+      const shells = m > 0 ? [k, l, m] : (l > 0 ? [k, l] : [k]);
+      const outer = shells[shells.length - 1];
+      const maxOuter = shells.length === 1 ? 2 : 8;
+      const valency = (outer === maxOuter) ? 0 : (outer <= 4 ? outer : 8 - outer);
+      const isNoble = outer === maxOuter;
+      return { sym: ELEMENTS_18[z][0], name: ELEMENTS_18[z][1], shells, valency, isNoble };
+    }
+
+    function getIndicatorColor(sub, ind) {
+      const isAcid = sub === 'Lemon' || sub === 'Vinegar';
+      const isBase = sub === 'Soap' || sub === 'BakingSoda';
+      if (ind === 'BlueLitmus') return isAcid ? { col: '#ef4444', name: 'Red (Acid!)' } : { col: '#3b82f6', name: 'Stays Blue' };
+      if (ind === 'RedLitmus') return isBase ? { col: '#3b82f6', name: 'Blue (Base!)' } : { col: '#ef4444', name: 'Stays Red' };
+      if (ind === 'Turmeric') return isBase ? { col: '#b91c1c', name: 'Reddish-Brown (Base!)' } : { col: '#facc15', name: 'Stays Yellow' };
+      // China Rose
+      return isAcid ? { col: '#db2777', name: 'Dark Magenta (Acid!)' } : (isBase ? { col: '#16a34a', name: 'Green (Base!)' } : { col: '#f472b6', name: 'Light Pink (Neutral)' });
+    }
+
+    /* =====================================================================
+       7. DYNAMIC CONTROLS DECK FOR ALL 21 LABS
+    ===================================================================== */
+    function renderControls() {
+      const deck = document.getElementById('controlsDeck');
+
+      if (activeLabId === 'seed') {
+        const d = S.seed;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlSeedSun">
+            <div class="control-head"><span>1. Sunlight</span><span class="badge">${d.sun}%</span></div>
+            <input type="range" class="lab-slider" min="0" max="100" step="5" value="${d.sun}" oninput="S.seed.sun=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0% Dark</span><span>75% Sunny</span><span>100%</span></div>
+          </div>
+          <div class="control-box" id="ctrlSeedWat">
+            <div class="control-head"><span>2. Water</span><span class="badge">${d.water}%</span></div>
+            <input type="range" class="lab-slider" min="0" max="100" step="5" value="${d.water}" oninput="S.seed.water=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>Dry</span><span>65% Moist</span><span>Flooded!</span></div>
+          </div>
+          <div class="control-box" id="ctrlSeedSoil">
+            <div class="control-head"><span>3. Soil Nutrients</span><span class="badge">${d.soil}%</span></div>
+            <input type="range" class="lab-slider" min="10" max="100" step="10" value="${d.soil}" oninput="S.seed.soil=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>Poor</span><span>Rich</span><span>100%</span></div>
+          </div>`;
+      } else if (activeLabId === 'clock') {
+        const c = S.clock;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlClkH">
+            <div class="control-head"><span>1. Hour Hand</span><span class="badge">${c.hour}</span></div>
+            <div class="stepper-row">
+              <button class="step-btn" onclick="S.clock.hour=S.clock.hour===1?12:S.clock.hour-1; SFX.play('click'); renderControls(); updateLabState(true);">−</button>
+              <span class="step-val">${c.hour}</span>
+              <button class="step-btn" onclick="S.clock.hour=S.clock.hour===12?1:S.clock.hour+1; SFX.play('click'); renderControls(); updateLabState(true);">+</button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlClkM">
+            <div class="control-head"><span>2. Minute Hand (±5 min)</span><span class="badge">${String(c.min).padStart(2,'0')}</span></div>
+            <div class="stepper-row">
+              <button class="step-btn" onclick="S.clock.min=(S.clock.min+55)%60; SFX.play('click'); renderControls(); updateLabState(true);">−</button>
+              <span class="step-val">${String(c.min).padStart(2,'0')}</span>
+              <button class="step-btn" onclick="S.clock.min=(S.clock.min+5)%60; SFX.play('click'); renderControls(); updateLabState(true);">+</button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlClkAP">
+            <div class="control-head"><span>3. Time of Day</span><span class="badge">${c.ampm}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${c.ampm==='AM'?'active':''}" onclick="S.clock.ampm='AM'; renderControls(); updateLabState(true);"><strong>🌅 AM</strong><small>Morning</small></button>
+              <button class="choice-card ${c.ampm==='PM'?'active':''}" id="btnClkPM" onclick="S.clock.ampm='PM'; renderControls(); updateLabState(true);"><strong>☀️ PM</strong><small>Afternoon</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'thali') {
+        const t = S.thali;
+        deck.innerHTML = `
+          <div class="control-box span-3" id="ctrlThali">
+            <div class="control-head"><span>Build a 100% Balanced Indian Thali (Toggle Items)</span><span class="badge">${t.junk?'⚠️ JUNK ON PLATE':'✅ CLEAN PLATE'}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${t.carbs?'cta-green':''}" id="btnThCarbs" onclick="S.thali.carbs=!S.thali.carbs; renderControls(); updateLabState(true);"><div>🍚</div><strong>Roti / Rice</strong><small>Carbs</small></button>
+              <button class="choice-card ${t.protein?'cta-green':''}" id="btnThProt" onclick="S.thali.protein=!S.thali.protein; renderControls(); updateLabState(true);"><div>🥣</div><strong>Dal / Paneer</strong><small>Protein</small></button>
+              <button class="choice-card ${t.vitamins?'cta-green':''}" id="btnThVit" onclick="S.thali.vitamins=!S.thali.vitamins; renderControls(); updateLabState(true);"><div>🥗</div><strong>Veggies/Fruit</strong><small>Vitamins</small></button>
+              <button class="choice-card ${t.fats?'cta-green':''}" id="btnThFats" onclick="S.thali.fats=!S.thali.fats; renderControls(); updateLabState(true);"><div>🥜</div><strong>Ghee / Nuts</strong><small>Healthy Fat</small></button>
+              <button class="choice-card ${t.junk?'cta-warn':''}" id="btnThJunk" onclick="S.thali.junk=!S.thali.junk; renderControls(); updateLabState(true);"><div>🍟</div><strong>Junk Chips</strong><small>${t.junk?'Remove!':'Avoided'}</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'states') {
+        const st = S.states;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlStateT">
+            <div class="control-head"><span>1. Temperature Control (−20°C to 120°C)</span><span class="badge">${st.temp}°C</span></div>
+            <input type="range" class="lab-slider" min="-20" max="120" step="2" value="${st.temp}" oninput="S.states.temp=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>−20°C (Ice ❄️)</span><span>25°C (Water 💧)</span><span>120°C (Steam 💨)</span></div>
+          </div>
+          <div class="control-box" id="ctrlStatePre">
+            <div class="control-head"><span>2. Quick Presets</span><span class="badge">PHASE</span></div>
+            <div class="choice-grid">
+              <button class="choice-card" onclick="S.states.temp=-10; renderControls(); updateLabState(true);"><strong>❄️ Ice</strong></button>
+              <button class="choice-card" onclick="S.states.temp=30; renderControls(); updateLabState(true);"><strong>💧 Water</strong></button>
+              <button class="choice-card cta-warn" id="btnStateBoil" onclick="S.states.temp=112; renderControls(); updateLabState(true);"><strong>💨 Steam</strong></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'pizza') {
+        const p = S.pizza;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlPzDen">
+            <div class="control-head"><span>1. Choose Pizza Slices (Denominator)</span><span class="badge">${p.den} Slices</span></div>
+            <div class="choice-grid">
+              ${[2,3,4,6,8].map(d => `<button class="choice-card ${p.den===d?'active':''}" id="btnPzD${d}" onclick="S.pizza.den=${d}; S.pizza.num=Math.min(S.pizza.num,${d}); renderControls(); updateLabState(true);"><strong>${d} Slices</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlPzNum">
+            <div class="control-head"><span>2. Selected Slices (Numerator)</span><span class="badge">${p.num} / ${p.den}</span></div>
+            <div class="stepper-row">
+              <button class="step-btn" onclick="S.pizza.num=Math.max(0,S.pizza.num-1); renderControls(); updateLabState(true);">−</button>
+              <span class="step-val">${p.num}</span>
+              <button class="step-btn" id="btnPzPlus" onclick="S.pizza.num=Math.min(S.pizza.den,S.pizza.num+1); renderControls(); updateLabState(true);">+</button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'teeth') {
+        const t = S.teeth;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlToothType">
+            <div class="control-head"><span>1. Tooth Type</span><span class="badge">${t.type}</span></div>
+            <div class="choice-grid">
+              ${['Incisors','Canines','Premolars','Molars'].map(k => `<button class="choice-card ${t.type===k?'active':''}" style="padding:5px" onclick="S.teeth.type='${k}'; renderControls(); updateLabState(true);"><strong>${k}</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlToothSug">
+            <div class="control-head"><span>2. Sugar Intake</span><span class="badge">${t.sugar}%</span></div>
+            <input type="range" class="lab-slider" min="0" max="100" step="10" value="${t.sugar}" oninput="S.teeth.sugar=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlToothBr">
+            <div class="control-head"><span>3. Brushing Care</span><span class="badge">${t.brush}%</span></div>
+            <input type="range" class="lab-slider" min="0" max="100" step="10" value="${t.brush}" oninput="S.teeth.brush=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>`;
+      } else if (activeLabId === 'lever') {
+        const lv = S.lever;
+        const m = getLeverMetrics();
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlLevFul">
+            <div class="control-head"><span>1. Slide Fulcrum Position (Closer to 60N Crate = Easier!)</span><span class="badge">MA = ${m.ma}×</span></div>
+            <input type="range" class="lab-slider" min="25" max="75" step="5" value="${lv.fulcrum}" oninput="S.lever.fulcrum=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>25% (Near Load!)</span><span>50% Center</span><span>75% (Near Effort)</span></div>
+          </div>
+          <div class="control-box" id="ctrlLevEff">
+            <div class="control-head"><span>2. Effort Force</span><span class="badge">${lv.effort} N</span></div>
+            <input type="range" class="lab-slider" min="5" max="60" step="5" value="${lv.effort}" oninput="S.lever.effort=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>`;
+      } else if (activeLabId === 'angle') {
+        const a = S.angle;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlAngDeg">
+            <div class="control-head"><span>1. Aim Neon Laser Angle (0°–360°)</span><span class="badge">${a.deg}°</span></div>
+            <input type="range" class="lab-slider" min="0" max="360" step="1" value="${a.deg}" oninput="S.angle.deg=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0°</span><span>90° Right</span><span>180° Straight</span><span>270° Reflex</span><span>360°</span></div>
+          </div>
+          <div class="control-box" id="ctrlAngStep">
+            <div class="control-head"><span>2. Quick Jump</span><span class="badge">TARGET 120°</span></div>
+            <div class="choice-grid">
+              <button class="choice-card" onclick="S.angle.deg=Math.max(0,S.angle.deg-5); renderControls(); updateLabState(true);"><strong>−5°</strong></button>
+              <button class="choice-card" onclick="S.angle.deg=Math.min(360,S.angle.deg+5); renderControls(); updateLabState(true);"><strong>+5°</strong></button>
+              <button class="choice-card cta-go" id="btnAng120" onclick="S.angle.deg=120; renderControls(); updateLabState(true);"><strong>🎯 120°</strong></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'seasons') {
+        const se = S.seasons;
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlSeaMon">
+            <div class="control-head"><span>1. Orbit Month (Jan–Dec)</span><span class="badge">${months[se.month]}</span></div>
+            <input type="range" class="lab-slider" min="0" max="11" step="1" value="${se.month}" oninput="S.seasons.month=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>Jan (Winter)</span><span>Mar</span><span>Jun (Summer)</span><span>Sep</span><span>Dec</span></div>
+          </div>
+          <div class="control-box" id="ctrlSeaTilt">
+            <div class="control-head"><span>2. Axial Tilt</span><span class="badge">${se.tilt?'23.5°':'0°'}</span></div>
+            <button class="choice-card ${se.tilt?'cta-green':''}" id="btnSeaTilt" style="width:100%" onclick="S.seasons.tilt=!S.seasons.tilt; renderControls(); updateLabState(true);">
+              <strong>🌍 ${se.tilt ? '23.5° Tilted (Seasons!)' : '0° Straight (No Seasons)'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'magnet') {
+        const mg = S.magnet;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlMagPole">
+            <div class="control-head"><span>1. Flip Magnet B Pole</span><span class="badge">Facing: N vs ${mg.poleB}</span></div>
+            <button class="choice-card cta-go" id="btnMagFlip" style="width:100%" onclick="S.magnet.poleB=S.magnet.poleB==='S'?'N':'S'; S.magnet.mat='Magnet'; renderControls(); updateLabState(true);">
+              <strong>🧲 Flip to ${mg.poleB==='S'?'North (N)':'South (S)'}</strong>
+            </button>
+          </div>
+          <div class="control-box" id="ctrlMagDist">
+            <div class="control-head"><span>2. Distance</span><span class="badge">${mg.dist} px</span></div>
+            <input type="range" class="lab-slider" min="60" max="220" step="10" value="${mg.dist}" oninput="S.magnet.dist=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlMagMat">
+            <div class="control-head"><span>3. Right Object</span><span class="badge">${mg.mat}</span></div>
+            <div class="choice-grid">
+              ${['Magnet','Iron','Copper','Wood'].map(k => `<button class="choice-card ${mg.mat===k?'active':''}" style="padding:5px" onclick="S.magnet.mat='${k}'; renderControls(); updateLabState(true);"><strong>${k}</strong></button>`).join('')}
+            </div>
+          </div>`;
+      } else if (activeLabId === 'circuit') {
+        const ci = S.circuit;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlCirSw">
+            <div class="control-head"><span>1. Switch &amp; Batteries</span><span class="badge">${ci.bat}×1.5V</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${ci.sw?'cta-green':''}" id="btnCirSw" onclick="S.circuit.sw=!S.circuit.sw; SFX.play('click'); renderControls(); updateLabState(true);"><strong>${ci.sw?'🟢 ON':'⚫ OFF'}</strong></button>
+              <button class="choice-card" onclick="S.circuit.bat=ci.bat===3?1:ci.bat+1; renderControls(); updateLabState(true);"><strong>🔋 ${ci.bat} Cells</strong></button>
+            </div>
+          </div>
+          <div class="control-box span-2" id="ctrlCirMat">
+            <div class="control-head"><span>2. Insert Material into Circuit Gap</span><span class="badge">${ci.mat}</span></div>
+            <div class="choice-grid">
+              ${['Copper','Graphite','Iron','Plastic','Wood'].map(k => `<button class="choice-card ${ci.mat===k?'active':''}" id="btnCir${k}" onclick="S.circuit.mat='${k}'; renderControls(); updateLabState(true);"><strong>${k}</strong></button>`).join('')}
+            </div>
+          </div>`;
+      } else if (activeLabId === 'area') {
+        const ar = S.area;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlAreaL">
+            <div class="control-head"><span>1. Garden Length (L)</span><span class="badge">${ar.L} m</span></div>
+            <input type="range" class="lab-slider" min="1" max="10" step="1" value="${ar.L}" oninput="S.area.L=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlAreaB">
+            <div class="control-head"><span>2. Garden Breadth (B)</span><span class="badge">${ar.B} m</span></div>
+            <input type="range" class="lab-slider" min="1" max="8" step="1" value="${ar.B}" oninput="S.area.B=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>3. Live Measurements</span><span class="badge">TARGET 24 / 20</span></div>
+            <div style="text-align:center;font-size:13.5px;font-weight:800;color:#6ee7b7;padding:5px;">
+              Area: ${ar.L*ar.B} sq m • Perim: ${2*(ar.L+ar.B)} m
+            </div>
+          </div>`;
+      } else if (activeLabId === 'indicators') {
+        const ind = S.indicators;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlIndSub">
+            <div class="control-head"><span>1. Choose Test Substance</span><span class="badge">${ind.sub}</span></div>
+            <div class="choice-grid">
+              ${[['Lemon','🍋 Lemon'],['Vinegar','🧴 Vinegar'],['Water','💧 Water'],['Soap','🧼 Soap'],['BakingSoda','🥄 Soda']].map(([k,lbl]) => `<button class="choice-card ${ind.sub===k?'active':''}" id="btnSub${k}" onclick="S.indicators.sub='${k}'; renderControls(); updateLabState(true);"><strong>${lbl}</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlIndType">
+            <div class="control-head"><span>2. Indicator</span><span class="badge">${ind.ind}</span></div>
+            <div class="choice-grid">
+              ${[['Turmeric','Turmeric'],['ChinaRose','China Rose'],['BlueLitmus','Blue Lit.'],['RedLitmus','Red Lit.']].map(([k,lbl]) => `<button class="choice-card ${ind.ind===k?'active':''}" style="padding:5px" id="btnInd${k}" onclick="S.indicators.ind='${k}'; renderControls(); updateLabState(true);"><strong>${lbl}</strong></button>`).join('')}
+            </div>
+          </div>`;
+      } else if (activeLabId === 'heat') {
+        const h = S.heat;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlHeatMode">
+            <div class="control-head"><span>1. Heat Transfer Arena Mode</span><span class="badge">${h.mode}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${h.mode==='Conduction'?'active':''}" onclick="S.heat.mode='Conduction'; S.heat.prog=0; S.heat.wax=[false,false,false,false]; renderControls(); updateLabState(true);"><strong>🥄 Conduction</strong><small>Copper vs Glass</small></button>
+              <button class="choice-card ${h.mode==='Convection'?'active':''}" onclick="S.heat.mode='Convection'; renderControls(); updateLabState(true);"><strong>🍲 Convection</strong><small>Water Currents</small></button>
+              <button class="choice-card ${h.mode==='Radiation'?'active':''}" id="btnHeatRad" onclick="S.heat.mode='Radiation'; S.heat.blackT=25; S.heat.silverT=25; renderControls(); updateLabState(true);"><strong>☀️ Radiation</strong><small>Black vs Silver</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlHeatSub">
+            <div class="control-head"><span>2. Option</span><span class="badge">${h.mode==='Conduction'?h.rod:'LIVE'}</span></div>
+            ${h.mode === 'Conduction' ? `
+              <div class="choice-grid">
+                <button class="choice-card ${h.rod==='Copper'?'active':''}" onclick="S.heat.rod='Copper'; S.heat.prog=0; S.heat.wax=[false,false,false,false]; renderControls(); updateLabState(true);"><strong>Copper</strong></button>
+                <button class="choice-card ${h.rod==='Glass'?'active':''}" onclick="S.heat.rod='Glass'; S.heat.prog=0; S.heat.wax=[false,false,false,false]; renderControls(); updateLabState(true);"><strong>Glass</strong></button>
+              </div>` : `<div style="text-align:center;font-size:12px;color:#7dd3fc;padding:8px;">${h.mode==='Radiation'?'Black absorbs IR fast!':'Hot rises, cool sinks!'}</div>`}
+          </div>`;
+      } else if (activeLabId === 'triangle') {
+        const tr = S.triangle;
+        const C = 180 - tr.A - tr.B;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlTriA">
+            <div class="control-head"><span>1. Angle A</span><span class="badge">${tr.A}°</span></div>
+            <input type="range" class="lab-slider" min="20" max="130" step="5" value="${tr.A}" oninput="S.triangle.A=+this.value; if(S.triangle.A+S.triangle.B>160) S.triangle.B=160-S.triangle.A; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlTriB">
+            <div class="control-head"><span>2. Angle B</span><span class="badge">${tr.B}°</span></div>
+            <input type="range" class="lab-slider" min="20" max="130" step="5" value="${tr.B}" oninput="S.triangle.B=+this.value; if(S.triangle.A+S.triangle.B>160) S.triangle.A=160-S.triangle.B; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>3. Auto Angle C &amp; Ext</span><span class="badge">C = ${C}°</span></div>
+            <div style="text-align:center;font-size:12.5px;font-weight:800;color:#fde047;padding:6px;">
+              Sum = 180° • Ext = ${tr.A + tr.B}°
+            </div>
+          </div>`;
+      } else if (activeLabId === 'pressure') {
+        const pr = S.pressure;
+        const area = pr.tool === 'Pin' ? 1 : 10;
+        const P = +(pr.force / area).toFixed(1);
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlPrF">
+            <div class="control-head"><span>1. Applied Force (F)</span><span class="badge">${pr.force} N</span></div>
+            <input type="range" class="lab-slider" min="10" max="100" step="5" value="${pr.force}" oninput="S.pressure.force=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlPrTool">
+            <div class="control-head"><span>2. Contact Area (A)</span><span class="badge">P = ${P} N/cm²</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${pr.tool==='Block'?'active':''}" onclick="S.pressure.tool='Block'; renderControls(); updateLabState(true);"><strong>🧱 Block</strong><small>10 cm²</small></button>
+              <button class="choice-card ${pr.tool==='Pin'?'cta-warn':''}" id="btnPrPin" onclick="S.pressure.tool='Pin'; renderControls(); updateLabState(true);"><strong>📌 Pin</strong><small>1 cm²</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'sound') {
+        const sd = S.sound;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlSdF">
+            <div class="control-head"><span>1. Frequency (Pitch)</span><span class="badge">${sd.freq} Hz</span></div>
+            <input type="range" class="lab-slider" min="150" max="900" step="10" value="${sd.freq}" oninput="S.sound.freq=+this.value; SFX.updateTone(S.sound.freq,S.sound.amp); renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlSdA">
+            <div class="control-head"><span>2. Amplitude (Loudness)</span><span class="badge">${sd.amp}%</span></div>
+            <input type="range" class="lab-slider" min="10" max="100" step="5" value="${sd.amp}" oninput="S.sound.amp=+this.value; SFX.updateTone(S.sound.freq,S.sound.amp); renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>3. Safe Audio Preview</span><span class="badge">${sd.toneOn?'ON':'OFF'}</span></div>
+            <button class="choice-card ${sd.toneOn?'cta-green':''}" style="width:100%" onclick="toggleLabTone()">
+              <strong>${sd.toneOn ? '🔇 Stop Tone' : '🔊 Play Sine Tone'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'microbe') {
+        const mc = S.microbe;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlMicType">
+            <div class="control-head"><span>1. Microorganism Setup</span><span class="badge">${mc.type}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${mc.type==='Yeast'?'active':''}" id="btnMicYeast" onclick="S.microbe.type='Yeast'; S.microbe.progress=0; renderControls(); updateLabState(true);"><strong>🍞 Yeast+Sugar</strong></button>
+              <button class="choice-card ${mc.type==='Curd'?'active':''}" onclick="S.microbe.type='Curd'; S.microbe.progress=0; renderControls(); updateLabState(true);"><strong>🥣 Lacto+Milk</strong></button>
+              <button class="choice-card ${mc.type==='Antibiotic'?'active':''}" onclick="S.microbe.type='Antibiotic'; S.microbe.progress=0; renderControls(); updateLabState(true);"><strong>💊 Bact+Med</strong></button>
+              <button class="choice-card ${mc.type==='Vaccine'?'active':''}" onclick="S.microbe.type='Vaccine'; S.microbe.progress=0; renderControls(); updateLabState(true);"><strong>💉 Virus+Vax</strong></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlMicT">
+            <div class="control-head"><span>2. Incubator Temp</span><span class="badge">${mc.temp}°C</span></div>
+            <input type="range" class="lab-slider" min="5" max="75" step="5" value="${mc.temp}" oninput="S.microbe.temp=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>5°C Cold</span><span>35°C Warm</span><span>75°C Hot</span></div>
+          </div>`;
+      } else if (activeLabId === 'newton') {
+        const nw = S.newton;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlNwTh">
+            <div class="control-head"><span>1. Rocket Thrust</span><span class="badge">${nw.thrust} N</span></div>
+            <input type="range" class="lab-slider" min="10" max="150" step="10" value="${nw.thrust}" oninput="S.newton.thrust=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlNwM">
+            <div class="control-head"><span>2. Rocket Mass (m)</span><span class="badge">${nw.mass} kg</span></div>
+            <input type="range" class="lab-slider" min="2" max="20" step="1" value="${nw.mass}" oninput="S.newton.mass=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlNwFr">
+            <div class="control-head"><span>3. Drag / Friction</span><span class="badge">${nw.friction} N</span></div>
+            <input type="range" class="lab-slider" min="0" max="50" step="5" value="${nw.friction}" oninput="S.newton.friction=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>`;
+      } else if (activeLabId === 'bohr') {
+        const b = S.bohr;
+        const info = getBohrInfo(b.z);
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlBohrZ">
+            <div class="control-head"><span>1. Atomic Number Z (1 to 18)</span><span class="badge">Z = ${b.z} (${info.name})</span></div>
+            <div class="stepper-row">
+              <button class="step-btn" onclick="S.bohr.z=Math.max(1,S.bohr.z-1); SFX.play('click'); renderControls(); updateLabState(true);">−</button>
+              <span class="step-val">${b.z} · ${info.sym}</span>
+              <button class="step-btn" id="btnBohrPlus" onclick="S.bohr.z=Math.min(18,S.bohr.z+1); SFX.play('click'); renderControls(); updateLabState(true);">+</button>
+            </div>
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>2. Electronic Config</span><span class="badge">Valency: ${info.valency}</span></div>
+            <div style="text-align:center;font-size:14px;font-weight:900;color:${info.isNoble?'#34d399':'#38bdf8'};padding:6px;">
+              (${info.shells.join(', ')}) ${info.isNoble ? '✨ Noble Gas!' : ''}
+            </div>
+          </div>`;
+      } else if (activeLabId === 'osmosis') {
+        const os = S.osmosis;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlOsmCell">
+            <div class="control-head"><span>1. Cell Type</span><span class="badge">${os.cell}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${os.cell==='Plant'?'active':''}" id="btnOsmPlant" onclick="S.osmosis.cell='Plant'; renderControls(); updateLabState(true);"><strong>🌿 Plant</strong><small>Cell Wall</small></button>
+              <button class="choice-card ${os.cell==='Animal'?'active':''}" onclick="S.osmosis.cell='Animal'; renderControls(); updateLabState(true);"><strong>🩸 Animal</strong><small>No Wall</small></button>
+            </div>
+          </div>
+          <div class="control-box span-2" id="ctrlOsmSol">
+            <div class="control-head"><span>2. External Solution</span><span class="badge">${os.sol}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${os.sol==='Hypotonic'?'active':''}" onclick="S.osmosis.sol='Hypotonic'; renderControls(); updateLabState(true);"><strong>💧 Hypotonic</strong><small>Pure Water</small></button>
+              <button class="choice-card ${os.sol==='Isotonic'?'active':''}" onclick="S.osmosis.sol='Isotonic'; renderControls(); updateLabState(true);"><strong>⚖️ Isotonic</strong><small>Balanced</small></button>
+              <button class="choice-card ${os.sol==='Hypertonic'?'cta-warn':''}" id="btnOsmHyper" onclick="S.osmosis.sol='Hypertonic'; renderControls(); updateLabState(true);"><strong>🧂 Hypertonic</strong><small>Salty Water</small></button>
+            </div>
+          </div>`;
+      }
+    }
+
+    function toggleLabTone() {
+      S.sound.toneOn = !S.sound.toneOn;
+      if (S.sound.toneOn) SFX.startTone(S.sound.freq, S.sound.amp);
+      else SFX.stopTone();
+      renderControls();
+    }
+
+    /* =====================================================================
+       8. LIVE STATE EVALUATION & MISSION CHECKS (ALL 21 LABS)
+    ===================================================================== */
+    function updateLabState(shouldSpeak = false) {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('labTitle').textContent = lab.title;
+      document.getElementById('labClassSubj').textContent = `Class ${lab.grade} • ${lab.subject}`;
+      const badge = document.getElementById('labBadge');
+      const fPill = document.getElementById('formulaPill');
+      fPill.classList.toggle('show', displayMode === 'formula');
+      fPill.textContent = lab.rule;
+
+      if (activeLabId === 'seed') {
+        const d = S.seed;
+        const rot = d.water > 85;
+        const dry = d.water < 30 || d.sun < 40;
+        const bloom = !rot && d.sun >= 60 && d.water >= 45 && d.water <= 80 && d.soil >= 60;
+        if (bloom) {
+          markMastered('seed');
+          badge.className = 'status-badge good'; badge.textContent = '🌸 FULL BLOOM!';
+          setCoach('🌸', 'Beautiful Blooming Plant!', 'Balanced Sunlight, Water, and rich Soil helped your seed sprout roots, leaves, and a bright flower!', 'state-success', shouldSpeak);
+        } else if (rot) {
+          badge.className = 'status-badge danger'; badge.textContent = '🌊 Over-Watered (Rot!)';
+          setCoach('🌊', 'Too Much Water!', 'Flooded soil drowns the roots! Lower Water to 55–75%.', 'state-danger', shouldSpeak);
+        } else {
+          badge.className = 'status-badge warn'; badge.textContent = dry ? '🥀 Needs Sun/Water' : '🌱 Growing...';
+          setCoach('🌱', 'Keep Balancing Plant Needs!', 'Give 60–90% Sunlight, 45–80% Water, and ≥ 60% Soil nutrients to bloom!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'clock') {
+        const c = S.clock;
+        const tStr = `${c.hour}:${String(c.min).padStart(2,'0')} ${c.ampm}`;
+        fPill.textContent = `Time = ${tStr}  |  Minute Hand at ${c.min / 5 || 12} (${c.min} min)`;
+        if (c.hour === 3 && c.min === 45 && c.ampm === 'PM') {
+          markMastered('clock');
+          badge.className = 'status-badge good'; badge.textContent = '✅ 3:45 PM (Quarter to 4)!';
+          setCoach('🎉', 'Spot-On: 3:45 PM (Quarter to Four)!', 'Notice how the short hour hand moved almost to 4 while the minute hand points at 9!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `⏰ ${tStr}`;
+          setCoach('⏰', `Clock Shows ${tStr}`, 'Set the clock to 3:45 PM (quarter to four) using the Hour, Minute, and PM buttons!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'thali') {
+        const t = S.thali;
+        const score = (t.carbs?25:0)+(t.protein?25:0)+(t.vitamins?25:0)+(t.fats?25:0) - (t.junk?30:0);
+        if (score === 100 && !t.junk) {
+          markMastered('thali');
+          badge.className = 'status-badge good'; badge.textContent = '🍽️ 100% BALANCED THALI!';
+          setCoach('🎉', '100% Healthy Balanced Thali!', 'Roti/Rice for Energy, Dal for Growth, Veggies for Immunity, Healthy Fats, and ZERO Junk Overload!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = t.junk ? 'status-badge danger' : 'status-badge warn';
+          badge.textContent = `Balance: ${Math.max(0,score)}%`;
+          setCoach('🍎', t.junk ? 'Remove Junk Food & Fill All 4 Food Groups!' : `Plate Balance: ${score}%`, 'Include Carbs, Protein, Vitamins, and Healthy Fats without Junk Chips!', t.junk ? 'state-warn' : 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'states') {
+        const t = S.states.temp;
+        fPill.textContent = `Temperature = ${t}°C  |  ≤0°C Ice • 1–99°C Water • ≥100°C Steam`;
+        if (t > 100) {
+          markMastered('states');
+          badge.className = 'status-badge danger'; badge.textContent = `💨 STEAM (${t}°C)!`;
+          setCoach('💨', 'Water Boiled into Fast-Moving Steam!', 'Above 100°C, H₂O molecules gain huge kinetic energy and zoom across the whole tank!', 'state-success', shouldSpeak);
+        } else if (t <= 0) {
+          badge.className = 'status-badge'; badge.textContent = `❄️ SOLID ICE (${t}°C)`;
+          setCoach('❄️', 'Solid Ice Crystal Grid!', 'Molecules lock in a neat pattern and vibrate gently. Heat past 100°C to boil into steam!', 'state-info', shouldSpeak);
+        } else {
+          badge.className = 'status-badge good'; badge.textContent = `💧 LIQUID WATER (${t}°C)`;
+          setCoach('💧', 'Flowing Liquid Water!', 'Molecules slide freely past each other. Keep heating above 100°C to reach Steam!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'pizza') {
+        const p = S.pizza;
+        const eq = Math.abs(p.num / p.den - 0.5) < 0.001;
+        fPill.textContent = `Your Pizza = ${p.num}/${p.den} (${Math.round(p.num/p.den*100)}%)  |  Target = 1/2 (50%)`;
+        if (eq && p.den === 8) {
+          markMastered('pizza');
+          badge.className = 'status-badge good'; badge.textContent = '🍕 4/8 = 1/2 EQUIVALENT!';
+          setCoach('🎉', 'Perfect Equivalent Fraction: 4/8 = 1/2!', 'Four out of eight slices covers the exact same half-pizza as 1/2!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = eq ? 'status-badge good' : 'status-badge';
+          badge.textContent = `${p.num}/${p.den} (${Math.round(p.num/p.den*100)}%)`;
+          setCoach('🍕', `Your Pizza: ${p.num}/${p.den}`, 'Choose 8 slices and pick the exact Numerator that equals 1/2!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'teeth') {
+        const t = S.teeth;
+        const health = Math.max(0, Math.min(100, Math.round(50 + t.brush * 0.6 - t.sugar * 0.5)));
+        if (health >= 100) {
+          markMastered('teeth');
+          badge.className = 'status-badge good'; badge.textContent = '✨ 100% SPARKLE HEALTH!';
+          setCoach('✨', '100% Cavity-Free Sparkle Tooth!', `Great job! Low sugar and thorough brushing kept your ${t.type} shining bright!`, 'state-success', shouldSpeak);
+        } else {
+          badge.className = health < 45 ? 'status-badge danger' : 'status-badge warn';
+          badge.textContent = `Tooth Health: ${health}%`;
+          setCoach('🦷', `Inspecting ${t.type} (Health ${health}%)`, 'Lower Sugar intake and increase Brushing care to defeat plaque germs and reach 100%!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'lever') {
+        const lv = S.lever, m = getLeverMetrics();
+        fPill.textContent = `MA = ${m.ma}×  |  Required Effort = ${m.reqEffort} N  |  Your Effort = ${lv.effort} N`;
+        if (m.lifted && lv.effort <= 20) {
+          markMastered('lever');
+          badge.className = 'status-badge good'; badge.textContent = `⚖️ LIFTED WITH ${lv.effort}N!`;
+          setCoach('🎉', `Awesome! Lifted 60N with Just ${lv.effort}N!`, `Moving the fulcrum closer to the crate gave ${m.ma}× Mechanical Advantage!`, 'state-success', shouldSpeak);
+        } else {
+          badge.className = m.lifted ? 'status-badge good' : 'status-badge warn';
+          badge.textContent = m.lifted ? `Lifted (${lv.effort}N)` : `Needs ${m.reqEffort}N`;
+          setCoach('⚖️', m.lifted ? 'Crate Lifted — Try Using ≤ 20N!' : `Need ${m.reqEffort}N to Lift 60N Crate`, 'Slide the Fulcrum closer to the left crate to multiply your strength!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'angle') {
+        const d = S.angle.deg;
+        const cls = d === 0 ? 'Zero' : (d < 90 ? 'Acute' : (d === 90 ? 'Right' : (d < 180 ? 'Obtuse' : (d === 180 ? 'Straight' : (d < 360 ? 'Reflex' : 'Complete')))));
+        fPill.textContent = `Angle = ${d}° (${cls} Angle)  |  Target = 120° (Obtuse)`;
+        if (Math.abs(d - 120) <= 2) {
+          markMastered('angle');
+          badge.className = 'status-badge good'; badge.textContent = '⭐ 120° OBTUSE HIT!';
+          setCoach('🎯', 'Bullseye! 120° Obtuse Star Zapped!', '120° sits between 90° and 180°, making it a classic Obtuse Angle!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `${d}° (${cls})`;
+          setCoach('📐', `${d}° is a ${cls} Angle`, 'Aim your neon laser onto the 120° Obtuse Star target!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'seasons') {
+        const se = S.seasons;
+        const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const season = !se.tilt ? 'No Seasons (0° Tilt)' : (se.month >= 4 && se.month <= 7 ? 'Summer in India ☀️' : (se.month >= 10 || se.month <= 1 ? 'Winter in India ❄️' : 'Spring/Autumn 🌸'));
+        fPill.textContent = `Month: ${mNames[se.month]}  |  Axial Tilt: ${se.tilt?'23.5°':'0°'}  |  ${season}`;
+        if (se.month === 5 && se.tilt) {
+          markMastered('seasons');
+          badge.className = 'status-badge good'; badge.textContent = '☀️ JUNE SUMMER SOLSTICE!';
+          setCoach('☀️', 'June Summer Solstice with 23.5° Tilt!', 'The Northern Hemisphere leans toward the Sun, giving India direct summer rays!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `${mNames[se.month]} • ${season}`;
+          setCoach('🌍', `${mNames[se.month]}: ${season}`, 'Slide Orbit Month to June with 23.5° Tilt ON to see Summer Solstice!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'magnet') {
+        const mg = S.magnet;
+        const repel = mg.mat === 'Magnet' && mg.poleB === 'N';
+        const strong = repel && mg.dist <= 110;
+        fPill.textContent = `Magnet A (N) vs ${mg.mat==='Magnet'?'Magnet B ('+mg.poleB+')':mg.mat}  |  ${repel?'REPEL':'ATTRACT / NONE'}`;
+        if (strong) {
+          markMastered('magnet');
+          badge.className = 'status-badge good'; badge.textContent = '⚡ STRONG REPULSION (N–N)!';
+          setCoach('🧲', 'Strong Magnetic Repulsion (North vs North)!', 'Like poles push field lines away from each other — the sure test of a magnet!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = mg.mat === 'Magnet' ? (repel ? 'Weak Repel' : 'Attracting (N–S)') : `${mg.mat}`;
+          setCoach('🧲', 'Test Poles & Materials!', 'Flip Magnet B to North (N) and move it closer (≤ 110 px) to observe strong repulsion!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'circuit') {
+        const ci = S.circuit;
+        const cond = ['Copper','Graphite','Iron'].includes(ci.mat);
+        const lit = ci.sw && cond;
+        fPill.textContent = `Switch: ${ci.sw?'CLOSED':'OPEN'}  |  Material: ${ci.mat} (${cond?'Conductor':'Insulator'})  |  ${ci.bat*1.5}V`;
+        if (lit && ci.mat === 'Graphite') {
+          markMastered('circuit');
+          badge.className = 'status-badge good'; badge.textContent = '💡 GRAPHITE CONDUCTS!';
+          setCoach('🎉', 'Bulb Lit with Non-Metal Graphite!', 'Even though Graphite is a non-metal (carbon in pencil lead), its free electrons conduct electricity!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = lit ? 'status-badge good' : 'status-badge warn';
+          badge.textContent = lit ? `💡 Lit (${ci.mat})` : '⚫ Bulb OFF';
+          setCoach('💡', lit ? `Bulb Glowing with ${ci.mat}!` : 'Circuit Open or Insulator Blocking!', 'Close the Switch ON and test Graphite (a non-metal conductor) in the gap!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'area') {
+        const ar = S.area, A = ar.L * ar.B, P = 2 * (ar.L + ar.B);
+        fPill.textContent = `Area = ${ar.L} × ${ar.B} = ${A} sq m  |  Perimeter = 2(${ar.L} + ${ar.B}) = ${P} m`;
+        if (A === 24 && P === 20) {
+          markMastered('area');
+          badge.className = 'status-badge good'; badge.textContent = '🏆 24 sq m & 20 m!';
+          setCoach('🎉', `Perfect Garden (${ar.L}m × ${ar.B}m)!`, 'Area is 6 × 4 = 24 sq m and Perimeter is 2 × (6 + 4) = 20 m!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `A=${A} sq m • P=${P} m`;
+          setCoach('📏', `Current: Area ${A} sq m, Perimeter ${P} m`, 'Adjust Length & Breadth to hit Area = 24 sq m AND Perimeter = 20 m!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'indicators') {
+        const ind = S.indicators, res = getIndicatorColor(ind.sub, ind.ind);
+        fPill.textContent = `${ind.sub} + ${ind.ind} → ${res.name}`;
+        const isBase = ind.sub === 'Soap' || ind.sub === 'BakingSoda';
+        if (ind.ind === 'Turmeric' && isBase) {
+          markMastered('indicators');
+          badge.className = 'status-badge good'; badge.textContent = '🧪 REDDISH-BROWN BASE!';
+          setCoach('🎉', `Turmeric Turned Reddish-Brown with ${ind.sub}!`, 'Bases turn yellow turmeric bright reddish-brown — just like soap on a haldi stain!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = res.name;
+          setCoach('🧪', `${ind.sub} + ${ind.ind}: ${res.name}`, 'Pick Turmeric indicator with Soap Water or Baking Soda to turn it reddish-brown!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'heat') {
+        const h = S.heat;
+        fPill.textContent = h.mode === 'Radiation' ? `Radiation: Black (${Math.round(h.blackT)}°C) absorbs faster than Silver (${Math.round(h.silverT)}°C)` : `Heat Transfer Mode: ${h.mode}`;
+        badge.className = 'status-badge good'; badge.textContent = `🔥 ${h.mode}`;
+        setCoach('🔥', `${h.mode} Arena Active`, h.mode === 'Radiation' ? 'Watch the matte Black cup absorb infrared waves and heat up much faster than shiny Silver!' : 'Compare Conduction, Convection, and switch to Radiation to beat the mission!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'triangle') {
+        const tr = S.triangle, C = 180 - tr.A - tr.B;
+        fPill.textContent = `∠A(${tr.A}°) + ∠B(${tr.B}°) + ∠C(${C}°) = 180°  |  Exterior = ${tr.A + tr.B}°`;
+        const arr = [tr.A, tr.B, C].sort((x,y) => x - y);
+        if (arr[0] === 45 && arr[1] === 45 && arr[2] === 90) {
+          markMastered('triangle');
+          badge.className = 'status-badge good'; badge.textContent = '🔺 90°–45°–45° BUILT!';
+          setCoach('🎉', 'Right-Angled Isosceles Triangle (90°, 45°, 45°)!', 'Two equal 45° angles plus one 90° right angle sum to exactly 180°!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `${tr.A}°, ${tr.B}°, ${C}°`;
+          setCoach('🔺', `Angles: ${tr.A}°, ${tr.B}°, ${C}° (Sum = 180°)`, 'Set Angle A = 90° and Angle B = 45° to build a Right-Angled Isosceles Triangle!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'pressure') {
+        const pr = S.pressure, A = pr.tool === 'Pin' ? 1 : 10, P = +(pr.force / A).toFixed(1);
+        fPill.textContent = `Pressure P = F / A = ${pr.force} N / ${A} cm² = ${P} N/cm²`;
+        if (P >= 50) {
+          pr.popped = true; markMastered('pressure');
+          badge.className = 'status-badge good'; badge.textContent = `💥 POPPED! (${P} N/cm²)`;
+          setCoach('💥', `Foam Barrier Popped at ${P} N/cm²!`, 'Concentrating force onto the tiny 1 cm² Sharp Pin skyrocketed Pressure!', 'state-success', shouldSpeak);
+        } else {
+          pr.popped = false;
+          badge.className = 'status-badge'; badge.textContent = `P = ${P} N/cm²`;
+          setCoach('🌊', `Pressure is ${P} N/cm² (Need ≥ 50)`, 'Switch to the Sharp Pin (1 cm²) and raise Force to ≥ 50 N to pop the foam!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'sound') {
+        const sd = S.sound;
+        fPill.textContent = `Frequency = ${sd.freq} Hz (Pitch)  |  Amplitude = ${sd.amp}% (Loudness)`;
+        if (sd.freq >= 600 && sd.amp <= 30) {
+          markMastered('sound');
+          badge.className = 'status-badge good'; badge.textContent = '🎵 HIGH PITCH + SOFT!';
+          setCoach('🎉', 'High-Pitch, Soft Sound Created!', 'Tightly packed waves (≥600 Hz) give High Pitch, while short wave height (≤30%) keeps it Soft!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `${sd.freq}Hz • ${sd.amp}%`;
+          setCoach('🎵', `Pitch: ${sd.freq} Hz • Loudness: ${sd.amp}%`, 'Raise Frequency ≥ 600 Hz and lower Amplitude ≤ 30% for a high-pitched soft sound!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'microbe') {
+        const mc = S.microbe;
+        const warm = mc.temp >= 30 && mc.temp <= 42;
+        fPill.textContent = `Setup: ${mc.type}  |  Temp: ${mc.temp}°C  |  ${warm?'Optimal 35°C!':(mc.temp<30?'Too Cold':'Too Hot')}`;
+        if (mc.type === 'Yeast' && warm) {
+          badge.className = 'status-badge good'; badge.textContent = '🎈 CO₂ BALLOON INFLATING!';
+          setCoach('🎉', 'Yeast Fermenting Sugar at Warm 35°C!', 'Friendly Yeast converts sugar into CO₂ gas, inflating the balloon rapidly!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `${mc.type} (${mc.temp}°C)`;
+          setCoach('🔬', `Observing ${mc.type} at ${mc.temp}°C`, 'Select Yeast + Sugar and warm the incubator to 35°C to inflate the CO₂ balloon!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'newton') {
+        const nw = S.newton, fNet = Math.max(0, nw.thrust - nw.friction), a = +(fNet / nw.mass).toFixed(2);
+        fPill.textContent = `F_net = ${nw.thrust} − ${nw.friction} = ${fNet} N  |  a = F_net / m = ${a} m/s²`;
+        if (a >= 10) {
+          markMastered('newton');
+          badge.className = 'status-badge good'; badge.textContent = `🚀 BLAST OFF! a = ${a} m/s²`;
+          setCoach('🚀', `Super Acceleration: ${a} m/s²!`, 'High Net Force divided by low Rocket Mass launched you past 10 m/s²!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `a = ${a} m/s²`;
+          setCoach('🚀', `Acceleration: ${a} m/s² (Target ≥ 10)`, 'Boost Thrust, lower Mass, or cut Drag so a = (Thrust − Friction)/m ≥ 10 m/s²!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'bohr') {
+        const b = S.bohr, info = getBohrInfo(b.z);
+        fPill.textContent = `${info.name} (Z=${b.z})  |  Config: (${info.shells.join(', ')})  |  Valency = ${info.valency}`;
+        if (b.z === 10) {
+          markMastered('bohr');
+          badge.className = 'status-badge good'; badge.textContent = '✨ NEON (2, 8) NOBLE GAS!';
+          setCoach('🎉', 'Neon (Z = 10) Built — Full K(2) & L(8) Shells!', 'With 2 full shells and Valency 0, Neon is a super-stable Noble Gas!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = info.isNoble ? 'status-badge good' : 'status-badge';
+          badge.textContent = `${info.sym} (${info.shells.join(',')}) • Val ${info.valency}`;
+          setCoach('⚛️', `${info.name} (Z=${b.z}): Config (${info.shells.join(', ')})`, 'Add protons/electrons up to Z = 10 to build Neon with 2 full shells!', 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'osmosis') {
+        const os = S.osmosis;
+        fPill.textContent = `${os.cell} Cell in ${os.sol} Solution  |  Water moves High → Low Water Conc.`;
+        if (os.cell === 'Plant' && os.sol === 'Hypertonic') {
+          markMastered('osmosis');
+          badge.className = 'status-badge danger'; badge.textContent = '🧂 PLASMOLYSIS OBSERVED!';
+          setCoach('🎉', 'Plasmolysis Observed in Plant Cell!', 'In salty Hypertonic water, water rushes OUT and the inner membrane shrinks away from the rigid Cell Wall!', 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge'; badge.textContent = `${os.cell} • ${os.sol}`;
+          setCoach('🌿', `${os.cell} Cell in ${os.sol} Solution`, 'Switch to Plant Cell in Hypertonic (salty) water to witness Plasmolysis!', 'state-info', shouldSpeak);
+        }
+      }
+
+      updateLiveStateSummary();
+    }
+
+    /* =====================================================================
+       9. SLOW STEP-BY-STEP ANIMATED AUTO-SOLVE (ALL 21 LABS)
+    ===================================================================== */
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function runAutoSolve() {
+      if (isAutoSolving) return;
+      const myToken = ++solveToken;
+      isAutoSolving = true;
+      animSpeed = 0.45;
+      document.getElementById('solveBtn').disabled = true;
+
+      const alive = () => myToken === solveToken;
+      const step = async (title, msg, highlightId = null) => {
+        if (!alive()) return false;
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.add('pulse-target');
+        }
+        setCoach('✨', title, msg, 'state-solving', false);
+        await VoiceEngine.speak(msg, { slow: true });
+        if (!alive()) return false;
+        await sleep(LAB_CONFIG.SOLVE_PAUSE_MS);
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.remove('pulse-target');
+        }
+        return alive();
+      };
+
+      if (activeLabId === 'seed') {
+        if (!(await step('Step 1: Give Healthy Sunlight & Soil', 'Let us set Sunlight to 75 percent and Soil nutrients to 80 percent.', 'ctrlSeedSun'))) return;
+        S.seed.sun = 75; S.seed.soil = 80; renderControls();
+        if (!(await step('Step 2: Add Balanced Water (65%)', 'Now we set Water to 65 percent — moist without flooding — and watch our plant bloom!', 'ctrlSeedWat'))) return;
+        S.seed.water = 65; renderControls();
+      } else if (activeLabId === 'clock') {
+        if (!(await step('Step 1: Set Hour to 3 & Switch to PM', 'First, let us set the Hour hand to 3 and pick PM for afternoon.', 'ctrlClkH'))) return;
+        S.clock.hour = 3; S.clock.ampm = 'PM'; renderControls();
+        if (!(await step('Step 2: Move Minute Hand to 45', '45 minutes points at 9 on the dial — quarter to four, 3:45 PM!', 'ctrlClkM'))) return;
+        S.clock.min = 45; renderControls();
+      } else if (activeLabId === 'thali') {
+        if (!(await step('Step 1: Remove Junk Chips', 'First, let us remove oily Junk Chips from the thali.', 'btnThJunk'))) return;
+        S.thali.junk = false; renderControls();
+        if (!(await step('Step 2: Add All 4 Healthy Food Groups', 'Now add Roti, Dal, Veggies, and Healthy Fats for a 100 percent Balanced Thali!', 'ctrlThali'))) return;
+        S.thali = { carbs: true, protein: true, vitamins: true, fats: true, junk: false }; renderControls();
+      } else if (activeLabId === 'states') {
+        if (!(await step('Step 1: Melt Ice into Liquid Water (30°C)', 'Warming past 0 degrees melts the rigid ice crystal into flowing water.', 'ctrlStateT'))) return;
+        S.states.temp = 30; renderControls();
+        if (!(await step('Step 2: Boil Water into Fast Steam (112°C)', 'Heating past 100 degrees turns liquid water into fast-zooming steam molecules!', 'btnStateBoil'))) return;
+        S.states.temp = 112; renderControls();
+      } else if (activeLabId === 'pizza') {
+        if (!(await step('Step 1: Cut Pizza into 8 Slices', 'Choose 8 equal slices as our Denominator.', 'btnPzD8'))) return;
+        S.pizza.den = 8; renderControls();
+        if (!(await step('Step 2: Pick 4 Slices (4/8 = 1/2)', 'Selecting 4 out of 8 slices equals exactly one half of the pizza!', 'ctrlPzNum'))) return;
+        S.pizza.num = 4; renderControls();
+      } else if (activeLabId === 'teeth') {
+        if (!(await step('Step 1: Cut Down Sugar to 10%', 'Lowering sugary snacks starves the acid-making plaque bacteria.', 'ctrlToothSug'))) return;
+        S.teeth.sugar = 10; renderControls();
+        if (!(await step('Step 2: Brush Teeth to 100%', 'Brushing thoroughly washes away germs for 100 percent Sparkle Health!', 'ctrlToothBr'))) return;
+        S.teeth.brush = 100; renderControls();
+      } else if (activeLabId === 'lever') {
+        if (!(await step('Step 1: Slide Fulcrum Closer to 60N Crate', 'Moving the fulcrum to 25 percent makes the effort arm over 4 times longer than the load arm!', 'ctrlLevFul'))) return;
+        S.lever.fulcrum = 25; renderControls();
+        if (!(await step('Step 2: Lift Easily with Just 15N!', 'Now just 15 Newtons of effort lifts the heavy 60 Newton crate cleanly!', 'ctrlLevEff'))) return;
+        S.lever.effort = 15; renderControls();
+      } else if (activeLabId === 'angle') {
+        if (!(await step('Aiming Laser to 120° (Obtuse)', '120 degrees sits between 90 and 180 degrees, hitting the Obtuse Star bullseye!', 'btnAng120'))) return;
+        S.angle.deg = 120; renderControls();
+      } else if (activeLabId === 'seasons') {
+        if (!(await step('Step 1: Turn ON 23.5° Axial Tilt', 'Earth’s 23.5 degree tilt is what creates seasons.', 'btnSeaTilt'))) return;
+        S.seasons.tilt = true; renderControls();
+        if (!(await step('Step 2: Move Orbit to June', 'In June, the Northern Hemisphere leans toward the Sun, bringing Summer Solstice to India!', 'ctrlSeaMon'))) return;
+        S.seasons.month = 5; renderControls();
+      } else if (activeLabId === 'magnet') {
+        if (!(await step('Step 1: Flip Magnet B to North (N)', 'Making North face North puts like poles together so they repel!', 'btnMagFlip'))) return;
+        S.magnet.mat = 'Magnet'; S.magnet.poleB = 'N'; renderControls();
+        if (!(await step('Step 2: Move Magnets Close (80 px)', 'Bringing the two North poles close creates strong magnetic repulsion!', 'ctrlMagDist'))) return;
+        S.magnet.dist = 80; renderControls();
+      } else if (activeLabId === 'circuit') {
+        if (!(await step('Step 1: Close the Switch ON', 'Closing the switch completes the electrical loop.', 'btnCirSw'))) return;
+        S.circuit.sw = true; renderControls();
+        if (!(await step('Step 2: Insert Non-Metal Graphite!', 'Graphite conducts electricity even though it is a non-metal — lighting the torch bulb!', 'btnCirGraphite'))) return;
+        S.circuit.mat = 'Graphite'; renderControls();
+      } else if (activeLabId === 'area') {
+        if (!(await step('Setting Length = 6m and Breadth = 4m', '6 times 4 equals 24 square metres Area, and 2 times 6 plus 4 equals 20 metres Perimeter!', 'ctrlAreaL'))) return;
+        S.area.L = 6; S.area.B = 4; renderControls();
+      } else if (activeLabId === 'indicators') {
+        if (!(await step('Step 1: Pick Turmeric Indicator', 'Yellow turmeric is a natural kitchen indicator.', 'btnIndTurmeric'))) return;
+        S.indicators.ind = 'Turmeric'; renderControls();
+        if (!(await step('Step 2: Add Soap Water (Base)', 'Soap water is basic, instantly turning yellow turmeric bright reddish-brown!', 'btnSubSoap'))) return;
+        S.indicators.sub = 'Soap'; renderControls();
+      } else if (activeLabId === 'heat') {
+        if (!(await step('Switching to Radiation Mode', 'Watch infrared rays heat the matte Black cup much faster than the shiny Silver cup!', 'btnHeatRad'))) return;
+        S.heat.mode = 'Radiation'; S.heat.blackT = 25; S.heat.silverT = 25; renderControls();
+        await sleep(1600);
+      } else if (activeLabId === 'triangle') {
+        if (!(await step('Setting Angle A = 90° and Angle B = 45°', 'Because all three angles sum to 180 degrees, Angle C automatically becomes 45 degrees — a Right-Angled Isosceles Triangle!', 'ctrlTriA'))) return;
+        S.triangle.A = 90; S.triangle.B = 45; renderControls();
+      } else if (activeLabId === 'pressure') {
+        if (!(await step('Step 1: Switch to Sharp Pin (1 cm²)', 'Shrinking contact area from 10 to 1 square centimetre multiplies Pressure by 10!', 'btnPrPin'))) return;
+        S.pressure.tool = 'Pin'; renderControls();
+        if (!(await step('Step 2: Apply 60N Force to Pop Foam!', '60 Newtons divided by 1 square centimetre gives 60 N per sq cm — popping the foam barrier!', 'ctrlPrF'))) return;
+        S.pressure.force = 60; renderControls();
+      } else if (activeLabId === 'sound') {
+        if (!(await step('Step 1: Raise Frequency to 720 Hz', 'Higher frequency packs waves tightly for a High Pitch.', 'ctrlSdF'))) return;
+        S.sound.freq = 720; renderControls();
+        if (!(await step('Step 2: Lower Amplitude to 20%', 'Shorter wave height makes the sound Soft and gentle!', 'ctrlSdA'))) return;
+        S.sound.amp = 20; renderControls();
+      } else if (activeLabId === 'microbe') {
+        if (!(await step('Step 1: Select Yeast + Sugar', 'Friendly Yeast ferments sugar to release Carbon Dioxide gas.', 'btnMicYeast'))) return;
+        S.microbe.type = 'Yeast'; renderControls();
+        if (!(await step('Step 2: Warm Incubator to 35°C', 'At warm 35 degrees Celsius, Yeast works fastest and inflates the CO2 balloon!', 'ctrlMicT'))) return;
+        S.microbe.temp = 35; renderControls();
+        await sleep(1500);
+      } else if (activeLabId === 'newton') {
+        if (!(await step('Step 1: Cut Mass to 6 kg & Friction to 10 N', 'Lower mass and less drag let the rocket accelerate much faster.', 'ctrlNwM'))) return;
+        S.newton.mass = 6; S.newton.friction = 10; renderControls();
+        if (!(await step('Step 2: Boost Thrust to 100 N', 'Net Force is 90 Newtons divided by 6 kilograms, giving 15 metres per second squared blast-off!', 'ctrlNwTh'))) return;
+        S.newton.thrust = 100; renderControls();
+      } else if (activeLabId === 'bohr') {
+        if (!(await step('Building Neon (Z = 10)', 'Setting Atomic Number to 10 fills K with 2 electrons and L with 8 electrons — a stable Noble Gas with Valency zero!', 'ctrlBohrZ'))) return;
+        S.bohr.z = 10; renderControls();
+      } else if (activeLabId === 'osmosis') {
+        if (!(await step('Step 1: Select Plant Cell', 'Plant cells have a rigid outer Cell Wall.', 'btnOsmPlant'))) return;
+        S.osmosis.cell = 'Plant'; renderControls();
+        if (!(await step('Step 2: Place in Hypertonic (Salty) Water', 'Water rushes OUT by osmosis and the inner cell membrane pulls away from the Cell Wall — demonstrating Plasmolysis!', 'btnOsmHyper'))) return;
+        S.osmosis.sol = 'Hypertonic'; renderControls();
+      }
+
+      if (!alive()) return;
+      animSpeed = 1.0;
+      isAutoSolving = false;
+      document.getElementById('solveBtn').disabled = false;
+      updateLabState(false);
+    }
+
+    /* =====================================================================
+       10. 60FPS DARK-NEON CANVAS RENDERERS FOR ALL 21 LABS
+    ===================================================================== */
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function rr(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+
+    function drawActiveLab() {
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (shakeFrames > 0) {
+        shakeFrames--;
+        ctx.translate((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 7);
+      }
+
+      // Subtle glowing science grid
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)'; ctx.lineWidth = 1;
+      for (let x = 0; x < 900; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 340); ctx.stroke(); }
+      for (let y = 0; y < 340; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(900, y); ctx.stroke(); }
+
+      const drawMap = {
+        seed: drawSeed, clock: drawClock, thali: drawThali,
+        states: drawStates, pizza: drawPizza, teeth: drawTeeth,
+        lever: drawLever, angle: drawAngle, seasons: drawSeasons,
+        magnet: drawMagnet, circuit: drawCircuit, area: drawArea,
+        indicators: drawIndicators, heat: drawHeat, triangle: drawTriangle,
+        pressure: drawPressure, sound: drawSound, microbe: drawMicrobe,
+        newton: drawNewton, bohr: drawBohr, osmosis: drawOsmosis
+      };
+      if (drawMap[activeLabId]) drawMap[activeLabId]();
+
+      // Celebration Confetti
+      confetti.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+        ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 7, 7);
+      });
+      confetti = confetti.filter(p => p.life > 0);
+      ctx.restore();
+    }
+
+    // 1. Seed Germination
+    function drawSeed() {
+      const d = S.seed;
+      const rot = d.water > 85;
+      const targetG = rot ? 0.12 : Math.min(1, (d.sun / 70) * (d.water / 60) * (d.soil / 70));
+      d.growth += (targetG - d.growth) * 0.05 * animSpeed;
+
+      // Glowing Sun
+      ctx.fillStyle = `rgba(251,191,36,${0.15 + d.sun / 120})`;
+      ctx.beginPath(); ctx.arc(135, 76, 26 + d.sun * 0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☀️', 135, 87);
+
+      // Soil Bed
+      ctx.fillStyle = rot ? '#1e3a8a' : '#78350f'; rr(ctx, 220, 238, 460, 82, 16); ctx.fill();
+      // Roots
+      ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 3;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath(); ctx.moveTo(450, 245); ctx.quadraticCurveTo(450 + i * 24, 268, 450 + i * 38 * d.growth, 255 + 48 * d.growth); ctx.stroke();
+      }
+      // Stem & Leaves
+      const h = d.growth * 155;
+      ctx.strokeStyle = rot ? '#a16207' : '#34d399'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(450, 242); ctx.lineTo(450, 242 - h); ctx.stroke();
+      if (d.growth > 0.35) {
+        ctx.fillStyle = rot ? '#854d0e' : '#22c55e';
+        ctx.beginPath(); ctx.ellipse(422, 242 - h * 0.55, 24 * d.growth, 11, -0.45, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(478, 242 - h * 0.72, 24 * d.growth, 11, 0.45, 0, Math.PI * 2); ctx.fill();
+      }
+      if (d.growth > 0.85 && !rot) {
+        ctx.font = '42px sans-serif'; ctx.fillText('🌸', 450, 232 - h);
+      }
+      // Seed pod
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.ellipse(450, 245, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 2. Clock Master
+    function drawClock() {
+      const c = S.clock;
+      const isDay = (c.ampm === 'AM' && c.hour >= 6 && c.hour < 12) || (c.ampm === 'PM' && (c.hour === 12 || c.hour < 6));
+      ctx.fillStyle = isDay ? 'rgba(56, 189, 248, 0.14)' : 'rgba(15, 23, 42, 0.7)';
+      rr(ctx, 20, 16, 860, 308, 16); ctx.fill();
+      ctx.font = '44px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isDay ? '☀️' : '🌙', 140, 110);
+
+      const cx = 450, cy = 172, R = 126;
+      ctx.fillStyle = '#11192e'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 16px sans-serif';
+      for (let i = 1; i <= 12; i++) {
+        const a = (i * 30 - 90) * Math.PI / 180;
+        ctx.fillText(i, cx + Math.cos(a) * (R - 24), cy + Math.sin(a) * (R - 24) + 6);
+      }
+
+      // Hour & Minute Hands
+      const hAng = (((c.hour % 12) + c.min / 60) * 30 - 90) * Math.PI / 180;
+      const mAng = (c.min * 6 - 90) * Math.PI / 180;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(hAng) * 62, cy + Math.sin(hAng) * 62); ctx.stroke();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(mAng) * 94, cy + Math.sin(mAng) * 94); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px monospace';
+      ctx.fillText(`${c.hour}:${String(c.min).padStart(2,'0')} ${c.ampm}`, 735, 178);
+    }
+
+    // 3. Balanced Thali
+    function drawThali() {
+      const t = S.thali;
+      const cx = 290, cy = 172;
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(cx, cy, 128, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      const items = [
+        { on: t.carbs,    x: cx - 50, y: cy - 38, e: '🍚', lbl: 'Carbs' },
+        { on: t.protein,  x: cx + 52, y: cy - 38, e: '🥣', lbl: 'Protein' },
+        { on: t.vitamins, x: cx - 50, y: cy + 48, e: '🥗', lbl: 'Vitamins' },
+        { on: t.fats,     x: cx + 52, y: cy + 48, e: '🥜', lbl: 'Fats' },
+        { on: t.junk,     x: cx,      y: cy + 4,  e: '🍟', lbl: 'Junk!' }
+      ];
+      items.forEach(it => {
+        if (!it.on) return;
+        ctx.fillStyle = it.lbl === 'Junk!' ? 'rgba(239,68,68,0.28)' : 'rgba(52,211,153,0.2)';
+        ctx.beginPath(); ctx.arc(it.x, it.y, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '30px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.e, it.x, it.y + 8);
+      });
+
+      // Energy, Growth & Immunity Bars (Right)
+      const bars = [
+        { lbl: '⚡ Energy (Carbs + Fats)', val: (t.carbs?70:0)+(t.fats?30:0), col: '#38bdf8', y: 90 },
+        { lbl: '💪 Growth (Protein)',      val: t.protein ? 100 : 10,        col: '#34d399', y: 155 },
+        { lbl: '🛡️ Immunity (Vitamins)',   val: t.vitamins ? 100 : 10,       col: '#a78bfa', y: 220 },
+        { lbl: '⚠️ Junk Overload',         val: t.junk ? 80 : 0,             col: '#ef4444', y: 280 }
+      ];
+      bars.forEach(b => {
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(b.lbl, 505, b.y - 8);
+        ctx.fillStyle = '#1e293b'; rr(ctx, 505, b.y, 320, 20, 10); ctx.fill();
+        ctx.fillStyle = b.col; rr(ctx, 505, b.y, (b.val / 100) * 320, 20, 10); ctx.fill();
+      });
+    }
+
+    // 4. States of Water
+    function drawStates() {
+      const temp = S.states.temp;
+      const isIce = temp <= 0, isGas = temp >= 100;
+      ctx.strokeStyle = isGas ? '#f97316' : (isIce ? '#38bdf8' : '#3b82f6'); ctx.lineWidth = 4;
+      rr(ctx, 230, 50, 440, 238, 16); ctx.stroke();
+
+      const spd = (isIce ? 0.5 : (isGas ? 5.0 : 1.7)) * animSpeed;
+      S.states.mols.forEach(m => {
+        if (isIce) {
+          m.x += (m.gx - m.x) * 0.14 + (Math.random() - 0.5) * 1.4;
+          m.y += (m.gy - m.y) * 0.14 + (Math.random() - 0.5) * 1.4;
+        } else if (isGas) {
+          m.x += m.vx * spd; m.y += m.vy * spd;
+          if (m.x < 248 || m.x > 652) m.vx *= -1;
+          if (m.y < 68 || m.y > 272) m.vy *= -1;
+        } else {
+          m.x += m.vx * spd * 0.65; m.y += m.vy * spd * 0.65 + 0.35;
+          if (m.x < 248 || m.x > 652) m.vx *= -1;
+          if (m.y > 272) { m.y = 272; m.vy = -Math.abs(m.vy); }
+          if (m.y < 145) { m.y = 145; m.vy = Math.abs(m.vy); }
+        }
+        ctx.fillStyle = isIce ? '#7dd3fc' : (isGas ? '#fb923c' : '#3b82f6');
+        ctx.beginPath(); ctx.arc(m.x, m.y, 11, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(isIce ? `❄️ SOLID ICE (${temp}°C)` : (isGas ? `💨 STEAM GAS (${temp}°C)` : `💧 LIQUID WATER (${temp}°C)`), 450, 318);
+    }
+
+    // 5. Fraction Pizza Chef
+    function drawPizza() {
+      const p = S.pizza;
+      const drawPie = (cx, cy, den, num, lbl) => {
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cx, cy, 102, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        for (let i = 0; i < den; i++) {
+          const a0 = -Math.PI / 2 + (i / den) * Math.PI * 2;
+          const a1 = -Math.PI / 2 + ((i + 1) / den) * Math.PI * 2;
+          if (i < num) {
+            ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, 94, a0, a1); ctx.closePath(); ctx.fill();
+          }
+          ctx.strokeStyle = '#0b1120'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a0) * 98, cy + Math.sin(a0) * 98); ctx.stroke();
+        }
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${lbl}: ${num}/${den}`, cx, cy + 128);
+      };
+      drawPie(275, 165, p.den, p.num, 'Your Pizza');
+      ctx.fillStyle = Math.abs(p.num/p.den - 0.5) < 0.001 ? '#34d399' : '#94a3b8';
+      ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(Math.abs(p.num/p.den - 0.5) < 0.001 ? '=' : '≠', 450, 175);
+      drawPie(625, 165, 2, 1, 'Target Pizza');
+    }
+
+    // 6. Teeth Explorer & Cavity Defender
+    function drawTeeth() {
+      const t = S.teeth;
+      const health = Math.max(0, Math.min(100, Math.round(50 + t.brush * 0.6 - t.sugar * 0.5)));
+      // Giant Glowing Tooth
+      const cx = 450, cy = 165;
+      ctx.fillStyle = health >= 80 ? '#f8fafc' : (health >= 45 ? '#fef3c7' : '#d97706');
+      ctx.strokeStyle = health >= 95 ? '#34d399' : '#94a3b8'; ctx.lineWidth = 5;
+      rr(ctx, cx - 65, cy - 82, 130, 135, 38); ctx.fill(); ctx.stroke();
+
+      // Plaque Germs proportional to sugar - brush
+      const germs = Math.max(0, Math.round((100 - health) / 14));
+      ctx.font = '26px sans-serif'; ctx.textAlign = 'center';
+      for (let i = 0; i < germs; i++) {
+        const a = animT * 2 + i * 1.1;
+        ctx.fillText('🦠', cx + Math.cos(a) * 55, cy - 10 + Math.sin(a) * 45);
+      }
+      if (health >= 100) {
+        ctx.font = '34px sans-serif'; ctx.fillText('✨', cx - 75, cy - 65); ctx.fillText('✨', cx + 75, cy - 65);
+      }
+      const roleMap = { Incisors: 'Biting & Cutting Food', Canines: 'Tearing Food', Premolars: 'Crushing Food', Molars: 'Grinding Food' };
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(`${t.type} — Job: ${roleMap[t.type]}  |  Sparkle Health: ${health}%`, cx, 298);
+    }
+
+    // 7. Simple Machines: Lever Crane
+    function drawLever() {
+      const lv = S.lever, m = getLeverMetrics();
+      const targetLift = m.lifted ? 0.22 : -0.18;
+      lv.lift += (targetLift - lv.lift) * 0.08 * animSpeed;
+
+      const fx = 120 + (lv.fulcrum / 100) * 660;
+      // Fulcrum Triangle
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(fx, 212); ctx.lineTo(fx - 26, 280); ctx.lineTo(fx + 26, 280); ctx.closePath(); ctx.fill();
+
+      // Plank
+      ctx.save(); ctx.translate(fx, 212); ctx.rotate(lv.lift);
+      const leftLen = fx - 140, rightLen = 760 - fx;
+      ctx.fillStyle = '#f59e0b'; rr(ctx, -leftLen, -9, leftLen + rightLen, 18, 8); ctx.fill();
+
+      // Heavy 60N Crate on Left
+      ctx.fillStyle = '#ef4444'; rr(ctx, -leftLen + 6, -68, 66, 58, 8); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('60 N', -leftLen + 39, -34);
+
+      // Effort Arrow on Right
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText(`⬇️ ${lv.effort} N`, rightLen - 35, -24);
+      ctx.restore();
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`Mechanical Advantage = ${m.ma}×  •  Required Effort = ${m.reqEffort} N`, 450, 316);
+    }
+
+    // 8. Angle Archer Arena
+    function drawAngle() {
+      const d = S.angle.deg, cx = 450, cy = 195, R = 128;
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R, cy); ctx.stroke();
+
+      // Target 120° Star
+      const tRad = -120 * Math.PI / 180;
+      ctx.font = '28px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('⭐', cx + Math.cos(tRad) * (R - 14), cy + Math.sin(tRad) * (R - 14) + 10);
+
+      // Glowing Sector & Laser Arm
+      const rad = -d * Math.PI / 180;
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R * 0.72, 0, rad, true); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = Math.abs(d - 120) <= 2 ? '#34d399' : '#38bdf8'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(rad) * R, cy + Math.sin(rad) * R); ctx.stroke();
+    }
+
+    // 9. Earth's Tilt & Seasons Orbit
+    function drawSeasons() {
+      const se = S.seasons;
+      const cx = 450, cy = 175;
+      // Glowing Sun
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(cx, cy, 40, 0, Math.PI * 2); ctx.fill();
+      // Orbit Ellipse
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.ellipse(cx, cy, 240, 105, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+      const ang = (se.month / 12) * Math.PI * 2;
+      const ex = cx + Math.cos(ang) * 240, ey = cy + Math.sin(ang) * 105;
+      // Tilted Earth
+      ctx.save(); ctx.translate(ex, ey);
+      ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(-4, -8, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.rotate(se.tilt ? -0.41 : 0);
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, -38); ctx.lineTo(0, 38); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 10. Magnet Poles & Compass
+    function drawMagnet() {
+      const mg = S.magnet;
+      const ax = 300 - mg.dist * 0.45, bx = 600 + mg.dist * 0.45, cy = 175;
+      const repel = mg.mat === 'Magnet' && mg.poleB === 'N';
+
+      // Field Lines
+      ctx.strokeStyle = repel ? 'rgba(248,113,113,0.6)' : 'rgba(56,189,248,0.6)'; ctx.lineWidth = 2.5;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(ax + 65, cy + i * 16);
+        if (repel) ctx.quadraticCurveTo(450, cy + i * 58, ax + 65, cy + i * 32);
+        else ctx.quadraticCurveTo(450, cy + i * 34, bx - 65, cy + i * 16);
+        ctx.stroke();
+      }
+
+      // Magnet A (S | N)
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(ax - 65, cy - 26, 65, 52);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(ax, cy - 26, 65, 52);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('S', ax - 32, cy + 6); ctx.fillText('N', ax + 32, cy + 6);
+
+      // Right Object / Magnet B
+      if (mg.mat === 'Magnet') {
+        const leftIsN = mg.poleB === 'N';
+        ctx.fillStyle = leftIsN ? '#ef4444' : '#2563eb'; ctx.fillRect(bx - 65, cy - 26, 65, 52);
+        ctx.fillStyle = leftIsN ? '#2563eb' : '#ef4444'; ctx.fillRect(bx, cy - 26, 65, 52);
+        ctx.fillStyle = '#fff';
+        ctx.fillText(leftIsN ? 'N' : 'S', bx - 32, cy + 6); ctx.fillText(leftIsN ? 'S' : 'N', bx + 32, cy + 6);
+      } else {
+        ctx.fillStyle = mg.mat === 'Iron' ? '#64748b' : (mg.mat === 'Copper' ? '#d97706' : '#a16207');
+        rr(ctx, bx - 55, cy - 26, 110, 52, 8); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillText(mg.mat, bx, cy + 6);
+      }
+
+      // Compass at Top
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(450, 62, 26, 0, Math.PI * 2); ctx.stroke();
+      const cAng = repel ? Math.PI / 2 : 0;
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(450, 62); ctx.lineTo(450 + Math.cos(cAng) * 20, 62 - Math.sin(cAng) * 20); ctx.stroke();
+    }
+
+    // 11. Torch Circuit & Conductors
+    function drawCircuit() {
+      const ci = S.circuit;
+      const cond = ['Copper','Graphite','Iron'].includes(ci.mat);
+      const lit = ci.sw && cond;
+
+      ctx.strokeStyle = lit ? '#38bdf8' : '#475569'; ctx.lineWidth = 5;
+      ctx.strokeRect(180, 95, 540, 165);
+
+      // Batteries (Left)
+      ctx.fillStyle = '#1e293b'; rr(ctx, 145, 130, 70, 95, 10); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`${(ci.bat * 1.5).toFixed(1)}V`, 180, 184);
+
+      // Bulb (Top)
+      if (lit) {
+        ctx.fillStyle = `rgba(250,204,21,${0.25 + ci.bat * 0.2})`;
+        ctx.beginPath(); ctx.arc(450, 95, 34 + ci.bat * 14, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.font = '38px sans-serif'; ctx.fillText('💡', 450, 108);
+
+      // Test Material in Bottom Gap
+      ctx.fillStyle = cond ? '#22c55e' : '#ef4444';
+      rr(ctx, 385, 240, 130, 38, 10); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(ci.mat, 450, 264);
+
+      // Animated Electrons
+      if (lit) {
+        for (let i = 0; i < 10; i++) {
+          const ex = 180 + ((animT * ci.bat * 42 + i * 54) % 540);
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(ex, 95, 5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    // 12. Area & Perimeter Garden Architect
+    function drawArea() {
+      const ar = S.area;
+      const sz = 30;
+      const w = ar.L * sz, h = ar.B * sz;
+      const ox = 450 - w / 2, oy = 170 - h / 2;
+
+      for (let r = 0; r < ar.B; r++) {
+        for (let c = 0; c < ar.L; c++) {
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.28)'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5;
+          ctx.fillRect(ox + c * sz, oy + r * sz, sz, sz); ctx.strokeRect(ox + c * sz, oy + r * sz, sz, sz);
+        }
+      }
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5; ctx.strokeRect(ox, oy, w, h);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`L = ${ar.L} m`, 450, oy - 12);
+      ctx.fillText(`B = ${ar.B} m`, ox - 42, 174);
+    }
+
+    // 13. Natural Indicators Lab
+    function drawIndicators() {
+      const ind = S.indicators, res = getIndicatorColor(ind.sub, ind.ind);
+      ctx.fillStyle = res.col; rr(ctx, 405, 130, 90, 155, 36); ctx.fill();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; rr(ctx, 402, 68, 96, 220, 40); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`${ind.sub} + ${ind.ind} → ${res.name}`, 450, 318);
+    }
+
+    // 14. Heat Transfer Arena
+    function drawHeat() {
+      const h = S.heat;
+      if (h.mode === 'Conduction') {
+        h.prog = Math.min(1, h.prog + (h.rod === 'Copper' ? 0.008 : 0.0015) * animSpeed);
+        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.ellipse(150, 195, 16, 26, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = h.rod === 'Copper' ? '#ea580c' : '#38bdf8'; rr(ctx, 150, 155, 580, 26, 8); ctx.fill();
+        for (let i = 0; i < 4; i++) {
+          const wx = 270 + i * 130;
+          if (h.prog >= (wx - 150) / 580) h.wax[i] = true;
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(wx, h.wax[i] ? 280 : 192, 10, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (h.mode === 'Convection') {
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.strokeRect(290, 90, 320, 180);
+        h.convP.forEach((p, i) => {
+          if (Math.abs(p.x - 450) < 60) { p.y -= 1.8 * animSpeed; p.hot = true; } else { p.y += 1.4 * animSpeed; p.hot = false; }
+          if (p.y < 105) { p.y = 105; p.x += (i % 2 ? 1 : -1) * 4; }
+          if (p.y > 255) { p.y = 255; p.x += (p.x < 450 ? 1 : -1) * 4; }
+          ctx.fillStyle = p.hot ? '#ef4444' : '#38bdf8'; ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+        });
+      } else {
+        h.blackT = Math.min(85, h.blackT + 0.16 * animSpeed);
+        h.silverT = Math.min(42, h.silverT + 0.05 * animSpeed);
+        if (h.blackT > 50) markMastered('heat');
+        ctx.font = '56px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☀️', 150, 185);
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 3; rr(ctx, 520, 72, 120, 88, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px monospace'; ctx.fillText(`Black: ${Math.round(h.blackT)}°C`, 580, 122);
+        ctx.fillStyle = '#cbd5e1'; rr(ctx, 520, 190, 120, 88, 12); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.fillText(`Silver: ${Math.round(h.silverT)}°C`, 580, 240);
+      }
+    }
+
+    // 15. Triangle Angle-Sum Proof
+    function drawTriangle() {
+      const tr = S.triangle, C = 180 - tr.A - tr.B;
+      const ax = 260, ay = 265, bx = 600, by = 265;
+      const radA = tr.A * Math.PI / 180, radB = tr.B * Math.PI / 180;
+      const base = bx - ax;
+      const sinC = Math.sin(C * Math.PI / 180);
+      const sideB = (base * Math.sin(radB)) / Math.max(0.15, sinC);
+      const cx = ax + Math.cos(radA) * Math.min(260, sideB);
+      const cy = ay - Math.sin(radA) * Math.min(210, sideB);
+
+      // Extended Exterior Line at B
+      ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(750, by); ctx.stroke(); ctx.setLineDash([]);
+
+      ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`A=${tr.A}°`, ax - 24, ay + 22);
+      ctx.fillText(`B=${tr.B}°`, bx, by + 22);
+      ctx.fillText(`C=${C}°`, cx, cy - 14);
+      ctx.fillStyle = '#f472b6'; ctx.fillText(`Ext=${tr.A + tr.B}°`, bx + 78, by - 14);
+    }
+
+    // 16. Pressure, Force & Area
+    function drawPressure() {
+      const pr = S.pressure, A = pr.tool === 'Pin' ? 1 : 10, P = pr.force / A;
+      const dip = pr.popped ? 72 : Math.min(48, P * 0.9);
+      // Squishy Foam Pad
+      ctx.fillStyle = pr.popped ? '#ef4444' : '#34d399';
+      ctx.beginPath(); ctx.moveTo(220, 290); ctx.lineTo(220, 210);
+      ctx.quadraticCurveTo(450, 210 + dip, 680, 210); ctx.lineTo(680, 290); ctx.closePath(); ctx.fill();
+
+      // Tool (Block or Sharp Pin)
+      if (pr.tool === 'Block') {
+        ctx.fillStyle = '#38bdf8'; rr(ctx, 370, 125 + dip * 0.6, 160, 85, 10); ctx.fill();
+      } else {
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.moveTo(415, 95 + dip * 0.6); ctx.lineTo(485, 95 + dip * 0.6); ctx.lineTo(450, 210 + dip * 0.6); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(pr.popped ? `💥 POPPED! (${P.toFixed(1)} N/cm²)` : `P = ${P.toFixed(1)} N/cm²`, 450, 58);
+    }
+
+    // 17. Sound Waves: Pitch & Loudness
+    function drawSound() {
+      const sd = S.sound;
+      // Vibrating Guitar String (Left)
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4; ctx.beginPath();
+      ctx.moveTo(65, 170); ctx.quadraticCurveTo(185, 170 + Math.sin(animT * (sd.freq / 30)) * (sd.amp * 0.55), 305, 170); ctx.stroke();
+
+      // Live Neon Oscilloscope (Right)
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.beginPath();
+      for (let x = 0; x <= 480; x += 4) {
+        const y = 170 + Math.sin(x * (sd.freq / 3200) - animT * 4) * (sd.amp * 1.1);
+        x === 0 ? ctx.moveTo(355 + x, y) : ctx.lineTo(355 + x, y);
+      }
+      ctx.stroke();
+    }
+
+    // 18. Microorganism Friend or Foe
+    function drawMicrobe() {
+      const mc = S.microbe;
+      const warm = mc.temp >= 30 && mc.temp <= 42;
+      if (mc.type === 'Yeast' && warm) {
+        mc.progress = Math.min(1, mc.progress + 0.01 * animSpeed);
+        if (mc.progress >= 0.9) markMastered('microbe');
+      } else {
+        mc.progress = Math.max(0.1, mc.progress - 0.008);
+      }
+
+      if (mc.type === 'Yeast') {
+        // Flask + Inflating CO2 Balloon
+        ctx.fillStyle = 'rgba(251,191,36,0.35)'; ctx.fillRect(390, 210, 120, 88);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.strokeRect(390, 175, 120, 123);
+        const r = 24 + mc.progress * 64;
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(450, 172 - r, r * 0.85, r, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('CO₂', 450, 176 - r);
+      } else {
+        // Petri Dish
+        ctx.fillStyle = 'rgba(52,211,153,0.18)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(450, 170, 118, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '32px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(mc.type === 'Curd' ? '🥣 Lactobacillus' : (mc.type === 'Antibiotic' ? '💊 Kills Bacteria!' : '💉 Trains Immunity!'), 450, 178);
+      }
+    }
+
+    // 19. Newton's 2nd Law & Rocket Thrust
+    function drawNewton() {
+      const nw = S.newton;
+      const fNet = Math.max(0, nw.thrust - nw.friction);
+      const a = fNet / nw.mass;
+      if (a > 0) nw.vel = (nw.vel + a * 0.2) % 700;
+
+      // Exhaust Particles
+      if (nw.thrust > 10 && Math.random() < 0.6) {
+        nw.exhaust.push({ x: 380, y: 175 + (Math.random() - 0.5) * 18, vx: -3 - a * 0.4, life: 22 });
+      }
+      nw.exhaust.forEach(e => {
+        e.x += e.vx * animSpeed; e.life--;
+        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(e.x, e.y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      nw.exhaust = nw.exhaust.filter(e => e.life > 0);
+
+      // Sleek Neon Rocket
+      ctx.fillStyle = '#38bdf8'; rr(ctx, 385, 148, 125, 54, 24); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${nw.mass} kg`, 447, 180);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 18px monospace';
+      ctx.fillText(`a = ${a.toFixed(2)} m/s²`, 450, 95);
+    }
+
+    // 20. Bohr Atom & Valency Builder
+    function drawBohr() {
+      const b = S.bohr, info = getBohrInfo(b.z);
+      const cx = 450, cy = 172;
+      const radii = [54, 96, 138];
+
+      info.shells.forEach((cnt, idx) => {
+        const r = radii[idx];
+        ctx.strokeStyle = info.isNoble ? '#34d399' : 'rgba(56,189,248,0.45)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        for (let i = 0; i < cnt; i++) {
+          const a = animT * (1.6 - idx * 0.35) + (i / cnt) * Math.PI * 2;
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 7, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      ctx.fillStyle = info.isNoble ? '#16a34a' : '#7c3aed';
+      ctx.beginPath(); ctx.arc(cx, cy, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(info.sym, cx, cy + 6);
+    }
+
+    // 21. Osmosis & Cell Turgidity Microscope
+    function drawOsmosis() {
+      const os = S.osmosis;
+      const tgt = os.sol === 'Hypotonic' ? 0.96 : (os.sol === 'Hypertonic' ? 0.28 : 0.62);
+      os.turgor += (tgt - os.turgor) * 0.05 * animSpeed;
+
+      const cx = 450, cy = 170;
+      if (os.cell === 'Plant') {
+        ctx.fillStyle = 'rgba(34,197,94,0.16)'; ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 10;
+        rr(ctx, 275, 58, 350, 224, 24); ctx.fill(); ctx.stroke();
+        const ins = (1 - os.turgor) * 48;
+        ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        rr(ctx, 285 + ins, 68 + ins * 0.6, 330 - ins * 2, 204 - ins * 1.2, 18); ctx.fill(); ctx.stroke();
+      } else {
+        const rad = 52 + os.turgor * 55;
+        ctx.fillStyle = 'rgba(239,68,68,0.28)'; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+
+      // Water Molecules crossing membrane
+      os.mols.forEach(m => {
+        if (os.sol === 'Hypotonic') {
+          m.x += (cx - m.x) * 0.016 * animSpeed; m.y += (cy - m.y) * 0.016 * animSpeed;
+          if (Math.hypot(m.x - cx, m.y - cy) < 25) { m.x = Math.random() < 0.5 ? 110 : 790; m.y = 60 + Math.random() * 220; }
+        } else if (os.sol === 'Hypertonic') {
+          const dx = m.x - cx, dy = m.y - cy, d = Math.hypot(dx, dy) || 1;
+          m.x += (dx / d) * 1.7 * animSpeed; m.y += (dy / d) * 1.7 * animSpeed;
+          if (m.x < 70 || m.x > 830 || m.y < 30 || m.y > 310) { m.x = cx + (Math.random()-0.5)*70; m.y = cy + (Math.random()-0.5)*50; }
+        } else {
+          m.x += m.vx * animSpeed; m.y += m.vy * animSpeed;
+          if (m.x < 80 || m.x > 820) m.vx *= -1; if (m.y < 40 || m.y > 300) m.vy *= -1;
+        }
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(m.x, m.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    /* =====================================================================
+       11. LEARN FIRST 3-STEP CONCEPT MODAL & MAIN RENDER LOOP
+    ===================================================================== */
+    let modalStep = 0;
+    const miniCanvas = document.getElementById('miniConceptCanvas');
+    const miniCtx = miniCanvas.getContext('2d');
+
+    function openConceptModal() {
+      modalStep = 0;
+      document.getElementById('conceptModal').classList.add('open');
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function closeConceptModal() {
+      document.getElementById('conceptModal').classList.remove('open');
+      VoiceEngine.stop();
+    }
+    function renderConceptStep() {
+      document.getElementById('conceptPlay').textContent = '🔊 Play step ' + (modalStep + 1);
+      const lab = LABS.find(l => l.id === activeLabId);
+      const s = lab.concepts[modalStep];
+      document.getElementById('modalHeaderTitle').textContent = `📖 Learn First: ${lab.short} (Class ${lab.grade})`;
+      document.getElementById('modalStepTitle').textContent = s.t;
+      document.getElementById('modalStepText').textContent = s.d;
+      document.getElementById('modalDots').innerHTML = lab.concepts.map((_, i) => `<div class="step-dot ${i <= modalStep ? 'active' : ''}"></div>`).join('');
+      document.getElementById('modalPrevBtn').style.visibility = modalStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('modalNextBtn').textContent = modalStep === 2 ? 'Start Playing 🚀' : 'Next →';
+    }
+    function stepConcept(dir) {
+      if (dir > 0 && modalStep === 2) { closeConceptModal(); return; }
+      modalStep = Math.max(0, Math.min(2, modalStep + dir));
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function speakCurrentConcept() {
+      const s = LABS.find(l => l.id === activeLabId).concepts[modalStep];
+      VoiceEngine.speak(`${s.t}. ${s.d}`);
+    }
+
+    function drawMiniConcept() {
+      miniCtx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      const lab = LABS.find(l => l.id === activeLabId);
+      miniCtx.fillStyle = '#0f172a'; rr(miniCtx, 10, 10, 540, 112, 14); miniCtx.fill();
+      miniCtx.font = '42px sans-serif'; miniCtx.textAlign = 'center';
+      miniCtx.fillText(lab.icon, 280 + Math.sin(animT * 3) * 18, 68);
+      miniCtx.fillStyle = '#7dd3fc'; miniCtx.font = 'bold 13px sans-serif';
+      miniCtx.fillText(lab.concepts[modalStep].t, 280, 104);
+    }
+
+    function mainLoop() {
+      animT += 0.03 * animSpeed;
+      drawActiveLab();
+      if (document.getElementById('conceptModal').classList.contains('open')) drawMiniConcept();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =====================================================================
+       12. RIGHT-DOCKED GEMINI AI LAB TUTOR (ALL 21 LABS)
+    ===================================================================== */
+    function updateLiveStateSummary() {
+      const el = document.getElementById('liveStateSummary');
+      const lab = LABS.find(l => l.id === activeLabId);
+      let extra = '';
+      if (activeLabId === 'seed') extra = `Sun:${S.seed.sun}%, Wat:${S.seed.water}%`;
+      else if (activeLabId === 'clock') extra = `${S.clock.hour}:${String(S.clock.min).padStart(2,'0')} ${S.clock.ampm}`;
+      else if (activeLabId === 'states') extra = `${S.states.temp}°C`;
+      else if (activeLabId === 'pizza') extra = `${S.pizza.num}/${S.pizza.den}`;
+      else if (activeLabId === 'area') extra = `${S.area.L}m × ${S.area.B}m`;
+      else if (activeLabId === 'bohr') extra = `Z=${S.bohr.z} (${getBohrInfo(S.bohr.z).sym})`;
+      else if (activeLabId === 'newton') extra = `T:${S.newton.thrust}N, m:${S.newton.mass}kg`;
+      else extra = `Class ${lab.grade} ${lab.subject}`;
+      el.textContent = `Live: ${lab.short} (${extra})`;
+    }
+
+    function updateQuickChips() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('quickChips').innerHTML = lab.chips.map(c =>
+        `<button class="q-chip" onclick="askTutor('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+    }
+
+    function appendMsg(role, text) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.innerHTML = text.replace(/\n/g, '<br>');
+      if (role === 'bot') {
+        const btn = document.createElement('button');
+        btn.className = 'msg-speak';
+        btn.textContent = '🔊 Read Answer';
+        btn.onclick = () => VoiceEngine.speak(text);
+        div.appendChild(document.createElement('br'));
+        div.appendChild(btn);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askTutor(q);
+    }
+
+    async function askTutor(question) {
+      appendMsg('user', question);
+      const lab = LABS.find(l => l.id === activeLabId);
+      const liveContext = `${document.getElementById('liveStateSummary').textContent} | ${lab.deep}`;
+
+
+      // Smart built-in lab-specific offline tutor
+      appendMsg('bot', `${lab.deep}\n\n${lab.indian}\n\n${lab.trap}`);
+    }
+
+    const progressKey = 'sharpstudy-gaming-junior-progress-v1';
+    const saveProgress = () => {
+      try { localStorage.setItem(progressKey, JSON.stringify([...masteredLabs])); } catch {}
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey) || '[]');
+      if (Array.isArray(saved)) {
+        for (const lab of LABS) if (saved.includes(lab.id)) masteredLabs.add(lab.id);
+      }
+      totalXP = masteredLabs.size * 50;
+    } catch {}
+    const route = new URLSearchParams(location.search);
+    const embedded = route.get('embedded') === '1' && parent !== window;
+    const requested = LABS.find(lab => lab.id === route.get('lab'));
+    if (requested) activeLabId = requested.id;
+    const guideKey = () => 'sharpstudy-gaming-guide:' + location.pathname + ':' + activeLabId;
+    const closeGuide = closeConceptModal;
+    closeConceptModal = () => {
+      closeGuide();
+      try { sessionStorage.setItem(guideKey(), 'done'); } catch {}
+    };
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.getElementById('conceptModal').classList.contains('open')) closeConceptModal();
+    });
+    addEventListener('pagehide', () => {
+      VoiceEngine.stop();
+      if (typeof SFX.stopTone === 'function') SFX.stopTone();
+    });
+    if (embedded) {
+      document.documentElement.dataset.embedded = '';
+      const report = () => parent.postMessage({
+        source: 'sharpstudy-lab',
+        height: Math.max(500, Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY + 24))
+      }, location.origin);
+      new ResizeObserver(report).observe(document.body);
+      addEventListener('load', report, { once: true });
+    }
+
+    // Boot Application cleanly on window load
+    window.onload = function () {
+      updateXpHeader();
+      renderLabStrip();
+      updateDeepDrawerContent();
+      updateMissionBarUI();
+      renderControls();
+      updateQuickChips();
+      updateLabState(false);
+      renderConceptStep();
+      if (requested) {
+        try {
+          if (sessionStorage.getItem(guideKey()) === 'done') document.getElementById('conceptModal').classList.remove('open');
+          else openConceptModal();
+        } catch { openConceptModal(); }
+      }
+      scoringEnabled = true;
+      mainLoop();
+    };
+  </script>
+</body>
+</html>

@@ -10,6 +10,8 @@ export const packs = {
   senior: "/virtual-lab-files/sharpstudy-senior-lab-10-12.html",
   senior2: "/virtual-lab-files/sharpstudy-senior-lab-pack2.html",
   arena: "/virtual-lab-files/sharpstudy-2player-arena-12.html",
+  juniorGaming: "/virtual-lab-files/sharpstudy-grades-3-9-gaming-lab-21.html",
+  seniorGaming: "/virtual-lab-files/sharpstudy-senior-gaming-lab-20.html",
 };
 
 export const labSubjects = [
@@ -27,7 +29,11 @@ export const mathsTopics = [
 type Subject = typeof labSubjects[number]["id"];
 type MathsTopic = typeof mathsTopics[number]["id"];
 type SeniorPack = "senior" | "senior2";
-type Entry = { id: string; simulation: string; title: string } & (
+type GamingPack = "juniorGaming" | "seniorGaming";
+export const allPacks = Object.keys(packs) as Array<keyof typeof packs>;
+type Entry = { id: string; simulation: string; title: string; icon?: string } & (
+  { subject: "maths"; pack: GamingPack; topic: MathsTopic; grades: readonly number[] } |
+  { subject: Exclude<Subject, "maths">; pack: GamingPack; topic?: never; grades: readonly number[] } |
   { subject: "maths"; pack: "maths"; topic: MathsTopic; grades?: never } |
   { subject: "maths"; pack: "arena"; topic: MathsTopic; grades?: never } |
   { subject: Exclude<Subject, "maths">; pack: "arena"; topic?: never; grades?: never } |
@@ -37,10 +43,53 @@ type Entry = { id: string; simulation: string; title: string } & (
 export function packLabel(pack: keyof typeof packs) {
   if (pack === "maths") return "Maths Playground";
   if (pack === "arena") return "2-Player Arena";
+  if (pack === "juniorGaming") return "Junior and Middle Gaming Labs";
+  if (pack === "seniorGaming") return "Senior Gaming Labs";
   if (pack === "senior" || pack === "senior2") return `Senior Pack ${pack === "senior" ? 1 : 2}`;
   return `Science Pack ${pack}`;
 }
 export const workbenches: Entry[] = [
+  {"id": "junior-gaming-seed", "simulation": "seed", "title": "Seed Germination & Plant Needs", "subject": "biology", "pack": "juniorGaming", "grades": [3], "icon": "🌱"},
+  {"id": "junior-gaming-clock", "simulation": "clock", "title": "Clock Master & Time Travel", "subject": "maths", "pack": "juniorGaming", "grades": [3], "icon": "⏰", "topic": "numbers"},
+  {"id": "junior-gaming-thali", "simulation": "thali", "title": "Balanced Thali & Food Groups", "subject": "biology", "pack": "juniorGaming", "grades": [3], "icon": "🍎"},
+  {"id": "junior-gaming-states", "simulation": "states", "title": "States of Water & Matter Changer", "subject": "chemistry", "pack": "juniorGaming", "grades": [4], "icon": "💧"},
+  {"id": "junior-gaming-pizza", "simulation": "pizza", "title": "Fraction Pizza Chef", "subject": "maths", "pack": "juniorGaming", "grades": [4], "icon": "🍕", "topic": "numbers"},
+  {"id": "junior-gaming-teeth", "simulation": "teeth", "title": "Teeth Explorer & Cavity Defender", "subject": "biology", "pack": "juniorGaming", "grades": [4], "icon": "🦷"},
+  {"id": "junior-gaming-lever", "simulation": "lever", "title": "Simple Machines: Lever Crane", "subject": "physics", "pack": "juniorGaming", "grades": [5], "icon": "⚖️"},
+  {"id": "junior-gaming-angle", "simulation": "angle", "title": "Angle Archer Arena", "subject": "maths", "pack": "juniorGaming", "grades": [5], "icon": "📐", "topic": "geometry"},
+  {"id": "junior-gaming-seasons", "simulation": "seasons", "title": "Earth's Tilt & Seasons Orbit", "subject": "physics", "pack": "juniorGaming", "grades": [5], "icon": "🌍"},
+  {"id": "junior-gaming-magnet", "simulation": "magnet", "title": "Magnet Poles & Compass Navigator", "subject": "physics", "pack": "juniorGaming", "grades": [6], "icon": "🧲"},
+  {"id": "junior-gaming-circuit", "simulation": "circuit", "title": "Torch Circuit & Conductors Lab", "subject": "physics", "pack": "juniorGaming", "grades": [6], "icon": "💡"},
+  {"id": "junior-gaming-area", "simulation": "area", "title": "Area & Perimeter Garden Architect", "subject": "maths", "pack": "juniorGaming", "grades": [6], "icon": "📏", "topic": "geometry"},
+  {"id": "junior-gaming-indicators", "simulation": "indicators", "title": "Natural Indicators Lab", "subject": "chemistry", "pack": "juniorGaming", "grades": [7], "icon": "🧪"},
+  {"id": "junior-gaming-heat", "simulation": "heat", "title": "Heat Transfer Arena", "subject": "physics", "pack": "juniorGaming", "grades": [7], "icon": "🔥"},
+  {"id": "junior-gaming-triangle", "simulation": "triangle", "title": "Triangle Angle-Sum Proof", "subject": "maths", "pack": "juniorGaming", "grades": [7], "icon": "🔺", "topic": "geometry"},
+  {"id": "junior-gaming-pressure", "simulation": "pressure", "title": "Pressure, Force & Area Lab", "subject": "physics", "pack": "juniorGaming", "grades": [8], "icon": "🌊"},
+  {"id": "junior-gaming-sound", "simulation": "sound", "title": "Sound Waves: Pitch & Loudness", "subject": "physics", "pack": "juniorGaming", "grades": [8], "icon": "🎵"},
+  {"id": "junior-gaming-microbe", "simulation": "microbe", "title": "Microorganism Friend or Foe Lab", "subject": "biology", "pack": "juniorGaming", "grades": [8], "icon": "🔬"},
+  {"id": "junior-gaming-newton", "simulation": "newton", "title": "Newton's 2nd Law & Rocket Thrust", "subject": "physics", "pack": "juniorGaming", "grades": [9], "icon": "🚀"},
+  {"id": "junior-gaming-bohr", "simulation": "bohr", "title": "Bohr Atom & Valency Builder", "subject": "chemistry", "pack": "juniorGaming", "grades": [9], "icon": "⚛️"},
+  {"id": "junior-gaming-osmosis", "simulation": "osmosis", "title": "Osmosis & Cell Turgidity Microscope", "subject": "biology", "pack": "juniorGaming", "grades": [9], "icon": "🌿"},
+  {"id": "senior-gaming-lcr", "simulation": "lcr", "title": "LCR Series Resonance & AC Circuit", "subject": "physics", "pack": "seniorGaming", "grades": [12], "icon": "📡"},
+  {"id": "senior-gaming-cyclotron", "simulation": "cyclotron", "title": "Cyclotron Particle Accelerator", "subject": "physics", "pack": "seniorGaming", "grades": [12], "icon": "🌀"},
+  {"id": "senior-gaming-optics", "simulation": "optics", "title": "Compound Microscope & Telescope Optics", "subject": "physics", "pack": "seniorGaming", "grades": [12], "icon": "🔭"},
+  {"id": "senior-gaming-rutherford", "simulation": "rutherford", "title": "Rutherford Gold Foil & Bohr Hydrogen Spectrum", "subject": "physics", "pack": "seniorGaming", "grades": [12], "icon": "⚛️"},
+  {"id": "senior-gaming-escape", "simulation": "escape", "title": "Escape Velocity & Satellite Orbits", "subject": "physics", "pack": "seniorGaming", "grades": [11], "icon": "🚀"},
+  {"id": "senior-gaming-doppler", "simulation": "doppler", "title": "Doppler Effect & Sonic Boom", "subject": "physics", "pack": "seniorGaming", "grades": [11], "icon": "✈️"},
+  {"id": "senior-gaming-logic", "simulation": "logic", "title": "Logic Gates Cyber-Vault", "subject": "physics", "pack": "seniorGaming", "grades": [12], "icon": "🔐"},
+  {"id": "senior-gaming-vsepr", "simulation": "vsepr", "title": "VSEPR 3D Molecular Geometry", "subject": "chemistry", "pack": "seniorGaming", "grades": [11], "icon": "💠"},
+  {"id": "senior-gaming-buffer", "simulation": "buffer", "title": "Buffer Solution & pH Defender", "subject": "chemistry", "pack": "seniorGaming", "grades": [11, 12], "icon": "🛡️"},
+  {"id": "senior-gaming-electroplating", "simulation": "electroplating", "title": "Electroplating & Faraday's Laws", "subject": "chemistry", "pack": "seniorGaming", "grades": [12], "icon": "🔑"},
+  {"id": "senior-gaming-maxwell", "simulation": "maxwell", "title": "Maxwell-Boltzmann & Catalyst Arena", "subject": "chemistry", "pack": "seniorGaming", "grades": [12], "icon": "📈"},
+  {"id": "senior-gaming-lattice", "simulation": "lattice", "title": "Crystal Lattice 3D Unit Cell", "subject": "chemistry", "pack": "seniorGaming", "grades": [12], "icon": "🧊"},
+  {"id": "senior-gaming-sn1sn2", "simulation": "sn1sn2", "title": "SN1 vs SN2 Reaction Mechanism", "subject": "chemistry", "pack": "seniorGaming", "grades": [12], "icon": "☂️"},
+  {"id": "senior-gaming-carnot", "simulation": "carnot", "title": "Carnot Heat Engine & P-V Cycle", "subject": "chemistry", "pack": "seniorGaming", "grades": [11], "icon": "⚙️"},
+  {"id": "senior-gaming-dogma", "simulation": "dogma", "title": "Central Dogma: Transcription & Translation", "subject": "biology", "pack": "seniorGaming", "grades": [12], "icon": "🧬"},
+  {"id": "senior-gaming-action", "simulation": "action", "title": "Action Potential & Nerve Impulse", "subject": "biology", "pack": "seniorGaming", "grades": [11], "icon": "⚡"},
+  {"id": "senior-gaming-pcr", "simulation": "pcr", "title": "PCR Thermal Cycler (DNA Amplification)", "subject": "biology", "pack": "seniorGaming", "grades": [12], "icon": "🧫"},
+  {"id": "senior-gaming-cardiac", "simulation": "cardiac", "title": "Cardiac Cycle & Live ECG Monitor", "subject": "biology", "pack": "seniorGaming", "grades": [11], "icon": "❤️"},
+  {"id": "senior-gaming-lightrxn", "simulation": "lightrxn", "title": "Photosynthesis Light Reaction & ATP Synthase", "subject": "biology", "pack": "seniorGaming", "grades": [11], "icon": "⚡"},
+  {"id": "senior-gaming-lacoperon", "simulation": "lacoperon", "title": "Lac Operon Gene Switch (Jacob & Monod)", "subject": "biology", "pack": "seniorGaming", "grades": [12], "icon": "🎛️"},
   { id: "transformer", simulation: "transformer", title: "Transformer Playground", subject: "physics", pack: 1 },
   { id: "ohms-law", simulation: "ohms", title: "Ohm’s Law and Circuit Builder", subject: "physics", pack: 1 },
   { id: "convex-lens", simulation: "optics", title: "Ray Optics with a Convex Lens", subject: "physics", pack: 1 },
@@ -153,7 +202,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
         if (target.topic && event.data.topic === target.topic) selected.set("topic", target.topic);
         else if (event.data.subject === target.subject) selected.set("subject", target.subject);
         if (target.grades?.includes(grade)) selected.set("grade", String(grade));
-        if (target.pack === "arena") selected.set("pack", "arena");
+        if (target.pack === "arena" || target.pack === "juniorGaming" || target.pack === "seniorGaming") selected.set("pack", "arena");
         navigate("/virtual-lab/" + target.id + (selected.size ? "?" + selected : ""));
       }
     };
@@ -166,7 +215,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   const url = packs[entry.pack] + "?lab=" + entry.simulation + filter;
   return <section className="vl-workbench-page">
     <div className="vl-workbench-nav">
-      <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "") + (entry.pack === "arena" ? "&pack=arena" : "")}>← {back}</Link>
+      <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "") + ((entry.pack === "arena" || entry.pack === "juniorGaming" || entry.pack === "seniorGaming") ? "&pack=" + entry.pack : "")}>← {back}</Link>
       <a href={url} target="_blank" rel="noopener">Open workbench in a new tab ↗</a>
     </div>
     <h1 className="sr">{entry.title}</h1>

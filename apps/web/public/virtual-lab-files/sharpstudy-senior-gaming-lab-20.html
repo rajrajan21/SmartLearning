@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharpStudy Senior Virtual Lab — Ultimate Gaming Edition (20 Labs | Classes 10–12)</title>
+  <style>
+    /* =====================================================================
+       1. SCIENCE-ARCADE DESIGN TOKENS (ZERO EXTERNAL DEPENDENCIES)
+    ===================================================================== */
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #11182d;
+      --surface: #151e36;
+      --surface-2: #1b2645;
+      --border: #26355d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #172554 0%, #0b1020 55%, #070b16 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* ==================== TOP STICKY ARCADE HEADER ==================== */
+    .topbar {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6 52%, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .xp-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.22));
+      color: #fde047;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.18);
+    }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #24335b; border-color: #4f6cb0; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); border-color: #38bdf8; color: #fff; }
+    .btn-voice.active { background: rgba(34, 197, 94, 0.16); border-color: #22c55e; color: #86efac; }
+    .btn-sfx.active { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #7dd3fc; }
+    .btn-save {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border-color: #a78bfa;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.38);
+    }
+    .btn-save:hover { filter: brightness(1.1); }
+
+    /* Filter + Search Row */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subject-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .subj-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .subj-btn:hover { border-color: var(--cyan); color: #fff; }
+    .subj-btn.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+    }
+    .search-input {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+
+    /* Horizontal 20-Lab Selector Strip */
+    .lab-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    .lab-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .lab-tab:hover { border-color: var(--cyan); background: var(--surface-2); color: #fff; }
+    .lab-tab.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #7dd3fc;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+    .cls-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #93c5fd;
+    }
+    .lab-tab.active .cls-tag { background: rgba(255, 255, 255, 0.22); color: #fff; }
+    .done-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    /* ==================== MAIN 2-COLUMN WORKSPACE ==================== */
+    .workspace {
+      max-width: 1500px;
+      margin: 14px auto;
+      padding: 0 16px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 345px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.55);
+    }
+    .lab-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lab-title-group h2 { font-size: 16px; font-weight: 800; color: #fff; }
+    .board-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.18);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+    }
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .status-badge.good { background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .status-badge.warn { background: rgba(245, 158, 11, 0.18); color: #fde047; border-color: rgba(245, 158, 11, 0.45); }
+    .status-badge.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #0b1020;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+
+    /* Missions Bar */
+    .missions-bar {
+      padding: 9px 18px;
+      background: #11182d;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .missions-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #93c5fd;
+      text-transform: uppercase;
+    }
+    .mission-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mission-chip:hover { border-color: var(--cyan); background: var(--surface-2); }
+    .mission-chip.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); color: #7dd3fc; font-weight: 700; }
+    .mission-chip.done { border-color: #22c55e; background: rgba(34, 197, 94, 0.16); color: #86efac; font-weight: 700; }
+
+    /* 60fps Dark Neon Canvas Stage */
+    .stage-wrap {
+      position: relative;
+      background: #070b16;
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+    }
+    .formula-pill {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      z-index: 4;
+      white-space: nowrap;
+      max-width: 94%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none;
+    }
+    .formula-pill.show { display: block; }
+
+    canvas.lab-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 900 / 360;
+      max-height: 380px;
+      display: block;
+      border-radius: 12px;
+      background: #090e1d;
+      border: 1px solid #1e293b;
+    }
+
+    /* Dedicated NON-OVERLAPPING Inline Live Coach & Deep Explanation Bar */
+    .coach-bar {
+      padding: 12px 18px;
+      background: rgba(37, 99, 235, 0.12);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.25s ease;
+    }
+    .coach-bar.state-info { background: rgba(37, 99, 235, 0.12); }
+    .coach-bar.state-success { background: rgba(34, 197, 94, 0.14); }
+    .coach-bar.state-warn { background: rgba(245, 158, 11, 0.14); }
+    .coach-bar.state-danger { background: rgba(239, 68, 68, 0.16); }
+    .coach-bar.state-solving { background: rgba(139, 92, 246, 0.18); }
+
+    .coach-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .coach-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .coach-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .coach-title { font-size: 13.5px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+    .coach-text { font-size: 12.5px; color: #cbd5e1; }
+    .coach-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .btn-solve {
+      background: linear-gradient(135deg, #8b5cf6, #2563eb);
+      color: #fff;
+      border: 1px solid #a78bfa;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.42);
+      animation: softPulse 2s infinite;
+    }
+    .btn-solve:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-solve:disabled { opacity: 0.55; cursor: not-allowed; animation: none; }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); }
+    }
+
+    /* Expandable Deep Concept & Exam Trap Drawer */
+    .deep-drawer {
+      display: none;
+      background: rgba(11, 16, 32, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .deep-drawer.open { display: grid; }
+    .deep-box h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #7dd3fc; margin-bottom: 4px; }
+    .deep-box p { color: #cbd5e1; }
+    .trap-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .trap-box h4 { color: #fca5a5; }
+
+    /* 3-Column Interactive Controls Deck */
+    .controls-deck {
+      padding: 14px 18px;
+      background: var(--bg-soft);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .control-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+    .control-box.span-2 { grid-column: span 2; }
+    .control-box.span-3 { grid-column: span 3; }
+
+    .pulse-target {
+      border-color: #a78bfa !important;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.45) !important;
+      background: #221c44 !important;
+      transform: scale(1.015);
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .control-head .badge {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      gap: 7px;
+    }
+    .choice-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      color: var(--text);
+    }
+    .choice-card:hover { border-color: var(--cyan); background: var(--surface-2); transform: translateY(-1px); }
+    .choice-card.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); color: #fff; }
+    .choice-card.cta-go { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: #60a5fa; color: #fff; }
+    .choice-card.cta-green { background: linear-gradient(135deg, #16a34a, #059669); border-color: #4ade80; color: #fff; }
+    .choice-card.cta-warn { background: linear-gradient(135deg, #ea580c, #dc2626); border-color: #fb923c; color: #fff; }
+    .choice-card:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .choice-card strong { display: block; font-size: 11.8px; margin-top: 2px; }
+    .choice-card small { display: block; font-size: 10px; color: var(--muted); }
+    .choice-card.cta-go small, .choice-card.cta-green small, .choice-card.cta-warn small { color: rgba(255,255,255,0.85); }
+
+    input[type="range"].lab-slider {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+      margin: 5px 0 3px;
+    }
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* ==================== RIGHT GEMINI AI VIVA & LAB TUTOR ==================== */
+    .tutor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 140px);
+      max-height: 780px;
+      min-height: 540px;
+      position: sticky;
+      top: 124px;
+      overflow: hidden;
+    }
+    .tutor-header {
+      padding: 13px 15px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8 60%, #7c3aed);
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .tutor-header h3 { font-size: 14px; font-weight: 800; }
+    .tutor-header p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+    .live-state-pill {
+      padding: 8px 12px;
+      background: #0d1426;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: #93c5fd;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--bg-soft);
+    }
+    .msg {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .msg.bot { align-self: flex-start; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+    .msg-speak {
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .quick-chips {
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: var(--cyan); color: #fff; background: var(--surface-2); }
+    .chat-input-row {
+      padding: 9px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      background: var(--surface);
+    }
+    .chat-input-row input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--cyan); }
+
+    /* ==================== LEARN FIRST 3-STEP MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .modal-top {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #172554, #312e81);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-top h3 { font-size: 16px; font-weight: 800; color: #fff; }
+    .modal-body { padding: 18px 20px; }
+    .step-dots { display: flex; gap: 6px; margin-bottom: 12px; }
+    .step-dot { height: 6px; flex: 1; border-radius: 999px; background: #26355d; }
+    .step-dot.active { background: var(--cyan); }
+    .mini-visual {
+      width: 100%;
+      height: 132px;
+      border-radius: 14px;
+      background: #090e1d;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .modal-body h4 { font-size: 15.5px; font-weight: 800; color: #fff; margin-bottom: 5px; }
+    .modal-body p { font-size: 13px; color: #cbd5e1; }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-soft);
+    }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .tutor-panel { position: static; height: 460px; min-height: 420px; }
+      .controls-deck { grid-template-columns: 1fr; }
+      .control-box.span-2, .control-box.span-3 { grid-column: span 1; }
+      .deep-drawer { grid-template-columns: 1fr; }
+    }
+    html[data-embedded] .modal-backdrop { align-items: flex-start; padding-top: clamp(16px, 7vw, 92px); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY ARCADE HEADER -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <div class="brand-icon">🎮</div>
+        <div>
+          <h1>
+            SharpStudy Senior Virtual Lab
+            <span class="pill-tag">Ultimate Gaming Edition • 20 Labs</span>
+            <span class="xp-pill" id="xpDisplay">🏆 0 / 20 Mastered • 0 XP</span>
+          </h1>
+          <p>Classes 10, 11 &amp; 12 (CBSE &amp; TN Matric) • 60fps Neon Simulations, Deep Concepts &amp; Guided Auto-Solve</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
+        <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
+        <button class="btn btn-sfx active" id="sfxToggleBtn" onclick="toggleSfx()">🎵 SFX On</button>
+        <button class="btn btn-save" onclick="saveHtmlFile()" title="Download complete 20-Lab Gaming Edition">⬇️ Save HTML</button>
+      </div>
+    </div>
+
+    <!-- Subject Filter Pills + Search -->
+    <div class="filter-row">
+      <div class="subject-pills" id="subjectFilters">
+        <button class="subj-btn active" onclick="filterSubject('all')">All 20</button>
+        <button class="subj-btn" onclick="filterSubject('physics')">⚡ Physics (7)</button>
+        <button class="subj-btn" onclick="filterSubject('chemistry')">🧪 Chemistry (7)</button>
+        <button class="subj-btn" onclick="filterSubject('biology')">🧬 Biology (6)</button>
+      </div>
+      <input type="text" class="search-input" id="labSearch" placeholder="🔍 Search 20 labs (e.g. LCR, PCR, VSEPR)..." oninput="renderLabStrip()" />
+    </div>
+
+    <!-- Scrollable 20-Lab Selector Strip -->
+    <nav class="lab-strip" id="labStrip" aria-label="Select Senior Gaming Lab"></nav>
+  </header>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: ACTIVE INTERACTIVE LAB -->
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <h2 id="labTitle">📡 LCR Series Resonance &amp; AC Circuit</h2>
+          <span class="board-badge" id="labClassBadge">Class 12 Physics</span>
+          <span class="status-badge" id="labBadge">Ready</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="conceptModeBtn" onclick="setDisplayMode('concept')">🎮 Concept Mode</button>
+            <button class="mode-btn" id="formulaModeBtn" onclick="setDisplayMode('formula')">🎓 Board Formula Mode (CBSE/Matric)</button>
+          </div>
+          <button class="btn" onclick="resetCurrentLab()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Missions Bar -->
+      <div class="missions-bar" id="missionsBar"></div>
+
+      <!-- 60fps Dark Neon HTML5 Canvas Stage -->
+      <div class="stage-wrap">
+        <div class="formula-pill" id="formulaPill">Formula</div>
+        <canvas id="labCanvas" class="lab-canvas" width="900" height="360"></canvas>
+      </div>
+
+      <!-- Dedicated NON-OVERLAPPING Inline Live Coach & Deep Explanation Bar -->
+      <div class="coach-bar state-info" id="coachBar">
+        <div class="coach-top">
+          <div class="coach-left">
+            <div class="coach-icon" id="coachIcon">💡</div>
+            <div>
+              <div class="coach-title" id="coachTitle">Welcome to SharpStudy Ultimate Gaming Edition!</div>
+              <div class="coach-text" id="coachText">Play with the controls below, complete missions to earn XP, or tap Show Me How for a slow guided walkthrough.</div>
+            </div>
+          </div>
+          <div class="coach-actions">
+            <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
+            <button class="btn" onclick="toggleDeepDrawer()">📘 Deep Concept &amp; Exam Trap</button>
+            <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
+          </div>
+        </div>
+        <div class="deep-drawer" id="deepDrawer">
+          <div class="deep-box">
+            <h4>📘 Deep Concept Explanation</h4>
+            <p id="deepConceptText"></p>
+          </div>
+          <div class="deep-box trap-box">
+            <h4>⚠️ CBSE / TN Matric Board Exam Trap</h4>
+            <p id="examTrapText"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic 3-Column Controls Deck -->
+      <div class="controls-deck" id="controlsDeck"></div>
+    </section>
+
+    <!-- RIGHT COLUMN: DOCKED GEMINI AI VIVA & LAB TUTOR -->
+    <aside class="tutor-panel">
+      <div class="tutor-header">
+        <h3>✨ Lab Tutor</h3>
+        <p>Live Telemetry • Board Formulas • Viva Voce Coach</p>
+      </div>
+      <div class="live-state-pill">
+        <span class="live-dot"></span>
+        <span id="liveStateSummary">Live Lab: Ready</span>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">
+          Welcome, Champion! I am your SharpStudy AI Viva &amp; Lab Tutor. Explore all 20 Class 10–12 Physics, Chemistry, and Biology labs and ask me anything!
+          <br />
+          <button class="msg-speak" onclick="VoiceEngine.speak('Welcome, Champion! I am your SharpStudy Lab Tutor. Explore 20 Physics, Chemistry, and Biology labs and try the suggested questions.')">🔊 Read Answer</button>
+        </div>
+      </div>
+      <div class="quick-chips" id="quickChips"></div>
+      <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+        <input type="text" id="chatInput" placeholder="Ask a Viva or concept question..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- LEARN FIRST 3-STEP CONCEPT BRIEFING MODAL -->
+  <div class="modal-backdrop open" id="conceptModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalHeaderTitle">
+      <div class="modal-top">
+        <h3 id="modalHeaderTitle">📖 Learn First</h3>
+        <button class="btn" onclick="closeConceptModal()">Skip ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots" id="modalDots"></div>
+        <canvas id="miniConceptCanvas" class="mini-visual" width="560" height="132"></canvas>
+        <h4 id="modalStepTitle">Step 1</h4>
+        <p id="modalStepText"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="modalPrevBtn" onclick="stepConcept(-1)">← Back</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="conceptPlay" onclick="speakCurrentConcept()">🔊 Play step 1</button>
+          <button class="btn btn-primary" id="modalNextBtn" onclick="stepConcept(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION & SITE INTEGRATION HOOKS
+    ===================================================================== */
+    const LAB_CONFIG = {
+
+
+      NORMAL_SPEECH_RATE: 0.92,
+      SOLVE_SPEECH_RATE: 0.80,
+      SOLVE_STEP_DELAY_MS: 2200
+    };
+
+    /* =====================================================================
+       2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE + WEB AUDIO SFX
+    ===================================================================== */
+    const VoiceEngine = {
+      enabled: true,
+      selectedVoice: null,
+      currentAudio: null,
+
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices.length) return;
+          const preferred = [
+            'microsoft neerja online (natural)',
+            'neerja',
+            'veena',
+            'heera',
+            'kavya',
+            'ananya',
+            'priya',
+            'google english (india)',
+            'samantha',
+            'aria online (natural)'
+          ];
+          let best = null, bestScore = -1;
+          for (const v of voices) {
+            const name = v.name.toLowerCase();
+            const lang = (v.lang || '').toLowerCase();
+            let score = lang.includes('en-in') ? 70 : (lang.startsWith('en') ? 20 : 0);
+            preferred.forEach((p, idx) => {
+              if (name.includes(p)) score += (110 - idx * 9);
+            });
+            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
+            if (name.includes('female') || name.includes('woman')) score += 12;
+            if (/(male|ravi|prabhat|david|mark|daniel|george|alex|guy|richard)/i.test(name)) score -= 95;
+            if (score > bestScore) { bestScore = score; best = v; }
+          }
+          this.selectedVoice = best;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      },
+
+      stop() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (this.currentAudio) {
+          this.currentAudio.pause();
+          this.currentAudio = null;
+        }
+      },
+
+      async speak(text, { slow = false } = {}) {
+        if (!this.enabled || !text) return;
+        this.stop();
+        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
+
+
+        if (!('speechSynthesis' in window)) return;
+        return new Promise(resolve => {
+          const u = new SpeechSynthesisUtterance(text);
+          if (this.selectedVoice) u.voice = this.selectedVoice;
+          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
+          u.rate = rate;
+          u.pitch = 1.02;
+          u.onend = resolve;
+          u.onerror = resolve;
+          window.speechSynthesis.speak(u);
+        });
+      }
+    };
+    VoiceEngine.init();
+
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      play(type) {
+        if (!this.enabled) return;
+        try {
+          if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.connect(g); g.connect(this.ctx.destination);
+          if (type === 'win') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523, now);
+            osc.frequency.setValueAtTime(659, now + 0.08);
+            osc.frequency.setValueAtTime(784, now + 0.16);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.start(now); osc.stop(now + 0.36);
+          } else if (type === 'buzz') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(140, now);
+            g.gain.setValueAtTime(0.12, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now); osc.stop(now + 0.24);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(660, now + 0.06);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now); osc.stop(now + 0.09);
+          }
+        } catch (_) {}
+      }
+    };
+
+    function toggleVoice() {
+      VoiceEngine.enabled = !VoiceEngine.enabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      btn.classList.toggle('active', VoiceEngine.enabled);
+      btn.textContent = VoiceEngine.enabled ? '🔊 Voice On' : '🔇 Voice Off';
+      if (!VoiceEngine.enabled) VoiceEngine.stop();
+    }
+
+    function toggleSfx() {
+      SFX.enabled = !SFX.enabled;
+      const btn = document.getElementById('sfxToggleBtn');
+      btn.classList.toggle('active', SFX.enabled);
+      btn.textContent = SFX.enabled ? '🎵 SFX On' : '🔇 SFX Off';
+    }
+
+    function saveHtmlFile() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sharpstudy-senior-gaming-lab-20.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       3. ALL 20 INTERACTIVE SENIOR GAMING LABS CATALOG
+    ===================================================================== */
+    const LABS = [
+      // ==================== PHYSICS (7) ====================
+      {
+        id: 'lcr', subject: 'physics', cls: 'Class 12', icon: '📡', short: 'LCR Resonance',
+        title: '📡 LCR Series Resonance & AC Circuit',
+        missions: [
+          { id: 1, label: '📡 Tune Frequency to Resonance (XL = XC) & Power Radio Tower' },
+          { id: 2, label: '📉 Halve Inductance L & Re-Tune Resonance' }
+        ],
+        deep: 'In a series LCR AC circuit, inductive reactance XL = 2πfL opposes high frequencies, while capacitive reactance XC = 1/(2πfC) opposes low frequencies. At the resonant frequency f0 = 1/(2π√LC), XL cancels XC completely, impedance drops to its minimum Z = R, phase angle φ = 0°, and current surges to maximum!',
+        trap: 'Board Exam Trap: Students often forget to convert mH (×10⁻³) and μF (×10⁻⁶) into SI units before plugging into f0 = 1/(2π√LC). Also remember: at resonance, VL and VC can individually exceed the source voltage V, because they are 180° out of phase!',
+        chips: ['What happens to Impedance Z at resonance?', 'Write the resonant frequency formula f0', 'Why is power factor cos φ = 1 at resonance?'],
+        concepts: [
+          { t: '1. Reactance Tug-of-War (XL vs XC)', d: 'An Inductor (L) resists fast AC changes, while a Capacitor (C) resists slow AC changes. They pull voltage phasors in exact opposite directions!' },
+          { t: '2. Resonance: XL Cancels XC!', d: 'Tune AC frequency until XL = XC! The opposite phasors cancel out, impedance drops to just R, and maximum current blasts power to the radio tower!' },
+          { t: '3. Sharpness & Radio Tuning', d: 'This exact resonance principle lets your car radio lock onto one station frequency while rejecting all other stations!' }
+        ]
+      },
+      {
+        id: 'cyclotron', subject: 'physics', cls: 'Class 12', icon: '🌀', short: 'Cyclotron',
+        title: '🌀 Cyclotron Particle Accelerator',
+        missions: [
+          { id: 1, label: '💥 Accelerate Proton Spiral to Smash the Glowing Target' },
+          { id: 2, label: '🧲 Double Magnetic Field B & Observe Tighter Orbit' }
+        ],
+        deep: 'A Cyclotron uses a perpendicular magnetic field B to bend protons in semicircles inside two hollow D-shaped metal Dees, while an alternating electric field across the gap kicks them faster on every crossing. Remarkably, cyclotron frequency f = qB/(2πm) is independent of speed and radius!',
+        trap: 'Board Exam Trap: Magnetic force does ZERO work on the proton (it only bends the path); ONLY the electric field in the Dee gap increases kinetic energy! Also, cyclotrons cannot accelerate electrons easily because their tiny mass causes rapid relativistic mass increase.',
+        chips: ['Why does the magnetic field do zero work?', 'Write the cyclotron frequency formula', 'Why can’t a cyclotron easily accelerate electrons?'],
+        concepts: [
+          { t: '1. Two Hollow Metal Dees', d: 'Protons spin inside two D-shaped chambers bathed in a perpendicular magnetic field B that curves them into semicircles.' },
+          { t: '2. Electric Kick Across the Gap', d: 'Every time a proton crosses the central gap, the alternating voltage flips polarity and kicks it faster — making its spiral radius grow larger!' },
+          { t: '3. Target Collision!', d: 'Once the proton spirals out to the outer rim, it shoots out the deflector window and smashes the glowing target!' }
+        ]
+      },
+      {
+        id: 'optics', subject: 'physics', cls: 'Class 12', icon: '🔭', short: 'Microscope/Telescope',
+        title: '🔭 Compound Microscope & Telescope Optics',
+        missions: [
+          { id: 1, label: '🔬 Focus Compound Microscope on Cell (Mag ≥ 40×)' },
+          { id: 2, label: '🪐 Switch to Astronomical Telescope & Focus on Saturn' }
+        ],
+        deep: 'A Compound Microscope uses a short-focal-length Objective (fo) to form a magnified real image inside the focal length of the Eyepiece (fe), yielding total magnification M ≈ (L/fo)(D/fe). An Astronomical Telescope uses a large-aperture, long-fo Objective and short-fe Eyepiece for M = fo/fe.',
+        trap: 'Board Exam Trap: Never mix up Microscope and Telescope objectives! A Microscope has a SMALL fo objective, whereas a Telescope has a LARGE fo objective (to gather maximum starlight and boost M = fo/fe).',
+        chips: ['Difference between Microscope & Telescope objective?', 'Write the Telescope magnification formula', 'Why does a Telescope need a large objective aperture?'],
+        concepts: [
+          { t: '1. Two Lenses Work Together', d: 'Both Microscopes and Telescopes use an Objective lens (front) and an Eyepiece lens (near your eye) to multiply magnification!' },
+          { t: '2. Compound Microscope (Tiny Cells)', d: 'Uses a short focal-length objective to magnify a nearby microscopic cell up to 50×–100×!' },
+          { t: '3. Astronomical Telescope (Distant Saturn)', d: 'Uses a long focal-length objective (fo) and short eyepiece (fe) so M = fo / fe brings distant planets into crisp focus!' }
+        ]
+      },
+      {
+        id: 'rutherford', subject: 'physics', cls: 'Class 12', icon: '⚛️', short: 'Rutherford & Bohr',
+        title: '⚛️ Rutherford Gold Foil & Bohr Hydrogen Spectrum',
+        missions: [
+          { id: 1, label: '💥 Fire Alpha Beam & Catch a Rare Back-Scatter (>90°)' },
+          { id: 2, label: '🌈 Trigger Visible Balmer Photon (n=3 → n=2 Red 656nm)' }
+        ],
+        deep: 'Rutherford’s alpha-scattering experiment proved most of an atom is empty space (99.9% pass straight through), while rare >90° deflections revealed a tiny, dense, positively charged nucleus. Bohr’s model quantized orbits (En = −13.6/n² eV), explaining discrete Balmer (visible) and Lyman (UV) emission lines.',
+        trap: 'Board Exam Trap: Transitions ending at n = 1 emit UV (Lyman series); transitions ending at n = 2 emit VISIBLE light (Balmer series); ending at n = 3 emit Infrared (Paschen).',
+        chips: ['What did rare 180° alpha back-scattering prove?', 'Which transitions produce the visible Balmer series?', 'State Bohr’s energy formula En = -13.6/n² eV'],
+        concepts: [
+          { t: '1. Rutherford’s Gold Foil Surprise', d: 'Firing positive alpha particles at thin gold foil: almost all zip straight through empty space, but a rare head-on hit bounces right back!' },
+          { t: '2. Bohr’s Quantized Energy Levels', d: 'Electrons orbit only in fixed energy shells (n = 1, 2, 3, 4, 5). Jumping down releases a photon of exact color!' },
+          { t: '3. Visible Balmer Rainbow', d: 'Drops to n = 2 emit visible Balmer photons: n=3→2 is glowing Red (656nm), n=4→2 is Cyan (486nm), and n=5→2 is Violet!' }
+        ]
+      },
+      {
+        id: 'escape', subject: 'physics', cls: 'Class 11', icon: '🚀', short: 'Escape Velocity',
+        title: '🚀 Escape Velocity & Satellite Orbits',
+        missions: [
+          { id: 1, label: '🛰️ Achieve Stable Circular Orbit around Earth (7.9 km/s)' },
+          { id: 2, label: '🚀 Break Free with Escape Velocity (≥ 11.2 km/s)' }
+        ],
+        deep: 'Orbital velocity vo = √(GM/R) keeps a satellite falling continuously around a planet in a circular path (~7.9 km/s for Earth). Escape velocity ve = √(2GM/R) = √2 · vo (~11.2 km/s for Earth) gives enough kinetic energy to overcome gravitational potential energy forever.',
+        trap: 'Board Exam Trap: Escape velocity is INDEPENDENT of the rocket’s mass and launch angle! Remember the exact ratio: ve = √2 × vo ≈ 1.414 × vo.',
+        chips: ['Relationship between Escape & Orbital velocity?', 'Does Escape Velocity depend on rocket mass?', 'Why is Moon’s escape velocity only 2.4 km/s?'],
+        concepts: [
+          { t: '1. Crash vs. Circular Orbit', d: 'Launch too slowly and gravity pulls the rocket down. Hit orbital speed vo (7.9 km/s on Earth) and it circles the planet endlessly!' },
+          { t: '2. Elliptical Orbit', d: 'Launch between vo and ve (e.g. 9.5 km/s) and the satellite swings out into a stretched oval ellipse!' },
+          { t: '3. Escape Velocity (ve = √2·vo)', d: 'Hit 11.2 km/s on Earth (or just 2.4 km/s on the Moon!) and the rocket breaks free of gravity into deep space!' }
+        ]
+      },
+      {
+        id: 'doppler', subject: 'physics', cls: 'Class 11', icon: '✈️', short: 'Doppler & Sonic Boom',
+        title: '✈️ Doppler Effect & Sonic Boom',
+        missions: [
+          { id: 1, label: '🚑 Hear Frequency Shift at Subsonic Speed (Mach 0.6)' },
+          { id: 2, label: '💥 Break the Sound Barrier (Mach ≥ 1.1) for a Sonic Boom!' }
+        ],
+        deep: 'When a sound source moves toward an observer, wavefronts bunch up (shorter λ, higher pitch: f\' = f · v/(v − vs)). When moving away, waves stretch out (lower pitch). At Mach ≥ 1 (vs ≥ v), waves pile up into a glowing Mach Shock Cone (sin θ = 1/Mach), creating a Sonic Boom!',
+        trap: 'Board Exam Trap: Be careful with the sign in the denominator of f\' = f · v/(v ∓ vs)! Approaching source = MINUS sign (higher frequency); receding source = PLUS sign (lower frequency).',
+        chips: ['Write the Doppler formula for an approaching source', 'What causes a Sonic Boom at Mach 1?', 'How does the Mach Cone angle change at Mach 1.5?'],
+        concepts: [
+          { t: '1. Bunching Wavefronts', d: 'As a siren or jet races forward, it chases its own sound waves — squishing wavefronts in front (higher pitch) and stretching them behind (lower pitch)!' },
+          { t: '2. Breaking Mach 1.0 (Sound Barrier)', d: 'At Mach 1.0 (343 m/s), the jet catches up to its own sound waves, piling them into a super-dense pressure wall!' },
+          { t: '3. Supersonic Mach Cone', d: 'Above Mach 1.0, the jet outruns its own sound, trailing a glowing V-shaped Mach Cone that hits observers as a thunderous Sonic Boom!' }
+        ]
+      },
+      {
+        id: 'logic', subject: 'physics', cls: 'Class 12', icon: '🔐', short: 'Logic Gates Vault',
+        title: '🔐 Logic Gates Cyber-Vault',
+        missions: [
+          { id: 1, label: '🔓 Unlock Vault with XOR Gate (A=1, B=0 → Y=1)' },
+          { id: 2, label: '🔐 Test Universal NAND Gate (Only 0 when A=1 & B=1)' }
+        ],
+        deep: 'Digital electronics runs on binary Boolean logic (0 = LOW, 1 = HIGH). Basic gates are AND (Y=A·B), OR (Y=A+B), and NOT (Y=Ā). NAND and NOR are Universal Gates because ANY other logic gate can be built using only NAND or only NOR gates!',
+        trap: 'Board Exam Trap: Don’t confuse XOR with OR! For A=1, B=1, OR outputs 1, whereas XOR (Exclusive-OR) outputs 0 because inputs are equal.',
+        chips: ['Why are NAND and NOR called Universal Gates?', 'Difference between OR and XOR truth tables?', 'Write De Morgan’s Theorems'],
+        concepts: [
+          { t: '1. Binary Signals (0 = OFF, 1 = ON)', d: 'Computers think in neon electrical pulses: 0 means LOW voltage (off) and 1 means HIGH voltage (on).' },
+          { t: '2. Basic & Universal Gates', d: 'Swap between AND, OR, NOT, NAND, NOR, and XOR gates to watch how neon pulses combine to unlock the Cyber-Vault!' },
+          { t: '3. Live Truth Table', d: 'Every toggle highlights the exact active row in the Boolean Truth Table on screen!' }
+        ]
+      },
+
+      // ==================== CHEMISTRY (7) ====================
+      {
+        id: 'vsepr', subject: 'chemistry', cls: 'Class 11', icon: '💠', short: 'VSEPR 3D Shapes',
+        title: '💠 VSEPR 3D Molecular Geometry',
+        missions: [
+          { id: 1, label: '💧 Compare CH₄ (109.5°) vs H₂O (104.5°) Lone-Pair Repulsion' },
+          { id: 2, label: '💎 Inspect Octahedral SF₆ (90° Bond Angles)' }
+        ],
+        deep: 'VSEPR Theory states that electron pairs around a central atom arrange themselves as far apart as possible to minimize repulsion. Because Lone Pairs (LP) sit closer to the nucleus than Bond Pairs (BP), repulsion follows LP–LP > LP–BP > BP–BP, squeezing bond angles from 109.5° (CH₄) → 107° (NH₃) → 104.5° (H₂O)!',
+        trap: 'Board Exam Trap: Always distinguish Electron Geometry from Molecular Shape! H₂O has Tetrahedral electron geometry (4 pairs), but its Molecular Shape is BENT / V-shaped because of 2 lone pairs.',
+        chips: ['Why is H₂O bond angle 104.5° instead of 109.5°?', 'State the VSEPR repulsion order', 'Difference between Electron Geometry & Molecular Shape?'],
+        concepts: [
+          { t: '1. Electron Pairs Push Each Other Away', d: 'Negative electron clouds around a central atom repel each other into symmetric 3D shapes like Trigonal Planar (120°) and Tetrahedral (109.5°)!' },
+          { t: '2. Lone Pairs Are Extra Bulky!', d: 'Replacing a bond with a glowing Lone Pair squeezes the remaining bonds closer together: CH₄ (109.5°) → NH₃ (107°) → H₂O (104.5°)!' },
+          { t: '3. 3D Rotating Molecules', d: 'Switch between 5 classic CBSE molecules and watch them rotate live in 3D with glowing lone-pair lobes!' }
+        ]
+      },
+      {
+        id: 'buffer', subject: 'chemistry', cls: 'Class 11–12', icon: '🛡️', short: 'pH Buffer Defender',
+        title: '🛡️ Buffer Solution & pH Defender',
+        missions: [
+          { id: 1, label: '💥 Drop HCl into Plain Water & Watch pH Crash!' },
+          { id: 2, label: '🛡️ Defend pH (~4.7) in Acetate Buffer Against 3 Acid Drops' }
+        ],
+        deep: 'An Acidic Buffer contains a weak acid (CH₃COOH) and its conjugate base salt (CH₃COONa). Added H⁺ ions are neutralized by CH₃COO⁻, while added OH⁻ ions are neutralized by CH₃COOH — keeping pH steady according to Henderson-Hasselbalch: pH = pKa + log([Salt]/[Acid])!',
+        trap: 'Board Exam Trap: A buffer does NOT keep pH at 7.0! An Acetate buffer defends around its pKa (~4.74), while an Ammonia buffer defends around ~9.25.',
+        chips: ['Write the Henderson-Hasselbalch equation', 'How does Acetate Buffer neutralize added HCl?', 'Why does Plain Water pH crash immediately?'],
+        concepts: [
+          { t: '1. Plain Water Has Zero Defense', d: 'Drop strong HCl acid into Plain Water and pH crashes from 7.0 straight down to 2.0!' },
+          { t: '2. Meet the Buffer Shield Team', d: 'An Acetate Buffer holds both Weak Acid (CH₃COOH) and Acetate Ions (CH₃COO⁻) ready to neutralize both acid and base attacks!' },
+          { t: '3. Defending Human Blood & Labs', d: 'This exact buffer chemistry keeps your human blood safely locked at pH 7.4!' }
+        ]
+      },
+      {
+        id: 'electroplating', subject: 'chemistry', cls: 'Class 12', icon: '🔑', short: 'Electroplating',
+        title: "🔑 Electroplating & Faraday's Laws",
+        missions: [
+          { id: 1, label: '🥉 Electroplate ≥ 1.0 g of Copper onto the Key' },
+          { id: 2, label: '🥈 Switch to Silver & Observe Higher Mass Deposited' }
+        ],
+        deep: 'Faraday’s First Law states that mass deposited at an electrode is directly proportional to total charge passed: m = Z · I · t = (M / nF) · I · t. The object to be plated (Key) MUST be connected to the Cathode (−), while pure plating metal forms the Anode (+).',
+        trap: 'Board Exam Trap: Always connect the object to be plated to the CATHODE (−), never the Anode! Also remember Silver (Ag⁺, M=108, n=1) deposits much more mass per Coulomb than Copper (Cu²⁺, M=63.5, n=2).',
+        chips: ['State Faraday’s First Law (m = ZIt)', 'Why is the Key connected to the Cathode (−)?', 'Why does Silver deposit more mass than Copper?'],
+        concepts: [
+          { t: '1. Key at Cathode (−), Pure Metal at Anode (+)', d: 'Positive metal ions (Cu²⁺ or Ag⁺) swim toward the negative Cathode key, gain electrons, and coat it in gleaming metal!' },
+          { t: '2. Faraday’s Law: m = Z × I × t', d: 'Higher Current (I) and longer Time (t) pass more Coulombs of charge, plating a thicker, heavier metallic layer!' },
+          { t: '3. Copper vs. Silver Equivalent Weight', d: 'Because Silver has a higher electrochemical equivalent Z than Copper, the same current plates over 3× more mass of Silver!' }
+        ]
+      },
+      {
+        id: 'maxwell', subject: 'chemistry', cls: 'Class 12', icon: '📈', short: 'Maxwell-Boltzmann',
+        title: '📈 Maxwell-Boltzmann & Catalyst Arena',
+        missions: [
+          { id: 1, label: '🔥 Heat to 500K & Watch the Curve Flatten and Shift Right' },
+          { id: 2, label: '✨ Activate Catalyst to Lower Ea & Triple Effective Collisions' }
+        ],
+        deep: 'The Maxwell-Boltzmann curve shows the distribution of molecular kinetic energies. Only the shaded area to the right of Activation Energy (Ea) has enough energy to react. Raising Temperature flattens and shifts the peak right; a Catalyst shifts the Ea barrier LEFT without changing the curve!',
+        trap: 'Board Exam Trap: A Catalyst NEVER changes the shape of the Maxwell-Boltzmann curve or ΔH of the reaction — it ONLY lowers the Activation Energy (Ea) threshold line to the left!',
+        chips: ['How does Temperature change the Maxwell-Boltzmann curve?', 'Does a Catalyst change the curve shape or Ea?', 'What does the shaded area past Ea represent?'],
+        concepts: [
+          { t: '1. Not All Molecules Have the Same Speed', d: 'In any gas, some molecules crawl, most move at medium speed, and a few super-fast ones sit in the high-energy tail!' },
+          { t: '2. Crossing the Activation Energy (Ea) Wall', d: 'Only molecules in the glowing green shaded zone past Ea collide hard enough to react!' },
+          { t: '3. Heat vs. Catalyst Superpower', d: 'Heating shifts the whole curve right; adding a Catalyst moves the Ea wall LEFT — unlocking a huge wave of reacting molecules!' }
+        ]
+      },
+      {
+        id: 'lattice', subject: 'chemistry', cls: 'Class 12', icon: '🧊', short: 'Crystal Lattice 3D',
+        title: '🧊 Crystal Lattice 3D Unit Cell',
+        missions: [
+          { id: 1, label: '🧊 Inspect FCC Unit Cell (Z = 4, 74% Packing)' },
+          { id: 2, label: '🔪 Toggle Slice View to See Corner (1/8) & Face (1/2) Shares' }
+        ],
+        deep: 'Crystals repeat tiny 3D Unit Cells. Simple Cubic (SC) has 8 corners × 1/8 = 1 atom (52.4% packing). Body-Centered Cubic (BCC) adds 1 center atom → Z = 2 (68%). Face-Centered Cubic (FCC) adds 6 face atoms × 1/2 → Z = 4 (74% maximum packing)!',
+        trap: 'Board Exam Trap: Students often count 8 corner spheres as 8 atoms! Remember each corner is shared by 8 neighboring unit cells (contribution = 1/8), and each face-center is shared by 2 cells (contribution = 1/2).',
+        chips: ['How many atoms (Z) are in SC, BCC, and FCC?', 'What is the packing efficiency of FCC vs BCC?', 'Why does a corner atom contribute only 1/8?'],
+        concepts: [
+          { t: '1. Three Classic Cubic Unit Cells', d: 'Explore 3D-rotating Simple Cubic (SC), Body-Centered (BCC), and Face-Centered (FCC) crystal structures!' },
+          { t: '2. Counting Shared Atoms (Z)', d: 'Each corner contributes 1/8, each face center contributes 1/2, and a body center contributes 1 full atom!' },
+          { t: '3. Packing Efficiency', d: 'FCC packs spheres tightest at 74% (like Gold & Copper), BCC packs at 68% (Iron), and SC at 52.4%!' }
+        ]
+      },
+      {
+        id: 'sn1sn2', subject: 'chemistry', cls: 'Class 12', icon: '☂️', short: 'SN1 vs SN2',
+        title: '☂️ SN1 vs SN2 Reaction Mechanism',
+        missions: [
+          { id: 1, label: '☂️ Trigger SN2 Backside Attack & Walden Umbrella Inversion' },
+          { id: 2, label: '⚖️ Trigger SN1 Planar Carbocation & Racemic 50:50 Mixture' }
+        ],
+        deep: 'SN2 is a 1-step concerted mechanism favored by Primary (1°) haloalkanes: the nucleophile attacks from the backside, flipping the 3D bonds like an umbrella in the wind (Walden Inversion). SN1 is a 2-step mechanism favored by Tertiary (3°) haloalkanes via a flat sp² carbocation, giving a 50:50 racemic mixture.',
+        trap: 'Board Exam Trap: SN2 reactivity order is 1° > 2° > 3° (less steric hindrance), whereas SN1 reactivity order is 3° > 2° > 1° (more stable tertiary carbocation)!',
+        chips: ['What is Walden Inversion in SN2?', 'Why does SN1 produce a Racemic Mixture?', 'Compare 1° vs 3° reactivity in SN1 and SN2'],
+        concepts: [
+          { t: '1. SN2: One-Step Backside Attack', d: 'On an uncrowded 1° carbon, the Nucleophile (OH⁻) attacks from the back while the Leaving Group (Br⁻) pops off the front!' },
+          { t: '2. Walden Umbrella Inversion', d: 'Just like an umbrella flipping inside-out in a gust of wind, the three bonds invert 100%!' },
+          { t: '3. SN1: Two-Step Planar Carbocation', d: 'On a crowded 3° carbon, Br⁻ leaves first, creating a flat carbocation that OH⁻ can attack equally from left or right (50:50 Racemic)!' }
+        ]
+      },
+      {
+        id: 'carnot', subject: 'chemistry', cls: 'Class 11', icon: '⚙️', short: 'Carnot Engine',
+        title: '⚙️ Carnot Heat Engine & P-V Cycle',
+        missions: [
+          { id: 1, label: '🔥 Reach Carnot Efficiency η ≥ 60% (High TH, Low TC)' },
+          { id: 2, label: '❄️ Lower Cold Sink TC to 250K & Watch P-V Work Expand' }
+        ],
+        deep: 'A Carnot Engine runs a reversible 4-step cycle: Isothermal Expansion, Adiabatic Expansion, Isothermal Compression, and Adiabatic Compression. Its maximum theoretical efficiency is η = 1 − (TC / TH), where temperatures MUST be in Kelvin!',
+        trap: 'Board Exam Trap: NEVER plug Celsius (°C) into η = 1 − TC/TH! Always convert to Kelvin (K = °C + 273) first. Also, 100% efficiency is impossible because TC = 0 K (Absolute Zero) is unattainable.',
+        chips: ['Write the Carnot efficiency formula', 'Why can a heat engine never be 100% efficient?', 'What are the 4 strokes of a Carnot cycle?'],
+        concepts: [
+          { t: '1. Four Reversible Thermodynamic Strokes', d: 'Watch the glowing piston expand and compress while a live tracer loops around the Pressure-Volume (P-V) diagram!' },
+          { t: '2. Enclosed Area = Useful Work (W)', d: 'The glowing shaded area inside the P-V loop equals the exact mechanical work extracted each cycle!' },
+          { t: '3. Efficiency η = 1 − TC / TH', d: 'Boost Hot Source TH and cool Cold Sink TC (in Kelvin!) to maximize efficiency!' }
+        ]
+      },
+
+      // ==================== BIOLOGY (6) ====================
+      {
+        id: 'dogma', subject: 'biology', cls: 'Class 12', icon: '🧬', short: 'Central Dogma',
+        title: '🧬 Central Dogma: Transcription & Translation',
+        missions: [
+          { id: 1, label: '📜 Transcribe DNA Template into mRNA (A→U, T→A, G↔C)' },
+          { id: 2, label: '🔗 Translate All 3 Codons into a Glowing Protein Chain' }
+        ],
+        deep: 'The Central Dogma of Molecular Biology describes genetic information flow: DNA → (Transcription) → mRNA → (Translation at Ribosome) → Protein. In RNA, Uracil (U) replaces Thymine (T). Each 3-base mRNA Codon pairs with a complementary tRNA Anticodon carrying a specific Amino Acid!',
+        trap: 'Board Exam Trap: During Transcription, DNA Adenine (A) pairs with RNA URACIL (U), NOT Thymine (T)! And AUG is the universal Start Codon coding for Methionine (Met).',
+        chips: ['Difference between Transcription & Translation?', 'Why does mRNA have Uracil (U) instead of Thymine (T)?', 'What is the Start Codon AUG?'],
+        concepts: [
+          { t: '1. Step 1: Transcription (DNA → mRNA)', d: 'RNA Polymerase unzips the DNA double helix and builds a single-stranded mRNA copy using Uracil (U) in place of Thymine!' },
+          { t: '2. Step 2: Translation at the Ribosome', d: 'The mRNA slides into the Ribosome factory, which reads genetic letters 3 at a time (Codons like AUG, GGC, UUU)!' },
+          { t: '3. Assembling the Protein Chain', d: 'Matching tRNA carriers dock and snap Amino Acids together into a glowing polypeptide protein!' }
+        ]
+      },
+      {
+        id: 'action', subject: 'biology', cls: 'Class 11', icon: '⚡', short: 'Action Potential',
+        title: '⚡ Action Potential & Nerve Impulse',
+        missions: [
+          { id: 1, label: '⚡ Cross −55 mV Threshold to Fire a +30 mV Spike!' },
+          { id: 2, label: '🚀 Toggle Myelinated Axon for Fast Saltatory Jumping' }
+        ],
+        deep: 'A resting neuron holds −70 mV inside. A strong stimulus crossing −55 mV threshold snaps Voltage-Gated Na⁺ channels open, flooding Na⁺ inside (Depolarization to +30 mV). Then K⁺ rushes out (Repolarization), briefly dips (Hyperpolarization), and the Na⁺/K⁺ pump restores −70 mV!',
+        trap: 'Board Exam Trap: Action potentials obey the "All-or-None Law" — a weak stimulus below −55 mV produces ZERO spike, while any stimulus above −55 mV fires the exact same full +30 mV spike!',
+        chips: ['What is the All-or-None Law?', 'Which ion causes Depolarization vs Repolarization?', 'What is Saltatory Conduction in myelinated axons?'],
+        concepts: [
+          { t: '1. Resting Potential (−70 mV)', d: 'At rest, your neuron membrane is polarized at −70 mV with Na⁺ waiting outside and K⁺ inside.' },
+          { t: '2. Depolarization Spike (+30 mV)', d: 'Fire a strong stimulus past −55 mV! Na⁺ channels burst open and the oscilloscope shoots up to +30 mV!' },
+          { t: '3. Saltatory Jumping Along Myelin', d: 'In myelinated axons, the nerve impulse leaps rapidly from Node to Node of Ranvier — up to 10× faster!' }
+        ]
+      },
+      {
+        id: 'pcr', subject: 'biology', cls: 'Class 12', icon: '🧫', short: 'PCR Cycler',
+        title: '🧫 PCR Thermal Cycler (DNA Amplification)',
+        missions: [
+          { id: 1, label: '🔥 Complete Cycle 1 (94°C → 55°C → 72°C) to Double DNA' },
+          { id: 2, label: '📈 Amplify DNA to ≥ 32 Copies (5+ Cycles: 2ⁿ)' }
+        ],
+        deep: 'Polymerase Chain Reaction (PCR) amplifies a single DNA segment into billions of copies using 3 repeating thermal steps: 1) Denaturation at 94°C (splits DNA strands), 2) Annealing at 55°C (primers bind), and 3) Extension at 72°C (thermostable Taq Polymerase from Thermus aquaticus builds new strands).',
+        trap: 'Board Exam Trap: Always name Taq Polymerase (isolated from the hot-spring bacterium Thermus aquaticus) — normal human DNA polymerase would denature at 94°C!',
+        chips: ['What are the 3 steps & temperatures of PCR?', 'Why is Taq Polymerase essential in PCR?', 'How many DNA copies exist after n cycles (2ⁿ)?'],
+        concepts: [
+          { t: '1. Denaturation (94°C)', d: 'High heat breaks hydrogen bonds, unzipping double-stranded DNA into two single templates!' },
+          { t: '2. Annealing (55°C)', d: 'Cooling lets short DNA Primers lock onto the exact target region!' },
+          { t: '3. Extension (72°C) & 2ⁿ Growth', d: 'Heat-proof Taq Polymerase zips along both strands, doubling DNA every cycle: 1 → 2 → 4 → 8 → 16 → 32!' }
+        ]
+      },
+      {
+        id: 'cardiac', subject: 'biology', cls: 'Class 11', icon: '❤️', short: 'Cardiac & ECG',
+        title: '❤️ Cardiac Cycle & Live ECG Monitor',
+        missions: [
+          { id: 1, label: '📈 Inspect Normal P-QRS-T Waves at Resting 72 BPM' },
+          { id: 2, label: '🏃 Switch to Exercise Mode (140 BPM) & Watch Cardiac Output Double' }
+        ],
+        deep: 'Each heartbeat (~0.8 s at 72 BPM) cycles through Atrial Systole, Ventricular Systole, and Joint Diastole. On an ECG: the P-wave marks Atrial Depolarization, the sharp QRS complex marks Ventricular Depolarization (pumping blood out), and the T-wave marks Ventricular Repolarization!',
+        trap: 'Board Exam Trap: "Lub" (S1) is the closing of AV valves (tricuspid/bicuspid) at ventricular systole; "Dub" (S2) is the closing of Semilunar valves at ventricular diastole!',
+        chips: ['What do P, QRS, and T waves represent on an ECG?', 'What causes the Lub and Dub heart sounds?', 'Formula for Cardiac Output (SV × HR)?'],
+        concepts: [
+          { t: '1. Four-Chamber Double Circulation', d: 'Blue deoxygenated blood enters Right Atrium → Right Ventricle → Lungs; Red oxygenated blood enters Left Atrium → Left Ventricle → Body!' },
+          { t: '2. Live Scrolling P-QRS-T ECG', d: 'Watch the neon green hospital ECG trace P (Atria contract), QRS (Ventricles pump), and T (Ventricles reset) in perfect sync!' },
+          { t: '3. Exercise Mode Boost', d: 'Switch to Exercise Mode to see Heart Rate climb to 140 BPM and Cardiac Output (SV × HR) surge!' }
+        ]
+      },
+      {
+        id: 'lightrxn', subject: 'biology', cls: 'Class 11', icon: '⚡', short: 'ATP Synthase',
+        title: '⚡ Photosynthesis Light Reaction & ATP Synthase',
+        missions: [
+          { id: 1, label: '☀️ Blast PS-II & PS-I to Spin the ATP Synthase Turbine' },
+          { id: 2, label: '🔋 Generate ≥ 6 ATP & 6 NADPH Molecules' }
+        ],
+        deep: 'In the Thylakoid Membrane, photons hit Photosystem II (P680), splitting water (Photolysis: 2H₂O → 4H⁺ + O₂ + 4e⁻) and exciting electrons down the Z-Scheme Electron Transport Chain to PS-I (P700), making NADPH. The proton (H⁺) gradient spins ATP Synthase like a molecular turbine to make ATP!',
+        trap: 'Board Exam Trap: Oxygen (O₂) released during photosynthesis comes from the PHOTOLYSIS OF WATER (at PS-II), NOT from CO₂! And Non-Cyclic photophosphorylation makes both ATP and NADPH.',
+        chips: ['Where does the released Oxygen (O₂) come from?', 'How does the H⁺ gradient power ATP Synthase?', 'Difference between Cyclic & Non-Cyclic photophosphorylation?'],
+        concepts: [
+          { t: '1. Photons Excite Chlorophyll (PS-II)', d: 'Fire sunlight photons at Photosystem II to split water (releasing O₂!) and launch glowing electrons down the membrane!' },
+          { t: '2. Proton (H⁺) Gradient Builds Up', d: 'As electrons race through Cytochrome b6f to PS-I (forming NADPH), H⁺ protons pile up inside the thylakoid lumen!' },
+          { t: '3. Spinning ATP Synthase Turbine', d: 'Protons rush back through ATP Synthase, spinning the rotor to forge glowing ATP energy coins!' }
+        ]
+      },
+      {
+        id: 'lacoperon', subject: 'biology', cls: 'Class 12', icon: '🎛️', short: 'Lac Operon Switch',
+        title: '🎛️ Lac Operon Gene Switch (Jacob & Monod)',
+        missions: [
+          { id: 1, label: '🥛 Add Lactose (No Glucose) to Switch Lac Operon FULL ON!' },
+          { id: 2, label: '🚫 Remove Lactose to Watch Repressor Block RNA Polymerase' }
+        ],
+        deep: 'In E. coli, the Lac Operon is an inducible gene switch (Promoter, Operator, lacZ, lacY, lacA). Without Lactose, the Repressor protein locks onto the Operator, blocking RNA Polymerase (OFF). When Lactose (Inducer) is present, it binds the Repressor so it detaches — letting RNA Polymerase transcribe all 3 enzymes!',
+        trap: 'Board Exam Trap: Lactose (specifically Allolactose) is the INDUCER, and the lacI regulator gene is ALWAYS transcribed constitutively! Also remember what each gene makes: lacZ = β-galactosidase, lacY = permease, lacA = transacetylase.',
+        chips: ['What is the role of Lactose (Inducer)?', 'Which enzymes do lacZ, lacY, and lacA code for?', 'What happens when both Glucose and Lactose are present?'],
+        concepts: [
+          { t: '1. Default State: Operon OFF (Repressor Locked)', d: 'When no Lactose is around, bacteria save energy! The red Repressor locks onto the Operator like a roadblock, stopping RNA Polymerase.' },
+          { t: '2. Lactose Unlocks the Switch!', d: 'Add Lactose! Glowing Lactose molecules bind to the Repressor, changing its shape so it pops off the DNA!' },
+          { t: '3. Full Transcription (lacZ, lacY, lacA)', d: 'With Low Glucose + Lactose present, RNA Polymerase zooms across the DNA, producing β-galactosidase to digest Lactose!' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       4. GLOBAL & PER-LAB INTERACTIVE STATE
+    ===================================================================== */
+    let activeSubject = 'all';
+    let activeLabId = 'lcr';
+    let displayMode = 'concept';
+    let isAutoSolving = false;
+    let solveToken = 0;
+    let animSpeed = 1.0;
+    let animT = 0;
+    let lastCoachSpeech = '';
+    let shakeFrames = 0;
+    const activeMissionByLab = {};
+    const completedMissions = {};
+    const seenBriefings = new Set(['lcr']);
+    let confetti = [];
+    let totalXP = 0;
+    let scoringEnabled = false;
+
+    function makeInitialStates() {
+      const mbMols = Array.from({ length: 24 }, () => ({
+        x: 50 + Math.random() * 240, y: 80 + Math.random() * 200,
+        vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4
+      }));
+      return {
+        lcr: { L: 100, C: 25, R: 20, f: 70 }, // L in mH, C in uF -> f0 = 1/(2pi sqrt(0.1*25e-6)) ≈ 100.6 Hz
+        cyclotron: { B: 1.0, V: 40, running: false, angle: 0, r: 16, energy: 0, smashed: false, sparks: [] },
+        optics: { mode: 'Microscope', fo: 2.0, fe: 4.0, tube: 16 },
+        rutherford: { mode: 'GoldFoil', firing: true, alphas: [], backScatters: 0, nFrom: 3, nTo: 2, photons: [] },
+        escape: { planet: 'Earth', speed: 7.9, launched: false, x: 450, y: 112, vx: 0, vy: 0, trail: [], outcome: '' },
+        doppler: { mach: 0.5, x: 140, rings: [], timer: 0 },
+        logic: { gate: 'XOR', A: 0, B: 0 },
+        vsepr: { mol: 'CH4', rotY: 0, rotX: 0.35 },
+        buffer: { mode: 'Buffer', ph: 4.74, drops: 0, particles: [] },
+        electroplating: { metal: 'Copper', I: 2.0, t: 0, running: false, ions: [] },
+        maxwell: { temp: 300, catalyst: false, mols: mbMols },
+        lattice: { type: 'FCC', slice: false, rot: 0 },
+        sn1sn2: { mech: 'SN2', prog: 0, running: false },
+        carnot: { TH: 600, TC: 300, phase: 0 },
+        dogma: { step: 0, transcribed: false, translated: 0, codons: ['AUG', 'GGC', 'UUU'], aas: ['Met', 'Gly', 'Phe'] },
+        action: { myelinated: false, firing: false, t: 0, trace: Array(120).fill(-70), stim: 0 },
+        pcr: { cycle: 0, stage: 0, running: false, temp: 25, copies: 1 },
+        cardiac: { mode: 'Rest', bpm: 72, ecg: Array(160).fill(0), phase: 0 },
+        lightrxn: { firing: false, ePos: 0, atp: 0, nadph: 0, turbineAng: 0, photons: [] },
+        lacoperon: { lactose: false, glucose: false, polX: 160, proteins: 0 }
+      };
+    }
+
+    let S = makeInitialStates();
+
+    /* =====================================================================
+       5. NAVIGATION, XP MASTERY, MISSIONS & CONFETTI
+    ===================================================================== */
+    function spawnConfetti(cx = 450, cy = 150) {
+      for (let i = 0; i < 36; i++) {
+        confetti.push({
+          x: cx + (Math.random() - 0.5) * 120,
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: (Math.random() - 0.5) * 7,
+          vy: -Math.random() * 5.5 - 1.5,
+          color: ['#38bdf8', '#22c55e', '#f59e0b', '#ec4899', '#a78bfa'][i % 5],
+          life: 70
+        });
+      }
+    }
+
+    function updateXpHeader() {
+      let mastered = 0;
+      LABS.forEach(l => {
+        if (completedMissions[l.id] && completedMissions[l.id].size > 0) mastered++;
+      });
+      document.getElementById('xpDisplay').textContent = `🏆 ${mastered} / 20 Mastered • ${totalXP} XP`;
+    }
+
+    function markMissionDone(labId, mId) {
+      if (!scoringEnabled) return;
+      if (!completedMissions[labId]) completedMissions[labId] = new Set();
+      if (!completedMissions[labId].has(mId)) {
+        completedMissions[labId].add(mId);
+        totalXP += 50;
+        saveProgress();
+        SFX.play('win');
+        updateXpHeader();
+        renderMissions();
+        renderLabStrip();
+        spawnConfetti(450, 145);
+      }
+    }
+
+    function cancelAutoSolve() {
+      solveToken++;
+      isAutoSolving = false;
+      animSpeed = 1.0;
+      const btn = document.getElementById('solveBtn');
+      if (btn) btn.disabled = false;
+      document.querySelectorAll('.pulse-target').forEach(el => el.classList.remove('pulse-target'));
+      VoiceEngine.stop();
+    }
+
+    function filterSubject(subj) {
+      activeSubject = subj;
+      document.querySelectorAll('.subj-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('onclick').includes(`'${subj}'`));
+      });
+      renderLabStrip();
+      const visible = LABS.filter(l => subj === 'all' || l.subject === subj);
+      if (visible.length && !visible.some(l => l.id === activeLabId)) selectLab(visible[0].id);
+    }
+
+    function renderLabStrip() {
+      const strip = document.getElementById('labStrip');
+      const q = (document.getElementById('labSearch')?.value || '').trim().toLowerCase();
+      const visible = LABS.filter(l => {
+        const matchSubj = activeSubject === 'all' || l.subject === activeSubject;
+        const matchQ = !q || l.title.toLowerCase().includes(q) || l.short.toLowerCase().includes(q) || l.subject.includes(q);
+        return matchSubj && matchQ;
+      });
+      strip.innerHTML = visible.map(l => {
+        const hasDone = completedMissions[l.id] && completedMissions[l.id].size > 0;
+        return `
+          <button class="lab-tab ${l.id === activeLabId ? 'active' : ''}" onclick="selectLab('${l.id}')">
+            <span>${l.icon}</span>
+            <span>${l.short}</span>
+            <span class="cls-tag">${l.cls}</span>
+            ${hasDone ? '<span class="done-dot">✓</span>' : ''}
+          </button>`;
+      }).join('');
+    }
+
+    function selectLab(id) {
+      cancelAutoSolve();
+      if (embedded && id !== activeLabId) {
+        parent.postMessage({ source: 'sharpstudy-lab', lab: id }, location.origin);
+        return;
+      }
+      activeLabId = id;
+      SFX.play('click');
+      renderLabStrip();
+      renderMissions();
+      renderControls();
+      updateQuickChips();
+      updateDeepDrawerContent();
+      scoringEnabled = false;
+      updateLabState(false);
+      scoringEnabled = true;
+      if (!seenBriefings.has(id)) {
+        seenBriefings.add(id);
+        openConceptModal();
+      }
+    }
+
+    function setDisplayMode(mode) {
+      displayMode = mode;
+      document.getElementById('conceptModeBtn').classList.toggle('active', mode === 'concept');
+      document.getElementById('formulaModeBtn').classList.toggle('active', mode === 'formula');
+      document.getElementById('formulaPill').classList.toggle('show', mode === 'formula');
+      updateLabState(false);
+    }
+
+    function toggleDeepDrawer() {
+      document.getElementById('deepDrawer').classList.toggle('open');
+    }
+
+    function updateDeepDrawerContent() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('deepConceptText').textContent = lab.deep;
+      document.getElementById('examTrapText').textContent = lab.trap;
+    }
+
+    function renderMissions() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      const doneSet = completedMissions[activeLabId] || new Set();
+      const curM = activeMissionByLab[activeLabId] || 1;
+      document.getElementById('missionsBar').innerHTML =
+        `<span class="missions-label">🎯 Missions (+50 XP):</span>` +
+        lab.missions.map(m => `
+          <button class="mission-chip ${curM === m.id ? 'active' : ''} ${doneSet.has(m.id) ? 'done' : ''}" onclick="selectMission(${m.id})">
+            ${doneSet.has(m.id) ? '✅ ' : ''}${m.label}
+          </button>`).join('');
+    }
+
+    function selectMission(mId) {
+      cancelAutoSolve();
+      activeMissionByLab[activeLabId] = mId;
+      renderMissions();
+      const lab = LABS.find(l => l.id === activeLabId);
+      const m = lab.missions.find(x => x.id === mId);
+      setCoach('🎯', `Mission ${mId}: ${m.label}`, 'Use the interactive controls below to complete this mission, or click ✨ Show Me How (Auto-Solve)!', 'state-info', true);
+    }
+
+    function setCoach(icon, title, text, stateClass = 'state-info', speak = false) {
+      document.getElementById('coachBar').className = `coach-bar ${stateClass}`;
+      document.getElementById('coachIcon').textContent = icon;
+      document.getElementById('coachTitle').textContent = title;
+      document.getElementById('coachText').textContent = text;
+      lastCoachSpeech = `${title}. ${text}`;
+      if (speak && !isAutoSolving) VoiceEngine.speak(lastCoachSpeech);
+    }
+
+    function replayCoachAudio() {
+      VoiceEngine.speak(lastCoachSpeech, { slow: false });
+    }
+
+    function resetCurrentLab() {
+      cancelAutoSolve();
+      const fresh = makeInitialStates();
+      S[activeLabId] = fresh[activeLabId];
+      renderControls();
+      updateLabState(true);
+    }
+
+    /* =====================================================================
+       6. SCIENTIFIC METRICS HELPERS
+    ===================================================================== */
+    function getLcrMetrics() {
+      const c = S.lcr;
+      const Lh = c.L * 1e-3, Cf = c.C * 1e-6;
+      const xl = +(2 * Math.PI * c.f * Lh).toFixed(1);
+      const xc = +(1 / (2 * Math.PI * c.f * Cf)).toFixed(1);
+      const Z = +(Math.sqrt(c.R * c.R + Math.pow(xl - xc, 2))).toFixed(1);
+      const f0 = +(1 / (2 * Math.PI * Math.sqrt(Lh * Cf))).toFixed(1);
+      const res = Math.abs(c.f - f0) <= 3.5;
+      const I = +(100 / Z).toFixed(2);
+      return { xl, xc, Z, f0, res, I };
+    }
+
+    function getLogicOutput(gate, A, B) {
+      if (gate === 'AND') return A & B;
+      if (gate === 'OR') return A | B;
+      if (gate === 'NOT') return A ? 0 : 1;
+      if (gate === 'NAND') return (A & B) ? 0 : 1;
+      if (gate === 'NOR') return (A | B) ? 0 : 1;
+      return A ^ B; // XOR
+    }
+
+    /* =====================================================================
+       7. DYNAMIC CONTROLS DECK FOR ALL 20 LABS
+    ===================================================================== */
+    function renderControls() {
+      const deck = document.getElementById('controlsDeck');
+
+      if (activeLabId === 'lcr') {
+        const c = S.lcr;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlLcrF">
+            <div class="control-head"><span>1. AC Frequency (f)</span><span class="badge">${c.f} Hz</span></div>
+            <input type="range" class="lab-slider" min="30" max="200" step="1" value="${c.f}"
+              oninput="S.lcr.f=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>30 Hz</span><span>100 Hz</span><span>200 Hz</span></div>
+          </div>
+          <div class="control-box" id="ctrlLcrL">
+            <div class="control-head"><span>2. Inductance (L)</span><span class="badge">${c.L} mH</span></div>
+            <div class="choice-grid">
+              ${[50, 100, 200].map(v => `<button class="choice-card ${c.L===v?'active':''}" id="btnLcrL${v}" onclick="S.lcr.L=${v}; renderControls(); updateLabState(true);"><strong>${v} mH</strong></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlLcrC">
+            <div class="control-head"><span>3. Capacitance (C)</span><span class="badge">${c.C} μF</span></div>
+            <div class="choice-grid">
+              ${[15, 25, 40].map(v => `<button class="choice-card ${c.C===v?'active':''}" onclick="S.lcr.C=${v}; renderControls(); updateLabState(true);"><strong>${v} μF</strong></button>`).join('')}
+            </div>
+          </div>`;
+      } else if (activeLabId === 'cyclotron') {
+        const cy = S.cyclotron;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlCycB">
+            <div class="control-head"><span>1. Magnetic Field (B)</span><span class="badge">${cy.B.toFixed(1)} T</span></div>
+            <input type="range" class="lab-slider" min="0.5" max="2.5" step="0.5" value="${cy.B}"
+              oninput="S.cyclotron.B=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0.5 T</span><span>1.5 T</span><span>2.5 T</span></div>
+          </div>
+          <div class="control-box" id="ctrlCycV">
+            <div class="control-head"><span>2. Dee Gap Voltage</span><span class="badge">${cy.V} kV</span></div>
+            <input type="range" class="lab-slider" min="20" max="100" step="10" value="${cy.V}"
+              oninput="S.cyclotron.V=+this.value; renderControls(); updateLabState(false);" />
+            <div class="slider-ticks"><span>20 kV</span><span>60 kV</span><span>100 kV</span></div>
+          </div>
+          <div class="control-box" id="ctrlCycGo">
+            <div class="control-head"><span>3. Proton Injector</span><span class="badge">${cy.energy.toFixed(1)} MeV</span></div>
+            <button class="choice-card cta-go" id="btnCycFire" style="width:100%;padding:10px;" onclick="launchCyclotron()">
+              <strong>🌀 ${cy.running ? 'Accelerating...' : 'Inject Proton!'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'optics') {
+        const op = S.optics;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlOptMode">
+            <div class="control-head"><span>1. Instrument</span><span class="badge">${op.mode}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${op.mode==='Microscope'?'active':''}" id="btnOptMic" onclick="S.optics={mode:'Microscope',fo:2.0,fe:4.0,tube:16}; renderControls(); updateLabState(true);"><strong>🔬 Microscope</strong><small>Cell</small></button>
+              <button class="choice-card ${op.mode==='Telescope'?'active':''}" id="btnOptTel" onclick="S.optics={mode:'Telescope',fo:80,fe:4.0,tube:84}; renderControls(); updateLabState(true);"><strong>🔭 Telescope</strong><small>Saturn</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlOptFo">
+            <div class="control-head"><span>2. Objective Focal (fo)</span><span class="badge">${op.fo} cm</span></div>
+            <input type="range" class="lab-slider" min="${op.mode==='Microscope'?1:40}" max="${op.mode==='Microscope'?5:120}" step="${op.mode==='Microscope'?0.5:10}" value="${op.fo}"
+              oninput="S.optics.fo=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlOptFe">
+            <div class="control-head"><span>3. Eyepiece Focal (fe)</span><span class="badge">${op.fe} cm</span></div>
+            <input type="range" class="lab-slider" min="2" max="10" step="0.5" value="${op.fe}"
+              oninput="S.optics.fe=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>`;
+      } else if (activeLabId === 'rutherford') {
+        const ru = S.rutherford;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlRuMode">
+            <div class="control-head"><span>1. Experiment Mode</span><span class="badge">${ru.mode}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${ru.mode==='GoldFoil'?'active':''}" id="btnRuGold" onclick="S.rutherford.mode='GoldFoil'; renderControls(); updateLabState(true);"><strong>💥 Gold Foil</strong><small>Alpha Beam</small></button>
+              <button class="choice-card ${ru.mode==='Bohr'?'active':''}" id="btnRuBohr" onclick="S.rutherford.mode='Bohr'; renderControls(); updateLabState(true);"><strong>🌈 Bohr Atom</strong><small>Photons</small></button>
+            </div>
+          </div>
+          ${ru.mode === 'GoldFoil' ? `
+            <div class="control-box span-2" id="ctrlRuFire">
+              <div class="control-head"><span>2. Alpha Particle Gun</span><span class="badge">Back-Scatters: ${ru.backScatters}</span></div>
+              <button class="choice-card cta-warn" id="btnFireAlpha" style="width:100%;padding:10px;" onclick="fireAlphaBurst()">
+                <strong>💥 Fire High-Energy Alpha Burst!</strong><small>Watch rare &gt;90° nucleus deflections</small>
+              </button>
+            </div>` : `
+            <div class="control-box span-2" id="ctrlRuBohr">
+              <div class="control-head"><span>2. Trigger Electron Orbit Drop (n_high → n_low)</span><span class="badge">n=${ru.nFrom} → n=${ru.nTo}</span></div>
+              <div class="choice-grid">
+                <button class="choice-card cta-warn" id="btnBalmerRed" onclick="triggerBohr(3,2)"><strong>n=3 → 2</strong><small>Red 656nm</small></button>
+                <button class="choice-card cta-go" onclick="triggerBohr(4,2)"><strong>n=4 → 2</strong><small>Cyan 486nm</small></button>
+                <button class="choice-card" onclick="triggerBohr(5,2)"><strong>n=5 → 2</strong><small>Violet 434nm</small></button>
+                <button class="choice-card" onclick="triggerBohr(2,1)"><strong>n=2 → 1</strong><small>UV Lyman</small></button>
+              </div>
+            </div>`}`;
+      } else if (activeLabId === 'escape') {
+        const es = S.escape;
+        const veMap = { Earth: 11.2, Mars: 5.0, Moon: 2.4 };
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlEscPlan">
+            <div class="control-head"><span>1. Planet</span><span class="badge">ve = ${veMap[es.planet]} km/s</span></div>
+            <div class="choice-grid">
+              ${['Earth', 'Mars', 'Moon'].map(p => `<button class="choice-card ${es.planet===p?'active':''}" onclick="S.escape.planet='${p}'; S.escape.launched=false; S.escape.trail=[]; renderControls(); updateLabState(true);"><strong>${p}</strong><small>${veMap[p]}</small></button>`).join('')}
+            </div>
+          </div>
+          <div class="control-box" id="ctrlEscSpd">
+            <div class="control-head"><span>2. Launch Speed</span><span class="badge">${es.speed.toFixed(1)} km/s</span></div>
+            <input type="range" class="lab-slider" min="1.0" max="14.0" step="0.1" value="${es.speed}"
+              oninput="S.escape.speed=+this.value; renderControls(); updateLabState(false);" />
+            <div class="slider-ticks"><span>1.0</span><span>7.9 (Orbit)</span><span>11.2 (Escape)</span></div>
+          </div>
+          <div class="control-box" id="ctrlEscGo">
+            <div class="control-head"><span>3. Rocket Thrusters</span><span class="badge">${es.outcome || 'READY'}</span></div>
+            <button class="choice-card cta-go" id="btnLaunchRocket" style="width:100%;padding:10px;" onclick="launchRocket()">
+              <strong>🚀 Launch Rocket!</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'doppler') {
+        const dp = S.doppler;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlDopMach">
+            <div class="control-head"><span>1. Jet / Ambulance Speed (Mach Number)</span><span class="badge">Mach ${dp.mach.toFixed(1)} (${Math.round(dp.mach*343)} m/s)</span></div>
+            <input type="range" class="lab-slider" min="0" max="1.6" step="0.1" value="${dp.mach}"
+              oninput="S.doppler.mach=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>0 (Still)</span><span>0.6 (Subsonic)</span><span>1.0 (Mach 1)</span><span>1.6 (Supersonic!)</span></div>
+          </div>
+          <div class="control-box" id="ctrlDopPre">
+            <div class="control-head"><span>2. Quick Presets</span><span class="badge">SPEED</span></div>
+            <div class="choice-grid">
+              <button class="choice-card" id="btnDopSub" onclick="S.doppler.mach=0.6; renderControls(); updateLabState(true);"><strong>🚑 0.6M</strong></button>
+              <button class="choice-card cta-warn" id="btnDopSup" onclick="S.doppler.mach=1.4; renderControls(); updateLabState(true);"><strong>✈️ 1.4M</strong></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'logic') {
+        const lg = S.logic;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlLogIn">
+            <div class="control-head"><span>1. Binary Inputs</span><span class="badge">A=${lg.A} • B=${lg.B}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${lg.A?'cta-green':''}" id="btnLogA" onclick="S.logic.A=S.logic.A?0:1; SFX.play('click'); renderControls(); updateLabState(true);"><strong>Input A: ${lg.A}</strong></button>
+              <button class="choice-card ${lg.B?'cta-green':''}" id="btnLogB" ${lg.gate==='NOT'?'disabled':''} onclick="S.logic.B=S.logic.B?0:1; SFX.play('click'); renderControls(); updateLabState(true);"><strong>Input B: ${lg.B}</strong></button>
+            </div>
+          </div>
+          <div class="control-box span-2" id="ctrlLogGate">
+            <div class="control-head"><span>2. Swap Cyber-Vault Logic Gate</span><span class="badge">${lg.gate} GATE</span></div>
+            <div class="choice-grid">
+              ${['AND','OR','NOT','NAND','NOR','XOR'].map(g => `<button class="choice-card ${lg.gate===g?'active':''}" id="btnGate${g}" onclick="S.logic.gate='${g}'; SFX.play('click'); renderControls(); updateLabState(true);"><strong>${g}</strong></button>`).join('')}
+            </div>
+          </div>`;
+      } else if (activeLabId === 'vsepr') {
+        const vs = S.vsepr;
+        deck.innerHTML = `
+          <div class="control-box span-3" id="ctrlVsepr">
+            <div class="control-head"><span>Select Molecule to Inspect 3D Geometry &amp; Lone-Pair Repulsion</span><span class="badge">${vs.mol}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${vs.mol==='CH4'?'active':''}" id="btnMolCH4" onclick="S.vsepr.mol='CH4'; renderControls(); updateLabState(true);"><strong>CH₄</strong><small>Tetrahedral 109.5°</small></button>
+              <button class="choice-card ${vs.mol==='NH3'?'active':''}" id="btnMolNH3" onclick="S.vsepr.mol='NH3'; renderControls(); updateLabState(true);"><strong>NH₃</strong><small>Pyramidal 107°</small></button>
+              <button class="choice-card ${vs.mol==='H2O'?'active':''}" id="btnMolH2O" onclick="S.vsepr.mol='H2O'; renderControls(); updateLabState(true);"><strong>H₂O</strong><small>Bent 104.5°</small></button>
+              <button class="choice-card ${vs.mol==='BF3'?'active':''}" onclick="S.vsepr.mol='BF3'; renderControls(); updateLabState(true);"><strong>BF₃</strong><small>Trigonal 120°</small></button>
+              <button class="choice-card ${vs.mol==='SF6'?'active':''}" id="btnMolSF6" onclick="S.vsepr.mol='SF6'; renderControls(); updateLabState(true);"><strong>SF₆</strong><small>Octahedral 90°</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'buffer') {
+        const bf = S.buffer;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlBufMode">
+            <div class="control-head"><span>1. Beaker Solution</span><span class="badge">${bf.mode}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${bf.mode==='Water'?'active':''}" id="btnBufWater" onclick="S.buffer={mode:'Water',ph:7.0,drops:0,particles:[]}; renderControls(); updateLabState(true);"><strong>💧 Plain Water</strong><small>pH 7.0</small></button>
+              <button class="choice-card ${bf.mode==='Buffer'?'active':''}" id="btnBufAcetate" onclick="S.buffer={mode:'Buffer',ph:4.74,drops:0,particles:[]}; renderControls(); updateLabState(true);"><strong>🛡️ Acetate Buffer</strong><small>pH 4.74</small></button>
+            </div>
+          </div>
+          <div class="control-box span-2" id="ctrlBufDrop">
+            <div class="control-head"><span>2. Attack Solution with Strong Acid or Base</span><span class="badge">pH ${bf.ph.toFixed(2)}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card cta-warn" id="btnDropHCl" onclick="dropBuffer('HCl')"><strong>🧪 Drop HCl (Acid)</strong><small>Adds H⁺ ions</small></button>
+              <button class="choice-card cta-go" id="btnDropNaOH" onclick="dropBuffer('NaOH')"><strong>🧼 Drop NaOH (Base)</strong><small>Adds OH⁻ ions</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'electroplating') {
+        const ep = S.electroplating;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlEpMet">
+            <div class="control-head"><span>1. Plating Metal</span><span class="badge">${ep.metal}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${ep.metal==='Copper'?'active':''}" id="btnEpCu" onclick="S.electroplating.metal='Copper'; S.electroplating.t=0; renderControls(); updateLabState(true);"><strong>🥉 Copper</strong><small>Cu²⁺</small></button>
+              <button class="choice-card ${ep.metal==='Silver'?'active':''}" id="btnEpAg" onclick="S.electroplating.metal='Silver'; S.electroplating.t=0; renderControls(); updateLabState(true);"><strong>🥈 Silver</strong><small>Ag⁺</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlEpI">
+            <div class="control-head"><span>2. Current (I)</span><span class="badge">${ep.I.toFixed(1)} A</span></div>
+            <input type="range" class="lab-slider" min="0.5" max="5.0" step="0.5" value="${ep.I}"
+              oninput="S.electroplating.I=+this.value; renderControls(); updateLabState(false);" />
+          </div>
+          <div class="control-box" id="ctrlEpGo">
+            <div class="control-head"><span>3. DC Power Supply</span><span class="badge">${Math.round(ep.t)} s</span></div>
+            <button class="choice-card ${ep.running?'cta-warn':'cta-green'}" id="btnEpRun" style="width:100%;padding:10px;" onclick="S.electroplating.running=!S.electroplating.running; renderControls(); updateLabState(true);">
+              <strong>⚡ ${ep.running ? 'Pause Plating' : 'Start Electroplating!'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'maxwell') {
+        const mx = S.maxwell;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlMxT">
+            <div class="control-head"><span>1. Gas Temperature (Kelvin)</span><span class="badge">${mx.temp} K</span></div>
+            <input type="range" class="lab-slider" min="200" max="600" step="20" value="${mx.temp}"
+              oninput="S.maxwell.temp=+this.value; renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+            <div class="slider-ticks"><span>200K (Cold)</span><span>350K</span><span>600K (Hot!)</span></div>
+          </div>
+          <div class="control-box" id="ctrlMxCat">
+            <div class="control-head"><span>2. Catalyst (Lower Ea)</span><span class="badge">${mx.catalyst?'ON':'OFF'}</span></div>
+            <button class="choice-card ${mx.catalyst?'cta-green':''}" id="btnMxCat" style="width:100%;padding:10px;" onclick="S.maxwell.catalyst=!S.maxwell.catalyst; renderControls(); updateLabState(true);">
+              <strong>✨ ${mx.catalyst ? 'Catalyst ACTIVE' : 'Add Catalyst'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'lattice') {
+        const lt = S.lattice;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlLatType">
+            <div class="control-head"><span>1. Cubic Unit Cell Type</span><span class="badge">${lt.type}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${lt.type==='SC'?'active':''}" onclick="S.lattice.type='SC'; renderControls(); updateLabState(true);"><strong>SC</strong><small>Z=1 • 52.4%</small></button>
+              <button class="choice-card ${lt.type==='BCC'?'active':''}" onclick="S.lattice.type='BCC'; renderControls(); updateLabState(true);"><strong>BCC</strong><small>Z=2 • 68%</small></button>
+              <button class="choice-card ${lt.type==='FCC'?'active':''}" id="btnLatFCC" onclick="S.lattice.type='FCC'; renderControls(); updateLabState(true);"><strong>FCC</strong><small>Z=4 • 74%</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlLatSlice">
+            <div class="control-head"><span>2. Atom Contribution</span><span class="badge">${lt.slice?'SLICED':'FULL'}</span></div>
+            <button class="choice-card ${lt.slice?'cta-go':''}" id="btnLatSlice" style="width:100%;padding:10px;" onclick="S.lattice.slice=!S.lattice.slice; renderControls(); updateLabState(true);">
+              <strong>🔪 ${lt.slice ? 'Show Full Spheres' : 'Slice Unit Cell'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'sn1sn2') {
+        const sn = S.sn1sn2;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlSnMech">
+            <div class="control-head"><span>1. Substitution Mechanism</span><span class="badge">${sn.mech}</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${sn.mech==='SN2'?'active':''}" id="btnSn2" onclick="S.sn1sn2={mech:'SN2',prog:0,running:false}; renderControls(); updateLabState(true);"><strong>☂️ SN2 (1° Haloalkane)</strong><small>Backside Inversion</small></button>
+              <button class="choice-card ${sn.mech==='SN1'?'active':''}" id="btnSn1" onclick="S.sn1sn2={mech:'SN1',prog:0,running:false}; renderControls(); updateLabState(true);"><strong>⚖️ SN1 (3° Haloalkane)</strong><small>Planar Racemic</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlSnGo">
+            <div class="control-head"><span>2. Launch Nucleophile (OH⁻)</span><span class="badge">${Math.round(sn.prog*100)}%</span></div>
+            <button class="choice-card cta-go" id="btnSnFire" style="width:100%;padding:10px;" onclick="S.sn1sn2.prog=0; S.sn1sn2.running=true; updateLabState(true);">
+              <strong>🚀 Attack Carbon!</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'carnot') {
+        const ca = S.carnot;
+        const eta = Math.round((1 - ca.TC / ca.TH) * 100);
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlCarTH">
+            <div class="control-head"><span>1. Hot Source (TH)</span><span class="badge">${ca.TH} K</span></div>
+            <input type="range" class="lab-slider" min="400" max="900" step="25" value="${ca.TH}"
+              oninput="S.carnot.TH=Math.max(S.carnot.TC+50,+this.value); renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box" id="ctrlCarTC">
+            <div class="control-head"><span>2. Cold Sink (TC)</span><span class="badge">${ca.TC} K</span></div>
+            <input type="range" class="lab-slider" min="200" max="450" step="25" value="${ca.TC}"
+              oninput="S.carnot.TC=Math.min(S.carnot.TH-50,+this.value); renderControls(); updateLabState(false);" onchange="updateLabState(true);" />
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>3. Carnot Efficiency</span><span class="badge">${eta}%</span></div>
+            <div style="text-align:center;font-size:20px;font-weight:900;color:#4ade80;padding:6px;">η = ${eta}%</div>
+          </div>`;
+      } else if (activeLabId === 'dogma') {
+        const dg = S.dogma;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlDogTr">
+            <div class="control-head"><span>1. Transcription</span><span class="badge">${dg.transcribed?'DONE':'READY'}</span></div>
+            <button class="choice-card ${dg.transcribed?'cta-green':'cta-go'}" id="btnDogTrans" style="width:100%;padding:10px;" onclick="S.dogma.transcribed=true; SFX.play('click'); renderControls(); updateLabState(true);">
+              <strong>📜 Unzip DNA → mRNA</strong>
+            </button>
+          </div>
+          <div class="control-box span-2" id="ctrlDogRib">
+            <div class="control-head"><span>2. Ribosome Translation (Dock tRNA Anticodon)</span><span class="badge">${dg.translated}/3 Amino Acids</span></div>
+            <div class="choice-grid">
+              <button class="choice-card cta-go" id="btnDock0" ${!dg.transcribed || dg.translated!==0 ? 'disabled' : ''} onclick="dockTrna(0)"><strong>UAC (Met)</strong><small>Matches AUG</small></button>
+              <button class="choice-card cta-go" id="btnDock1" ${!dg.transcribed || dg.translated!==1 ? 'disabled' : ''} onclick="dockTrna(1)"><strong>CCG (Gly)</strong><small>Matches GGC</small></button>
+              <button class="choice-card cta-go" id="btnDock2" ${!dg.transcribed || dg.translated!==2 ? 'disabled' : ''} onclick="dockTrna(2)"><strong>AAA (Phe)</strong><small>Matches UUU</small></button>
+            </div>
+          </div>`;
+      } else if (activeLabId === 'action') {
+        const ac = S.action;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlActStim">
+            <div class="control-head"><span>1. Fire Neuron Stimulus</span><span class="badge">Threshold −55 mV</span></div>
+            <div class="choice-grid">
+              <button class="choice-card" onclick="fireNeuron(false)"><strong>Weak Pulse (−62 mV)</strong><small>Sub-Threshold</small></button>
+              <button class="choice-card cta-warn" id="btnActFire" onclick="fireNeuron(true)"><strong>⚡ Strong Pulse (+30 mV!)</strong><small>Crosses −55 mV</small></button>
+            </div>
+          </div>
+          <div class="control-box" id="ctrlActMye">
+            <div class="control-head"><span>2. Axon Sheath</span><span class="badge">${ac.myelinated?'MYELINATED':'BARE'}</span></div>
+            <button class="choice-card ${ac.myelinated?'cta-green':''}" id="btnActMyelin" style="width:100%;padding:10px;" onclick="S.action.myelinated=!S.action.myelinated; renderControls(); updateLabState(true);">
+              <strong>🚀 ${ac.myelinated ? 'Myelin ON (Saltatory!)' : 'Add Myelin Sheath'}</strong>
+            </button>
+          </div>`;
+      } else if (activeLabId === 'pcr') {
+        const pc = S.pcr;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlPcrRun">
+            <div class="control-head"><span>1. Thermal Cycler (94°C → 55°C → 72°C)</span><span class="badge">Cycle ${pc.cycle} • ${pc.copies} Copies</span></div>
+            <div class="choice-grid">
+              <button class="choice-card cta-go" id="btnPcrStep" onclick="runPcrCycle()"><strong>🔥 Run +1 PCR Cycle</strong><small>Doubles DNA (2ⁿ)</small></button>
+              <button class="choice-card cta-green" id="btnPcr5" onclick="runPcrFive()"><strong>⚡ Turbo +5 Cycles</strong><small>Exponential!</small></button>
+            </div>
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>2. Taq Polymerase</span><span class="badge">72°C ACTIVE</span></div>
+            <div style="text-align:center;font-size:16px;font-weight:900;color:#38bdf8;padding:8px;">2^${pc.cycle} = ${pc.copies} DNA</div>
+          </div>`;
+      } else if (activeLabId === 'cardiac') {
+        const cd = S.cardiac;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlCardMode">
+            <div class="control-head"><span>1. Activity Mode</span><span class="badge">${cd.bpm} BPM</span></div>
+            <div class="choice-grid">
+              <button class="choice-card ${cd.mode==='Rest'?'active':''}" id="btnCardRest" onclick="S.cardiac.mode='Rest'; S.cardiac.bpm=72; renderControls(); updateLabState(true);"><strong>🧘 Resting</strong><small>72 BPM</small></button>
+              <button class="choice-card ${cd.mode==='Exercise'?'cta-warn':''}" id="btnCardEx" onclick="S.cardiac.mode='Exercise'; S.cardiac.bpm=140; renderControls(); updateLabState(true);"><strong>🏃 Exercise</strong><small>140 BPM</small></button>
+            </div>
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>2. Cardiac Output</span><span class="badge">SV × HR</span></div>
+            <div style="text-align:center;font-size:17px;font-weight:900;color:#4ade80;padding:8px;">${((cd.bpm * 70) / 1000).toFixed(1)} L/min</div>
+          </div>`;
+      } else if (activeLabId === 'lightrxn') {
+        const lr = S.lightrxn;
+        deck.innerHTML = `
+          <div class="control-box span-2" id="ctrlLrFire">
+            <div class="control-head"><span>1. Blast Chlorophyll with Photons</span><span class="badge">Z-SCHEME</span></div>
+            <button class="choice-card cta-go" id="btnLrPhoton" style="width:100%;padding:11px;" onclick="fireChlorophyll()">
+              <strong>☀️ Fire Photon Burst → Spin ATP Synthase!</strong><small>Splits H₂O → O₂ + excites electrons</small>
+            </button>
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>2. Energy Harvested</span><span class="badge">PRODUCTS</span></div>
+            <div style="text-align:center;font-size:14px;font-weight:900;color:#fde047;padding:8px;">⚡ ${lr.atp} ATP • 🔋 ${lr.nadph} NADPH</div>
+          </div>`;
+      } else if (activeLabId === 'lacoperon') {
+        const lo = S.lacoperon;
+        deck.innerHTML = `
+          <div class="control-box" id="ctrlLacL">
+            <div class="control-head"><span>1. Lactose (Inducer)</span><span class="badge">${lo.lactose?'PRESENT':'ABSENT'}</span></div>
+            <button class="choice-card ${lo.lactose?'cta-green':''}" id="btnLacToggle" style="width:100%;padding:10px;" onclick="S.lacoperon.lactose=!S.lacoperon.lactose; renderControls(); updateLabState(true);">
+              <strong>🥛 ${lo.lactose ? 'Lactose ON (Inducer)' : 'Add Lactose'}</strong>
+            </button>
+          </div>
+          <div class="control-box" id="ctrlLacG">
+            <div class="control-head"><span>2. Glucose Level</span><span class="badge">${lo.glucose?'HIGH':'LOW'}</span></div>
+            <button class="choice-card ${lo.glucose?'cta-warn':''}" id="btnGluToggle" style="width:100%;padding:10px;" onclick="S.lacoperon.glucose=!S.lacoperon.glucose; renderControls(); updateLabState(true);">
+              <strong>🍬 ${lo.glucose ? 'High Glucose' : 'Low Glucose'}</strong>
+            </button>
+          </div>
+          <div class="control-box">
+            <div class="control-head"><span>3. Operon State</span><span class="badge">${lo.lactose && !lo.glucose ? 'FULL ON' : (lo.lactose ? 'LOW' : 'OFF')}</span></div>
+            <div style="text-align:center;font-size:15px;font-weight:900;color:${lo.lactose?'#4ade80':'#f87171'};padding:8px;">
+              ${lo.lactose && !lo.glucose ? '✅ TRANSCRIBING!' : (lo.lactose ? '🟡 SLOW' : '🚫 BLOCKED')}
+            </div>
+          </div>`;
+      }
+    }
+
+    /* ==================== INTERACTIVE ACTION HANDLERS ==================== */
+    function launchCyclotron() {
+      S.cyclotron.running = true; S.cyclotron.r = 16; S.cyclotron.angle = 0; S.cyclotron.energy = 0; S.cyclotron.smashed = false;
+      SFX.play('click'); renderControls();
+    }
+    function fireAlphaBurst() {
+      for (let i = 0; i < 8; i++) {
+        const yOff = (Math.random() - 0.5) * 190;
+        S.rutherford.alphas.push({ x: 80, y: 180 + yOff, vx: 5.5, vy: 0, deflected: false });
+      }
+      // Guarantee one close nucleus encounter so students clearly witness back-scattering!
+      S.rutherford.alphas.push({ x: 75, y: 180 + (Math.random() - 0.5) * 14, vx: 5.5, vy: 0, deflected: false });
+      SFX.play('click');
+    }
+    function triggerBohr(from, to) {
+      S.rutherford.nFrom = from; S.rutherford.nTo = to;
+      const col = from === 3 && to === 2 ? '#ef4444' : (from === 4 && to === 2 ? '#38bdf8' : (from === 5 && to === 2 ? '#a855f7' : '#e879f9'));
+      S.rutherford.photons.push({ x: 450, y: 180, vx: 4.5, vy: -1.5, col, life: 60 });
+      if (from === 3 && to === 2) markMissionDone('rutherford', 2);
+      SFX.play('click'); renderControls(); updateLabState(true);
+    }
+    function launchRocket() {
+      const es = S.escape;
+      es.launched = true; es.x = 450; es.y = 112;
+      es.vx = es.speed * 0.42; es.vy = 0; es.trail = [{ x: 450, y: 112 }]; es.outcome = '';
+      SFX.play('click'); renderControls();
+    }
+    function dropBuffer(kind) {
+      const bf = S.buffer;
+      bf.drops++;
+      if (bf.mode === 'Water') {
+        bf.ph = kind === 'HCl' ? Math.max(1.2, bf.ph - 2.4) : Math.min(12.8, bf.ph + 2.4);
+        shakeFrames = 14; SFX.play('buzz');
+        if (kind === 'HCl') markMissionDone('buffer', 1);
+      } else {
+        bf.ph = kind === 'HCl' ? Math.max(4.4, bf.ph - 0.08) : Math.min(5.1, bf.ph + 0.08);
+        SFX.play('click');
+        if (kind === 'HCl' && bf.drops >= 3) markMissionDone('buffer', 2);
+      }
+      for (let i = 0; i < 8; i++) bf.particles.push({ x: 450 + (Math.random()-0.5)*50, y: 120, vy: 2.5, col: kind === 'HCl' ? '#ef4444' : '#3b82f6' });
+      renderControls(); updateLabState(true);
+    }
+    function dockTrna(idx) {
+      if (S.dogma.translated === idx) {
+        S.dogma.translated++;
+        SFX.play('click');
+        if (S.dogma.translated === 3) markMissionDone('dogma', 2);
+        renderControls(); updateLabState(true);
+      }
+    }
+    function fireNeuron(strong) {
+      if (!strong) {
+        S.action.stim = 1; shakeFrames = 8; SFX.play('buzz');
+        setCoach('🚫', 'Sub-Threshold (−62 mV < −55 mV)!', 'By the All-or-None Law, a weak pulse below −55 mV produces ZERO Action Potential!', 'state-warn', !isAutoSolving);
+        return;
+      }
+      S.action.firing = true; S.action.t = 0; SFX.play('click');
+      markMissionDone('action', 1);
+      if (S.action.myelinated) markMissionDone('action', 2);
+      updateLabState(true);
+    }
+    function runPcrCycle() {
+      S.pcr.cycle++; S.pcr.copies = Math.pow(2, S.pcr.cycle); S.pcr.stage = 0; S.pcr.running = true;
+      SFX.play('click');
+      if (S.pcr.cycle >= 1) markMissionDone('pcr', 1);
+      if (S.pcr.copies >= 32) markMissionDone('pcr', 2);
+      renderControls(); updateLabState(true);
+    }
+    function runPcrFive() {
+      S.pcr.cycle += 5; S.pcr.copies = Math.pow(2, S.pcr.cycle); S.pcr.running = true;
+      SFX.play('win');
+      markMissionDone('pcr', 1); markMissionDone('pcr', 2);
+      renderControls(); updateLabState(true);
+    }
+    function fireChlorophyll() {
+      const lr = S.lightrxn;
+      lr.firing = true; lr.ePos = 0; lr.atp += 2; lr.nadph += 2;
+      lr.photons.push({ x: 140, y: 40, t: 0 });
+      SFX.play('click');
+      markMissionDone('lightrxn', 1);
+      if (lr.atp >= 6) markMissionDone('lightrxn', 2);
+      renderControls(); updateLabState(true);
+    }
+
+    /* =====================================================================
+       8. LIVE STATE EVALUATION & COACH BAR UPDATES (ALL 20 LABS)
+    ===================================================================== */
+    function updateLabState(shouldSpeak = false) {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('labTitle').textContent = lab.title;
+      document.getElementById('labClassBadge').textContent = `${lab.cls} • ${lab.subject.toUpperCase()}`;
+      const badge = document.getElementById('labBadge');
+      const fPill = document.getElementById('formulaPill');
+      fPill.classList.toggle('show', displayMode === 'formula');
+
+      if (activeLabId === 'lcr') {
+        const m = getLcrMetrics();
+        fPill.textContent = `XL = ${m.xl}Ω, XC = ${m.xc}Ω  |  Z = ${m.Z}Ω  |  f0 = ${m.f0} Hz  |  I = ${m.I} A`;
+        if (m.res) {
+          markMissionDone('lcr', 1);
+          if (S.lcr.L === 50) markMissionDone('lcr', 2);
+          badge.className = 'status-badge good'; badge.textContent = `📡 RESONANCE LOCKED! (${m.I} A)`;
+          setCoach('🎉', `Resonance Achieved at ${S.lcr.f} Hz!`, `XL (${m.xl}Ω) cancelled XC (${m.xc}Ω), dropping Impedance to minimum R and powering the radio tower!`, 'state-success', shouldSpeak);
+        } else {
+          badge.className = 'status-badge warn'; badge.textContent = `Z = ${m.Z} Ω (Target f0 ≈ ${m.f0} Hz)`;
+          setCoach('📡', `Tune Frequency Toward ${m.f0} Hz`, `Currently XL=${m.xl}Ω vs XC=${m.xc}Ω. Match them to hit Resonance!`, 'state-info', shouldSpeak);
+        }
+      } else if (activeLabId === 'cyclotron') {
+        const cy = S.cyclotron;
+        const fMHz = +(15.2 * cy.B).toFixed(1);
+        fPill.textContent = `f = qB / (2πm) = ${fMHz} MHz  |  K = q²B²R² / (2m)  |  B = ${cy.B} T`;
+        if (cy.B >= 2.0) markMissionDone('cyclotron', 2);
+        badge.className = cy.smashed ? 'status-badge good' : 'status-badge';
+        badge.textContent = cy.smashed ? '💥 TARGET SMASHED!' : `f = ${fMHz} MHz`;
+        setCoach('🌀', cy.smashed ? 'High-Energy Proton Smashed the Target!' : 'Inject a Proton into the Dees!', 'The electric field kicks the proton faster at every gap crossing while B bends it in a spiral!', cy.smashed ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'optics') {
+        const op = S.optics;
+        const mag = op.mode === 'Microscope' ? Math.round((op.tube / op.fo) * (25 / op.fe)) : +(op.fo / op.fe).toFixed(1);
+        fPill.textContent = op.mode === 'Microscope' ? `M = (L/fo)·(D/fe) = ${mag}×` : `M = fo / fe = ${op.fo}/${op.fe} = ${mag}×`;
+        if (op.mode === 'Microscope' && mag >= 40) markMissionDone('optics', 1);
+        if (op.mode === 'Telescope' && mag >= 15) markMissionDone('optics', 2);
+        badge.className = 'status-badge good'; badge.textContent = `${op.mode}: ${mag}×`;
+        setCoach('🔭', `${op.mode} Magnification: ${mag}×`, op.mode === 'Microscope' ? 'Shorter fo & fe boost magnification of the cell!' : 'Long objective fo + short eyepiece fe bring Saturn into crisp focus!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'rutherford') {
+        const ru = S.rutherford;
+        fPill.textContent = ru.mode === 'GoldFoil' ? `N(θ) ∝ 1 / sin⁴(θ/2)  |  Back-Scatters (>90°): ${ru.backScatters}` : `ΔE = 13.6·(1/n₁² − 1/n₂²) eV  |  n=${ru.nFrom} → n=${ru.nTo}`;
+        badge.className = 'status-badge good'; badge.textContent = ru.mode === 'GoldFoil' ? `Back-Scatters: ${ru.backScatters}` : `Bohr n=${ru.nFrom}→${ru.nTo}`;
+        setCoach('⚛️', ru.mode === 'GoldFoil' ? 'Rutherford Gold Foil Scattering' : 'Bohr Hydrogen Emission Spectrum', ru.mode === 'GoldFoil' ? 'Fire Alpha bursts to witness rare >90° deflections proving a dense positive nucleus!' : 'Drop electrons to n=2 to emit visible Balmer rainbow photons!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'escape') {
+        const es = S.escape;
+        const ve = { Earth: 11.2, Mars: 5.0, Moon: 2.4 }[es.planet];
+        const vo = +(ve / Math.SQRT2).toFixed(1);
+        fPill.textContent = `vo = √(GM/R) = ${vo} km/s  |  ve = √(2GM/R) = ${ve} km/s  |  Launch: ${es.speed} km/s`;
+        badge.className = es.outcome ? 'status-badge good' : 'status-badge';
+        badge.textContent = es.outcome || `${es.planet} (${es.speed} km/s)`;
+        setCoach('🚀', es.outcome || `Ready on ${es.planet}`, `Orbital speed is ${vo} km/s; Escape velocity is ${ve} km/s. Dial speed and Launch!`, es.outcome ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'doppler') {
+        const dp = S.doppler;
+        const fObs = dp.mach < 0.99 ? Math.round(400 / (1 - dp.mach)) : 'BOOM!';
+        fPill.textContent = dp.mach < 1 ? `f' = f·v/(v − vs) = ${fObs} Hz (Mach ${dp.mach})` : `Supersonic Mach ${dp.mach}  |  Mach Cone sin θ = 1/M = ${(1/dp.mach).toFixed(2)}`;
+        if (dp.mach >= 0.5 && dp.mach < 1.0) markMissionDone('doppler', 1);
+        if (dp.mach >= 1.1) markMissionDone('doppler', 2);
+        badge.className = dp.mach >= 1.0 ? 'status-badge danger' : 'status-badge good';
+        badge.textContent = dp.mach >= 1.0 ? `💥 SONIC BOOM (Mach ${dp.mach})!` : `f' = ${fObs} Hz`;
+        setCoach('✈️', dp.mach >= 1.0 ? 'Sound Barrier Broken — Mach Cone Formed!' : `Subsonic Doppler Shift (${fObs} Hz)`, 'Wavefronts compress ahead of the moving source and form a glowing shock cone above Mach 1!', dp.mach >= 1.0 ? 'state-warn' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'logic') {
+        const lg = S.logic;
+        const Y = getLogicOutput(lg.gate, lg.A, lg.B);
+        fPill.textContent = `${lg.gate} Gate  |  A = ${lg.A}, B = ${lg.B}  ⇒  Output Y = ${Y}`;
+        if (lg.gate === 'XOR' && lg.A === 1 && lg.B === 0 && Y === 1) markMissionDone('logic', 1);
+        if (lg.gate === 'NAND' && lg.A === 1 && lg.B === 1 && Y === 0) markMissionDone('logic', 2);
+        badge.className = Y ? 'status-badge good' : 'status-badge warn';
+        badge.textContent = Y ? '🔓 VAULT UNLOCKED (Y=1)' : '🔒 VAULT LOCKED (Y=0)';
+        setCoach(Y ? '🔓' : '🔒', `${lg.gate} Output Y = ${Y}`, 'Toggle inputs A and B and watch the active row light up on the Boolean Truth Table!', Y ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'vsepr') {
+        const vs = S.vsepr;
+        const info = {
+          CH4: 'Tetrahedral • 4 BP, 0 LP • 109.5°',
+          NH3: 'Trigonal Pyramidal • 3 BP, 1 LP • 107°',
+          H2O: 'Bent / V-Shaped • 2 BP, 2 LP • 104.5°',
+          BF3: 'Trigonal Planar • 3 BP, 0 LP • 120°',
+          SF6: 'Octahedral • 6 BP, 0 LP • 90°'
+        }[vs.mol];
+        fPill.textContent = `${vs.mol}  |  ${info}  |  LP–LP > LP–BP > BP–BP`;
+        if (vs.mol === 'H2O') markMissionDone('vsepr', 1);
+        if (vs.mol === 'SF6') markMissionDone('vsepr', 2);
+        badge.className = 'status-badge good'; badge.textContent = `${vs.mol} • ${info.split('•')[2]}`;
+        setCoach('💠', `${vs.mol}: ${info}`, 'Notice how bulky purple Lone Pairs squeeze bond angles tighter than ideal tetrahedral 109.5°!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'buffer') {
+        const bf = S.buffer;
+        fPill.textContent = `Henderson-Hasselbalch: pH = pKa + log([Salt]/[Acid])  |  Live pH = ${bf.ph.toFixed(2)}`;
+        badge.className = bf.mode === 'Buffer' ? 'status-badge good' : 'status-badge danger';
+        badge.textContent = `${bf.mode}: pH ${bf.ph.toFixed(2)}`;
+        setCoach('🛡️', bf.mode === 'Buffer' ? `Acetate Buffer Defending pH (${bf.ph.toFixed(2)})!` : `Plain Water pH = ${bf.ph.toFixed(2)}`, bf.mode === 'Buffer' ? 'CH₃COO⁻ ions neutralize incoming H⁺ so pH barely moves!' : 'Without buffer ions, just 1 drop of HCl crashes pH!', bf.mode === 'Buffer' ? 'state-success' : 'state-warn', shouldSpeak);
+      } else if (activeLabId === 'electroplating') {
+        const ep = S.electroplating;
+        const Z = ep.metal === 'Copper' ? 0.000329 : 0.001118;
+        const mass = +(Z * ep.I * ep.t * 15).toFixed(3); // scaled time for fun
+        fPill.textContent = `Faraday's Law: m = Z·I·t = ${mass} g  (${ep.metal}, Z=${Z} g/C)`;
+        if (ep.metal === 'Copper' && mass >= 1.0) markMissionDone('electroplating', 1);
+        if (ep.metal === 'Silver' && mass >= 1.5) markMissionDone('electroplating', 2);
+        badge.className = 'status-badge good'; badge.textContent = `Plated: ${mass} g ${ep.metal}`;
+        setCoach('🔑', `Deposited ${mass} g of ${ep.metal} on the Cathode Key`, 'Positive ions migrate to the negative Cathode key and coat it atom-by-atom!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'maxwell') {
+        const mx = S.maxwell;
+        const frac = Math.min(95, Math.round(((mx.temp - 150) / 450) * (mx.catalyst ? 78 : 34)));
+        fPill.textContent = `T = ${mx.temp} K  |  Catalyst: ${mx.catalyst ? 'Lower Ea' : 'High Ea'}  |  Effective Collisions: ${frac}%`;
+        if (mx.temp >= 500) markMissionDone('maxwell', 1);
+        if (mx.catalyst) markMissionDone('maxwell', 2);
+        badge.className = frac >= 50 ? 'status-badge good' : 'status-badge';
+        badge.textContent = `Reacting Fraction: ${frac}%`;
+        setCoach('📈', `Effective Collisions: ${frac}%`, 'Heating flattens & shifts the curve right; adding a Catalyst shifts the Ea wall left!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'lattice') {
+        const lt = S.lattice;
+        const map = { SC: 'Z = 1 • 52.4% Packing', BCC: 'Z = 2 • 68% Packing', FCC: 'Z = 4 • 74% Packing' };
+        fPill.textContent = `${lt.type} Unit Cell  |  ${map[lt.type]}  |  Corner=1/8, Face=1/2, Body=1`;
+        if (lt.type === 'FCC') markMissionDone('lattice', 1);
+        if (lt.slice) markMissionDone('lattice', 2);
+        badge.className = 'status-badge good'; badge.textContent = `${lt.type} • ${map[lt.type]}`;
+        setCoach('🧊', `${lt.type} Crystal Lattice (${map[lt.type]})`, 'Toggle Slice View to inspect how corner (1/8) and face (1/2) atoms are shared!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'sn1sn2') {
+        const sn = S.sn1sn2;
+        fPill.textContent = sn.mech === 'SN2' ? 'SN2: Rate = k[RX][Nu⁻]  |  1-Step Backside Attack → Walden Inversion' : 'SN1: Rate = k[RX]  |  2-Step Planar Carbocation → 50:50 Racemic';
+        badge.className = 'status-badge good'; badge.textContent = `${sn.mech} Mechanism`;
+        setCoach('☂️', sn.mech === 'SN2' ? 'SN2: Concerted Backside Attack' : 'SN1: Planar Carbocation Intermediate', 'Hit 🚀 Attack Carbon! to animate Walden Inversion vs Racemic Mixture!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'carnot') {
+        const ca = S.carnot;
+        const eta = Math.round((1 - ca.TC / ca.TH) * 100);
+        fPill.textContent = `η = 1 − (TC / TH) = 1 − (${ca.TC}/${ca.TH}) = ${eta}%`;
+        if (eta >= 60) markMissionDone('carnot', 1);
+        if (ca.TC <= 250) markMissionDone('carnot', 2);
+        badge.className = eta >= 60 ? 'status-badge good' : 'status-badge';
+        badge.textContent = `Efficiency η = ${eta}%`;
+        setCoach('⚙️', `Carnot Efficiency: ${eta}%`, 'Raise Hot Source TH and cool Cold Sink TC (in Kelvin) to widen the P-V work loop!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'dogma') {
+        const dg = S.dogma;
+        fPill.textContent = `DNA (TAC-CCG-AAA) → mRNA (AUG-GGC-UUU) → Protein (Met-Gly-Phe)`;
+        if (dg.transcribed) markMissionDone('dogma', 1);
+        badge.className = dg.translated === 3 ? 'status-badge good' : 'status-badge';
+        badge.textContent = dg.translated === 3 ? '🧬 Protein Complete!' : (dg.transcribed ? `Translated ${dg.translated}/3` : 'Ready');
+        setCoach('🧬', dg.translated === 3 ? 'Polypeptide Met–Gly–Phe Assembled!' : (dg.transcribed ? 'mRNA Ready — Dock Matching tRNAs!' : 'Click Unzip DNA → mRNA First!'), 'Remember: RNA uses Uracil (U) instead of Thymine (T)!', dg.translated === 3 ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'action') {
+        const ac = S.action;
+        fPill.textContent = `Resting: −70 mV  |  Threshold: −55 mV  |  Peak (Na⁺ influx): +30 mV`;
+        badge.className = ac.myelinated ? 'status-badge good' : 'status-badge';
+        badge.textContent = ac.myelinated ? '🚀 Saltatory (Fast)' : 'Bare Axon';
+        setCoach('⚡', 'Neuron Oscilloscope Ready (−70 mV)', 'Fire a Strong Pulse past −55 mV to trigger the +30 mV Na⁺/K⁺ Action Potential spike!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'pcr') {
+        const pc = S.pcr;
+        fPill.textContent = `PCR: 94°C Denature → 55°C Anneal → 72°C Taq Extend  |  Copies = 2^${pc.cycle} = ${pc.copies}`;
+        badge.className = pc.copies >= 32 ? 'status-badge good' : 'status-badge';
+        badge.textContent = `Cycle ${pc.cycle} • ${pc.copies} Copies`;
+        setCoach('🧫', `Amplified to ${pc.copies} DNA Copies!`, 'Every thermal cycle doubles the target DNA segment exponentially (2ⁿ)!', pc.copies >= 32 ? 'state-success' : 'state-info', shouldSpeak);
+      } else if (activeLabId === 'cardiac') {
+        const cd = S.cardiac;
+        fPill.textContent = `CO = SV × HR = 70 mL × ${cd.bpm} = ${((cd.bpm*70)/1000).toFixed(1)} L/min  |  ECG: P–QRS–T`;
+        if (cd.mode === 'Rest') markMissionDone('cardiac', 1);
+        if (cd.mode === 'Exercise') markMissionDone('cardiac', 2);
+        badge.className = cd.mode === 'Exercise' ? 'status-badge warn' : 'status-badge good';
+        badge.textContent = `❤️ ${cd.bpm} BPM (${cd.mode})`;
+        setCoach('❤️', `Live P-QRS-T ECG at ${cd.bpm} BPM`, 'P = Atrial contraction, QRS = Ventricular pump, T = Ventricular reset!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'lightrxn') {
+        const lr = S.lightrxn;
+        fPill.textContent = `2H₂O + 2NADP⁺ + 3ADP + 3Pi + Photons → O₂ + 2NADPH + 3ATP`;
+        badge.className = lr.atp >= 6 ? 'status-badge good' : 'status-badge';
+        badge.textContent = `⚡ ${lr.atp} ATP • 🔋 ${lr.nadph} NADPH`;
+        setCoach('⚡', 'Thylakoid Z-Scheme & ATP Synthase', 'Blast chlorophyll with photons to split water, pump H⁺ protons, and spin the ATP Synthase turbine!', 'state-info', shouldSpeak);
+      } else if (activeLabId === 'lacoperon') {
+        const lo = S.lacoperon;
+        fPill.textContent = `Lactose (Inducer): ${lo.lactose?'ON':'OFF'}  |  Glucose: ${lo.glucose?'HIGH':'LOW'}  |  lacZ, lacY, lacA`;
+        if (lo.lactose && !lo.glucose) markMissionDone('lacoperon', 1);
+        if (!lo.lactose) markMissionDone('lacoperon', 2);
+        badge.className = lo.lactose && !lo.glucose ? 'status-badge good' : 'status-badge warn';
+        badge.textContent = lo.lactose && !lo.glucose ? '✅ OPERON FULL ON!' : '🚫 REPRESSED';
+        setCoach('🎛️', lo.lactose && !lo.glucose ? 'Repressor Detached — Full Transcription!' : 'Repressor Blocking Operator', 'Add Lactose (Inducer) with Low Glucose so RNA Polymerase zooms across lacZ, lacY, and lacA!', lo.lactose && !lo.glucose ? 'state-success' : 'state-warn', shouldSpeak);
+      }
+
+      updateLiveStateSummary();
+    }
+
+    /* =====================================================================
+       9. SLOW STEP-BY-STEP ANIMATED AUTO-SOLVE (ALL 20 LABS)
+    ===================================================================== */
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function runAutoSolve() {
+      if (isAutoSolving) return;
+      const myToken = ++solveToken;
+      isAutoSolving = true;
+      animSpeed = 0.45;
+      document.getElementById('solveBtn').disabled = true;
+
+      const alive = () => myToken === solveToken;
+      const step = async (title, msg, highlightId = null) => {
+        if (!alive()) return false;
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.add('pulse-target');
+        }
+        setCoach('✨', title, msg, 'state-solving', false);
+        await VoiceEngine.speak(msg, { slow: true });
+        if (!alive()) return false;
+        await sleep(Math.max(800, LAB_CONFIG.SOLVE_STEP_DELAY_MS - 1200));
+        if (highlightId) {
+          const el = document.getElementById(highlightId);
+          if (el) el.classList.remove('pulse-target');
+        }
+        return alive();
+      };
+
+      if (activeLabId === 'lcr') {
+        const f0 = Math.round(getLcrMetrics().f0);
+        if (!(await step(`Tuning AC Frequency to Resonance (${f0} Hz)`, `At ${f0} Hertz, inductive reactance XL equals capacitive reactance XC, dropping impedance to minimum R!`, 'ctrlLcrF'))) return;
+        S.lcr.f = f0; renderControls();
+      } else if (activeLabId === 'cyclotron') {
+        S.cyclotron.B = 2.0; S.cyclotron.V = 80; renderControls();
+        if (!(await step('Injecting High-Energy Proton into Cyclotron', 'Watch the proton spiral faster on every Dee gap crossing until it smashes the target!', 'btnCycFire'))) return;
+        launchCyclotron(); await sleep(1600);
+      } else if (activeLabId === 'optics') {
+        S.optics = { mode: 'Telescope', fo: 100, fe: 4, tube: 104 }; renderControls();
+        if (!(await step('Focusing Astronomical Telescope on Saturn', 'A long 100 cm objective and short 4 cm eyepiece deliver 25x magnification!', 'btnOptTel'))) return;
+      } else if (activeLabId === 'rutherford') {
+        S.rutherford.mode = 'Bohr'; renderControls();
+        if (!(await step('Emitting Visible Balmer Red Photon (n=3 → n=2)', 'Dropping an electron from orbit 3 to orbit 2 releases a glowing 656 nanometer red Balmer photon!', 'btnBalmerRed'))) return;
+        triggerBohr(3, 2);
+      } else if (activeLabId === 'escape') {
+        S.escape.planet = 'Earth'; S.escape.speed = 11.4; renderControls();
+        if (!(await step('Launching at Escape Velocity (11.4 km/s)', 'Above 11.2 kilometers per second, kinetic energy overcomes Earth’s gravity forever!', 'btnLaunchRocket'))) return;
+        launchRocket(); await sleep(1600);
+      } else if (activeLabId === 'doppler') {
+        S.doppler.mach = 1.4; renderControls();
+        if (!(await step('Breaking the Sound Barrier (Mach 1.4)', 'Above Mach 1.0, sound waves pile up into a glowing V-shaped Mach Cone — creating a Sonic Boom!', 'btnDopSup'))) return;
+      } else if (activeLabId === 'logic') {
+        S.logic = { gate: 'XOR', A: 1, B: 0 }; renderControls();
+        if (!(await step('Unlocking Vault with XOR Gate (A=1, B=0)', 'An Exclusive-OR gate outputs 1 whenever inputs A and B are different, unlocking the cyber vault!', 'btnGateXOR'))) return;
+      } else if (activeLabId === 'vsepr') {
+        S.vsepr.mol = 'H2O'; renderControls();
+        if (!(await step('Inspecting Bent H₂O (104.5°)', 'Two bulky lone pairs repel the O-H bonds strongly, squeezing the tetrahedral angle down to 104.5 degrees!', 'btnMolH2O'))) return;
+      } else if (activeLabId === 'buffer') {
+        S.buffer = { mode: 'Buffer', ph: 4.74, drops: 0, particles: [] }; renderControls();
+        if (!(await step('Defending pH with Acetate Buffer', 'Watch Acetate ions neutralize three drops of strong HCl acid while keeping pH steady near 4.7!', 'btnDropHCl'))) return;
+        dropBuffer('HCl'); await sleep(350); dropBuffer('HCl'); await sleep(350); dropBuffer('HCl');
+      } else if (activeLabId === 'electroplating') {
+        S.electroplating = { metal: 'Copper', I: 4.5, t: 0, running: true, ions: [] }; renderControls();
+        if (!(await step('Electroplating Copper onto the Cathode Key', 'At 4.5 Amps, positive Copper ions swim to the negative key and plate it according to m equals Z I t!', 'btnEpRun'))) return;
+        await sleep(1800);
+      } else if (activeLabId === 'maxwell') {
+        S.maxwell.temp = 520; S.maxwell.catalyst = true; renderControls();
+        if (!(await step('Heating to 520K + Activating Catalyst', 'High temperature shifts the curve right while the Catalyst moves Activation Energy Ea left, tripling effective collisions!', 'btnMxCat'))) return;
+      } else if (activeLabId === 'lattice') {
+        S.lattice = { type: 'FCC', slice: true, rot: 0 }; renderControls();
+        if (!(await step('Slicing FCC Unit Cell (Z = 4, 74%)', 'Eight corners times one-eighth plus six faces times one-half equals 4 atoms per FCC unit cell!', 'btnLatSlice'))) return;
+      } else if (activeLabId === 'sn1sn2') {
+        S.sn1sn2 = { mech: 'SN2', prog: 0, running: true }; renderControls();
+        if (!(await step('SN2 Backside Attack & Walden Inversion', 'Watch the nucleophile attack from the back and flip the carbon bonds like an umbrella in the wind!', 'btnSnFire'))) return;
+        await sleep(1600);
+      } else if (activeLabId === 'carnot') {
+        S.carnot.TH = 800; S.carnot.TC = 250; renderControls();
+        if (!(await step('Maximizing Carnot Efficiency (69%)', 'With Hot Source at 800K and Cold Sink at 250K, efficiency 1 minus TC over TH reaches 69 percent!', 'ctrlCarTH'))) return;
+      } else if (activeLabId === 'dogma') {
+        S.dogma.transcribed = true; renderControls();
+        if (!(await step('Step 1: Transcribed DNA to mRNA', 'Now let us dock all 3 complementary tRNA anticodons at the Ribosome to build Met-Gly-Phe!', 'btnDock0'))) return;
+        dockTrna(0); await sleep(500); dockTrna(1); await sleep(500); dockTrna(2);
+      } else if (activeLabId === 'action') {
+        S.action.myelinated = true; renderControls();
+        if (!(await step('Firing Saltatory Action Potential (+30 mV)', 'Crossing minus 55 millivolts snaps Sodium channels open, firing a plus 30 millivolt spike that leaps across myelin nodes!', 'btnActFire'))) return;
+        fireNeuron(true); await sleep(1400);
+      } else if (activeLabId === 'pcr') {
+        if (!(await step('Running 5 Exponential PCR Cycles', 'Each 94, 55, and 72 degree cycle with Taq Polymerase doubles DNA exponentially to 32 copies!', 'btnPcr5'))) return;
+        runPcrFive();
+      } else if (activeLabId === 'cardiac') {
+        S.cardiac.mode = 'Exercise'; S.cardiac.bpm = 140; renderControls();
+        if (!(await step('Exercise Mode: 140 BPM Live ECG', 'Watch the P-QRS-T waves speed up as Cardiac Output doubles to 9.8 liters per minute!', 'btnCardEx'))) return;
+      } else if (activeLabId === 'lightrxn') {
+        if (!(await step('Spinning ATP Synthase with Photons', 'Blasting Photosystem 2 splits water into Oxygen, pumps protons, and spins ATP Synthase to forge ATP and NADPH!', 'btnLrPhoton'))) return;
+        fireChlorophyll(); await sleep(400); fireChlorophyll(); await sleep(400); fireChlorophyll();
+      } else if (activeLabId === 'lacoperon') {
+        S.lacoperon.lactose = true; S.lacoperon.glucose = false; renderControls();
+        if (!(await step('Switching Lac Operon FULL ON!', 'Lactose binds the Repressor so it detaches from the Operator, letting RNA Polymerase transcribe lacZ, lacY, and lacA!', 'btnLacToggle'))) return;
+      }
+
+      if (!alive()) return;
+      animSpeed = 1.0;
+      isAutoSolving = false;
+      document.getElementById('solveBtn').disabled = false;
+      updateLabState(false);
+    }
+
+    /* =====================================================================
+       10. 60FPS NEON HTML5 CANVAS RENDERERS FOR ALL 20 LABS
+    ===================================================================== */
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function rr(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+
+    function drawActiveLab() {
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (shakeFrames > 0) {
+        shakeFrames--;
+        ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+      }
+
+      // Subtle arcade grid
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)'; ctx.lineWidth = 1;
+      for (let x = 0; x < 900; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 360); ctx.stroke(); }
+      for (let y = 0; y < 360; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(900, y); ctx.stroke(); }
+
+      if (activeLabId === 'lcr') drawLcr();
+      else if (activeLabId === 'cyclotron') drawCyclotron();
+      else if (activeLabId === 'optics') drawOptics();
+      else if (activeLabId === 'rutherford') drawRutherford();
+      else if (activeLabId === 'escape') drawEscape();
+      else if (activeLabId === 'doppler') drawDoppler();
+      else if (activeLabId === 'logic') drawLogic();
+      else if (activeLabId === 'vsepr') drawVsepr();
+      else if (activeLabId === 'buffer') drawBuffer();
+      else if (activeLabId === 'electroplating') drawElectroplating();
+      else if (activeLabId === 'maxwell') drawMaxwell();
+      else if (activeLabId === 'lattice') drawLattice();
+      else if (activeLabId === 'sn1sn2') drawSn1Sn2();
+      else if (activeLabId === 'carnot') drawCarnot();
+      else if (activeLabId === 'dogma') drawDogma();
+      else if (activeLabId === 'action') drawAction();
+      else if (activeLabId === 'pcr') drawPcr();
+      else if (activeLabId === 'cardiac') drawCardiac();
+      else if (activeLabId === 'lightrxn') drawLightRxn();
+      else if (activeLabId === 'lacoperon') drawLacOperon();
+
+      // Celebration Confetti
+      confetti.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+        ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 7, 7);
+      });
+      confetti = confetti.filter(p => p.life > 0);
+      ctx.restore();
+    }
+
+    /* ---------- 1. LCR SERIES RESONANCE ---------- */
+    function drawLcr() {
+      const m = getLcrMetrics();
+      // Left: Phasor Diagram
+      const px = 195, py = 185;
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(px - 100, py); ctx.lineTo(px + 100, py); ctx.moveTo(px, py - 110); ctx.lineTo(px, py + 110); ctx.stroke();
+      const xlLen = Math.min(95, m.xl * 0.8), xcLen = Math.min(95, m.xc * 0.8);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py - xlLen); ctx.stroke();
+      ctx.strokeStyle = '#ec4899'; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + xcLen); ctx.stroke();
+      ctx.strokeStyle = '#22c55e'; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 65, py); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`XL=${m.xl}Ω`, px, py - xlLen - 10); ctx.fillText(`XC=${m.xc}Ω`, px, py + xcLen + 18);
+
+      // Center: Neon AC Current Sine Wave
+      ctx.strokeStyle = m.res ? '#22c55e' : '#38bdf8'; ctx.lineWidth = 4; ctx.beginPath();
+      const amp = Math.min(90, m.I * 16);
+      for (let x = 0; x <= 320; x += 4) {
+        const y = 185 + Math.sin(x * 0.05 - animT * 4) * amp;
+        x === 0 ? ctx.moveTo(335 + x, y) : ctx.lineTo(335 + x, y);
+      }
+      ctx.stroke();
+
+      // Right: Radio Tower
+      const tx = 770;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(tx, 90); ctx.lineTo(tx - 32, 290); ctx.moveTo(tx, 90); ctx.lineTo(tx + 32, 290); ctx.stroke();
+      if (m.res) {
+        for (let r = 1; r <= 3; r++) {
+          ctx.strokeStyle = `rgba(34,197,94,${1 - r * 0.25})`; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(tx, 90, 18 + ((animT * 30 + r * 24) % 75), 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = m.res ? '#4ade80' : '#f59e0b'; ctx.font = 'bold 14px monospace';
+      ctx.fillText(m.res ? '📡 ON AIR!' : `Z = ${m.Z} Ω`, tx, 320);
+    }
+
+    /* ---------- 2. CYCLOTRON PARTICLE ACCELERATOR ---------- */
+    function drawCyclotron() {
+      const cy = S.cyclotron;
+      const cx = 420, cy0 = 185, R = 132;
+      // Two Glowing D-Shaped Dees
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.12)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx - 8, cy0, R, Math.PI / 2, -Math.PI / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + 8, cy0, R, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Target on Right
+      ctx.fillStyle = cy.smashed ? '#ef4444' : '#f59e0b';
+      rr(ctx, 680, 145, 44, 80, 10); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('TARGET', 702, 244);
+
+      if (cy.running) {
+        cy.angle += (0.09 + cy.B * 0.05) * animSpeed;
+        cy.r += (cy.V * 0.005) * animSpeed;
+        cy.energy = +(cy.r * cy.B * 0.08).toFixed(1);
+        if (cy.r >= R) {
+          cy.running = false; cy.smashed = true;
+          markMissionDone('cyclotron', 1);
+          for (let i = 0; i < 20; i++) cy.sparks.push({ x: 685, y: 185, vx: (Math.random()-0.5)*7, vy: (Math.random()-0.5)*7, life: 28 });
+          renderControls(); updateLabState(true);
+        }
+      }
+      const px = cx + Math.cos(cy.angle) * Math.min(R, cy.r);
+      const py = cy0 + Math.sin(cy.angle) * Math.min(R, cy.r);
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+
+      cy.sparks.forEach(s => { s.x += s.vx; s.y += s.vy; s.life--; ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(s.x, s.y, 4, 0, Math.PI * 2); ctx.fill(); });
+      cy.sparks = cy.sparks.filter(s => s.life > 0);
+    }
+
+    /* ---------- 3. COMPOUND MICROSCOPE & TELESCOPE ---------- */
+    function drawOptics() {
+      const op = S.optics;
+      const cy = 185;
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(860, cy); ctx.stroke();
+
+      // Objective & Eyepiece Lenses
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(290, cy, 12, op.mode === 'Telescope' ? 95 : 52, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(610, cy, 10, 62, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Neon Light Rays
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5;
+      [-32, 0, 32].forEach(dy => {
+        ctx.beginPath();
+        ctx.moveTo(110, cy + dy); ctx.lineTo(290, cy + dy);
+        ctx.lineTo(500, cy - dy * 0.4); ctx.lineTo(610, cy - dy * 0.9); ctx.lineTo(750, cy - dy * 1.4);
+        ctx.stroke();
+      });
+
+      // Specimen / Planet Eyepiece Preview (Right)
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#8b5cf6'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(795, cy, 62, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.font = '44px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(op.mode === 'Microscope' ? '🦠' : '🪐', 795, cy + 16);
+      ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('Objective', 290, 305); ctx.fillText('Eyepiece', 610, 305);
+    }
+
+    /* ---------- 4. RUTHERFORD GOLD FOIL & BOHR SPECTRUM ---------- */
+    function drawRutherford() {
+      const ru = S.rutherford;
+      if (ru.mode === 'GoldFoil') {
+        // Gold Nucleus (Center)
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(460, 180, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Au⁺', 460, 185);
+
+        ru.alphas.forEach(a => {
+          const dx = a.x - 460, dy = a.y - 180, d = Math.hypot(dx, dy);
+          if (d < 42 && !a.deflected) {
+            a.deflected = true;
+            if (Math.abs(dy) < 12) {
+              a.vx = -4.5; a.vy = (dy >= 0 ? 2.5 : -2.5);
+              ru.backScatters++;
+              markMissionDone('rutherford', 1);
+            } else {
+              a.vy += Math.sign(dy) * (65 / Math.max(12, d));
+            }
+          }
+          a.x += a.vx * animSpeed; a.y += a.vy * animSpeed;
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(a.x, a.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ru.alphas = ru.alphas.filter(a => a.x > 0 && a.x < 900 && a.y > 0 && a.y < 360);
+      } else {
+        const cx = 450, cy = 180;
+        for (let n = 1; n <= 5; n++) {
+          ctx.strokeStyle = n === ru.nTo ? '#4ade80' : 'rgba(148,163,184,0.35)'; ctx.lineWidth = n === ru.nTo ? 3 : 1.5;
+          ctx.beginPath(); ctx.arc(cx, cy, n * 30, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+        const rE = ru.nTo * 30;
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx + Math.cos(animT * 3) * rE, cy + Math.sin(animT * 3) * rE, 6, 0, Math.PI * 2); ctx.fill();
+
+        ru.photons.forEach(p => {
+          p.x += p.vx * animSpeed; p.y += p.vy * animSpeed; p.life--;
+          ctx.strokeStyle = p.col; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.stroke();
+        });
+        ru.photons = ru.photons.filter(p => p.life > 0);
+      }
+    }
+
+    /* ---------- 5. ESCAPE VELOCITY & SATELLITE ORBITS ---------- */
+    function drawEscape() {
+      const es = S.escape;
+      const cx = 450, cy = 185;
+      const veMap = { Earth: 11.2, Mars: 5.0, Moon: 2.4 };
+      const ve = veMap[es.planet], vo = ve / Math.SQRT2;
+      const GM = Math.pow(vo * 0.42, 2) * 73;
+
+      ctx.fillStyle = es.planet === 'Earth' ? '#2563eb' : (es.planet === 'Mars' ? '#ea580c' : '#64748b');
+      ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(es.planet, cx, cy + 5);
+
+      if (es.launched) {
+        const dx = cx - es.x, dy = cy - es.y, r = Math.hypot(dx, dy);
+        if (r < 48) {
+          es.launched = false; es.outcome = '💥 Crashed!'; shakeFrames = 12; SFX.play('buzz'); updateLabState(true);
+        } else if (r > 320) {
+          es.launched = false; es.outcome = '🚀 Escaped Gravity!'; markMissionDone('escape', 2); updateLabState(true);
+        } else {
+          const acc = GM / (r * r);
+          es.vx += (dx / r) * acc * animSpeed;
+          es.vy += (dy / r) * acc * animSpeed;
+          es.x += es.vx * animSpeed; es.y += es.vy * animSpeed;
+          es.trail.push({ x: es.x, y: es.y });
+          if (es.trail.length > 180) {
+            es.trail.shift();
+            if (!es.outcome && Math.abs(es.speed - vo) <= 0.6) {
+              es.outcome = '🛰️ Stable Circular Orbit!'; markMissionDone('escape', 1); updateLabState(true);
+            }
+          }
+        }
+      }
+      if (es.trail.length > 1) {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+        es.trail.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+        ctx.stroke();
+      }
+      ctx.font = '24px sans-serif'; ctx.fillText('🚀', es.x, es.y + 8);
+    }
+
+    /* ---------- 6. DOPPLER EFFECT & SONIC BOOM ---------- */
+    function drawDoppler() {
+      const dp = S.doppler;
+      dp.x += dp.mach * 2.4 * animSpeed;
+      if (dp.x > 840) { dp.x = 80; dp.rings = []; }
+      dp.timer += animSpeed;
+      if (dp.timer >= 9) { dp.timer = 0; dp.rings.push({ x: dp.x, r: 4 }); }
+
+      dp.rings.forEach(rg => {
+        rg.r += 2.4 * animSpeed;
+        ctx.strokeStyle = dp.mach >= 1.0 ? 'rgba(249,115,22,0.65)' : 'rgba(56,189,248,0.65)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(rg.x, 180, rg.r, 0, Math.PI * 2); ctx.stroke();
+      });
+      dp.rings = dp.rings.filter(rg => rg.r < 340);
+
+      // Supersonic Mach Cone
+      if (dp.mach >= 1.0) {
+        const halfAng = Math.asin(1 / dp.mach);
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(dp.x, 180); ctx.lineTo(dp.x - Math.cos(halfAng) * 280, 180 - Math.sin(halfAng) * 280);
+        ctx.moveTo(dp.x, 180); ctx.lineTo(dp.x - Math.cos(halfAng) * 280, 180 + Math.sin(halfAng) * 280);
+        ctx.stroke();
+      }
+      ctx.font = '32px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(dp.mach >= 1.0 ? '✈️' : '🚑', dp.x, 190);
+    }
+
+    /* ---------- 7. LOGIC GATES CYBER-VAULT ---------- */
+    function drawLogic() {
+      const lg = S.logic;
+      const Y = getLogicOutput(lg.gate, lg.A, lg.B);
+
+      // Input Wires
+      ctx.strokeStyle = lg.A ? '#4ade80' : '#475569'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(95, 145); ctx.lineTo(290, 145); ctx.stroke();
+      if (lg.gate !== 'NOT') {
+        ctx.strokeStyle = lg.B ? '#4ade80' : '#475569';
+        ctx.beginPath(); ctx.moveTo(95, 225); ctx.lineTo(290, 225); ctx.stroke();
+      }
+      // Output Wire
+      ctx.strokeStyle = Y ? '#4ade80' : '#475569';
+      ctx.beginPath(); ctx.moveTo(410, 185); ctx.lineTo(545, 185); ctx.stroke();
+
+      // Gate Chip
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      rr(ctx, 290, 125, 120, 120, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 22px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(lg.gate, 350, 192);
+
+      // Vault Lock Icon
+      ctx.fillStyle = Y ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.18)';
+      ctx.strokeStyle = Y ? '#22c55e' : '#ef4444'; ctx.lineWidth = 4;
+      rr(ctx, 545, 130, 105, 110, 16); ctx.fill(); ctx.stroke();
+      ctx.font = '42px sans-serif'; ctx.fillText(Y ? '🔓' : '🔒', 597, 200);
+
+      // Live Truth Table (Far Right)
+      ctx.fillStyle = '#11182d'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      rr(ctx, 685, 72, 185, 210, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 12px monospace'; ctx.fillText('A   B  |  Y', 777, 100);
+      [[0,0],[0,1],[1,0],[1,1]].forEach(([a, b], idx) => {
+        const res = getLogicOutput(lg.gate, a, b);
+        const active = a === lg.A && (lg.gate === 'NOT' || b === lg.B);
+        if (active) { ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fillRect(695, 112 + idx * 38, 165, 30); }
+        ctx.fillStyle = active ? '#fde047' : '#cbd5e1'; ctx.font = 'bold 14px monospace';
+        ctx.fillText(`${a}   ${lg.gate==='NOT'?'-':b}  |  ${res}`, 777, 132 + idx * 38);
+      });
+    }
+
+    /* ---------- 8. VSEPR 3D MOLECULAR GEOMETRY ---------- */
+    function drawVsepr() {
+      const vs = S.vsepr;
+      vs.rotY += 0.015 * animSpeed;
+      const cx = 450, cy = 185, scale = 95;
+      const geom = {
+        CH4: { bonds: [[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]], lones: [], col: '#38bdf8' },
+        NH3: { bonds: [[0.9,0.5,0.5],[-0.9,0.5,0.5],[0,0.5,-1]], lones: [[0,-1.1,0]], col: '#818cf8' },
+        H2O: { bonds: [[0.85,0.65,0],[-0.85,0.65,0]], lones: [[0,-0.8,0.6],[0,-0.8,-0.6]], col: '#ef4444' },
+        BF3: { bonds: [[1,0,0],[-0.5,0.86,0],[-0.5,-0.86,0]], lones: [], col: '#22c55e' },
+        SF6: { bonds: [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]], lones: [], col: '#f59e0b' }
+      }[vs.mol];
+
+      const proj = ([x, y, z]) => {
+        const x1 = x * Math.cos(vs.rotY) - z * Math.sin(vs.rotY);
+        const z1 = x * Math.sin(vs.rotY) + z * Math.cos(vs.rotY);
+        const y2 = y * Math.cos(vs.rotX) - z1 * Math.sin(vs.rotX);
+        return [cx + x1 * scale, cy + y2 * scale];
+      };
+
+      geom.bonds.forEach(v => {
+        const [px, py] = proj(v);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.fill();
+      });
+      geom.lones.forEach(v => {
+        const [px, py] = proj(v);
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.45)'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(px, py, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('LP', px, py + 4);
+      });
+      ctx.fillStyle = geom.col; ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(vs.mol, cx, cy + 5);
+    }
+
+    /* ---------- 9. BUFFER SOLUTION & pH DEFENDER ---------- */
+    function drawBuffer() {
+      const bf = S.buffer;
+      const col = bf.ph < 3.5 ? '#ef4444' : (bf.ph < 6 ? '#f59e0b' : (bf.ph < 8 ? '#22c55e' : '#3b82f6'));
+      ctx.fillStyle = col; ctx.globalAlpha = 0.45; ctx.fillRect(320, 150, 260, 155); ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.strokeRect(320, 95, 260, 210);
+
+      if (bf.mode === 'Buffer') {
+        ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+        rr(ctx, 310, 86, 280, 228, 16); ctx.stroke(); ctx.setLineDash([]);
+      }
+      bf.particles.forEach(p => {
+        p.y += p.vy * animSpeed;
+        ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      bf.particles = bf.particles.filter(p => p.y < 295);
+
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 28px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`pH ${bf.ph.toFixed(2)}`, 450, 240);
+    }
+
+    /* ---------- 10. ELECTROPLATING & FARADAY'S LAWS ---------- */
+    function drawElectroplating() {
+      const ep = S.electroplating;
+      if (ep.running) {
+        ep.t += 0.12 * animSpeed;
+        if (Math.random() < 0.3 * animSpeed) ep.ions.push({ x: 310, y: 150 + Math.random() * 110 });
+        if (Math.round(ep.t) % 3 === 0) updateLabState(false);
+      }
+      const mCol = ep.metal === 'Copper' ? '#ea580c' : '#cbd5e1';
+      ctx.fillStyle = ep.metal === 'Copper' ? 'rgba(56,189,248,0.28)' : 'rgba(226,232,240,0.22)';
+      ctx.fillRect(240, 125, 420, 175); ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4; ctx.strokeRect(240, 100, 420, 200);
+
+      // Anode (+) Bar & Cathode (−) Key
+      ctx.fillStyle = mCol; rr(ctx, 285, 85, 26, 175, 5); ctx.fill();
+      ctx.fillStyle = ep.t > 2 ? mCol : '#475569'; rr(ctx, 580, 95, 22, 145, 8); ctx.fill();
+      ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔑', 591, 215);
+
+      ep.ions.forEach(ion => {
+        ion.x += (1.5 + ep.I * 0.6) * animSpeed;
+        ctx.fillStyle = mCol; ctx.beginPath(); ctx.arc(ion.x, ion.y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      ep.ions = ep.ions.filter(ion => ion.x < 580);
+    }
+
+    /* ---------- 11. MAXWELL-BOLTZMANN & CATALYST ARENA ---------- */
+    function drawMaxwell() {
+      const mx = S.maxwell;
+      // Left: Colliding Particle Box
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; rr(ctx, 35, 55, 285, 245, 12); ctx.stroke();
+      const spd = (mx.temp / 240) * animSpeed;
+      mx.mols.forEach(m => {
+        m.x += m.vx * spd; m.y += m.vy * spd;
+        if (m.x < 45 || m.x > 310) m.vx *= -1;
+        if (m.y < 65 || m.y > 290) m.vy *= -1;
+        ctx.fillStyle = mx.temp >= 480 ? '#f97316' : '#38bdf8';
+        ctx.beginPath(); ctx.arc(m.x, m.y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Right: Maxwell-Boltzmann Curve + Ea Wall
+      const gx = 365, gy = 290, gw = 490;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.moveTo(gx, gy); ctx.lineTo(gx, 60); ctx.stroke();
+
+      const peakX = 95 + (mx.temp - 200) * 0.45;
+      const peakH = 210 - (mx.temp - 200) * 0.22;
+      const eaX = mx.catalyst ? 215 : 330;
+
+      // Shaded Effective Area past Ea
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.35)';
+      ctx.beginPath(); ctx.moveTo(gx + eaX, gy);
+      for (let x = eaX; x <= gw; x += 5) {
+        const y = gy - peakH * (x / peakX) * Math.exp(1 - x / peakX);
+        ctx.lineTo(gx + x, y);
+      }
+      ctx.lineTo(gx + gw, gy); ctx.closePath(); ctx.fill();
+
+      // Curve Outline
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.beginPath();
+      for (let x = 0; x <= gw; x += 5) {
+        const y = gy - peakH * (x / peakX) * Math.exp(1 - x / peakX);
+        x === 0 ? ctx.moveTo(gx + x, y) : ctx.lineTo(gx + x, y);
+      }
+      ctx.stroke();
+
+      // Ea Barrier Line
+      ctx.strokeStyle = mx.catalyst ? '#4ade80' : '#ef4444'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(gx + eaX, 65); ctx.lineTo(gx + eaX, gy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = mx.catalyst ? '#4ade80' : '#fca5a5'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(mx.catalyst ? 'Ea (Catalyst)' : 'Ea Barrier', gx + eaX, 54);
+    }
+
+    /* ---------- 12. CRYSTAL LATTICE 3D UNIT CELL ---------- */
+    function drawLattice() {
+      const lt = S.lattice;
+      lt.rot += 0.012 * animSpeed;
+      const cx = 450, cy = 185, s = 88;
+      const p3 = (x, y, z) => {
+        const x1 = x * Math.cos(lt.rot) - z * Math.sin(lt.rot);
+        const z1 = x * Math.sin(lt.rot) + z * Math.cos(lt.rot);
+        const y2 = y * 0.85 - z1 * 0.38;
+        return [cx + x1 * s, cy + y2 * s];
+      };
+      const corners = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+      const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      ctx.strokeStyle = 'rgba(56,189,248,0.5)'; ctx.lineWidth = 2.5;
+      edges.forEach(([a, b]) => { const [x1,y1]=p3(...corners[a]), [x2,y2]=p3(...corners[b]); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
+
+      const r = lt.slice ? 11 : 18;
+      corners.forEach(c => { const [x,y]=p3(...c); ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); });
+      if (lt.type === 'BCC') { const [x,y]=p3(0,0,0); ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(x,y,22,0,Math.PI*2); ctx.fill(); }
+      if (lt.type === 'FCC') {
+        [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(f => {
+          const [x,y]=p3(...f); ctx.fillStyle='#ec4899'; ctx.beginPath(); ctx.arc(x,y,lt.slice?14:18,0,Math.PI*2); ctx.fill();
+        });
+      }
+    }
+
+    /* ---------- 13. SN1 VS SN2 REACTION MECHANISM ---------- */
+    function drawSn1Sn2() {
+      const sn = S.sn1sn2;
+      if (sn.running) {
+        sn.prog = Math.min(1, sn.prog + 0.012 * animSpeed);
+        if (sn.prog >= 1) {
+          sn.running = false;
+          markMissionDone('sn1sn2', sn.mech === 'SN2' ? 1 : 2);
+        }
+      }
+      const p = sn.prog, cx = 450, cy = 185;
+      // Nucleophile OH- (Left) & Leaving Group Br- (Right)
+      const nuX = 160 + p * 185;
+      const lgX = 560 + p * 195;
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(nuX, cy, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('OH⁻', nuX, cy + 5);
+
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(lgX, cy, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText('Br⁻', lgX, cy + 5);
+
+      // Chiral Carbon + Umbrella Inverting Bonds (SN2) or Planar (SN1)
+      const inv = sn.mech === 'SN2' ? (1 - 2 * p) * 55 : (1 - Math.min(1, p * 2)) * 55;
+      [-65, 0, 65].forEach(dy => {
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - inv, cy + dy); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx - inv, cy + dy, 12, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillText('C', cx, cy + 5);
+    }
+
+    /* ---------- 14. CARNOT HEAT ENGINE & P-V CYCLE ---------- */
+    function drawCarnot() {
+      const ca = S.carnot;
+      ca.phase = (ca.phase + 0.025 * animSpeed) % (Math.PI * 2);
+      const pistY = 145 + Math.sin(ca.phase) * 55;
+
+      // Left: Animated Piston Cylinder
+      ctx.fillStyle = Math.sin(ca.phase) < 0 ? 'rgba(239,68,68,0.35)' : 'rgba(56,189,248,0.35)';
+      ctx.fillRect(140, pistY, 150, 290 - pistY);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(140, pistY - 18, 150, 18);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4; ctx.strokeRect(140, 70, 150, 220);
+
+      // Right: Live P-V Carnot Loop
+      const gx = 430, gy = 290;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(830, gy); ctx.moveTo(gx, gy); ctx.lineTo(gx, 60); ctx.stroke();
+
+      const hSpan = (ca.TH - ca.TC) * 0.22;
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.22)'; ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(490, 110); ctx.quadraticCurveTo(600, 145, 720, 175);
+      ctx.lineTo(770, 245); ctx.quadraticCurveTo(620, 225, 530, 190 + hSpan * 0.3); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`Work Area W • η = ${Math.round((1-ca.TC/ca.TH)*100)}%`, 640, 82);
+    }
+
+    /* ---------- 15. CENTRAL DOGMA ---------- */
+    function drawDogma() {
+      const dg = S.dogma;
+      // Top: DNA Template
+      ctx.fillStyle = '#1e293b'; rr(ctx, 110, 48, 680, 44, 12); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('DNA Template:   3\' — T A C  —  C C G  —  A A A — 5\'', 450, 76);
+
+      // Middle: Transcribed mRNA + Ribosome
+      if (dg.transcribed) {
+        ctx.fillStyle = '#312e81'; rr(ctx, 110, 132, 680, 46, 12); ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.fillText('mRNA Strand:    5\' — A U G  —  G G C  —  U U U — 3\'', 450, 160);
+      }
+
+      // Bottom: Assembled Glowing Amino Acid Protein Chain
+      for (let i = 0; i < dg.translated; i++) {
+        const ax = 270 + i * 180;
+        if (i > 0) { ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(ax - 130, 255); ctx.lineTo(ax - 45, 255); ctx.stroke(); }
+        ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(ax, 255, 36, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#052e16'; ctx.font = 'bold 16px sans-serif'; ctx.fillText(dg.aas[i], ax, 260);
+      }
+    }
+
+    /* ---------- 16. ACTION POTENTIAL & NERVE IMPULSE ---------- */
+    function drawAction() {
+      const ac = S.action;
+      let mv = -70;
+      if (ac.firing) {
+        ac.t += (ac.myelinated ? 0.09 : 0.045) * animSpeed;
+        if (ac.t < 0.3) mv = -70 + (ac.t / 0.3) * 100; // Depolarize to +30mV
+        else if (ac.t < 0.7) mv = 30 - ((ac.t - 0.3) / 0.4) * 115; // Repolarize to -85mV
+        else if (ac.t < 1.0) mv = -85 + ((ac.t - 0.7) / 0.3) * 15;
+        else { ac.firing = false; mv = -70; }
+      }
+      ac.trace.push(mv); if (ac.trace.length > 120) ac.trace.shift();
+
+      // Top: Axon + Optional Myelin Nodes
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(60, 58, 780, 24);
+      if (ac.myelinated) {
+        for (let i = 0; i < 4; i++) {
+          ctx.fillStyle = '#f59e0b'; rr(ctx, 100 + i * 185, 48, 130, 44, 14); ctx.fill();
+        }
+      }
+      if (ac.firing) {
+        const sx = 60 + Math.min(1, ac.t) * 780;
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(sx, 70, 14, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Bottom: Live Voltage Oscilloscope
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(60, 240); ctx.lineTo(840, 240); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3.5; ctx.beginPath();
+      ac.trace.forEach((v, i) => {
+        const px = 60 + (i / 120) * 780;
+        const py = 270 - ((v + 90) / 130) * 140;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'left';
+      ctx.fillText('Threshold: -55 mV', 68, 234);
+    }
+
+    /* ---------- 17. PCR THERMAL CYCLER ---------- */
+    function drawPcr() {
+      const pc = S.pcr;
+      const shown = Math.min(32, pc.copies);
+      for (let i = 0; i < shown; i++) {
+        const col = i % 8, row = Math.floor(i / 8);
+        const x = 115 + col * 95, y = 78 + row * 68;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x - 28, y - 6); ctx.lineTo(x + 28, y - 6); ctx.stroke();
+        ctx.strokeStyle = '#ec4899';
+        ctx.beginPath(); ctx.moveTo(x - 28, y + 6); ctx.lineTo(x + 28, y + 6); ctx.stroke();
+      }
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`PCR Cycle ${pc.cycle}  •  ${pc.copies} Identical DNA Copies (2^${pc.cycle})`, 450, 332);
+    }
+
+    /* ---------- 18. CARDIAC CYCLE & LIVE ECG MONITOR ---------- */
+    function drawCardiac() {
+      const cd = S.cardiac;
+      cd.phase = (cd.phase + (cd.bpm / 60) * 0.025 * animSpeed) % 1;
+      const p = cd.phase;
+      // P-QRS-T waveform math
+      let y = 0;
+      if (p > 0.12 && p < 0.22) y = Math.sin(((p - 0.12) / 0.1) * Math.PI) * 18;
+      else if (p > 0.30 && p < 0.34) y = -18;
+      else if (p >= 0.34 && p < 0.39) y = 95;
+      else if (p >= 0.39 && p < 0.43) y = -28;
+      else if (p > 0.56 && p < 0.72) y = Math.sin(((p - 0.56) / 0.16) * Math.PI) * 28;
+      cd.ecg.push(y); if (cd.ecg.length > 160) cd.ecg.shift();
+
+      // Left: Beating Heart
+      const beat = 1 + (p > 0.32 && p < 0.44 ? 0.14 : 0);
+      ctx.save(); ctx.translate(185, 185); ctx.scale(beat, beat);
+      ctx.font = '96px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('❤️', 0, 34);
+      ctx.restore();
+
+      // Right: Scrolling Hospital ECG Monitor
+      ctx.fillStyle = '#050a14'; ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5;
+      rr(ctx, 330, 52, 535, 255, 14); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3.5; ctx.beginPath();
+      cd.ecg.forEach((v, i) => {
+        const px = 345 + (i / 160) * 505, py = 215 - v;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 14px monospace'; ctx.textAlign = 'left';
+      ctx.fillText(`HR: ${cd.bpm} BPM  •  P–QRS–T SINUS RHYTHM`, 355, 82);
+    }
+
+    /* ---------- 19. PHOTOSYNTHESIS LIGHT REACTION & ATP SYNTHASE ---------- */
+    function drawLightRxn() {
+      const lr = S.lightrxn;
+      // Thylakoid Membrane Band
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.18)'; ctx.fillRect(40, 155, 820, 62);
+      // PS-II, Cyt b6f, PS-I, ATP Synthase
+      const comps = [
+        { x: 170, col: '#16a34a', lbl: 'PS-II' },
+        { x: 365, col: '#2563eb', lbl: 'Cyt b6f' },
+        { x: 545, col: '#059669', lbl: 'PS-I' },
+        { x: 735, col: '#f59e0b', lbl: 'ATP Synthase' }
+      ];
+      comps.forEach(c => {
+        ctx.fillStyle = c.col; rr(ctx, c.x - 45, 130, 90, 112, 22); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.lbl, c.x, 190);
+      });
+
+      if (lr.firing) {
+        lr.ePos += 0.02 * animSpeed;
+        lr.turbineAng += 0.18 * animSpeed;
+        const ex = 170 + Math.min(1, lr.ePos) * 375;
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(ex, 165, 9, 0, Math.PI * 2); ctx.fill();
+        if (lr.ePos >= 1) lr.firing = false;
+      }
+      // Spinning Turbine Blades on ATP Synthase
+      ctx.save(); ctx.translate(735, 110); ctx.rotate(lr.turbineAng);
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(24, 0); ctx.moveTo(0, -24); ctx.lineTo(0, 24); ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ---------- 20. LAC OPERON GENE SWITCH ---------- */
+    function drawLacOperon() {
+      const lo = S.lacoperon;
+      const active = lo.lactose && !lo.glucose;
+      // DNA Strand
+      ctx.fillStyle = '#334155'; ctx.fillRect(60, 195, 780, 18);
+      const segs = [
+        { x: 110, w: 95, col: '#2563eb', lbl: 'Promoter' },
+        { x: 215, w: 95, col: '#f59e0b', lbl: 'Operator' },
+        { x: 335, w: 145, col: '#22c55e', lbl: 'lacZ' },
+        { x: 495, w: 145, col: '#06b6d4', lbl: 'lacY' },
+        { x: 655, w: 145, col: '#8b5cf6', lbl: 'lacA' }
+      ];
+      segs.forEach(s => {
+        ctx.fillStyle = s.col; rr(ctx, s.x, 184, s.w, 40, 8); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(s.lbl, s.x + s.w / 2, 209);
+      });
+
+      // Repressor Protein (Locked on Operator when Lactose OFF, Detached when ON!)
+      const repY = lo.lactose ? 88 : 162;
+      ctx.fillStyle = '#ef4444'; rr(ctx, 232, repY, 62, 36, 12); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('Repressor', 263, repY + 22);
+
+      // RNA Polymerase zooming across lacZ, lacY, lacA when ON!
+      if (active) {
+        lo.polX += 3.2 * animSpeed;
+        if (lo.polX > 780) lo.polX = 140;
+      } else {
+        lo.polX = 155;
+      }
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(lo.polX, 168, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('RNA Pol', lo.polX, 172);
+    }
+
+    /* =====================================================================
+       11. LEARN FIRST 3-STEP CONCEPT MODAL & MAIN RENDER LOOP
+    ===================================================================== */
+    let modalStep = 0;
+    const miniCanvas = document.getElementById('miniConceptCanvas');
+    const miniCtx = miniCanvas.getContext('2d');
+
+    function openConceptModal() {
+      modalStep = 0;
+      document.getElementById('conceptModal').classList.add('open');
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function closeConceptModal() {
+      document.getElementById('conceptModal').classList.remove('open');
+      VoiceEngine.stop();
+    }
+    function renderConceptStep() {
+      document.getElementById('conceptPlay').textContent = '🔊 Play step ' + (modalStep + 1);
+      const lab = LABS.find(l => l.id === activeLabId);
+      const s = lab.concepts[modalStep];
+      document.getElementById('modalHeaderTitle').textContent = `📖 Learn First: ${lab.short} (${lab.cls})`;
+      document.getElementById('modalStepTitle').textContent = s.t;
+      document.getElementById('modalStepText').textContent = s.d;
+      document.getElementById('modalDots').innerHTML = lab.concepts.map((_, i) => `<div class="step-dot ${i <= modalStep ? 'active' : ''}"></div>`).join('');
+      document.getElementById('modalPrevBtn').style.visibility = modalStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('modalNextBtn').textContent = modalStep === 2 ? 'Start Playing 🚀' : 'Next →';
+    }
+    function stepConcept(dir) {
+      if (dir > 0 && modalStep === 2) { closeConceptModal(); return; }
+      modalStep = Math.max(0, Math.min(2, modalStep + dir));
+      renderConceptStep();
+      speakCurrentConcept();
+    }
+    function speakCurrentConcept() {
+      const s = LABS.find(l => l.id === activeLabId).concepts[modalStep];
+      VoiceEngine.speak(`${s.t}. ${s.d}`);
+    }
+
+    function drawMiniConcept() {
+      miniCtx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      const lab = LABS.find(l => l.id === activeLabId);
+      miniCtx.fillStyle = '#0f172a'; rr(miniCtx, 10, 10, 540, 112, 14); miniCtx.fill();
+      miniCtx.font = '42px sans-serif'; miniCtx.textAlign = 'center';
+      miniCtx.fillText(lab.icon, 280 + Math.sin(animT * 3) * 18, 68);
+      miniCtx.fillStyle = '#7dd3fc'; miniCtx.font = 'bold 13px sans-serif';
+      miniCtx.fillText(lab.concepts[modalStep].t, 280, 104);
+    }
+
+    function mainLoop() {
+      animT += 0.03 * animSpeed;
+      drawActiveLab();
+      if (document.getElementById('conceptModal').classList.contains('open')) drawMiniConcept();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =====================================================================
+       12. RIGHT-DOCKED GEMINI AI VIVA & LAB TUTOR (ALL 20 LABS)
+    ===================================================================== */
+    function updateLiveStateSummary() {
+      const el = document.getElementById('liveStateSummary');
+      const lab = LABS.find(l => l.id === activeLabId);
+      el.textContent = `Live: ${lab.short} (${lab.cls}) • ${totalXP} XP`;
+    }
+
+    function updateQuickChips() {
+      const lab = LABS.find(l => l.id === activeLabId);
+      document.getElementById('quickChips').innerHTML = lab.chips.map(c =>
+        `<button class="q-chip" onclick="askTutor('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+    }
+
+    function appendMsg(role, text) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.innerHTML = text.replace(/\n/g, '<br>');
+      if (role === 'bot') {
+        const btn = document.createElement('button');
+        btn.className = 'msg-speak';
+        btn.textContent = '🔊 Read Answer';
+        btn.onclick = () => VoiceEngine.speak(text);
+        div.appendChild(document.createElement('br'));
+        div.appendChild(btn);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askTutor(q);
+    }
+
+    async function askTutor(question) {
+      appendMsg('user', question);
+      const lab = LABS.find(l => l.id === activeLabId);
+      const liveContext = `${document.getElementById('liveStateSummary').textContent} | ${lab.deep}`;
+
+
+      // Smart built-in offline tutor using each lab's Deep Concept + Board Exam Trap
+      appendMsg('bot', `${lab.deep}\n\n${lab.trap}`);
+    }
+
+    const progressKey = 'sharpstudy-gaming-senior-progress-v1';
+    const saveProgress = () => {
+      try {
+        const completed = Object.fromEntries(Object.entries(completedMissions).map(([id, missions]) => [id, [...missions]]));
+        localStorage.setItem(progressKey, JSON.stringify(completed));
+      } catch {}
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey) || '{}');
+      for (const lab of LABS) {
+        if (!Array.isArray(saved?.[lab.id])) continue;
+        const completed = new Set(saved[lab.id].filter(id => lab.missions.some(mission => mission.id === id)));
+        if (completed.size) completedMissions[lab.id] = completed;
+        totalXP += 50 * completed.size;
+      }
+    } catch {}
+    const route = new URLSearchParams(location.search);
+    const embedded = route.get('embedded') === '1' && parent !== window;
+    const requested = LABS.find(lab => lab.id === route.get('lab'));
+    if (requested) activeLabId = requested.id;
+    const guideKey = () => 'sharpstudy-gaming-guide:' + location.pathname + ':' + activeLabId;
+    const closeGuide = closeConceptModal;
+    closeConceptModal = () => {
+      closeGuide();
+      try { sessionStorage.setItem(guideKey(), 'done'); } catch {}
+    };
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.getElementById('conceptModal').classList.contains('open')) closeConceptModal();
+    });
+    addEventListener('pagehide', () => {
+      VoiceEngine.stop();
+      if (typeof SFX.stopTone === 'function') SFX.stopTone();
+    });
+    if (embedded) {
+      document.documentElement.dataset.embedded = '';
+      const report = () => parent.postMessage({
+        source: 'sharpstudy-lab',
+        height: Math.max(500, Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY + 24))
+      }, location.origin);
+      new ResizeObserver(report).observe(document.body);
+      addEventListener('load', report, { once: true });
+    }
+
+    // Boot Application cleanly on window load
+    window.onload = function () {
+      updateXpHeader();
+      renderLabStrip();
+      renderMissions();
+      renderControls();
+      updateQuickChips();
+      updateDeepDrawerContent();
+      updateLabState(false);
+      renderConceptStep();
+      if (requested) {
+        try {
+          if (sessionStorage.getItem(guideKey()) === 'done') document.getElementById('conceptModal').classList.remove('open');
+          else openConceptModal();
+        } catch { openConceptModal(); }
+      }
+      scoringEnabled = true;
+      mainLoop();
+    };
+  </script>
+</body>
+</html>

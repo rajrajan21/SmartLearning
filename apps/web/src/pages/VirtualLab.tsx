@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearch } from "wouter";
 import { useSettings } from "../lib/settings";
 import { NotFound } from "../components/bits";
-import { labSubjects, mathsTopics, packLabel, packs, VirtualLabWorkbench, workbenches } from "./VirtualLabWorkbench";
+import { allPacks, labSubjects, mathsTopics, packLabel, packs, VirtualLabWorkbench, workbenches } from "./VirtualLabWorkbench";
 import { labs, narration, nominalPh, transformer, type LabId, type VoiceCue } from "./virtualLabData";
 import "./virtualLab.css";
 
@@ -49,13 +49,13 @@ export function VirtualLabHub() {
     setFilter(next);
     setTopic("all");
     if (next === "all" || pack !== "arena") setPack("all");
-    if (next === "maths") setGrade("all");
   }
   function cards(entries: typeof workbenches) {
     return <div className="vl-cards">
       {entries.map(entry => (
         <Link className="vl-card" href={"/virtual-lab/" + entry.id + (grade === "all" ? "" : "?grade=" + grade)} key={entry.id}>
-          <img className="vl-card-preview" src={`/lab-covers/${entry.id}.webp`} alt="" loading="lazy" decoding="async" width="448" height="192" />
+          {entry.icon ? <span className="vl-card-preview vl-gaming-preview" aria-hidden="true">{entry.icon}</span>
+            : <img className="vl-card-preview" src={`/lab-covers/${entry.id}.webp`} alt="" loading="lazy" decoding="async" width="448" height="192" />}
           <span className="vl-meta">{entry.pack === "arena" ? labSubjects.find(group => group.id === entry.subject)?.name : entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
           <h3>{entry.title}</h3>
           <span className="vl-open">Open lab <span aria-hidden="true">↗</span></span>
@@ -86,17 +86,17 @@ export function VirtualLabHub() {
       {active?.id === "maths" && pack !== "arena" ? <label>Topic <select value={topic} onChange={event => setTopic(event.target.value)}>
         <option value="all">All maths topics</option>
         {mathsTopics.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}
-      </select></label> : <label>Pack <select value={pack} onChange={event => setPack(event.target.value)}>
+      </select></label> : null}
+      <label>Pack <select value={pack} onChange={event => setPack(event.target.value)}>
         <option value="all">All packs</option>
-        {([1, 2, 3, 4, "senior", "senior2", "arena"] as const).map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
-      </select></label>}
-      {active?.id !== "maths" && <label>Board-exam class <select value={grade} onChange={event => {
+        {allPacks.map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
+      </select></label>
+      <label>Class <select value={grade} onChange={event => {
         setGrade(event.target.value);
-        if (event.target.value !== "all" && pack !== "senior" && pack !== "senior2") setPack("all");
       }}>
         <option value="all">All classes</option>
-        {[10, 11, 12].map(value => <option key={value} value={value}>Class {value}</option>)}
-      </select></label>}
+        {Array.from({ length: 10 }, (_, index) => index + 3).map(value => <option key={value} value={value}>Class {value}</option>)}
+      </select></label>
       <span className="vl-result" role="status">{matching.length} {matching.length === 1 ? "lab" : "labs"}</span>
     </div>
     {pack === "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">2-Player Arena</h2><p>Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
@@ -116,7 +116,7 @@ export function VirtualLabHub() {
     {s.get("virtualLab.showPackDownloads") === true && <details className="vl-downloads">
       <summary>Download a pack for offline use</summary>
       <div className="vl-catalog-downloads">
-        {([1, 2, 3, 4, "maths", "senior", "senior2", "arena"] as const).map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
+        {allPacks.map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
       </div>
     </details>}
   </div>;
