@@ -21,10 +21,10 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
   const cInk = lightBoard ? "#0f172a" : "#f1f5f9";
   const cMuted = lightBoard ? "#64748b" : "#94a3b8";
 
-  // Overall reveal progress (instant if paused/scrubbed, calm progressive draw if playing)
-  const p0 = !playing && beatProg >= 1 ? 1 : beatIdx > 0 ? 1 : Math.min(1, beatProg);
-  const p1 = !playing && beatProg >= 1 ? 1 : beatIdx > 1 ? 1 : beatIdx === 1 ? Math.min(1, beatProg) : 0.18;
-  const p2 = !playing && beatProg >= 1 ? 1 : beatIdx >= 2 ? Math.min(1, beatProg) : beatIdx === 1 ? 0.22 : 0.12;
+  // Overall reveal progress (instant if paused/scrubbed; draws briskly in sync with start of each beat so visuals never lag audio)
+  const p0 = !playing && beatProg >= 1 ? 1 : beatIdx > 0 ? 1 : Math.min(1, beatProg * 1.9);
+  const p1 = !playing && beatProg >= 1 ? 1 : beatIdx > 1 ? 1 : beatIdx === 1 ? Math.min(1, beatProg * 1.9) : 0.22;
+  const p2 = !playing && beatProg >= 1 ? 1 : beatIdx >= 2 ? Math.min(1, beatProg * 1.9) : beatIdx === 1 ? 0.25 : 0.14;
 
   const items = visual.items?.length ? visual.items : ["Concept", "Rule", "Example"];
   const title = visual.title || "";
@@ -284,12 +284,12 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
               const col = colMap[m.color];
               const isPast = m.beat < beatIdx || (!playing && beatProg >= 1);
               if (m.beat > beatIdx && !isPast) return null;
-              // Stagger marks within the same beat smoothly across the full beat duration so students can follow every stroke
+              // Draw each mark briskly in lockstep with the narration so the chalk completes while the teacher explains it
               const sameBeat = visual.marks!.filter((x) => x.beat === m.beat);
               const posInBeat = Math.max(0, sameBeat.indexOf(m));
               const totalInBeat = Math.max(1, sameBeat.length);
-              const sliceStart = (posInBeat / totalInBeat) * 0.72;
-              const sliceSpan = Math.max(0.24, (1 / totalInBeat) * 0.85);
+              const sliceStart = (posInBeat / totalInBeat) * 0.36;
+              const sliceSpan = Math.max(0.22, 0.42 / Math.sqrt(totalInBeat));
               const prog = isPast ? 1 : Math.max(0, Math.min(1, (beatProg - sliceStart) / sliceSpan));
               if (!isPast && prog <= 0.01) return null;
               if (m.shape === "rect") {

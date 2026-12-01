@@ -44,12 +44,10 @@ export function VirtualLabHub() {
     (pack === "all" || String(entry.pack) === pack) &&
     (grade === "all" || entry.grades?.includes(Number(grade))) &&
     entry.title.toLowerCase().includes(query.trim().toLowerCase()));
-  const regular = matching.filter(entry => entry.pack !== "arena");
-  const arenas = matching.filter(entry => entry.pack === "arena");
   function chooseSubject(next: string) {
     setFilter(next);
     setTopic("all");
-    if (next === "all" || pack !== "arena") setPack("all");
+    if (next !== "all" && pack === "discovery") setPack("all");
   }
   function cards(entries: typeof workbenches) {
     return <div className="vl-cards">
@@ -57,7 +55,7 @@ export function VirtualLabHub() {
         <Link className="vl-card" href={"/virtual-lab/" + entry.id + (grade === "all" ? "" : "?grade=" + grade)} key={entry.id}>
           {entry.icon ? <LabCoverSvg id={entry.id} subject={entry.subject} title={entry.title} icon={entry.icon} />
             : <img className="vl-card-preview" src={`/lab-covers/${entry.id}.webp`} alt="" loading="lazy" decoding="async" width="448" height="192" />}
-          <span className="vl-meta">{entry.pack === "arena" ? labSubjects.find(group => group.id === entry.subject)?.name : entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
+          <span className="vl-meta">{entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
           <h3>{entry.title}</h3>
           <span className="vl-open">Open lab <span aria-hidden="true">↗</span></span>
         </Link>
@@ -86,7 +84,7 @@ export function VirtualLabHub() {
         <div className="vl-side-group">
           <div className="vl-side-heading">Subjects</div>
           <div className="vl-side-list" role="group" aria-label="Choose a lab subject">
-            <button className="vl-side-item" type="button" aria-pressed={!active && pack !== "arena" && pack !== "discovery"} onClick={() => { chooseSubject("all"); setPack("all"); }}>
+            <button className="vl-side-item" type="button" aria-pressed={!active && pack !== "discovery"} onClick={() => { chooseSubject("all"); setPack("all"); }}>
               <span className="vl-side-icon" aria-hidden="true">🧪</span>
               <span className="vl-side-name">All Subjects</span>
               <span className="vl-side-count">{workbenches.length}</span>
@@ -98,11 +96,6 @@ export function VirtualLabHub() {
                 <span className="vl-side-count">{workbenches.filter(entry => entry.subject === group.id).length}</span>
               </button>
             ))}
-            <button className="vl-side-item" type="button" aria-pressed={pack === "arena"} onClick={() => { chooseSubject("all"); setGrade("all"); setPack(pack === "arena" ? "all" : "arena"); }}>
-              <span className="vl-side-icon" aria-hidden="true">🎮</span>
-              <span className="vl-side-name">2-Player Arena</span>
-              <span className="vl-side-count">{workbenches.filter(entry => entry.pack === "arena").length}</span>
-            </button>
           </div>
         </div>
 
@@ -135,19 +128,17 @@ export function VirtualLabHub() {
       </aside>
 
       <div className="vl-hub-main">
-        {pack === "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">2-Player Arena</h2><p className="vl-group-sub">Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
-        {labSubjects.filter(group => regular.some(entry => entry.subject === group.id)).map(group => (
+        {labSubjects.filter(group => matching.some(entry => entry.subject === group.id)).map(group => (
           <section key={group.id} className="vl-catalog-group" aria-labelledby={"vl-" + group.id}>
             <h2 id={"vl-" + group.id}>{group.icon} {group.name}</h2>
             {group.id === "maths" ? mathsTopics.map(category => {
-              const entries = regular.filter(entry => entry.topic === category.id);
+              const entries = matching.filter(entry => entry.subject === "maths" && entry.topic === category.id);
               return entries.length > 0 && <section className="vl-topic-group" key={category.id} aria-label={category.name}>
                 <h3>{category.name}</h3>{cards(entries)}
               </section>;
-            }) : cards(regular.filter(entry => entry.subject === group.id))}
+            }) : cards(matching.filter(entry => entry.subject === group.id))}
           </section>
         ))}
-        {pack !== "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">🎮 2-Player Arena</h2><p className="vl-group-sub">Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
         {matching.length === 0 && <p className="vl-empty">No labs match your current filter. Try clearing filters or searching another keyword.</p>}
         {s.get("virtualLab.showPackDownloads") === true && <details className="vl-downloads">
           <summary>Download a pack for offline use</summary>

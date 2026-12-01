@@ -12,6 +12,7 @@ export const packs = {
   senior2: "/virtual-lab-files/sharpstudy-senior-lab-pack2.html",
   arena: "/virtual-lab-files/sharpstudy-2player-arena-12.html",
   discovery: "/virtual-lab-files/sharpstudy-discovery-labs.html",
+  engineering: "/virtual-lab-files/sharpstudy-engineering-labs.html",
   juniorGaming: "/virtual-lab-files/sharpstudy-grades-3-9-gaming-lab-21.html",
   seniorGaming: "/virtual-lab-files/sharpstudy-senior-gaming-lab-20.html",
 };
@@ -21,6 +22,7 @@ export const labSubjects = [
   { id: "chemistry", name: "Chemistry", icon: "⚗️", description: "Investigate matter and reactions" },
   { id: "biology", name: "Biology", icon: "🌱", description: "Discover living systems" },
   { id: "maths", name: "Maths", icon: "📐", description: "Play with numbers, shapes and graphs" },
+  { id: "engineering", name: "Engineering", icon: "⚙️", description: "Design bridges, robots, wings, grids and control systems" },
 ] as const;
 export const mathsTopics = [
   { id: "numbers", name: "Numbers and fractions" },
@@ -32,7 +34,7 @@ export const mathsTopics = [
 type Subject = typeof labSubjects[number]["id"];
 type MathsTopic = typeof mathsTopics[number]["id"];
 type SeniorPack = "senior" | "senior2";
-type ModernPack = "juniorGaming" | "seniorGaming" | "discovery";
+type ModernPack = "juniorGaming" | "seniorGaming" | "discovery" | "engineering";
 export const allPacks = Object.keys(packs) as Array<keyof typeof packs>;
 type Entry = { id: string; simulation: string; title: string; icon?: string } & (
   { subject: "maths"; pack: ModernPack; topic: MathsTopic; grades: readonly number[] } |
@@ -45,6 +47,7 @@ type Entry = { id: string; simulation: string; title: string; icon?: string } & 
 );
 export function packLabel(pack: keyof typeof packs) {
   if (pack === "discovery") return "Discovery Labs";
+  if (pack === "engineering") return "Engineering Labs";
   if (pack === "maths") return "Maths Playground";
   if (pack === "arena") return "2-Player Arena";
   if (pack === "juniorGaming") return "Interactive Labs (Classes 3–9)";
@@ -53,6 +56,11 @@ export function packLabel(pack: keyof typeof packs) {
   return `Science Pack ${pack}`;
 }
 export const workbenches: Entry[] = [
+  {"id":"eng-bridge-truss","simulation":"bridge","title":"Truss & Suspension Bridge Structural Lab","icon":"🌉","subject":"engineering","pack":"engineering","grades":[7,8,9,10,11,12]},
+  {"id":"eng-robotic-arm","simulation":"robot","title":"2-Link Robotic Arm & Inverse Kinematics","icon":"🤖","subject":"engineering","pack":"engineering","grades":[8,9,10,11,12]},
+  {"id":"eng-airfoil-tunnel","simulation":"airfoil","title":"Airfoil Wing Lift & Wind Tunnel","icon":"✈️","subject":"engineering","pack":"engineering","grades":[8,9,10,11,12]},
+  {"id":"eng-smart-microgrid","simulation":"microgrid","title":"Smart Renewable Microgrid Load Balancer","icon":"⚡","subject":"engineering","pack":"engineering","grades":[7,8,9,10,11,12]},
+  {"id":"eng-pid-controller","simulation":"pid","title":"PID Feedback Control & Cruise Tuner","icon":"🎛️","subject":"engineering","pack":"engineering","grades":[9,10,11,12]},
   {"id":"discovery-transit","simulation":"transit","title":"Find an Exoplanet","icon":"✦","subject":"physics","pack":"discovery","grades":[8,9,10]},
   {"id":"discovery-seismograph","simulation":"seismograph","title":"Read a Seismogram","icon":"≋","subject":"physics","pack":"discovery","grades":[7,8,9]},
   {"id":"discovery-bridge-load","simulation":"bridge-load","title":"Balance a Bridge Load","icon":"⌁","subject":"physics","pack":"discovery","grades":[7,8,9]},

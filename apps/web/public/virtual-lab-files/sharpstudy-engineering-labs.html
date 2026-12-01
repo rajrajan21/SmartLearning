@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-lab-theme="light" data-lab-board="auto" data-lab-focus="1">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SharpStudy Virtual Lab · Engineering Labs</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --surface: #ffffff; --panel: #f8fafc; --ink: #0f172a; --muted: #475569;
+    --line: #cbd5e1; --brand: #0284c7; --brand-soft: #e0f2fe; --ok: #15803d; --ok-bg: #ecfdf5;
+    --warn: #b45309; --warn-bg: #fffbeb; --bad: #b91c1c; --bad-bg: #fef2f2;
+  }
+  html[data-lab-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --panel: #1e293b; --ink: #f1f5f9; --muted: #94a3b8;
+    --line: #334155; --brand: #38bdf8; --brand-soft: #0c4a6e; --ok: #4ade80; --ok-bg: #052e16;
+    --warn: #fbbf24; --warn-bg: #451a03; --bad: #f87171; --bad-bg: #450a0a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 6px 12px; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 1.05rem; }
+  .brand h1 { margin: 0; font-size: .98rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .xp-pill { font-size: .76rem; padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 5px 10px; border-radius: 8px; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--brand); color: var(--brand); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.06); color: #fff; }
+  .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .workspace { padding: 6px 8px 10px; max-width: 100%; margin: 0 auto; }
+  .lab-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  html[data-lab-focus] .lab-tabs { display: none; }
+  .lab-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 8px 10px 10px; display: grid; gap: 8px;
+  }
+  @media (min-width: 900px) {
+    .lab-card {
+      grid-template-columns: minmax(0, 1.72fr) minmax(300px, 0.88fr);
+      grid-template-areas:
+        "header   header"
+        "drawer   drawer"
+        "mission  mission"
+        "stage    controls"
+        "coach    controls";
+      column-gap: 10px; row-gap: 6px; align-items: start;
+    }
+    .lab-header { grid-area: header; }
+    .deep-drawer { grid-area: drawer; }
+    .mission-bar { grid-area: mission; }
+    .stage-wrap { grid-area: stage; }
+    .coach-bar { grid-area: coach; }
+    .controls-deck { grid-area: controls; max-height: calc(100vh - 125px); overflow-y: auto; }
+  }
+  .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .lab-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lab-title-group h2 { margin: 0; font-size: 1.06rem; }
+  .badge { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+  .status-badge { font-size: .75rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); }
+  .status-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .status-badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .mission-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 5px 10px; border-radius: 9px; background: var(--ok-bg); color: var(--ok); font-size: .84rem; font-weight: 700;
+  }
+  .deep-drawer {
+    display: none; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px;
+    padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: .84rem;
+  }
+  .deep-drawer.open { display: grid; }
+  .deep-drawer h4 { margin: 0 0 4px; font-size: .88rem; color: var(--brand); }
+  .deep-drawer p { margin: 0; color: var(--muted); line-height: 1.4; }
+  .stage-wrap {
+    position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: #ffffff; padding: 4px;
+  }
+  html[data-lab-board="dark"] .stage-wrap,
+  html[data-lab-theme="dark"]:not([data-lab-board="light"]) .stage-wrap { background: #0b1120; border-color: #334155; }
+  canvas.lab-canvas { display: block; width: 100%; height: auto; max-height: min(56vh, 470px); object-fit: contain; border-radius: 8px; }
+  .formula-pill {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    font-size: .78rem; font-weight: 750; padding: 3px 10px; border-radius: 999px;
+    background: #eef2ff; color: #1e1b4b; border: 1px solid #c7d2fe; pointer-events: none; white-space: nowrap;
+  }
+  html[data-lab-board="dark"] .formula-pill,
+  html[data-lab-theme="dark"]:not([data-lab-board="light"]) .formula-pill {
+    background: rgba(15,23,42,.9); color: #e2e8f0; border-color: #475569;
+  }
+  .coach-bar {
+    display: grid; gap: 6px; padding: 8px 10px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+  }
+  .coach-top { display: flex; align-items: flex-start; gap: 8px; }
+  .coach-icon { font-size: 1.25rem; }
+  .coach-title { font-size: .9rem; font-weight: 800; }
+  .coach-text { font-size: .81rem; color: var(--muted); line-height: 1.35; }
+  .coach-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .coach-actions label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+  .coach-actions select { padding: 3px 7px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: .78rem; }
+  .controls-deck {
+    display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 12px;
+    background: var(--panel); border: 1px solid var(--line);
+  }
+  .ctrl-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; display: grid; gap: 6px;
+  }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; font-weight: 800; }
+  .ctrl-val { color: var(--brand); font-variant-numeric: tabular-nums; }
+  .ctrl-card input[type="range"] { width: 100%; accent-color: var(--brand); cursor: pointer; }
+  .ctrl-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ctrl-btns .btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .metric span { display: block; font-size: .7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .metric b { font-size: .92rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚙️</div>
+      <h1>SharpStudy Virtual Lab · Engineering Labs <span class="xp-pill" id="xpPill">🏆 0 / 5 Mastered • 0 XP</span></h1>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn" id="allLabsBtn" onclick="document.documentElement.removeAttribute('data-lab-focus')">All 5 Engineering Labs</button>
+      <button type="button" class="btn" onclick="toggleDeep()">📘 Engineering Concept & Trap</button>
+      <button type="button" class="btn" onclick="resetLab()">↺ Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="lab-tabs" id="labTabs"></div>
+    <section class="lab-card">
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <h2 id="labTitle">🌉 Truss & Suspension Bridge Structural Lab</h2>
+          <span class="badge" id="labDiscipline">Civil & Structural Engineering</span>
+          <span class="status-badge" id="labStatus">Ready</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn ok" id="challengeBtn" onclick="startChallenge()">🎮 Play Challenge</button>
+          <button type="button" class="btn primary" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
+        </div>
+      </div>
+
+      <div class="deep-drawer" id="deepDrawer">
+        <div><h4>⚙️ Engineering Principle</h4><p id="deepConcept"></p></div>
+        <div><h4>⚠️ Real-World Design Failure Trap</h4><p id="deepTrap"></p></div>
+      </div>
+
+      <div class="mission-bar" id="missionBar">🎯 Mission (+50 XP): Design a bridge with Safety Factor ≥ 2.0 under a 40-ton truck!</div>
+
+      <div class="stage-wrap">
+        <div class="formula-pill" id="formulaPill">Safety Factor = Yield Strength ÷ Max Member Stress</div>
+        <canvas id="labCanvas" class="lab-canvas" width="960" height="440"></canvas>
+      </div>
+
+      <div class="coach-bar">
+        <div class="coach-top">
+          <div class="coach-icon" id="coachIcon">⚙️</div>
+          <div>
+            <div class="coach-title" id="coachTitle">Welcome to Engineering Labs!</div>
+            <div class="coach-text" id="coachText">Adjust the engineering design parameters on the right and watch the live structural simulation respond in real time.</div>
+          </div>
+        </div>
+        <div class="coach-actions">
+          <label>Lab appearance
+            <select id="labAppearance" onchange="setAppearance(this.value)">
+              <option value="light">Light</option><option value="dark">Dark</option>
+            </select>
+          </label>
+          <label>Board
+            <select id="labBoard" onchange="setBoard(this.value)">
+              <option value="auto">Match lab</option><option value="light">Light board</option><option value="dark">Dark board</option>
+            </select>
+          </label>
+          <button type="button" class="btn" onclick="speakCoach()">🔊 Replay</button>
+        </div>
+      </div>
+
+      <div class="controls-deck" id="controlsDeck"></div>
+    </section>
+  </main>
+
+<script>
+const LABS = {
+  bridge: {
+    id: "bridge", title: "🌉 Truss & Suspension Bridge Structural Lab", discipline: "Civil & Structural Engineering",
+    formula: "Safety Factor (SF) = Material Capacity ÷ Peak Truss Stress",
+    mission: "Carry a 40-ton truck safely with Safety Factor ≥ 2.0 and budget ≤ ₹80 Cr!",
+    concept: "Triangular trusses distribute heavy vertical loads into pure tension and compression along beams. Deeper trusses and steel alloys dramatically cut peak bending stress.",
+    trap: "Adding a heavier deck without enough truss depth or cable support spikes bending stress at mid-span and causes buckling!",
+    defaults: { load: 40, depth: 3.5, material: "steel", bays: 4 },
+    solveTarget: { load: 40, depth: 5.5, material: "steel", bays: 6 },
+    controls: [
+      { key: "load", label: "1. Truck Load (tons)", type: "range", min: 10, max: 80, step: 5, unit: " t" },
+      { key: "depth", label: "2. Truss Height / Depth (m)", type: "range", min: 2, max: 7, step: 0.5, unit: " m" },
+      { key: "bays", label: "3. Triangle Truss Bays", type: "range", min: 3, max: 8, step: 1, unit: " bays" },
+      { key: "material", label: "4. Structural Material", type: "choice", options: [["wood","Timber (120 MPa)"],["steel","Steel (280 MPa)"],["composite","Carbon Steel (360 MPa)"]] },
+    ],
+  },
+  robot: {
+    id: "robot", title: "🤖 2-Link Robotic Arm & Inverse Kinematics", discipline: "Robotics & Mechatronics",
+    formula: "x = L₁cos(θ₁) + L₂cos(θ₁+θ₂) ,  y = L₁sin(θ₁) + L₂sin(θ₁+θ₂)",
+    mission: "Position the robotic gripper within 12 mm of the green target crate!",
+    concept: "Forward kinematics computes the gripper's (x, y) coordinates from shoulder angle θ₁ and elbow angle θ₂. Factory robots solve inverse kinematics 1,000 times per second.",
+    trap: "Changing θ₁ rotates BOTH the upper arm AND the forearm together, so θ₂ is measured relative to the upper arm!",
+    defaults: { t1: 35, t2: -20, l1: 150, l2: 120 },
+    solveTarget: { t1: 58, t2: -62, l1: 150, l2: 120 },
+    controls: [
+      { key: "t1", label: "1. Shoulder Angle θ₁", type: "range", min: 5, max: 145, step: 1, unit: "°" },
+      { key: "t2", label: "2. Elbow Angle θ₂", type: "range", min: -135, max: 135, step: 1, unit: "°" },
+      { key: "l1", label: "3. Upper Arm Link L₁", type: "range", min: 100, max: 180, step: 5, unit: " mm" },
+      { key: "l2", label: "4. Forearm Link L₂", type: "range", min: 80, max: 160, step: 5, unit: " mm" },
+    ],
+  },
+  airfoil: {
+    id: "airfoil", title: "✈️ Airfoil Wing Lift & Wind Tunnel", discipline: "Aerospace Engineering",
+    formula: "Lift L = ½ ρ v² A C_L(α)  ·  Stall occurs above α ≈ 15°!",
+    mission: "Generate ≥ 120 kN of Lift while keeping Lift-to-Drag ratio ≥ 10 without stalling!",
+    concept: "Faster airflow over the curved upper wing lowers pressure (Bernoulli's principle) while downward air deflection creates upward reaction lift. Too steep an angle causes flow separation (stall).",
+    trap: "Cranking Angle of Attack past 15° does NOT add more lift — airflow breaks away from the wing, lift collapses, and drag explodes!",
+    defaults: { aoa: 4, speed: 65, camber: 4 },
+    solveTarget: { aoa: 9, speed: 88, camber: 6 },
+    controls: [
+      { key: "aoa", label: "1. Angle of Attack (α)", type: "range", min: -4, max: 22, step: 1, unit: "°" },
+      { key: "speed", label: "2. Wind Tunnel Airspeed (m/s)", type: "range", min: 30, max: 120, step: 2, unit: " m/s" },
+      { key: "camber", label: "3. Wing Camber Curve (%)", type: "range", min: 0, max: 10, step: 1, unit: "%" },
+    ],
+  },
+  microgrid: {
+    id: "microgrid", title: "⚡ Smart Renewable Microgrid Load Balancer", discipline: "Electrical & Energy Engineering",
+    formula: "Grid Balance: P_solar + P_wind + P_battery = P_city  →  f = 50.00 Hz",
+    mission: "Balance 100 MW city demand to keep grid frequency within 49.9–50.1 Hz using ≥ 70% clean energy!",
+    concept: "Electrical grids must match power generation to city demand every single second. When supply drops below demand, turbine frequency falls below 50 Hz and risks a blackout.",
+    trap: "Relying only on solar when clouds pass without battery dispatch causes an instant frequency dip!",
+    defaults: { solar: 35, wind: 20, battery: 15, demand: 100 },
+    solveTarget: { solar: 50, wind: 35, battery: 15, demand: 100 },
+    controls: [
+      { key: "solar", label: "1. Solar Farm Dispatch (MW)", type: "range", min: 0, max: 80, step: 5, unit: " MW" },
+      { key: "wind", label: "2. Wind Turbine Output (MW)", type: "range", min: 0, max: 60, step: 5, unit: " MW" },
+      { key: "battery", label: "3. Grid Battery Discharge (MW)", type: "range", min: -30, max: 40, step: 5, unit: " MW" },
+      { key: "demand", label: "4. City Load Demand (MW)", type: "range", min: 60, max: 140, step: 5, unit: " MW" },
+    ],
+  },
+  pid: {
+    id: "pid", title: "🎛️ PID Feedback Control & Cruise Tuner", discipline: "Control Systems Engineering",
+    formula: "u(t) = K_p·e(t) + K_i∫e(t)dt + K_d·de/dt",
+    mission: "Tune Kp, Ki, Kd so Overshoot < 8% and Steady-State Error < 1.5%!",
+    concept: "PID controllers power car cruise control, drones, rockets, and thermostats. Proportional (Kp) drives speed, Integral (Ki) eliminates steady offset, and Derivative (Kd) damps wild oscillation.",
+    trap: "High Kp with zero Kd causes violent overshoot and ringing! Derivative damping Kd acts like a shock absorber.",
+    defaults: { kp: 1.8, ki: 0.1, kd: 0.05 },
+    solveTarget: { kp: 1.6, ki: 0.45, kd: 0.65 },
+    controls: [
+      { key: "kp", label: "1. Proportional Gain (Kp)", type: "range", min: 0.2, max: 4.0, step: 0.1, unit: "" },
+      { key: "ki", label: "2. Integral Gain (Ki)", type: "range", min: 0.0, max: 1.5, step: 0.05, unit: "" },
+      { key: "kd", label: "3. Derivative Damping (Kd)", type: "range", min: 0.0, max: 1.5, step: 0.05, unit: "" },
+    ],
+  },
+};
+
+const params = new URLSearchParams(location.search);
+let currentId = LABS[params.get("lab")] ? params.get("lab") : "bridge";
+let state = {};
+let mastered = new Set();
+let challengeActive = false;
+let solveTimer = null;
+let tAnim = 0;
+
+if (params.get("theme") === "dark") {
+  document.documentElement.setAttribute("data-lab-theme", "dark");
+  document.getElementById("labAppearance").value = "dark";
+}
+function setAppearance(v) { document.documentElement.setAttribute("data-lab-theme", v); }
+function setBoard(v) { document.documentElement.setAttribute("data-lab-board", v); }
+function toggleDeep() { document.getElementById("deepDrawer").classList.toggle("open"); }
+function isDarkBoard() {
+  const b = document.documentElement.getAttribute("data-lab-board");
+  const t = document.documentElement.getAttribute("data-lab-theme");
+  return b === "dark" || (b !== "light" && t === "dark");
+}
+function reportHeight() {
+  try {
+    parent.postMessage({ source: "sharpstudy-lab", height: Math.ceil(document.documentElement.scrollHeight) }, location.origin);
+  } catch {}
+}
+
+function buildTabs() {
+  const box = document.getElementById("labTabs");
+  box.innerHTML = Object.values(LABS).map(l =>
+    `<button type="button" class="btn ${l.id === currentId ? "primary" : ""}" onclick="loadLab('${l.id}')">${l.title}</button>`
+  ).join("");
+}
+
+function loadLab(id) {
+  clearInterval(solveTimer);
+  currentId = id;
+  challengeActive = false;
+  const lab = LABS[id];
+  state = { ...lab.defaults };
+  document.getElementById("labTitle").textContent = lab.title;
+  document.getElementById("labDiscipline").textContent = lab.discipline;
+  document.getElementById("formulaPill").textContent = lab.formula;
+  document.getElementById("missionBar").textContent = "🎯 Mission (+50 XP): " + lab.mission;
+  document.getElementById("deepConcept").textContent = lab.concept;
+  document.getElementById("deepTrap").textContent = lab.trap;
+  buildTabs();
+  renderControls();
+  updateStatus();
+  reportHeight();
+}
+
+function resetLab() { loadLab(currentId); }
+
+function renderControls() {
+  const lab = LABS[currentId];
+  const deck = document.getElementById("controlsDeck");
+  deck.innerHTML = lab.controls.map(c => {
+    if (c.type === "choice") {
+      return `<div class="ctrl-card"><div class="ctrl-head"><span>${c.label}</span></div><div class="ctrl-btns">${
+        c.options.map(([val, lbl]) => `<button type="button" class="btn ${state[c.key] === val ? "active" : ""}" onclick="setVal('${c.key}','${val}')">${lbl}</button>`).join("")
+      }</div></div>`;
+    }
+    return `<div class="ctrl-card">
+      <div class="ctrl-head"><span>${c.label}</span><span class="ctrl-val" id="val_${c.key}">${state[c.key]}${c.unit}</span></div>
+      <input type="range" id="in_${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${state[c.key]}" oninput="setVal('${c.key}', Number(this.value))" />
+    </div>`;
+  }).join("") + `<div class="metrics-grid" id="metricsGrid"></div>`;
+}
+
+function setVal(k, v) {
+  state[k] = v;
+  const lab = LABS[currentId];
+  const c = lab.controls.find(x => x.key === k);
+  if (c && c.type === "choice") renderControls();
+  else {
+    const el = document.getElementById("val_" + k);
+    if (el && c) el.textContent = v + c.unit;
+    const inp = document.getElementById("in_" + k);
+    if (inp) inp.value = v;
+  }
+  updateStatus();
+}
+
+function startChallenge() {
+  challengeActive = true;
+  document.getElementById("coachTitle").textContent = "🎮 Engineering Challenge Active!";
+  document.getElementById("coachText").textContent = LABS[currentId].mission;
+}
+
+function runAutoSolve() {
+  clearInterval(solveTimer);
+  const target = LABS[currentId].solveTarget;
+  let step = 0;
+  const start = { ...state };
+  solveTimer = setInterval(() => {
+    step++;
+    const p = Math.min(1, step / 25);
+    for (const k of Object.keys(target)) {
+      if (typeof target[k] === "number") {
+        const raw = start[k] + (target[k] - start[k]) * p;
+        const c = LABS[currentId].controls.find(x => x.key === k);
+        const st = c ? c.step : 1;
+        state[k] = Math.round(raw / st) * st;
+      } else if (p > 0.45) {
+        state[k] = target[k];
+      }
+    }
+    renderControls();
+    updateStatus();
+    if (p >= 1) clearInterval(solveTimer);
+  }, 55);
+}
+
+function speakCoach() {
+  const txt = document.getElementById("coachTitle").textContent + ". " + document.getElementById("coachText").textContent;
+  document.getElementById("coachText").textContent = txt.split(". ").slice(1).join(". ") || txt;
+}
+
+function computeMetrics() {
+  if (currentId === "bridge") {
+    const cap = state.material === "wood" ? 120 : state.material === "steel" ? 280 : 360;
+    const matCost = state.material === "wood" ? 28 : state.material === "steel" ? 48 : 74;
+    const stress = (state.load * 22) / (state.depth * Math.sqrt(state.bays));
+    const sf = cap / Math.max(10, stress);
+    const cost = Math.round(matCost + state.depth * 3.5 + state.bays * 2.2);
+    const pass = sf >= 2.0 && cost <= 80 && state.load >= 40;
+    return {
+      pass, sf, stress, cost,
+      status: sf < 1.0 ? ["COLLAPSE RISK!", "bad"] : pass ? ["SAFE & ON BUDGET ✓", "ok"] : ["TUNE DEPTH/MATERIAL", ""],
+      title: pass ? "Bridge Design Approved! (+50 XP)" : sf < 1.0 ? "Warning: Structural Yield Exceeded!" : "Keep Optimizing Truss Depth & Cost",
+      text: `Peak member stress is ${stress.toFixed(0)} MPa with Safety Factor ${sf.toFixed(2)} and cost ₹${cost} Cr.`,
+      cards: [["Safety Factor", sf.toFixed(2) + "×"], ["Peak Stress", stress.toFixed(0) + " MPa"], ["Bridge Cost", "₹" + cost + " Cr"], ["Status", sf >= 2 ? "Safe" : "Marginal"]],
+    };
+  }
+  if (currentId === "robot") {
+    const r1 = state.t1 * Math.PI / 180, r2 = (state.t1 + state.t2) * Math.PI / 180;
+    const x1 = state.l1 * Math.cos(r1), y1 = state.l1 * Math.sin(r1);
+    const x2 = x1 + state.l2 * Math.cos(r2), y2 = y1 + state.l2 * Math.sin(r2);
+    const tx = 198, ty = 118;
+    const dist = Math.hypot(x2 - tx, y2 - ty);
+    const pass = dist <= 12;
+    return {
+      pass, x1, y1, x2, y2, tx, ty, dist,
+      status: pass ? ["TARGET GRASPED ✓", "ok"] : [`${dist.toFixed(0)} mm away`, ""],
+      title: pass ? "Precision Pick-and-Place Complete! (+50 XP)" : "Steer Shoulder θ₁ & Elbow θ₂ to the Green Crate",
+      text: `Gripper at (${x2.toFixed(0)}, ${y2.toFixed(0)}) mm vs Target (${tx}, ${ty}) mm — distance ${dist.toFixed(1)} mm.`,
+      cards: [["Gripper X", x2.toFixed(0) + " mm"], ["Gripper Y", y2.toFixed(0) + " mm"], ["Target Error", dist.toFixed(1) + " mm"], ["Reach", (state.l1 + state.l2) + " mm"]],
+    };
+  }
+  if (currentId === "airfoil") {
+    const stalled = state.aoa > 15;
+    const cl = stalled ? Math.max(0.25, 1.45 - (state.aoa - 15) * 0.18) : (0.11 * state.aoa + 0.08 * state.camber);
+    const cd = stalled ? 0.35 + (state.aoa - 15) * 0.05 : 0.022 + 0.0009 * state.aoa * state.aoa + 0.002 * state.camber;
+    const lift = Math.max(0, 0.5 * 1.225 * state.speed * state.speed * 0.018 * cl);
+    const drag = 0.5 * 1.225 * state.speed * state.speed * 0.018 * cd;
+    const ld = lift / Math.max(0.5, drag);
+    const pass = !stalled && lift >= 120 && ld >= 10;
+    return {
+      pass, stalled, cl, cd, lift, drag, ld,
+      status: stalled ? ["WING STALL!", "bad"] : pass ? ["OPTIMAL CRUISE ✓", "ok"] : ["TUNE LIFT / L:D", ""],
+      title: stalled ? "Aerodynamic Stall! Lower Angle of Attack" : pass ? "Efficient High-Lift Cruise Achieved! (+50 XP)" : "Increase Airspeed or Camber Without Stalling",
+      text: `Lift = ${lift.toFixed(1)} kN, Drag = ${drag.toFixed(1)} kN, Lift/Drag ratio = ${ld.toFixed(1)}.`,
+      cards: [["Lift Force", lift.toFixed(1) + " kN"], ["Drag Force", drag.toFixed(1) + " kN"], ["L/D Ratio", ld.toFixed(1)], ["Flow", stalled ? "Stalled" : "Laminar"]],
+    };
+  }
+  if (currentId === "microgrid") {
+    const supply = state.solar + state.wind + state.battery;
+    const delta = supply - state.demand;
+    const freq = 50 + delta * 0.015;
+    const cleanPct = Math.round(((state.solar + state.wind) / Math.max(1, state.demand)) * 100);
+    const pass = Math.abs(freq - 50) <= 0.1 && cleanPct >= 70;
+    return {
+      pass, supply, delta, freq, cleanPct,
+      status: Math.abs(freq - 50) > 0.4 ? ["GRID UNSTABLE!", "bad"] : pass ? ["50.00 Hz LOCKED ✓", "ok"] : [`${freq.toFixed(2)} Hz`, ""],
+      title: pass ? "Clean Smart Microgrid Balanced! (+50 XP)" : delta < 0 ? `Power Deficit (${delta} MW) — Frequency Dropping` : `Power Surplus (+${delta} MW) — Charge Battery`,
+      text: `Supply ${supply} MW vs Demand ${state.demand} MW → Grid frequency ${freq.toFixed(2)} Hz (${cleanPct}% clean solar+wind).`,
+      cards: [["Grid Frequency", freq.toFixed(2) + " Hz"], ["Net Balance", (delta >= 0 ? "+" : "") + delta + " MW"], ["Clean Share", cleanPct + "%"], ["Total Supply", supply + " MW"]],
+    };
+  }
+  // PID controller simulation
+  let y = 0, v = 0, integral = 0, prevErr = 100, peak = 0;
+  const pts = [];
+  const dt = 0.05;
+  for (let i = 0; i <= 140; i++) {
+    const err = 100 - y;
+    integral = Math.max(-120, Math.min(120, integral + err * dt));
+    const deriv = (err - prevErr) / dt;
+    prevErr = err;
+    const u = state.kp * err + state.ki * integral + state.kd * deriv;
+    const acc = (u - 0.8 * v - 0.15 * y) * 0.65;
+    v += acc * dt;
+    y += v * dt;
+    if (y > peak) peak = y;
+    pts.push(y);
+  }
+  const overshoot = Math.max(0, peak - 100);
+  const ssErr = Math.abs(100 - pts[pts.length - 1]);
+  const pass = overshoot < 8 && ssErr < 1.5;
+  return {
+    pass, pts, overshoot, ssErr,
+    status: overshoot > 25 ? ["WILD OSCILLATION!", "bad"] : pass ? ["CRITICALLY DAMPED ✓", "ok"] : ["TUNE Kp / Ki / Kd", ""],
+    title: pass ? "Precision PID Tuning Mastered! (+50 XP)" : overshoot > 15 ? "Too Much Overshoot — Increase Derivative Damping (Kd)" : "Add Integral Gain (Ki) to Close Steady Error",
+    text: `Overshoot = ${overshoot.toFixed(1)}% (target < 8%), Steady-State Error = ${ssErr.toFixed(1)}% (target < 1.5%).`,
+    cards: [["Overshoot", overshoot.toFixed(1) + "%"], ["Steady Error", ssErr.toFixed(1) + "%"], ["Peak Value", peak.toFixed(1)], ["Damping", overshoot < 8 ? "Smooth" : "Underdamped"]],
+  };
+}
+
+function updateStatus() {
+  const m = computeMetrics();
+  if (m.pass) mastered.add(currentId);
+  document.getElementById("xpPill").textContent = `🏆 ${mastered.size} / 5 Mastered • ${mastered.size * 50} XP`;
+  const st = document.getElementById("labStatus");
+  st.textContent = m.status[0];
+  st.className = "status-badge " + m.status[1];
+  document.getElementById("coachTitle").textContent = m.title;
+  document.getElementById("coachText").textContent = m.text;
+  const mg = document.getElementById("metricsGrid");
+  if (mg) mg.innerHTML = m.cards.map(([k, v]) => `<div class="metric"><span>${k}</span><b>${v}</b></div>`).join("");
+}
+
+function draw() {
+  tAnim += 0.03;
+  const canvas = document.getElementById("labCanvas");
+  const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  const W = 960, H = 440;
+  if (canvas.width !== Math.round(W * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const dark = isDarkBoard();
+  ctx.fillStyle = dark ? "#0b1120" : "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle engineering blueprint grid
+  ctx.strokeStyle = dark ? "rgba(148,163,184,0.1)" : "rgba(15,23,42,0.06)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  const ink = dark ? "#f1f5f9" : "#0f172a";
+  const m = computeMetrics();
+
+  if (currentId === "bridge") {
+    const leftX = 110, rightX = 850, deckY = 300;
+    const trussH = state.depth * 24;
+    const sag = Math.min(34, (state.stress / 260) * 16);
+    // River & abutments
+    ctx.fillStyle = dark ? "#0c4a6e" : "#bae6fd";
+    ctx.fillRect(110, 355, 740, 85);
+    ctx.fillStyle = dark ? "#334155" : "#94a3b8";
+    ctx.fillRect(0, 300, 118, 140); ctx.fillRect(842, 300, 118, 140);
+    // Truss members colored by stress
+    const col = m.sf < 1.1 ? "#ef4444" : m.sf < 2.0 ? "#f59e0b" : "#16a34a";
+    const bays = state.bays;
+    const bw = (rightX - leftX) / bays;
+    ctx.strokeStyle = col; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(leftX, deckY); ctx.quadraticCurveTo(W/2, deckY + sag, rightX, deckY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(leftX + bw/2, deckY - trussH); ctx.lineTo(rightX - bw/2, deckY - trussH); ctx.stroke();
+    for (let i = 0; i < bays; i++) {
+      const x0 = leftX + i * bw, x1 = x0 + bw, xm = x0 + bw / 2;
+      const midSag = sag * Math.sin(((i + 0.5) / bays) * Math.PI);
+      ctx.beginPath(); ctx.moveTo(x0, deckY + midSag * 0.5); ctx.lineTo(xm, deckY - trussH + midSag * 0.4); ctx.lineTo(x1, deckY + midSag * 0.5); ctx.stroke();
+    }
+    // Animated truck
+    const tx = 180 + ((tAnim * 45) % 520);
+    const ty = deckY + sag * Math.sin(((tx - leftX) / (rightX - leftX)) * Math.PI) * 0.55;
+    ctx.fillStyle = "#0284c7"; ctx.fillRect(tx, ty - 42, 92, 34);
+    ctx.fillStyle = "#f59e0b"; ctx.fillRect(tx + 92, ty - 30, 32, 22);
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(tx + 22, ty - 5, 9, 0, 7); ctx.arc(tx + 72, ty - 5, 9, 0, 7); ctx.arc(tx + 108, ty - 5, 9, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 14px system-ui"; ctx.fillText(state.load + " tons", tx + 16, ty - 20);
+    ctx.fillStyle = ink; ctx.font = "bold 16px system-ui"; ctx.fillText(`Safety Factor: ${m.sf.toFixed(2)}×   |   Cost: ₹${m.cost} Cr`, 330, 86);
+  } else if (currentId === "robot") {
+    const bx = 260, by = 360;
+    const j1x = bx + m.x1, j1y = by - m.y1;
+    const j2x = bx + m.x2, j2y = by - m.y2;
+    const tx = bx + m.tx, ty = by - m.ty;
+    // Workspace reach circle
+    ctx.strokeStyle = dark ? "rgba(56,189,248,0.2)" : "rgba(2,132,199,0.16)";
+    ctx.setLineDash([6, 6]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(bx, by, state.l1 + state.l2, Math.PI, 0); ctx.stroke();
+    ctx.setLineDash([]);
+    // Target crate
+    ctx.fillStyle = m.pass ? "rgba(34,197,94,0.35)" : "rgba(34,197,94,0.18)";
+    ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(tx, ty, 18, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#16a34a"; ctx.font = "bold 12px system-ui"; ctx.fillText("TARGET", tx - 24, ty - 24);
+    // Base & links
+    ctx.fillStyle = "#334155"; ctx.fillRect(bx - 42, by, 84, 24);
+    ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 14; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(j1x, j1y); ctx.stroke();
+    ctx.strokeStyle = "#0ea5e9"; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(j1x, j1y); ctx.lineTo(j2x, j2y); ctx.stroke();
+    // Joints & gripper
+    for (const [x, y] of [[bx, by], [j1x, j1y]]) {
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = m.pass ? "#16a34a" : "#ef4444";
+    ctx.beginPath(); ctx.arc(j2x, j2y, 8, 0, 7); ctx.fill();
+    ctx.fillStyle = ink; ctx.font = "bold 15px system-ui";
+    ctx.fillText(`Gripper (${m.x2.toFixed(0)}, ${m.y2.toFixed(0)}) mm   |   Distance to Target: ${m.dist.toFixed(1)} mm`, 320, 82);
+  } else if (currentId === "airfoil") {
+    const cx = 440, cy = 240;
+    // Animated wind streamlines
+    for (let i = -3; i <= 3; i++) {
+      const y0 = cy + i * 38;
+      ctx.strokeStyle = m.stalled && i < 0 ? "#ef4444" : i < 0 ? "#0284c7" : "#64748b";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let x = 60; x <= 880; x += 24) {
+        const dx = x - cx;
+        const near = Math.exp(-(dx * dx) / 22000);
+        const turb = m.stalled && x > cx && i < 0 ? Math.sin(x * 0.08 - tAnim * 6) * 18 : 0;
+        const bend = (i < 0 ? -1 : 0.45) * (state.camber * 2.5 + Math.max(0, state.aoa) * 1.4) * near;
+        const px = x, py = y0 + bend + turb;
+        if (x === 60) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // moving air particle
+      const dotX = 60 + ((tAnim * state.speed * 2.8 + (i + 4) * 110) % 820);
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(dotX, y0, 3.5, 0, 7); ctx.fill();
+    }
+    // Rotated Airfoil
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-state.aoa * Math.PI / 180);
+    ctx.fillStyle = dark ? "#e2e8f0" : "#1e293b";
+    ctx.beginPath();
+    ctx.moveTo(-130, 0);
+    ctx.quadraticCurveTo(-40, -34 - state.camber * 2.8, 140, 0);
+    ctx.quadraticCurveTo(-20, 14 - state.camber * 0.8, -130, 0);
+    ctx.fill(); ctx.restore();
+    // Lift vector arrow
+    const liftLen = Math.min(130, m.lift * 0.75);
+    ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - liftLen); ctx.stroke();
+    ctx.fillStyle = "#16a34a"; ctx.font = "bold 15px system-ui"; ctx.fillText(`LIFT ${m.lift.toFixed(0)} kN`, cx + 12, cy - liftLen + 10);
+  } else if (currentId === "microgrid") {
+    const drawNode = (x, y, label, val, col) => {
+      ctx.fillStyle = col; ctx.fillRect(x - 68, y - 34, 136, 68);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 14px system-ui"; ctx.textAlign = "center";
+      ctx.fillText(label, x, y - 6); ctx.font = "bold 17px system-ui"; ctx.fillText(val, x, y + 18);
+      ctx.textAlign = "left";
+    };
+    const gx = 480, gy = 225;
+    ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 4;
+    for (const [nx, ny] of [[170, 135], [170, 315], [480, 365], [790, 225]]) {
+      ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(gx, gy); ctx.stroke();
+    }
+    drawNode(170, 135, "☀️ SOLAR", state.solar + " MW", "#d97706");
+    drawNode(170, 315, "🌬️ WIND", state.wind + " MW", "#0284c7");
+    drawNode(480, 365, "🔋 BATTERY", (state.battery >= 0 ? "+" : "") + state.battery + " MW", "#7c3aed");
+    drawNode(790, 225, "🏙️ CITY LOAD", state.demand + " MW", "#334155");
+    // Central 50 Hz Grid Dial
+    ctx.fillStyle = m.pass ? "#16a34a" : Math.abs(m.freq - 50) > 0.4 ? "#ef4444" : "#f59e0b";
+    ctx.beginPath(); ctx.arc(gx, gy, 58, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "bold 20px system-ui";
+    ctx.fillText(m.freq.toFixed(2) + " Hz", gx, gy + 5);
+    ctx.font = "bold 12px system-ui"; ctx.fillText("GRID BUS", gx, gy - 18); ctx.textAlign = "left";
+  } else {
+    // PID Response Graph
+    const ox = 90, oy = 370, gw = 800, gh = 270;
+    ctx.strokeStyle = ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ox, oy - gh); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+    const spY = oy - gh * (100 / 145);
+    ctx.strokeStyle = "#16a34a"; ctx.setLineDash([7, 5]); ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(ox, spY); ctx.lineTo(ox + gw, spY); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#16a34a"; ctx.font = "bold 13px system-ui"; ctx.fillText("Target Setpoint (100 km/h)", ox + 12, spY - 8);
+    ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 4;
+    ctx.beginPath();
+    m.pts.forEach((val, idx) => {
+      const px = ox + (idx / (m.pts.length - 1)) * gw;
+      const py = oy - Math.max(0, Math.min(145, val)) / 145 * gh;
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.fillStyle = ink; ctx.font = "bold 14px system-ui";
+    ctx.fillText(`Overshoot: ${m.overshoot.toFixed(1)}%   |   Steady-State Error: ${m.ssErr.toFixed(1)}%`, ox + 260, 82);
+  }
+  requestAnimationFrame(draw);
+}
+
+loadLab(currentId);
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

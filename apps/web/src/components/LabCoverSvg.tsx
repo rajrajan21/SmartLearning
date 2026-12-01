@@ -12,10 +12,75 @@ const PALETTES: Record<string, { bg1: string; bg2: string; accent: string; soft:
   chemistry: { bg1: "#fdf4ff", bg2: "#f3e8ff", accent: "#7c3aed", soft: "#c4b5fd", ink: "#4c1d95" },
   biology: { bg1: "#ecfdf5", bg2: "#d1fae5", accent: "#059669", soft: "#6ee7b7", ink: "#064e3b" },
   maths: { bg1: "#fffbeb", bg2: "#fef3c7", accent: "#d97706", soft: "#fcd34d", ink: "#78350f" },
+  engineering: { bg1: "#f0f9ff", bg2: "#e0f2fe", accent: "#0284c7", soft: "#7dd3fc", ink: "#0c4a6e" },
 };
 
 function artFor(id: string, p: { accent: string; soft: string; ink: string }): ReactNode {
   const key = id.toLowerCase();
+  if (key.includes("eng-bridge")) {
+    return (
+      <g>
+        <line x1="36" y1="142" x2="412" y2="142" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+        <path d="M 60 142 L 125 68 L 190 142 L 255 68 L 320 142 L 385 68 L 385 142" fill="none" stroke="#0284c7" strokeWidth="4.5" strokeLinejoin="round" />
+        <line x1="125" y1="68" x2="385" y2="68" stroke="#0284c7" strokeWidth="4.5" />
+        <rect x="198" y="114" width="56" height="24" rx="5" fill="#f59e0b" stroke="#b45309" strokeWidth="2.5" />
+        <text x="226" y="131" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff">LOAD</text>
+        <text x="224" y="46" textAnchor="middle" fontSize="13" fontWeight="800" fill={p.ink}>Safety Factor · Truss Stress</text>
+      </g>
+    );
+  }
+  if (key.includes("eng-robot")) {
+    return (
+      <g>
+        <rect x="64" y="144" width="76" height="18" rx="6" fill="#334155" />
+        <line x1="102" y1="144" x2="188" y2="74" stroke="#0284c7" strokeWidth="10" strokeLinecap="round" />
+        <line x1="188" y1="74" x2="296" y2="108" stroke="#0ea5e9" strokeWidth="8" strokeLinecap="round" />
+        <circle cx="102" cy="144" r="9" fill="#f59e0b" stroke="#fff" strokeWidth="2" />
+        <circle cx="188" cy="74" r="8" fill="#f59e0b" stroke="#fff" strokeWidth="2" />
+        <circle cx="312" cy="112" r="14" fill="#22c55e" fillOpacity="0.25" stroke="#16a34a" strokeWidth="3" strokeDasharray="4 3" />
+        <text x="312" y="116" textAnchor="middle" fontSize="11" fontWeight="800" fill="#15803d">TARGET</text>
+      </g>
+    );
+  }
+  if (key.includes("eng-airfoil")) {
+    return (
+      <g>
+        <path d="M 48 64 Q 200 32 400 72" fill="none" stroke="#38bdf8" strokeWidth="3" strokeDasharray="8 5" />
+        <path d="M 48 96 Q 200 58 400 96" fill="none" stroke="#0284c7" strokeWidth="3" strokeDasharray="8 5" />
+        <path d="M 48 134 Q 210 144 400 134" fill="none" stroke="#64748b" strokeWidth="2.5" strokeDasharray="8 5" />
+        <path d="M 135 104 Q 185 68 310 100 Q 210 120 135 104 Z" fill="#0f172a" stroke="#0284c7" strokeWidth="3" />
+        <line x1="215" y1="90" x2="215" y2="38" stroke="#16a34a" strokeWidth="4.5" strokeLinecap="round" />
+        <text x="230" y="54" fontSize="13" fontWeight="800" fill="#15803d">LIFT ↑</text>
+      </g>
+    );
+  }
+  if (key.includes("eng-smart-microgrid")) {
+    return (
+      <g>
+        <rect x="46" y="54" width="76" height="48" rx="6" fill="#0284c7" stroke="#0369a1" strokeWidth="2.5" />
+        <line x1="46" y1="78" x2="122" y2="78" stroke="#bae6fd" strokeWidth="2" />
+        <line x1="84" y1="54" x2="84" y2="102" stroke="#bae6fd" strokeWidth="2" />
+        <circle cx="224" cy="78" r="26" fill="#dcfce7" stroke="#16a34a" strokeWidth="3.5" />
+        <text x="224" y="83" textAnchor="middle" fontSize="14" fontWeight="800" fill="#15803d">50 Hz</text>
+        <rect x="324" y="54" width="76" height="48" rx="8" fill="#fef3c7" stroke="#d97706" strokeWidth="3" />
+        <text x="362" y="83" textAnchor="middle" fontSize="12" fontWeight="800" fill="#92400e">BATTERY</text>
+        <line x1="122" y1="78" x2="198" y2="78" stroke="#16a34a" strokeWidth="3.5" />
+        <line x1="250" y1="78" x2="324" y2="78" stroke="#d97706" strokeWidth="3.5" />
+        <text x="224" y="144" textAnchor="middle" fontSize="13" fontWeight="800" fill={p.ink}>Solar + Wind + Battery Grid</text>
+      </g>
+    );
+  }
+  if (key.includes("eng-pid")) {
+    return (
+      <g>
+        <line x1="46" y1="150" x2="404" y2="150" stroke="#64748b" strokeWidth="2.5" />
+        <line x1="46" y1="76" x2="404" y2="76" stroke="#16a34a" strokeWidth="2.5" strokeDasharray="6 4" />
+        <path d="M 46 150 Q 108 32 162 86 T 275 74 T 404 76" fill="none" stroke="#0284c7" strokeWidth="4.5" strokeLinecap="round" />
+        <text x="355" y="64" textAnchor="middle" fontSize="12" fontWeight="800" fill="#15803d">Setpoint</text>
+        <text x="224" y="172" textAnchor="middle" fontSize="12" fontWeight="800" fill={p.ink}>Kp · Ki · Kd Response Curve</text>
+      </g>
+    );
+  }
   if (key.includes("thali")) {
     return (
       <g>
