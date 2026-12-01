@@ -43,10 +43,16 @@
 .vl-catalog-group { margin-block: 1.5rem 2rem; }
 .vl-catalog-group h3 { margin: 0 0 .4rem; }
 .vl-catalog-downloads { margin-top: 1.5rem; }
-.page:has(> .vl-workbench-page) { max-width: min(1500px, 98vw); padding: .35rem .65rem .75rem; }
+html .shell[data-lab-workbench] .page,
+.page:has(> .vl-workbench-page) {
+  max-width: min(1720px, 99.2vw) !important;
+  margin-top: .15rem !important;
+  padding: .2rem .35rem .35rem !important;
+  border-radius: 10px !important;
+}
 .vl-workbench-page { min-width: 0; }
-.vl-workbench-nav { justify-content: space-between; padding: .25rem .45rem .45rem; font-size: .9rem; }
-.vl-workbench-frame { width: 100%; display: block; border: 0; background: transparent; border-radius: .8rem; }
+.vl-workbench-nav { justify-content: space-between; padding: .15rem .35rem .3rem; font-size: .86rem; }
+.vl-workbench-frame { width: 100%; display: block; border: 0; background: transparent; border-radius: .65rem; }
 .vl-compact-link { display: inline-block; margin: .85rem; }
 
 .page:has(> .vl-catalog) { max-width: min(1460px, 98vw); padding: .75rem 1.15rem 2rem; }

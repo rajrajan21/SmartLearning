@@ -782,16 +782,16 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   if (labAddress.get("embedded") === "1" && parent !== window) document.documentElement.dataset.labEmbedded = "";
 </script>
 <style id="ss-cockpit-layout">
-/* SharpStudy Cockpit Layout: keep simulation & all experiment controls visible together in one window */
-html[data-lab-focus] .topbar { padding: 6px 14px !important; }
+/* SharpStudy Full-Width Cockpit Layout: zero wasted space, large canvas + right-side controls for ALL labs & 2-Player Arena */
+html[data-lab-focus] .topbar { padding: 5px 10px !important; }
 html[data-lab-focus] .topbar .brand p { display: none !important; }
-html[data-lab-focus] .topbar .brand h1 { font-size: 1rem !important; margin: 0 !important; }
-html[data-lab-focus] .topbar .brand-icon { width: 32px !important; height: 32px !important; font-size: 1.05rem !important; }
-html[data-lab-focus] .workspace { padding: 8px 12px 12px !important; max-width: 1480px !important; margin: 0 auto !important; }
+html[data-lab-focus] .topbar .brand h1 { font-size: .96rem !important; margin: 0 !important; }
+html[data-lab-focus] .topbar .brand-icon { width: 30px !important; height: 30px !important; font-size: 1rem !important; }
+html[data-lab-focus] .workspace { padding: 4px 6px 8px !important; max-width: 100% !important; margin: 0 !important; }
 @media (min-width: 900px) {
   .lab-card {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.95fr) !important;
+    grid-template-columns: minmax(0, 1.72fr) minmax(300px, 0.88fr) !important;
     grid-template-areas:
       "header   header"
       "drawer   drawer"
@@ -799,94 +799,108 @@ html[data-lab-focus] .workspace { padding: 8px 12px 12px !important; max-width: 
       "stage    controls"
       "status   controls"
       "coach    controls" !important;
-    column-gap: 12px !important;
-    row-gap: 8px !important;
+    column-gap: 10px !important;
+    row-gap: 6px !important;
     align-items: start !important;
-    padding: 10px 14px 12px !important;
+    padding: 8px 10px 10px !important;
   }
-  .lab-card > .lab-header {
+  .lab-card > .lab-header,
+  .arena-card > .arena-header {
     grid-area: header !important;
-    padding: 6px 10px !important;
+    padding: 5px 8px !important;
     margin: 0 !important;
   }
-  .lab-card > .lab-header h2 { font-size: 1.08rem !important; }
-  .lab-card > .deep-drawer {
-    grid-area: drawer !important;
-    margin: 0 !important;
-  }
+  .lab-card > .lab-header h2,
+  .arena-card > .arena-header h2 { font-size: 1.05rem !important; }
+  .lab-card > .deep-drawer { grid-area: drawer !important; margin: 0 !important; }
   .lab-card > .missions-bar,
-  .lab-card > .mission-bar {
-    grid-area: mission !important;
-    padding: 5px 10px !important;
-    margin: 0 !important;
-  }
-  .lab-card > .stage-wrap {
-    grid-area: stage !important;
-    margin: 0 !important;
-    padding: 6px !important;
-  }
-  .lab-card > .stage-wrap canvas.lab-canvas {
+  .lab-card > .mission-bar { grid-area: mission !important; padding: 4px 8px !important; margin: 0 !important; }
+  .lab-card > .stage-wrap,
+  .arena-card > .stage-wrap { grid-area: stage !important; margin: 0 !important; padding: 4px !important; }
+  .lab-card > .stage-wrap canvas.lab-canvas,
+  .arena-card > .stage-wrap canvas.arena-canvas {
     width: 100% !important;
     height: auto !important;
-    max-height: min(50vh, 410px) !important;
+    max-height: min(56vh, 470px) !important;
     object-fit: contain !important;
   }
-  .lab-card > #labVoiceStatus {
+  .lab-card > #labVoiceStatus,
+  .arena-card > #labVoiceStatus {
     grid-area: status !important;
     margin: 0 !important;
-    padding: 5px 10px !important;
-    font-size: 0.84rem !important;
-    line-height: 1.35 !important;
+    padding: 4px 8px !important;
+    font-size: 0.82rem !important;
+    line-height: 1.3 !important;
   }
-  .lab-card > .coach-bar {
+  .lab-card > .coach-bar,
+  .arena-card > .coach-bar {
     grid-area: coach !important;
     margin: 0 !important;
-    padding: 8px 10px !important;
-    gap: 8px !important;
-  }
-  .lab-card > .coach-bar .coach-title { font-size: 0.92rem !important; }
-  .lab-card > .coach-bar .coach-text { font-size: 0.82rem !important; line-height: 1.35 !important; }
-  .lab-card .coach-actions {
+    padding: 7px 10px !important;
     gap: 6px !important;
+  }
+  .lab-card > .coach-bar .coach-title,
+  .arena-card > .coach-bar .coach-title { font-size: 0.9rem !important; }
+  .lab-card > .coach-bar .coach-text,
+  .arena-card > .coach-bar .coach-text { font-size: 0.8rem !important; line-height: 1.3 !important; }
+  .lab-card .coach-actions,
+  .arena-card .coach-actions {
+    gap: 5px !important;
     flex-wrap: wrap !important;
   }
   .lab-card .coach-actions .btn,
-  .lab-card .coach-actions select {
+  .lab-card .coach-actions .btn-solve,
+  .lab-card .coach-actions select,
+  .arena-card .coach-actions .btn,
+  .arena-card .coach-actions .btn-solve,
+  .arena-card .coach-actions select {
     padding: 4px 8px !important;
-    font-size: 0.79rem !important;
-    min-height: 30px !important;
+    font-size: 0.78rem !important;
+    min-height: 29px !important;
   }
   .lab-card > .controls-deck {
     grid-area: controls !important;
     margin: 0 !important;
-    padding: 10px !important;
+    padding: 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    align-self: stretch !important;
+    max-height: calc(100vh - 125px) !important;
+    overflow-y: auto !important;
+    border-radius: 12px !important;
+  }
+  .lab-card > .controls-deck > * { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+
+  /* 2-Player Arena side-by-side cockpit layout */
+  .arena-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.65fr) minmax(310px, 0.92fr) !important;
+    grid-template-areas:
+      "header   header"
+      "stage    controls"
+      "status   controls"
+      "coach    controls"
+      "shared   controls" !important;
+    column-gap: 10px !important;
+    row-gap: 6px !important;
+    align-items: start !important;
+    padding: 8px 10px 10px !important;
+  }
+  .arena-card > .split-controls {
+    grid-area: controls !important;
+    margin: 0 !important;
+    padding: 8px !important;
     display: flex !important;
     flex-direction: column !important;
     gap: 8px !important;
     align-self: stretch !important;
-    max-height: calc(100vh - 150px) !important;
+    max-height: calc(100vh - 120px) !important;
     overflow-y: auto !important;
-    border-radius: 14px !important;
+    border-radius: 12px !important;
   }
-  .lab-card > .controls-deck > * {
-    width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-  }
-  /* 2-Player Arena compact single-screen layout */
-  .arena-card {
-    padding: 10px 14px 12px !important;
-    gap: 8px !important;
-  }
-  .arena-card > .arena-header { padding: 6px 10px !important; margin: 0 !important; }
-  .arena-card > .stage-wrap canvas.arena-canvas {
-    width: 100% !important;
-    height: auto !important;
-    max-height: min(39vh, 320px) !important;
-    object-fit: contain !important;
-  }
-  .arena-card > .coach-bar { padding: 7px 10px !important; margin: 0 !important; }
-  .arena-card > .split-controls { margin: 0 !important; gap: 10px !important; }
+  .arena-card > .split-controls > * { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+  .arena-card > .shared-bar { grid-area: shared !important; margin: 0 !important; }
 }
 @media (max-width: 899px) {
   .lab-card > .stage-wrap canvas.lab-canvas,
