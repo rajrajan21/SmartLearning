@@ -687,6 +687,15 @@ html[data-lab-board="light"][data-lab-base="dark"] .stage-wrap { background: #ff
 html[data-lab-board="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #141522 !important; filter: invert(1) hue-rotate(180deg) brightness(1.14) !important; }
 html[data-lab-board="light"][data-lab-base="light"] .stage-wrap { background: #fff !important; filter: none !important; }
 html[data-lab-board="light"][data-lab-base="light"] .stage-wrap .formula-pill { filter: none !important; }
+
+.lab-game-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .9rem; margin: .5rem 0; padding: .6rem .9rem; border-radius: 12px; border: 2px solid #5826bc; background: linear-gradient(135deg, #f3ecff 0%, #eef9f4 100%); color: #20183c; font-weight: 700; font-size: .88rem; }
+html[data-lab-theme="dark"] .lab-game-hud { background: linear-gradient(135deg, #271a45 0%, #12332a 100%); color: #f8fafc; border-color: #a78bfa; }
+.lab-game-stats { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.lab-game-pill { padding: .22rem .6rem; border-radius: 999px; background: rgba(88,38,188,.12); }
+html[data-lab-theme="dark"] .lab-game-pill { background: rgba(167,139,250,.22); }
+.lab-game-toast { width: 100%; font-size: .85rem; color: #15543c; }
+html[data-lab-theme="dark"] .lab-game-toast { color: #86efac; }
+.btn-challenge { background: linear-gradient(135deg, #16a34a, #0d9488) !important; color: #fff !important; border-color: #15803d !important; font-weight: 700 !important; }
 </style>
 <style>
 .lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
@@ -3228,6 +3237,143 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     const v = sel.value;
     apply(v);
     try { if (v === "auto") localStorage.removeItem("ss_lab_board_theme"); else localStorage.setItem("ss_lab_board_theme", v); } catch {}
+  });
+})();
+</script>
+<script>
+(function(){
+  const solveBtn = document.getElementById("solveBtn");
+  if (!solveBtn || document.getElementById("labChallengeBtn")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "labChallengeBtn";
+  btn.className = "btn btn-challenge";
+  btn.textContent = "🎮 Play Challenge";
+  solveBtn.parentElement.insertBefore(btn, solveBtn);
+
+  const hud = document.createElement("div");
+  hud.id = "labGameHud";
+  hud.className = "lab-game-hud";
+  hud.hidden = true;
+  const host = solveBtn.closest(".action-bar, .coach-actions, .coach-bar, .lab-header") || solveBtn.parentElement;
+  host.parentElement.insertBefore(hud, host.nextSibling);
+
+  let active = false, timeLeft = 60, score = 0, streak = 1, clearedCount = 0, totalMissions = 2;
+  let tickTimer = null, pollTimer = null, seenDone = new Set();
+
+  const bestKey = () => "ss_lab_best_" + (typeof activeLabId !== "undefined" ? activeLabId : "lab");
+  const getBest = () => { try { return Number(localStorage.getItem(bestKey()) || 0); } catch { return 0; } };
+  const setBest = (v) => { try { localStorage.setItem(bestKey(), String(v)); } catch {} };
+
+  function getMissionEls() {
+    return Array.from(document.querySelectorAll(".mission-chip, .mission-pill"));
+  }
+  function countDone() {
+    const els = getMissionEls();
+    totalMissions = Math.max(1, els.length);
+    const doneIds = [];
+    els.forEach((el, idx) => {
+      if (el.classList.contains("done") || el.classList.contains("completed")) doneIds.push(idx);
+    });
+    return doneIds;
+  }
+  function starsText(n) { return "⭐".repeat(n) + "☆".repeat(Math.max(0, 3 - n)); }
+
+  function renderHud(toastMsg = "", finished = false) {
+    const best = Math.max(getBest(), score);
+    const stars = clearedCount >= totalMissions ? (timeLeft >= 25 ? 3 : 2) : (clearedCount > 0 ? 1 : 0);
+    hud.innerHTML =
+      "<div class=\"lab-game-stats\">" +
+      "<span class=\"lab-game-pill\">⏱ " + timeLeft + "s</span>" +
+      "<span class=\"lab-game-pill\">🏆 Score: " + score + "</span>" +
+      "<span class=\"lab-game-pill\">🔥 Streak ×" + streak + "</span>" +
+      "<span class=\"lab-game-pill\">🎯 " + clearedCount + "/" + totalMissions + " Missions</span>" +
+      "<span class=\"lab-game-pill\">" + starsText(stars) + " (Best: " + best + ")</span>" +
+      "</div>" +
+      "<div style=\"display:flex;gap:6px;\">" +
+      (finished
+        ? "<button type=\"button\" class=\"btn btn-challenge\" id=\"labGameAgain\">🔁 Play Again</button>"
+        : "") +
+      "<button type=\"button\" class=\"btn\" id=\"labGameStop\">" + (finished ? "Close" : "⏹ End Game") + "</button>" +
+      "</div>" +
+      (toastMsg ? "<div class=\"lab-game-toast\">" + toastMsg + "</div>" : "");
+    document.getElementById("labGameStop")?.addEventListener("click", () => stopGame(false));
+    document.getElementById("labGameAgain")?.addEventListener("click", startGame);
+  }
+
+  function stopGame(showSummary) {
+    active = false;
+    clearInterval(tickTimer); clearInterval(pollTimer);
+    tickTimer = null; pollTimer = null;
+    btn.textContent = "🎮 Play Challenge";
+    if (!showSummary) { hud.hidden = true; return; }
+    const prevBest = getBest();
+    const isNewBest = score > prevBest;
+    if (isNewBest) setBest(score);
+    const msg = clearedCount >= totalMissions
+      ? "🏆 ALL MISSIONS CLEARED! Final Score: " + score + (isNewBest ? " — 🎉 NEW HIGH SCORE!" : "")
+      : "⏱ Time is up! Final Score: " + score + ". Try adjusting the sliders faster next round!";
+    renderHud(msg, true);
+    if (typeof SFX !== "undefined" && SFX.play) SFX.play(clearedCount >= totalMissions ? "win" : "click");
+  }
+
+  function startGame() {
+    clearInterval(tickTimer); clearInterval(pollTimer);
+    if (typeof resetCurrentLab === "function") {
+      try { resetCurrentLab(); } catch {}
+    }
+    // Clear existing visual mission completion badges for a fresh sprint
+    getMissionEls().forEach(el => el.classList.remove("done", "completed"));
+    active = true;
+    timeLeft = 60;
+    score = 0;
+    streak = 1;
+    clearedCount = 0;
+    seenDone = new Set(countDone());
+    hud.hidden = false;
+    btn.textContent = "🎮 Challenge Active";
+    renderHud("🎯 Beat all missions before 60s runs out! Operate the sliders & buttons yourself — no Auto-Solve!");
+
+    tickTimer = setInterval(() => {
+      if (!active) return;
+      timeLeft--;
+      if (timeLeft <= 0) { timeLeft = 0; stopGame(true); return; }
+      renderHud();
+    }, 1000);
+
+    pollTimer = setInterval(() => {
+      if (!active) return;
+      const nowDone = countDone();
+      let gained = 0;
+      for (const idx of nowDone) {
+        if (!seenDone.has(idx)) {
+          seenDone.add(idx);
+          clearedCount++;
+          const pts = 100 * streak + timeLeft;
+          score += pts;
+          streak++;
+          timeLeft = Math.min(90, timeLeft + 10);
+          gained += pts;
+        }
+      }
+      if (gained > 0) {
+        if (typeof SFX !== "undefined" && SFX.play) SFX.play("win");
+        if (clearedCount >= totalMissions) {
+          stopGame(true);
+        } else {
+          renderHud("🎉 Mission Cleared! +" + gained + " pts (+10s bonus) — keep going for the next mission!");
+        }
+      }
+    }, 250);
+  }
+
+  btn.addEventListener("click", () => { if (active) stopGame(false); else startGame(); });
+  solveBtn.addEventListener("click", () => {
+    if (active) {
+      stopGame(false);
+      hud.hidden = false;
+      renderHud("✨ Challenge paused while Show Me How demonstrates the solution. Click Play Again to try it yourself!", true);
+    }
   });
 })();
 </script>
