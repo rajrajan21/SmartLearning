@@ -149,6 +149,7 @@ function Experiment({ lab, back }: { lab: typeof labs[number]; back: string }) {
   const [step, setStep] = useState(seen(lab.id) ? -1 : 0);
   const [playing, setPlaying] = useState(false);
   const [audioError, setAudioError] = useState(false);
+  const [audioSpeed, setAudioSpeed] = useState(1);
   const [activeCue, setActiveCue] = useState<VoiceCue | null>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const audioRequest = useRef(0);
@@ -162,6 +163,7 @@ function Experiment({ lab, back }: { lab: typeof labs[number]; back: string }) {
     setAudioError(false);
     setActiveCue(cue);
     player.src = track(cue);
+    player.playbackRate = audioSpeed;
     try { await player.play(); if (request === audioRequest.current) setPlaying(true); }
     catch { if (request === audioRequest.current) { setAudioError(true); setPlaying(false); } }
   };
@@ -175,6 +177,13 @@ function Experiment({ lab, back }: { lab: typeof labs[number]; back: string }) {
     <header className="vl-title">
       <div><Link href="/virtual-lab">← {back}</Link><h1>{lab.title}</h1><p>{lab.level} · {lab.description}</p></div>
       <div className="vl-compact-tools">
+        <label>Audio speed <select value={audioSpeed} onChange={event => {
+          const rate = Number(event.target.value);
+          setAudioSpeed(rate);
+          if (audio.current) audio.current.playbackRate = rate;
+        }}>
+          {[0.75, 0.85, 1, 1.15, 1.25].map(rate => <option key={rate} value={rate}>{rate}×</option>)}
+        </select></label>
         <button className="btn ghost" type="button" aria-label={`Switch to ${nextTheme} mode`} onClick={() => setThemeOverride(nextTheme)}>{theme === "light" ? "☾" : "☀"}</button>
         <button className="btn ghost" type="button" onClick={() => { stop(); setStep(0); }}>How to use</button>
       </div>

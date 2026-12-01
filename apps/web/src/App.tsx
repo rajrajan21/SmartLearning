@@ -35,7 +35,12 @@ import { matchesSample } from "./lib/sampleLesson";
 import { preloadPapers } from "./lib/paperIndex";
 import { preloadRevisionQuestions } from "./lib/revisionQuestions";
 import { Home } from "./pages/Home";
-import { ClassPage, SubjectPage, ChapterPage, TopicPage, LessonPage } from "./pages/Browse";
+const loadBrowse = () => import("./pages/Browse");
+const ClassPage = named(loadBrowse, "ClassPage");
+const SubjectPage = named(loadBrowse, "SubjectPage");
+const ChapterPage = named(loadBrowse, "ChapterPage");
+const TopicPage = named(loadBrowse, "TopicPage");
+const LessonPage = named(loadBrowse, "LessonPage");
 const loadClassroomHub = () => import("./pages/ClassroomHub");
 const ClassroomHub = named(loadClassroomHub, "ClassroomHub");
 const loadClassroomPage = () => import("./pages/Classroom");
@@ -98,6 +103,7 @@ function warmPage(path: string) {
   }
 
   if (path === "/papers") return void loadPapers().catch(() => {});
+  if (/^\/[^/]+\/\d+(?:\/|$)/.test(path)) return void loadBrowse().catch(() => {});
   if (path.startsWith("/classroom/")) return void loadClassroomPage().catch(() => {});
   if (path === "/notebook") return void loadNotebook().catch(() => {});
   const load = interactiveRoutes["/" + path.split("/")[1]];
@@ -208,6 +214,8 @@ export function Site() {
       warmPage("/revise");
       warmPage("/progress");
       warmPage("/papers");
+      void loadBrowse().catch(() => {});
+      if (s.get("feature.papers") === true) void preloadPapers().catch(() => {});
     };
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(warm);

@@ -2,7 +2,7 @@ import { useActiveBoard } from "../lib/activeBoard";
 import { BoardRailList } from "./BoardChips";
 import { Link, useLocation } from "wouter";
 import { useSettings } from "../lib/settings";
-import { isTextbookPilotClass } from "../lib/textbookPilot";
+import { usePublishedClassLinks } from "../lib/boards";
 import { ui } from "../lib/i18n";
 import { useBoard } from "../lib/curriculum";
 import { useId, useState } from "react";
@@ -19,10 +19,12 @@ export function BoardRail() {
   const board = useActiveBoard().toLowerCase();
   const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
   const open = new Set(s.openClasses(board));
-  const state = useBoard(board);
+  const published = usePublishedClassLinks(board);
   const parts = loc.split("/").filter(Boolean);
   const inBoard = parts[0] === board && /^\d+$/.test(parts[1] ?? "");
   const curCls = inBoard ? Number(parts[1]) : 0, curSub = inBoard ? parts[2] : undefined;
+  const state = useBoard(board, 0, inBoard);
+  const state = useBoard(board, 0, inBoard);
   const data = state.status === "ready" ? state.data : null;
   const cls = data?.classes.find((c) => c.classLevel === curCls);
   return (
@@ -37,7 +39,7 @@ export function BoardRail() {
         <h2 className="rail-h">{ui("classWord", s.lang)}</h2>
         <ul className="rail-classes">
           {Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => (n <= 7 || open.has(n)) && !catalogIsHidden(hidden, catalogKey(board, n))).map((n) => {
-            const ok = open.has(n) && (isTextbookPilotClass(board, n, s) || !!data?.classes.some((c) => c.classLevel === n && c.subjects.length > 0));
+            const ok = published.includes(n) || (open.has(n) && !!data?.classes.some(c => c.classLevel === n && c.subjects.length > 0));
             return <li key={n}>{ok
               ? <Link href={`/${board}/${n}`} className={`rail-class${curCls === n ? " cur" : ""}`} aria-current={curCls === n ? "page" : undefined}><b>{n}</b></Link>
               : <span className="rail-class off" aria-disabled="true"><b>{n}</b><small>{ui("soon", s.lang)}</small></span>}</li>;

@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { useSettings } from "./settings";
 import { useAccountOptional } from "./account";
-import { boardFromPath, useChosenBoard, useVisibleBoards } from "./boards";
+import { boardFromPath, KNOWN_BOARDS, useChosenBoard, useVisibleBoards } from "./boards";
 
 export const BOARD_LABEL: Record<string, string> = { CBSE: "CBSE", TNSTATE: "Tamil Nadu State Board", TNMATRIC: "Tamil Nadu Matriculation" };
 
@@ -12,10 +12,12 @@ export function useActiveBoard(): string {
   const acct = useAccountOptional();
   const [loc] = useLocation();
   const chosen = useChosenBoard();
-  const { ready } = useVisibleBoards();
+  const { ready, loaded } = useVisibleBoards();
   const codes = ready.map((b) => b.code);
   const def = String(s.get<string>("catalog.defaultBoard") || "CBSE").toUpperCase();
-  const fromUrl = boardFromPath(loc, codes);
+  const available = loaded || s.get("catalog.boards.showAll") === false ? codes : KNOWN_BOARDS.filter(code =>
+    s.get("catalog.board." + code.toLowerCase() + ".show") !== false);
+  const fromUrl = boardFromPath(loc, [...available]);
   if (fromUrl) return fromUrl;
   const on: Record<string, boolean> = { CBSE: s.get("accounts.child.board.cbse") !== false, TNSTATE: s.get("accounts.child.board.tnstate") === true, TNMATRIC: s.get("accounts.child.board.tnmatric") === true };
   const own = acct?.active?.boardCode;

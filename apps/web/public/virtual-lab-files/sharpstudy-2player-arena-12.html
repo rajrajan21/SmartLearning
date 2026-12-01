@@ -697,6 +697,9 @@
     }
   </style>
 <style>
+.lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
+.lab-audio-speed select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .55rem; min-height: 37px; padding: .25rem .35rem; }
+#labVoiceStatus { padding: .5rem .8rem; color: var(--text); background: var(--surface); border-bottom: 1px solid var(--border); font-size: .85rem; }
 html { color-scheme: light; }
 html[data-lab-theme="dark"] { color-scheme: dark; }
 .workspace:not([data-tutor-open]) { grid-template-columns: minmax(0, 1fr); }
@@ -829,6 +832,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       </div>
 
       <!-- 3. Dedicated Inline Live Coach & Referee Bar (Zero Overlap!) -->
+      <p id="labVoiceStatus" role="status" hidden></p>
       <div class="coach-bar state-info" id="coachBar">
         <div class="coach-left">
           <div class="coach-icon" id="coachIcon">🏆</div>
@@ -838,6 +842,17 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
           </div>
         </div>
         <div class="coach-actions">
+          <label class="lab-audio-speed">Audio speed
+          <select id="labAudioSpeed" aria-label="Audio speed">
+            <option value="0.75">0.75×</option><option value="0.85">0.85×</option>
+            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+          </select>
+        </label>
+          <label class="lab-audio-speed">Lab appearance
+          <select id="labAppearance" aria-label="Lab appearance">
+            <option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
           <button class="btn-solve" id="solveBtn" onclick="runDemoSolve()">✨ Show Me How (Demo Solve)</button>
           <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
         </div>
@@ -912,129 +927,67 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     /* =====================================================================
        2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
     ===================================================================== */
+    const recordedLabClips = {"1. Balanced vs. Unbalanced Forces. Player 1 (Blue) pulls LEFT with force F\u2081, and Player 2 (Red) pulls RIGHT with force F\u2082. If F\u2081 = F\u2082, the Net Force is ZERO and the rope stays still!":"820044413e68e52c","2. Team Pullers & Pull Boost!. Add Small (50N), Medium (100N), or Giant (150N) pullers to build strength, and rapidly tap PULL BOOST! for an extra burst of Newtons!":"e89a5284d5df9d32","3. Overcoming Ground Friction. The rope only accelerates once the difference |F\u2082 \u2212 F\u2081| beats ground friction! Drag the central red flag across your victory line to win!":"26a976506fdf100d","1. Parabolic Projectile Arc. Each cannon sits on an opposite hill aiming at the rival castle. Your launch angle (15\u00b0\u201375\u00b0) and speed (20\u201360 m/s) shape a parabolic trajectory!":"82409783f67313ae","2. Range Formula: R = v\u00b2 sin(2\u03b8) / g. 45\u00b0 maximizes horizontal range in calm air! Lower angles fly fast and flat; steep angles soar high over obstacles.":"057f8aa79159306c","3. Compensate for Live Wind!. Check the Wind arrow at the top! A tailwind carries your cannonball farther, while a headwind pushes it back \u2014 adjust speed and hit \ud83d\udd25 FIRE!":"64d52d60d1e9a264","1. Ohm\u2019s Law: I = V / R. Current (Amps) equals Battery Voltage (V) divided by Resistance (\u03a9). Raising Voltage speeds electrons up; raising Resistance slows them down!":"7ec24bb1c5d92de2","2. Hit the Exact Target Current!. Each round announces a Target Current (like 2.0 A or 3.0 A). Race your opponent to tune V and R so your stadium floodlight glows bright GREEN!":"c5dfc85e4aa400d9","3. Watch Out for Fuse Overload (> 4.5 A)!. If your current exceeds 4.5 Amps, your safety fuse blows with sparks and you must tap Fix Fuse before continuing!":"de69229312bfa270","1. Universal Indicator Rainbow (pH 1 to 14). Acids (pH 1\u20136) turn red, orange, or yellow. Neutral (pH 7.0) glows emerald green. Bases (pH 8\u201314) turn teal, blue, or deep purple!":"cc3c14c2b2c7d21d","2. Adding Acid (HCl) vs. Base (NaOH). Each + Acid (HCl) drop lowers pH by 1.0 (or 0.5 fine). Each + Base (NaOH) drop raises pH! Neutralization cancels excess H\u207a and OH\u207b into water!":"8655edaab0d08c0e","3. Lock Your Target pH First!. Watch the announced Target pH (like 7.0 Neutral or 4.0 Acid), tune your beaker\u2019s wave color to match, and hit \u2705 Lock pH! before your rival!":"e2ac827a6a56abbb","1. Law of Conservation of Mass. Atoms are never created or destroyed in a chemical reaction \u2014 the exact count of each element on the Left (Reactants) MUST equal the Right (Products)!":"fe11ff9d2103c1d5","2. Adjust Stoichiometric Coefficients (1\u20136). Use the \u2212 and + buttons to change the whole-number coefficients in front of each formula. Watch colored molecule clusters multiply in real time!":"a7a7be5099166214","3. Level the Balance Beam First!. Your pan scale physically tilts toward the heavier side! The moment Left Atoms = Right Atoms for every element, your scale levels and you score!":"3f8196cc135ef7f4","1. Atomic Number (Z) = Protons. The number of red Protons in the nucleus defines the element! 6 is Carbon, 8 is Oxygen, 10 is Neon, and 11 is Sodium!":"187169491b8d877e","2. Neutral Atom: Protons = Electrons. To build a neutral target atom with zero net charge, match the number of spinning blue Electrons to the number of Protons!":"91428d4fc07cebb9","3. Bohr Shells (K=2, L=8, M=8). Electrons fill the inner K-shell (max 2), then L-shell (max 8), then M-shell (max 8). Hit \u2705 Check Atom! as soon as your Bohr model matches!":"4cb8c53f25481798","1. Lock-and-Key Antigen Matching. Each pathogen carries a unique shape: \u25b2 Triangle Flu, \u25cf Circle Cold, or \u25a0 Square Bacteria. Only the matching Y-shaped Antibody locks onto it!":"40e452cc10bf1467","2. Neutralize Before Cell Health Drops!. Tap the matching Antibody button (\u25b2, \u25cf, \u25a0) rapidly to burst approaching pathogens! Wrong clicks miss, and any germ reaching your cell drains health!":"a2c5ddabb9b8f455","3. Vaccine Shield Super-Boost. Once charged, tap \ud83d\udc89 Vaccine Shield to instantly clear all incoming viruses in your bloodstream lane! First to 10 pops wins the round!":"b05c9c93ff166d8e","1. Muscles Burn Oxygen During Sprints. Your runner\u2019s leg muscles use Oxygen (O\u2082) to release ATP energy! Higher Blood O\u2082 Saturation in the 95%\u2013100% Green Zone gives maximum sprint speed!":"c2e162284f891508","2. Pump Heart & Breathe in Rhythm. Tap \u2764\ufe0f Pump Heart and \ud83e\udec1 Breathe In steadily to lift O\u2082 into the Green Zone. If you stop, O\u2082 drops and your runner slows down!":"1d8f0c2218905c32","3. Avoid Over-Exertion Fatigue!. Pumping too frantically (> 175 BPM) triggers Red Zone fatigue and slows you down! Keep calm rhythm to cross the 100m finish tape first!":"311bde79d8f54d82","1. 6CO\u2082 + 6H\u2082O + Sunlight \u2192 Glucose + 6O\u2082. Green plants combine Sunlight, Water, and Carbon Dioxide inside chloroplasts to grow tall and release rising Oxygen (O\u2082) bubbles!":"3324e99d0daf4aee","2. Find the Optimal Sweet Spot!. Too little Sun, Water, or CO\u2082 starves growth. Extreme 100% scorching heat or flooding also slows enzymes \u2014 aim for the lush 75%\u201385% sweet spot!":"27645aad12319eee","3. First Plant to 100 cm Blooms & Wins!. Watch your glasshouse plant stretch skyward as O\u2082 bubbles stream upward! First player to reach 100 cm blooms a golden flower!":"5e3c724f7e21b3ac","1. Slice Count (Denominator) & Toppings (Numerator). Pick how many equal slices to cut your pizza into (2 to 8), then tap + Add Topping Slice to fill your Numerator!":"179ee48abcf6dd19","2. Equivalent Fractions Count Too!. If the target is 1/2, serving 2/4, 3/6, or 4/8 all equal 1/2 and WIN the round!":"b0feedef1be68d0c","3. First Exact Serve Wins!. Check the announced Target Fraction, build your pizza faster than your opponent, and hit \ud83d\udece\ufe0f Serve Pizza!":"f1c734f93874d760","1. Classify Angles Instantly. Acute angles are \u003c 90\u00b0, a Right angle is exact 90\u00b0, Obtuse angles are between 90\u00b0 and 180\u00b0, and a Straight angle is 180\u00b0!":"c54c898a0064ed26","2. Aim Your Glowing Laser Beam. Rotate your protractor laser using the slider or \u00b15\u00b0 buttons to match the announced Target Angle!":"4cfd9dd66abda3ea","3. Fire Within \u00b13\u00b0 to Score!. Hit \u26a1 FIRE LASER! Any direct hit within \u00b13\u00b0 scores the round immediately with a glowing angle arc and error readout!":"2985d9837241622d","1. Balance Both Pans Equally. Both players start with the same equation (like 2x + 3 = 11). Whatever operation you apply goes to BOTH sides so the scale stays balanced!":"ac1d394890102f9d","2. Clear Loose +1 / \u22121 Weights First. Tap \u22121 Both or +1 Both until zero loose unit weights remain next to your mystery x boxes!":"552d0e6e6f531da9","3. Divide to Isolate 1x Fastest!. Once you have 2x = 8 or 3x = 12, tap \u00f72 Both or \u00f73 Both to isolate a single x box and win the sprint!":"4597546e3093cdb9","Player 1 adds a 150 Newton Giant puller so Left Force exceeds Right Force plus ground friction!":"4899fa06a83dcb8c","Because Net Force now points strongly left, the rope accelerates across Player 1\u2019s victory line!":"b2d8d869fc887a40","45 degrees maximizes range R equals v squared sin 2 theta divided by g!":"8a2a567b0aff970b","Adjusting speed for wind and firing scores a direct hit on the rival castle!":"ef1e51b7466f75f9","Player 1 locks the exact current and lights the green floodlight!":"1ce3aa651aa8f0d1","Exact match locked \u2014 Player 1 wins the round!":"cceacd3bd27d18cb","Player 1 fires matching Triangle, Circle, and Square antibodies to neutralize incoming pathogens!":"6c59e67d9ce24f8b","Pumping Heart and Breathing in smooth rhythm keeps Oxygen in the Green Zone for top sprint speed!":"232dd53b2c7302ee","Setting Sunlight, Water, and CO2 to 80 percent maximizes chloroplast food production and O2 bubbles!":"ad593b6773784893","Serving the exact fraction wins the showdown!":"16b52ef217009853","Direct bullseye with 0 degrees error!":"047c8f078993c43d","Remember the Golden Rule: remove or cancel loose unit weights on BOTH sides first!":"73fc9fe2bc09443c","Follow the instructions shown on the screen.":"538bbe48436eb8ad","Tug-of-War: Pull the Flag Past Your Line!. Add pullers or spam PULL BOOST! Beat ground friction to drag the rope to victory!":"33b862082b5cd522","Foam-Ball Trajectory Duel!. Adjust Launch Angle & Speed, compensate for Wind, and hit \ud83d\udd25 FIRE to strike the rival castle!":"eece82b257ff0d73","100m Oxygen Relay Race!. Pump Heart & Breathe O\u2082 rhythmically to stay in the 95\u2013100% Green Zone without over-exerting!":"90a96a57857d3a3a","Photosynthesis Grow-Off: First to 100 cm Blooms!. Balance Sunlight, Water, and CO\u2082 near 80% for maximum growth rate and rising O\u2082 bubbles!":"ac85392fae50a99d","We match the exact number of atoms of each element on the Left and Right pans!":"2b70eda7036ee31e","Welcome, Champions! I am your SharpStudy AI Referee and Tutor. Ask me the science or maths secret behind any duel to outsmart your opponent!":"e1cf7a64b09fea39"};
+    let labAudioSpeed = 1;
+    let playingMalar = null;
     const VoiceEngine = {
       enabled: true,
-      selectedVoice: null,
       currentAudio: null,
-
-      init() {
-        if (!('speechSynthesis' in window)) return;
-        const pick = () => {
-          const voices = window.speechSynthesis.getVoices();
-          if (!voices.length) return;
-          const preferred = [
-            'microsoft neerja online (natural)',
-            'neerja',
-            'veena',
-            'heera',
-            'kavya',
-            'priya',
-            'ananya',
-            'google english (india)',
-            'samantha',
-            'aria online (natural)'
-          ];
-          let best = null, bestScore = -1;
-          for (const v of voices) {
-            const name = v.name.toLowerCase();
-            const lang = (v.lang || '').toLowerCase();
-            let score = lang.includes('en-in') ? 70 : (lang.startsWith('en') ? 20 : 0);
-            preferred.forEach((p, idx) => {
-              if (name.includes(p)) score += (110 - idx * 9);
-            });
-            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
-            if (name.includes('female') || name.includes('woman')) score += 12;
-            if (/(male|ravi|prabhat|david|mark|daniel|george|alex|guy|richard)/i.test(name)) score -= 95;
-            if (score > bestScore) { bestScore = score; best = v; }
-          }
-          this.selectedVoice = best;
-        };
-        pick();
-        window.speechSynthesis.onvoiceschanged = pick;
-      },
-
-      stop() {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        if (this.currentAudio) {
-          this.currentAudio.pause();
-          this.currentAudio = null;
-        }
-      },
-
-      async speak(text, { slow = false } = {}) {
-        if (!this.enabled || !text) return;
-        this.stop();
-        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
-
-        if (LAB_CONFIG.CUSTOM_TTS_ENDPOINT) {
-          try {
-            const res = await fetch(LAB_CONFIG.CUSTOM_TTS_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ text, rate, voice: 'en-IN-female-teacher' })
-            });
-            if (res.ok) {
-              const url = URL.createObjectURL(await res.blob());
-              this.currentAudio = new Audio(url);
-              this.currentAudio.playbackRate = slow ? 0.90 : 1.0;
-              await new Promise(r => {
-                this.currentAudio.onended = r;
-                this.currentAudio.onerror = r;
-                this.currentAudio.play().catch(r);
-              });
-              return;
-            }
-          } catch (_) {}
-        }
-
-        if (!('speechSynthesis' in window)) return;
-        return new Promise(resolve => {
-          const u = new SpeechSynthesisUtterance(text);
-          if (this.selectedVoice) u.voice = this.selectedVoice;
-          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
-          u.rate = rate;
-          u.pitch = 1.02;
-          u.onend = resolve;
-          u.onerror = resolve;
-          window.speechSynthesis.speak(u);
-        });
-      }
-    };
-    // The same Malar narration used in the SharpStudy site tour.
-    {
-      const clips = {"1. Balanced vs. Unbalanced Forces. Player 1 (Blue) pulls LEFT with force F\u2081, and Player 2 (Red) pulls RIGHT with force F\u2082. If F\u2081 = F\u2082, the Net Force is ZERO and the rope stays still!":"820044413e68e52c","2. Team Pullers & Pull Boost!. Add Small (50N), Medium (100N), or Giant (150N) pullers to build strength, and rapidly tap PULL BOOST! for an extra burst of Newtons!":"e89a5284d5df9d32","3. Overcoming Ground Friction. The rope only accelerates once the difference |F\u2082 \u2212 F\u2081| beats ground friction! Drag the central red flag across your victory line to win!":"26a976506fdf100d","1. Parabolic Projectile Arc. Each cannon sits on an opposite hill aiming at the rival castle. Your launch angle (15\u00b0\u201375\u00b0) and speed (20\u201360 m/s) shape a parabolic trajectory!":"82409783f67313ae","2. Range Formula: R = v\u00b2 sin(2\u03b8) / g. 45\u00b0 maximizes horizontal range in calm air! Lower angles fly fast and flat; steep angles soar high over obstacles.":"057f8aa79159306c","3. Compensate for Live Wind!. Check the Wind arrow at the top! A tailwind carries your cannonball farther, while a headwind pushes it back \u2014 adjust speed and hit \ud83d\udd25 FIRE!":"64d52d60d1e9a264","1. Ohm\u2019s Law: I = V / R. Current (Amps) equals Battery Voltage (V) divided by Resistance (\u03a9). Raising Voltage speeds electrons up; raising Resistance slows them down!":"7ec24bb1c5d92de2","2. Hit the Exact Target Current!. Each round announces a Target Current (like 2.0 A or 3.0 A). Race your opponent to tune V and R so your stadium floodlight glows bright GREEN!":"c5dfc85e4aa400d9","3. Watch Out for Fuse Overload (> 4.5 A)!. If your current exceeds 4.5 Amps, your safety fuse blows with sparks and you must tap Fix Fuse before continuing!":"de69229312bfa270","1. Universal Indicator Rainbow (pH 1 to 14). Acids (pH 1\u20136) turn red, orange, or yellow. Neutral (pH 7.0) glows emerald green. Bases (pH 8\u201314) turn teal, blue, or deep purple!":"cc3c14c2b2c7d21d","2. Adding Acid (HCl) vs. Base (NaOH). Each + Acid (HCl) drop lowers pH by 1.0 (or 0.5 fine). Each + Base (NaOH) drop raises pH! Neutralization cancels excess H\u207a and OH\u207b into water!":"8655edaab0d08c0e","3. Lock Your Target pH First!. Watch the announced Target pH (like 7.0 Neutral or 4.0 Acid), tune your beaker\u2019s wave color to match, and hit \u2705 Lock pH! before your rival!":"e2ac827a6a56abbb","1. Law of Conservation of Mass. Atoms are never created or destroyed in a chemical reaction \u2014 the exact count of each element on the Left (Reactants) MUST equal the Right (Products)!":"fe11ff9d2103c1d5","2. Adjust Stoichiometric Coefficients (1\u20136). Use the \u2212 and + buttons to change the whole-number coefficients in front of each formula. Watch colored molecule clusters multiply in real time!":"a7a7be5099166214","3. Level the Balance Beam First!. Your pan scale physically tilts toward the heavier side! The moment Left Atoms = Right Atoms for every element, your scale levels and you score!":"3f8196cc135ef7f4","1. Atomic Number (Z) = Protons. The number of red Protons in the nucleus defines the element! 6 is Carbon, 8 is Oxygen, 10 is Neon, and 11 is Sodium!":"187169491b8d877e","2. Neutral Atom: Protons = Electrons. To build a neutral target atom with zero net charge, match the number of spinning blue Electrons to the number of Protons!":"91428d4fc07cebb9","3. Bohr Shells (K=2, L=8, M=8). Electrons fill the inner K-shell (max 2), then L-shell (max 8), then M-shell (max 8). Hit \u2705 Check Atom! as soon as your Bohr model matches!":"4cb8c53f25481798","1. Lock-and-Key Antigen Matching. Each pathogen carries a unique shape: \u25b2 Triangle Flu, \u25cf Circle Cold, or \u25a0 Square Bacteria. Only the matching Y-shaped Antibody locks onto it!":"40e452cc10bf1467","2. Neutralize Before Cell Health Drops!. Tap the matching Antibody button (\u25b2, \u25cf, \u25a0) rapidly to burst approaching pathogens! Wrong clicks miss, and any germ reaching your cell drains health!":"a2c5ddabb9b8f455","3. Vaccine Shield Super-Boost. Once charged, tap \ud83d\udc89 Vaccine Shield to instantly clear all incoming viruses in your bloodstream lane! First to 10 pops wins the round!":"b05c9c93ff166d8e","1. Muscles Burn Oxygen During Sprints. Your runner\u2019s leg muscles use Oxygen (O\u2082) to release ATP energy! Higher Blood O\u2082 Saturation in the 95%\u2013100% Green Zone gives maximum sprint speed!":"c2e162284f891508","2. Pump Heart & Breathe in Rhythm. Tap \u2764\ufe0f Pump Heart and \ud83e\udec1 Breathe In steadily to lift O\u2082 into the Green Zone. If you stop, O\u2082 drops and your runner slows down!":"1d8f0c2218905c32","3. Avoid Over-Exertion Fatigue!. Pumping too frantically (> 175 BPM) triggers Red Zone fatigue and slows you down! Keep calm rhythm to cross the 100m finish tape first!":"311bde79d8f54d82","1. 6CO\u2082 + 6H\u2082O + Sunlight \u2192 Glucose + 6O\u2082. Green plants combine Sunlight, Water, and Carbon Dioxide inside chloroplasts to grow tall and release rising Oxygen (O\u2082) bubbles!":"3324e99d0daf4aee","2. Find the Optimal Sweet Spot!. Too little Sun, Water, or CO\u2082 starves growth. Extreme 100% scorching heat or flooding also slows enzymes \u2014 aim for the lush 75%\u201385% sweet spot!":"27645aad12319eee","3. First Plant to 100 cm Blooms & Wins!. Watch your glasshouse plant stretch skyward as O\u2082 bubbles stream upward! First player to reach 100 cm blooms a golden flower!":"5e3c724f7e21b3ac","1. Slice Count (Denominator) & Toppings (Numerator). Pick how many equal slices to cut your pizza into (2 to 8), then tap + Add Topping Slice to fill your Numerator!":"179ee48abcf6dd19","2. Equivalent Fractions Count Too!. If the target is 1/2, serving 2/4, 3/6, or 4/8 all equal 1/2 and WIN the round!":"b0feedef1be68d0c","3. First Exact Serve Wins!. Check the announced Target Fraction, build your pizza faster than your opponent, and hit \ud83d\udece\ufe0f Serve Pizza!":"f1c734f93874d760","1. Classify Angles Instantly. Acute angles are \u003c 90\u00b0, a Right angle is exact 90\u00b0, Obtuse angles are between 90\u00b0 and 180\u00b0, and a Straight angle is 180\u00b0!":"c54c898a0064ed26","2. Aim Your Glowing Laser Beam. Rotate your protractor laser using the slider or \u00b15\u00b0 buttons to match the announced Target Angle!":"4cfd9dd66abda3ea","3. Fire Within \u00b13\u00b0 to Score!. Hit \u26a1 FIRE LASER! Any direct hit within \u00b13\u00b0 scores the round immediately with a glowing angle arc and error readout!":"2985d9837241622d","1. Balance Both Pans Equally. Both players start with the same equation (like 2x + 3 = 11). Whatever operation you apply goes to BOTH sides so the scale stays balanced!":"ac1d394890102f9d","2. Clear Loose +1 / \u22121 Weights First. Tap \u22121 Both or +1 Both until zero loose unit weights remain next to your mystery x boxes!":"552d0e6e6f531da9","3. Divide to Isolate 1x Fastest!. Once you have 2x = 8 or 3x = 12, tap \u00f72 Both or \u00f73 Both to isolate a single x box and win the sprint!":"4597546e3093cdb9","Player 1 adds a 150 Newton Giant puller so Left Force exceeds Right Force plus ground friction!":"4899fa06a83dcb8c","Because Net Force now points strongly left, the rope accelerates across Player 1\u2019s victory line!":"b2d8d869fc887a40","45 degrees maximizes range R equals v squared sin 2 theta divided by g!":"8a2a567b0aff970b","Adjusting speed for wind and firing scores a direct hit on the rival castle!":"ef1e51b7466f75f9","Player 1 locks the exact current and lights the green floodlight!":"1ce3aa651aa8f0d1","Exact match locked \u2014 Player 1 wins the round!":"cceacd3bd27d18cb","Player 1 fires matching Triangle, Circle, and Square antibodies to neutralize incoming pathogens!":"6c59e67d9ce24f8b","Pumping Heart and Breathing in smooth rhythm keeps Oxygen in the Green Zone for top sprint speed!":"232dd53b2c7302ee","Setting Sunlight, Water, and CO2 to 80 percent maximizes chloroplast food production and O2 bubbles!":"ad593b6773784893","Serving the exact fraction wins the showdown!":"16b52ef217009853","Direct bullseye with 0 degrees error!":"047c8f078993c43d","Remember the Golden Rule: remove or cancel loose unit weights on BOTH sides first!":"73fc9fe2bc09443c"};
-      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
-      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
-      let playing = null;
-      VoiceEngine.stop = function () {
-        if (playing) playing.finish(false);
-        browserStop();
-      };
-      VoiceEngine.speak = function (text, options = {}) {
+      stop() { playingMalar?.(); },
+      speak(text, options = {}) {
         if (!this.enabled || !text) return Promise.resolve();
-        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
-        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
-        this.stop();
-        return new Promise(resolve => {
-          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
-          player.playbackRate = options.slow ? 0.86 : 1;
-          const playback = { finish: fallback => {
-            if (playing !== playback) return;
-            playing = null;
-            player.onended = player.onerror = null;
-            player.pause();
-            player.removeAttribute('src');
-            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
-            else resolve();
-          } };
-          playing = playback;
-          player.onended = () => playback.finish(false);
-          player.onerror = () => playback.finish(true);
-          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
-        });
-      };
+        const exact = Object.hasOwn(recordedLabClips, text) ? recordedLabClips[text] : undefined;
+        if (exact) return playMalar(exact, text);
+        const lab = LABS.find(item => item.id === activeLabId);
+        const explanation = lab?.concepts[options.slow ? 1 : 0];
+        const caption = explanation ? explanation.t + ". " + explanation.d : "";
+        return playMalar(recordedLabClips[caption], caption);
+      },
+    };
+
+    function showMalarStatus(message) {
+      const status = document.getElementById('labVoiceStatus');
+      status.textContent = message;
+      status.hidden = !message;
     }
-    VoiceEngine.init();
+
+    function playMalar(clip, caption) {
+      if (!VoiceEngine.enabled) return Promise.resolve();
+      VoiceEngine.stop();
+      if (!clip || location.protocol === 'file:') {
+        showMalarStatus(location.protocol === 'file:' ? 'Malar audio is available on SharpStudy. Read the explanation on screen.' : '');
+        return Promise.resolve();
+      }
+      showMalarStatus(caption);
+      return new Promise(resolve => {
+        const audio = new Audio('/lab-audio/malar/' + clip + '.mp3');
+        VoiceEngine.currentAudio = audio;
+        audio.playbackRate = labAudioSpeed;
+        const finish = () => {
+          if (playingMalar !== finish) return;
+          playingMalar = null;
+          VoiceEngine.currentAudio = null;
+          audio.onended = audio.onerror = null;
+          audio.pause();
+          resolve();
+        };
+        const unavailable = () => {
+          if (playingMalar !== finish) return;
+          finish();
+          showMalarStatus('Malar audio could not play. Select Replay to try again.');
+        };
+        playingMalar = finish;
+        audio.onended = finish;
+        audio.onerror = unavailable;
+        audio.play().catch(unavailable);
+      });
+    }
+
+    document.getElementById('labAudioSpeed').addEventListener('change', event => {
+      labAudioSpeed = Number(event.currentTarget.value);
+      if (VoiceEngine.currentAudio) VoiceEngine.currentAudio.playbackRate = labAudioSpeed;
+    });
+
 
     function toggleVoice() {
       VoiceEngine.enabled = !VoiceEngine.enabled;
@@ -2953,6 +2906,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   const openButton = document.getElementById("labTutorToggle");
   const closeButton = document.getElementById("labTutorClose");
   const themeButton = document.getElementById("labThemeToggle");
+  const appearance = document.getElementById("labAppearance");
   const root = document.documentElement;
 
   function showTutor(open) {
@@ -2971,6 +2925,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
 
   function setTheme(theme) {
     root.dataset.labTheme = theme;
+    appearance.value = theme;
     const next = theme === "dark" ? "light" : "dark";
     const label = "Switch to " + next + " mode";
     themeButton.textContent = theme === "dark" ? "☀" : "☾";
@@ -2986,6 +2941,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     const theme = root.dataset.labTheme === "dark" ? "light" : "dark";
     setTheme(theme);
   });
+  appearance.addEventListener("change", () => setTheme(appearance.value));
   openButton.addEventListener("click", () => showTutor(tutor.hidden));
   closeButton.addEventListener("click", () => showTutor(false));
   tutor.addEventListener("keydown", event => {

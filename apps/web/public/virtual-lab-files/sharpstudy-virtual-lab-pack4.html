@@ -632,6 +632,9 @@
     }
   </style>
 <style>
+.lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
+.lab-audio-speed select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .55rem; min-height: 37px; padding: .25rem .35rem; }
+#labVoiceStatus { padding: .5rem .8rem; color: var(--text); background: var(--surface); border-bottom: 1px solid var(--border); font-size: .85rem; }
 html { color-scheme: light; }
 html[data-lab-theme="dark"] { color-scheme: dark; }
 .workspace:not([data-tutor-open]) { grid-template-columns: minmax(0, 1fr); }
@@ -758,6 +761,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       </div>
 
       <!-- Dedicated Inline Live Coach & Explanation Bar (NEVER overlaps controls) -->
+      <p id="labVoiceStatus" role="status" hidden></p>
       <div class="coach-bar state-info" id="coachBar">
         <div class="coach-left">
           <div class="coach-icon" id="coachIcon">💡</div>
@@ -767,6 +771,17 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
           </div>
         </div>
         <div class="coach-actions">
+          <label class="lab-audio-speed">Audio speed
+          <select id="labAudioSpeed" aria-label="Audio speed">
+            <option value="0.75">0.75×</option><option value="0.85">0.85×</option>
+            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+          </select>
+        </label>
+          <label class="lab-audio-speed">Lab appearance
+          <select id="labAppearance" aria-label="Lab appearance">
+            <option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
           <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
           <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
         </div>
@@ -841,129 +856,67 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     /* =====================================================================
        2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
     ===================================================================== */
+    const recordedLabClips = {"1. Potential Energy at the Top (PE = mgh). Climbing a tall hill stores Potential Energy! The higher the hill and heavier the car, the more energy you store for the thrilling drop!":"6821beb1d10aecd6","2. Kinetic Energy in the Dip (KE = \u00bdmv\u00b2). As the coaster zooms down, Potential Energy transforms into speedy Kinetic Energy \u2014 pushing the car fast enough to flip around the giant loop!":"b281071ba47c0b10","3. Friction Turns Motion into Thermal Heat. On smooth Ice, almost zero energy is lost! On gritty Sand, friction sparks heat up the wheels and steal speed into Thermal Energy!":"a6a1d0179e802041","1. The Fulcrum & Lever Arm. A seesaw is a Class-1 Lever resting on a middle pivot called a Fulcrum. Both Weight AND Distance from the center matter!":"9c6fa6a9f854d79c","2. Torque = Force \u00d7 Distance (\u03c4 = F \u00d7 d). Sitting farther from the fulcrum multiplies your turning power! A light 6kg Panda at 4 meters has the exact same torque (24) as a 12kg Elephant at 2 meters!":"f01095e82b50c0a0","3. Perfect Balance!. When Left Torque equals Right Torque (F\u2081 \u00d7 d\u2081 = F\u2082 \u00d7 d\u2082), the seesaw levels out smoothly and celebrates!":"3e73ec1482d73bf0","1. Rubbing Transfers Electrons (\u2212). Everything has + protons and \u2212 electrons. Rubbing a rubber balloon on a woolly sweater pulls tiny blue minus-electrons onto the balloon!":"2d22fb8d8b63afb0","2. Opposite Charges Attract (Wall Stick!). Bring the negatively charged balloon near a wall: it pushes the wall\u2019s electrons away, leaving + charges on the surface so the balloon sticks!":"26b8a86548a53895","3. Spark Discharge (Mini Lightning!). Touch a metal doorknob and all those extra electrons leap across the air gap at once in a bright blue lightning zap!":"115f078063509cc5","1. Conduction (Solid Touch). In solids like a Copper rod, hot vibrating atoms bump their neighbors, passing heat down the rod and melting wax drops!":"d8cc9accbf395846","2. Convection (Flowing Liquids & Gases). Hot soup at the bottom expands, gets lighter, and rises in red swirls while cooler blue soup sinks \u2014 creating a Convection Current!":"bd0b0d56a27286ca","3. Radiation (Invisible Infrared Waves). Heat from the Sun or a Campfire travels across empty space as infrared waves! Dark Black surfaces absorb waves fast, while shiny Silver reflects them!":"edcd98f1a83d2260","1. Excited Electrons Jump Up. When you hold a metal salt in a roaring Bunsen flame, heat kicks its electrons up to higher energy levels!":"c7ac9f75e417e89a","2. Falling Back Releases Colored Light. As electrons drop back down, they release a flash of pure light! Each metal has its own secret color fingerprint!":"cbd19129ed929b93","3. Secret of Real Fireworks!. Sodium glows Golden Yellow, Copper glows Blue-Green, Strontium glows Crimson Red, Potassium glows Lilac, and Barium glows Apple Green!":"92ce897f43808481","1. The 3 Sides of the Fire Triangle. Fire needs three friends to burn: HEAT, FUEL, and OXYGEN. Remove even ONE side, and the fire goes out!":"4d701829161787d9","2. Matching the Right Extinguisher. Water cools Wood/Paper fires (removes Heat). CO\u2082 Foam and Sand Blankets smother fires by cutting off Oxygen!":"51a35e3ab46e950d","3. Oil Fire Safety Rule!. Oil floats on top of water! Spraying water on burning oil causes a dangerous steam flare-up \u2014 always use CO\u2082 Foam or a Sand Blanket instead!":"e6b806c6998eb60f","1. Hot Water Holds More Solute. Warm water molecules zoom faster and can dissolve far more scoops of Copper Sulfate, Sugar, or Salt than cold water!":"af6e2366e10fa9a5","2. Unsaturated \u2192 Saturated \u2192 Supersaturated. Keep adding scoops to hot water until it is packed full! When you cool it gently, it holds MORE than cold water normally allows (Supersaturated)!":"4aede9c59177447d","3. Sparkling Geometric Crystallization. As the beaker cools, extra solute particles snap neatly onto the hanging string, growing dazzling 3D-faceted crystals!":"5e4c1d5c36cc1bbe","1. Boyle\u2019s Law: Squeeze Volume \u2192 Pressure Spikes!. Push the syringe plunger inward to shrink volume. Gas molecules have less room, so they slam into the walls twice as often \u2014 doubling Pressure!":"8412610bae36b9cb","2. Charles\u2019s Law: Heat Gas \u2192 Balloon Expands!. Warming a gas makes molecules zip faster and push outward harder, inflating a hot-air balloon so it becomes lighter and floats!":"ca5d4df958ceaf2f","3. Cool It Down \u2192 Balloon Shrinks. Put the balloon over Ice and the sluggish gas molecules take up less space, gently shrinking the balloon back down!":"579551bc564ad10a","1. Crisp Focus on the Retina. Your eye\u2019s natural lens bends incoming light rays so they meet at a razor-sharp point right on the Retina at the back of your eye!":"9c5a39fd57574e8f","2. Myopia (Short-Sighted). In Myopia, rays focus IN FRONT of the retina, making distant boards blurry. A diverging Concave (\u2212) lens spreads rays slightly to hit the retina!":"cbcc0789473e2a41","3. Hypermetropia (Far-Sighted). In Hypermetropia, rays focus BEHIND the retina, making books blurry. A converging Convex (+) lens bends rays sooner onto the retina!":"51b98f0ae858092e","1. Evaporation (Sun Warms Ocean). Bright Sunlight heats ocean water, turning liquid droplets into invisible rising water vapor!":"28da2b576dc22a61","2. Condensation (Cloud Formation). Wind blows vapor up over chilly mountains, where cooling turns vapor into fluffy white clouds that grow heavy and dark!":"70e8a4a2c56de2ad","3. Precipitation & Collection. Heavy clouds release Rain (or Snow when Mountain Chill is high!), feeding sparkling rivers that flow right back to the ocean!":"a7facdad47ab6924","1. Producers Start the Energy Chain. Green Grass is the Producer \u2014 using rain and sunlight to grow food for the entire meadow!":"a470d79f25a15467","2. Herbivores & Predators. Hopping Rabbits eat Grass. Prowling Foxes hunt Rabbits. Soaring Eagles are Apex Predators at the top!":"663f72ec1918c97f","3. Delicate Balance of Nature. Too many Foxes eat all the Rabbits; a Drought shrinks the Grass and ripples up the whole food web! Keep them balanced!":"1960e985de913a76","1. Invading Germs Enter the Bloodstream. Wiggly Bacteria and spiky Viruses try to multiply inside your blood vessels \u2014 triggering an immune alarm!":"46be90b7155a933e","2. Macrophages & Y-Shaped Antibodies. White blood cells called Macrophages chomp germs, while B-cells fire Y-shaped Antibodies that tag and POP invaders!":"f4f9dbbd565baa40","3. Vaccines Train Memory Cells!. A Vaccine safely introduces Memory Cells ahead of time \u2014 so if real germs arrive, your body blasts them away 3\u00d7 faster!":"6f03aabf7fa5d506","First, let us pick the frictionless Ice track so zero energy is wasted as heat.":"1c8ac27d72fff4db","Next, we raise the starting hill to 18 meters to store plenty of Potential Energy.":"ff22c88b19efa8de","Watch Potential Energy turn into Kinetic Energy as the riders flip smoothly around the loop!":"f5fbe5b1f1f5c4b1","Let us put the 6 kilogram Panda on the left and the 12 kilogram Elephant on the right.":"8ae0075fb8215e04","Watch Torque: 6 times 4 equals 24, and 12 times 2 also equals 24! The seesaw balances perfectly!":"5760bebcf67d3164","Let us rub the balloon three times on the sweater to collect glowing blue minus-electrons.":"1daa752305c6b69a","Watch the wall\u2019s negative electrons push away so the balloon sticks tightly!":"19f85f995db4c5c2","Now watch a mini lightning zap as all those extra electrons jump into the doorknob!":"7d8bc56d003c89ed","Copper is a super conductor \u2014 watch heat race across the rod and melt every wax drop!":"617db2c1f6e1a744","Now switch to Radiation! The Black cup absorbs infrared waves and warms much faster than shiny Silver!":"aa5b4590c4641f4e","Hold Copper salt in the Bunsen flame to unleash dazzling Blue-Green firework sparks!":"73d52dd86f2b0541","Now dip Strontium salt for brilliant Crimson Red 650 nanometer light!":"38acae1b8f42312d","Let us test an Oil fire \u2014 remember, NEVER spray water on burning oil!":"863ba7f5e8e87bef","CO\u2082 Foam cuts off Oxygen from the Fire Triangle and extinguishes the Oil fire safely!":"1cc4cb1406e47ce7","Hot water dissolves 7 scoops of Copper Sulfate to make a packed supersaturated solution!":"26e864d417c96ac3","Cooling down forces the extra Copper Sulfate to grow sparkling blue crystals right on the string!":"9b922db6cacc14ee","Cutting the syringe volume in half makes molecules collide twice as fast, doubling Pressure to 200 kPa!":"258be314ec37ed6e","Now switch to Charles\u2019s Law and heat the air so the colorful balloon inflates and floats up!":"c71e3cbfede373b7","In Myopia, light rays cross in front of the retina, making the board blurry.":"e7d04a8042452640","The Concave lens spreads the rays slightly so they focus sharply right on the retina \u2014 crystal clear 20/20!":"e0a23e468696e73d","Bright sunlight evaporates ocean water and wind blows fluffy clouds toward the mountain.":"c5344def6df263b2","Freezing mountain air turns the dark rain clouds into falling snowflakes!":"b263a5909752e869","Watch what happens when rain stops: Grass shrinks first, then Rabbits and Foxes decline too.":"ca875418793ca182","Bringing back healthy rainfall restores the Grass and balances all 4 species!":"475d36dc7e780343","First, let us vaccinate so Memory Cells are ready on standby!":"68d6435bad0496fa","Now watch our vaccinated Macrophages and Y-shaped Antibodies chase and POP every germ 3 times faster!":"b9ca1988a3ef6d48","Follow the instructions shown on the screen.":"538bbe48436eb8ad","DANGER! Never Use Water on an Oil Fire!. Oil floats on water and causes a violent steam flare-up! Use CO\u2082 Foam or a Sand Blanket to safely smother Oil fires!":"ed25b354150d8e7d","Not Enough Energy to Clear the Loop!. Raise the Starting Hill Height (\u2265 14m) or switch off high-friction Sand!":"8c7f421f8bff91a8","ZAP! Static Discharge at the Doorknob!. All the collected electrons leaped across the air gap into the metal doorknob \u2014 just like a mini lightning bolt!":"f1ae765a922febca","Magic! The Balloon Stuck to the Wall!. Your negatively charged balloon pushed the wall\u2019s electrons away, leaving + charges that pull the balloon tight!":"3eba3e1c76c07bba","Convection Currents Swirling!. Red-hot liquid at the bottom expands and rises while cooler blue liquid sinks to take its place!":"bf235ccfd0ea2751","Black Absorbs, Silver Reflects!. Watch the Black cup\u2019s thermometer climb much faster than the shiny Silver cup under infrared waves!":"451bd6bb98f6be9e","Bloodstream Healthy & Ready. Release Bacteria or Viruses, then send Antibodies or test the Vaccine Memory Cells!":"9dd914e0a97b6002","Hello! Welcome to SharpStudy Pack 4! Pick any of these 12 playful Physics, Chemistry, or Biology labs and ask me anything!":"12f7842b764c43ec"};
+    let labAudioSpeed = 1;
+    let playingMalar = null;
     const VoiceEngine = {
       enabled: true,
-      selectedVoice: null,
       currentAudio: null,
-
-      init() {
-        if (!('speechSynthesis' in window)) return;
-        const pick = () => {
-          const voices = window.speechSynthesis.getVoices();
-          if (!voices.length) return;
-          const preferred = [
-            'microsoft neerja online (natural)',
-            'neerja',
-            'veena',
-            'heera',
-            'kavya',
-            'ananya',
-            'priya',
-            'google english (india)',
-            'samantha',
-            'aria online (natural)'
-          ];
-          let best = null, bestScore = -1;
-          for (const v of voices) {
-            const name = v.name.toLowerCase();
-            const lang = (v.lang || '').toLowerCase();
-            let score = lang.includes('en-in') ? 65 : (lang.startsWith('en') ? 20 : 0);
-            preferred.forEach((p, idx) => {
-              if (name.includes(p)) score += (105 - idx * 9);
-            });
-            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
-            if (name.includes('female') || name.includes('woman')) score += 12;
-            if (/(male|ravi|prabhat|david|mark|daniel|george|alex)/i.test(name)) score -= 85;
-            if (score > bestScore) { bestScore = score; best = v; }
-          }
-          this.selectedVoice = best;
-        };
-        pick();
-        window.speechSynthesis.onvoiceschanged = pick;
-      },
-
-      stop() {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        if (this.currentAudio) {
-          this.currentAudio.pause();
-          this.currentAudio = null;
-        }
-      },
-
-      async speak(text, { slow = false } = {}) {
-        if (!this.enabled || !text) return;
-        this.stop();
-        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
-
-        if (LAB_CONFIG.CUSTOM_TTS_ENDPOINT) {
-          try {
-            const res = await fetch(LAB_CONFIG.CUSTOM_TTS_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ text, rate, voice: 'en-IN-female-teacher' })
-            });
-            if (res.ok) {
-              const url = URL.createObjectURL(await res.blob());
-              this.currentAudio = new Audio(url);
-              this.currentAudio.playbackRate = slow ? 0.90 : 1.0;
-              await new Promise(r => {
-                this.currentAudio.onended = r;
-                this.currentAudio.onerror = r;
-                this.currentAudio.play().catch(r);
-              });
-              return;
-            }
-          } catch (_) {}
-        }
-
-        if (!('speechSynthesis' in window)) return;
-        return new Promise(resolve => {
-          const u = new SpeechSynthesisUtterance(text);
-          if (this.selectedVoice) u.voice = this.selectedVoice;
-          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
-          u.rate = rate;
-          u.pitch = 1.02;
-          u.onend = resolve;
-          u.onerror = resolve;
-          window.speechSynthesis.speak(u);
-        });
-      }
-    };
-    // The same Malar narration used in the SharpStudy site tour.
-    {
-      const clips = {"1. Potential Energy at the Top (PE = mgh). Climbing a tall hill stores Potential Energy! The higher the hill and heavier the car, the more energy you store for the thrilling drop!":"6821beb1d10aecd6","2. Kinetic Energy in the Dip (KE = \u00bdmv\u00b2). As the coaster zooms down, Potential Energy transforms into speedy Kinetic Energy \u2014 pushing the car fast enough to flip around the giant loop!":"b281071ba47c0b10","3. Friction Turns Motion into Thermal Heat. On smooth Ice, almost zero energy is lost! On gritty Sand, friction sparks heat up the wheels and steal speed into Thermal Energy!":"a6a1d0179e802041","1. The Fulcrum & Lever Arm. A seesaw is a Class-1 Lever resting on a middle pivot called a Fulcrum. Both Weight AND Distance from the center matter!":"9c6fa6a9f854d79c","2. Torque = Force \u00d7 Distance (\u03c4 = F \u00d7 d). Sitting farther from the fulcrum multiplies your turning power! A light 6kg Panda at 4 meters has the exact same torque (24) as a 12kg Elephant at 2 meters!":"f01095e82b50c0a0","3. Perfect Balance!. When Left Torque equals Right Torque (F\u2081 \u00d7 d\u2081 = F\u2082 \u00d7 d\u2082), the seesaw levels out smoothly and celebrates!":"3e73ec1482d73bf0","1. Rubbing Transfers Electrons (\u2212). Everything has + protons and \u2212 electrons. Rubbing a rubber balloon on a woolly sweater pulls tiny blue minus-electrons onto the balloon!":"2d22fb8d8b63afb0","2. Opposite Charges Attract (Wall Stick!). Bring the negatively charged balloon near a wall: it pushes the wall\u2019s electrons away, leaving + charges on the surface so the balloon sticks!":"26b8a86548a53895","3. Spark Discharge (Mini Lightning!). Touch a metal doorknob and all those extra electrons leap across the air gap at once in a bright blue lightning zap!":"115f078063509cc5","1. Conduction (Solid Touch). In solids like a Copper rod, hot vibrating atoms bump their neighbors, passing heat down the rod and melting wax drops!":"d8cc9accbf395846","2. Convection (Flowing Liquids & Gases). Hot soup at the bottom expands, gets lighter, and rises in red swirls while cooler blue soup sinks \u2014 creating a Convection Current!":"bd0b0d56a27286ca","3. Radiation (Invisible Infrared Waves). Heat from the Sun or a Campfire travels across empty space as infrared waves! Dark Black surfaces absorb waves fast, while shiny Silver reflects them!":"edcd98f1a83d2260","1. Excited Electrons Jump Up. When you hold a metal salt in a roaring Bunsen flame, heat kicks its electrons up to higher energy levels!":"c7ac9f75e417e89a","2. Falling Back Releases Colored Light. As electrons drop back down, they release a flash of pure light! Each metal has its own secret color fingerprint!":"cbd19129ed929b93","3. Secret of Real Fireworks!. Sodium glows Golden Yellow, Copper glows Blue-Green, Strontium glows Crimson Red, Potassium glows Lilac, and Barium glows Apple Green!":"92ce897f43808481","1. The 3 Sides of the Fire Triangle. Fire needs three friends to burn: HEAT, FUEL, and OXYGEN. Remove even ONE side, and the fire goes out!":"4d701829161787d9","2. Matching the Right Extinguisher. Water cools Wood/Paper fires (removes Heat). CO\u2082 Foam and Sand Blankets smother fires by cutting off Oxygen!":"51a35e3ab46e950d","3. Oil Fire Safety Rule!. Oil floats on top of water! Spraying water on burning oil causes a dangerous steam flare-up \u2014 always use CO\u2082 Foam or a Sand Blanket instead!":"e6b806c6998eb60f","1. Hot Water Holds More Solute. Warm water molecules zoom faster and can dissolve far more scoops of Copper Sulfate, Sugar, or Salt than cold water!":"af6e2366e10fa9a5","2. Unsaturated \u2192 Saturated \u2192 Supersaturated. Keep adding scoops to hot water until it is packed full! When you cool it gently, it holds MORE than cold water normally allows (Supersaturated)!":"4aede9c59177447d","3. Sparkling Geometric Crystallization. As the beaker cools, extra solute particles snap neatly onto the hanging string, growing dazzling 3D-faceted crystals!":"5e4c1d5c36cc1bbe","1. Boyle\u2019s Law: Squeeze Volume \u2192 Pressure Spikes!. Push the syringe plunger inward to shrink volume. Gas molecules have less room, so they slam into the walls twice as often \u2014 doubling Pressure!":"8412610bae36b9cb","2. Charles\u2019s Law: Heat Gas \u2192 Balloon Expands!. Warming a gas makes molecules zip faster and push outward harder, inflating a hot-air balloon so it becomes lighter and floats!":"ca5d4df958ceaf2f","3. Cool It Down \u2192 Balloon Shrinks. Put the balloon over Ice and the sluggish gas molecules take up less space, gently shrinking the balloon back down!":"579551bc564ad10a","1. Crisp Focus on the Retina. Your eye\u2019s natural lens bends incoming light rays so they meet at a razor-sharp point right on the Retina at the back of your eye!":"9c5a39fd57574e8f","2. Myopia (Short-Sighted). In Myopia, rays focus IN FRONT of the retina, making distant boards blurry. A diverging Concave (\u2212) lens spreads rays slightly to hit the retina!":"cbcc0789473e2a41","3. Hypermetropia (Far-Sighted). In Hypermetropia, rays focus BEHIND the retina, making books blurry. A converging Convex (+) lens bends rays sooner onto the retina!":"51b98f0ae858092e","1. Evaporation (Sun Warms Ocean). Bright Sunlight heats ocean water, turning liquid droplets into invisible rising water vapor!":"28da2b576dc22a61","2. Condensation (Cloud Formation). Wind blows vapor up over chilly mountains, where cooling turns vapor into fluffy white clouds that grow heavy and dark!":"70e8a4a2c56de2ad","3. Precipitation & Collection. Heavy clouds release Rain (or Snow when Mountain Chill is high!), feeding sparkling rivers that flow right back to the ocean!":"a7facdad47ab6924","1. Producers Start the Energy Chain. Green Grass is the Producer \u2014 using rain and sunlight to grow food for the entire meadow!":"a470d79f25a15467","2. Herbivores & Predators. Hopping Rabbits eat Grass. Prowling Foxes hunt Rabbits. Soaring Eagles are Apex Predators at the top!":"663f72ec1918c97f","3. Delicate Balance of Nature. Too many Foxes eat all the Rabbits; a Drought shrinks the Grass and ripples up the whole food web! Keep them balanced!":"1960e985de913a76","1. Invading Germs Enter the Bloodstream. Wiggly Bacteria and spiky Viruses try to multiply inside your blood vessels \u2014 triggering an immune alarm!":"46be90b7155a933e","2. Macrophages & Y-Shaped Antibodies. White blood cells called Macrophages chomp germs, while B-cells fire Y-shaped Antibodies that tag and POP invaders!":"f4f9dbbd565baa40","3. Vaccines Train Memory Cells!. A Vaccine safely introduces Memory Cells ahead of time \u2014 so if real germs arrive, your body blasts them away 3\u00d7 faster!":"6f03aabf7fa5d506","First, let us pick the frictionless Ice track so zero energy is wasted as heat.":"1c8ac27d72fff4db","Next, we raise the starting hill to 18 meters to store plenty of Potential Energy.":"ff22c88b19efa8de","Watch Potential Energy turn into Kinetic Energy as the riders flip smoothly around the loop!":"f5fbe5b1f1f5c4b1","Let us put the 6 kilogram Panda on the left and the 12 kilogram Elephant on the right.":"8ae0075fb8215e04","Watch Torque: 6 times 4 equals 24, and 12 times 2 also equals 24! The seesaw balances perfectly!":"5760bebcf67d3164","Let us rub the balloon three times on the sweater to collect glowing blue minus-electrons.":"1daa752305c6b69a","Watch the wall\u2019s negative electrons push away so the balloon sticks tightly!":"19f85f995db4c5c2","Now watch a mini lightning zap as all those extra electrons jump into the doorknob!":"7d8bc56d003c89ed","Copper is a super conductor \u2014 watch heat race across the rod and melt every wax drop!":"617db2c1f6e1a744","Now switch to Radiation! The Black cup absorbs infrared waves and warms much faster than shiny Silver!":"aa5b4590c4641f4e","Hold Copper salt in the Bunsen flame to unleash dazzling Blue-Green firework sparks!":"73d52dd86f2b0541","Now dip Strontium salt for brilliant Crimson Red 650 nanometer light!":"38acae1b8f42312d","Let us test an Oil fire \u2014 remember, NEVER spray water on burning oil!":"863ba7f5e8e87bef","CO\u2082 Foam cuts off Oxygen from the Fire Triangle and extinguishes the Oil fire safely!":"1cc4cb1406e47ce7","Hot water dissolves 7 scoops of Copper Sulfate to make a packed supersaturated solution!":"26e864d417c96ac3","Cooling down forces the extra Copper Sulfate to grow sparkling blue crystals right on the string!":"9b922db6cacc14ee","Cutting the syringe volume in half makes molecules collide twice as fast, doubling Pressure to 200 kPa!":"258be314ec37ed6e","Now switch to Charles\u2019s Law and heat the air so the colorful balloon inflates and floats up!":"c71e3cbfede373b7","In Myopia, light rays cross in front of the retina, making the board blurry.":"e7d04a8042452640","The Concave lens spreads the rays slightly so they focus sharply right on the retina \u2014 crystal clear 20/20!":"e0a23e468696e73d","Bright sunlight evaporates ocean water and wind blows fluffy clouds toward the mountain.":"c5344def6df263b2","Freezing mountain air turns the dark rain clouds into falling snowflakes!":"b263a5909752e869","Watch what happens when rain stops: Grass shrinks first, then Rabbits and Foxes decline too.":"ca875418793ca182","Bringing back healthy rainfall restores the Grass and balances all 4 species!":"475d36dc7e780343","First, let us vaccinate so Memory Cells are ready on standby!":"68d6435bad0496fa","Now watch our vaccinated Macrophages and Y-shaped Antibodies chase and POP every germ 3 times faster!":"b9ca1988a3ef6d48"};
-      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
-      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
-      let playing = null;
-      VoiceEngine.stop = function () {
-        if (playing) playing.finish(false);
-        browserStop();
-      };
-      VoiceEngine.speak = function (text, options = {}) {
+      stop() { playingMalar?.(); },
+      speak(text, options = {}) {
         if (!this.enabled || !text) return Promise.resolve();
-        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
-        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
-        this.stop();
-        return new Promise(resolve => {
-          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
-          player.playbackRate = options.slow ? 0.86 : 1;
-          const playback = { finish: fallback => {
-            if (playing !== playback) return;
-            playing = null;
-            player.onended = player.onerror = null;
-            player.pause();
-            player.removeAttribute('src');
-            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
-            else resolve();
-          } };
-          playing = playback;
-          player.onended = () => playback.finish(false);
-          player.onerror = () => playback.finish(true);
-          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
-        });
-      };
+        const exact = Object.hasOwn(recordedLabClips, text) ? recordedLabClips[text] : undefined;
+        if (exact) return playMalar(exact, text);
+        const lab = LABS.find(item => item.id === activeLabId);
+        const explanation = lab?.concepts[options.slow ? 1 : 0];
+        const caption = explanation ? explanation.t + ". " + explanation.d : "";
+        return playMalar(recordedLabClips[caption], caption);
+      },
+    };
+
+    function showMalarStatus(message) {
+      const status = document.getElementById('labVoiceStatus');
+      status.textContent = message;
+      status.hidden = !message;
     }
-    VoiceEngine.init();
+
+    function playMalar(clip, caption) {
+      if (!VoiceEngine.enabled) return Promise.resolve();
+      VoiceEngine.stop();
+      if (!clip || location.protocol === 'file:') {
+        showMalarStatus(location.protocol === 'file:' ? 'Malar audio is available on SharpStudy. Read the explanation on screen.' : '');
+        return Promise.resolve();
+      }
+      showMalarStatus(caption);
+      return new Promise(resolve => {
+        const audio = new Audio('/lab-audio/malar/' + clip + '.mp3');
+        VoiceEngine.currentAudio = audio;
+        audio.playbackRate = labAudioSpeed;
+        const finish = () => {
+          if (playingMalar !== finish) return;
+          playingMalar = null;
+          VoiceEngine.currentAudio = null;
+          audio.onended = audio.onerror = null;
+          audio.pause();
+          resolve();
+        };
+        const unavailable = () => {
+          if (playingMalar !== finish) return;
+          finish();
+          showMalarStatus('Malar audio could not play. Select Replay to try again.');
+        };
+        playingMalar = finish;
+        audio.onended = finish;
+        audio.onerror = unavailable;
+        audio.play().catch(unavailable);
+      });
+    }
+
+    document.getElementById('labAudioSpeed').addEventListener('change', event => {
+      labAudioSpeed = Number(event.currentTarget.value);
+      if (VoiceEngine.currentAudio) VoiceEngine.currentAudio.playbackRate = labAudioSpeed;
+    });
+
 
     function toggleVoice() {
       VoiceEngine.enabled = !VoiceEngine.enabled;
@@ -3119,6 +3072,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   const openButton = document.getElementById("labTutorToggle");
   const closeButton = document.getElementById("labTutorClose");
   const themeButton = document.getElementById("labThemeToggle");
+  const appearance = document.getElementById("labAppearance");
   const root = document.documentElement;
 
   function showTutor(open) {
@@ -3137,6 +3091,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
 
   function setTheme(theme) {
     root.dataset.labTheme = theme;
+    appearance.value = theme;
     const next = theme === "dark" ? "light" : "dark";
     const label = "Switch to " + next + " mode";
     themeButton.textContent = theme === "dark" ? "☀" : "☾";
@@ -3152,6 +3107,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     const theme = root.dataset.labTheme === "dark" ? "light" : "dark";
     setTheme(theme);
   });
+  appearance.addEventListener("change", () => setTheme(appearance.value));
   openButton.addEventListener("click", () => showTutor(tutor.hidden));
   closeButton.addEventListener("click", () => showTutor(false));
   tutor.addEventListener("keydown", event => {

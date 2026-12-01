@@ -654,6 +654,9 @@
     }
   </style>
 <style>
+.lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
+.lab-audio-speed select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .55rem; min-height: 37px; padding: .25rem .35rem; }
+#labVoiceStatus { padding: .5rem .8rem; color: var(--text); background: var(--surface); border-bottom: 1px solid var(--border); font-size: .85rem; }
 html { color-scheme: light; }
 html[data-lab-theme="dark"] { color-scheme: dark; }
 .workspace:not([data-tutor-open]) { grid-template-columns: minmax(0, 1fr); }
@@ -780,6 +783,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       </div>
 
       <!-- Dedicated Inline Live Coach & Explanation Bar (NEVER overlaps controls) -->
+      <p id="labVoiceStatus" role="status" hidden></p>
       <div class="coach-bar state-info" id="coachBar">
         <div class="coach-left">
           <div class="coach-icon" id="coachIcon">💡</div>
@@ -789,6 +793,17 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
           </div>
         </div>
         <div class="coach-actions">
+          <label class="lab-audio-speed">Audio speed
+          <select id="labAudioSpeed" aria-label="Audio speed">
+            <option value="0.75">0.75×</option><option value="0.85">0.85×</option>
+            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+          </select>
+        </label>
+          <label class="lab-audio-speed">Lab appearance
+          <select id="labAppearance" aria-label="Lab appearance">
+            <option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
           <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
           <button class="btn" onclick="replayCoachAudio()">🔊 Replay</button>
         </div>
@@ -862,129 +877,67 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     /* =====================================================================
        2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
     ===================================================================== */
+    const recordedLabClips = {"1. Electricity Makes a Magnet. When current from a battery flows through coiled copper wire, it creates a magnetic field around the coil \u2014 an electromagnet that you can switch on and off!":"03b6736193b2ecce","2. Soft Iron Supercharges the Pull. An Air Core produces a very weak field. Sliding a soft Iron Nail inside concentrates the magnetic lines dramatically, letting it snatch up lots of paperclips!":"2dda8a9518707287","3. More Turns & More Voltage = Stronger Pull. Boost Battery Voltage (0\u201312V) and wrap more copper turns (5\u201330) to increase magnetic strength B \u221d N \u00d7 I.":"0a5eea5689f4dc2f","1. White Sunlight Hides 7 Colors. White sunlight is a mix of 7 colors: Violet, Indigo, Blue, Green, Yellow, Orange, and Red (VIBGYOR)!":"b74466c4aacdf37e","2. Refraction Splits the Rainbow. Inside a Glass, Water, or Diamond prism, Violet slows down and bends the MOST, while Red bends the LEAST \u2014 fanning out into a bright rainbow!":"014261443dc42ed2","3. Total Internal Reflection (TIR). When the light hits the inner prism wall steeper than the critical angle (especially in Diamond!), it reflects 100% inside like a mirror!":"4ea97a436024d614","1. Vibrating Speaker Pushes Air Molecules. A vibrating speaker cone squeezes air molecules together (compressions) and spreads them apart (rarefactions) in a longitudinal wave!":"2db6448e5c06ffeb","2. Frequency = Pitch (Hz). Higher frequency (up to 900 Hz) packs waves tightly together, making a high squeaky pitch. Low frequency (150 Hz) makes a deep bass hum!":"010d78a8967e629a","3. Amplitude = Loudness (%). Larger amplitude makes the speaker vibrate wider and the oscilloscope wave taller \u2014 creating a louder sound!":"17bacf635848c02f","1. Applied Force vs. Surface Friction. When you push the lab cart forward, surface friction pushes backward. The leftover Net Force (F_net = F_applied \u2212 f_friction) moves the cart!":"a66c4f8d45382acf","2. Newton\u2019s 2nd Law: F_net = m \u00d7 a. Acceleration equals Net Force divided by Mass. Lighter carts accelerate faster; heavier carts resist speeding up!":"402e0d61e1532e1a","3. Ice, Wood & Rough Sand. Frictionless Ice (\u03bc = 0) lets the cart zoom effortlessly, Smooth Wood slows it slightly, and Rough Sand grips tightly until your push beats friction!":"28c4942fcd893d93","1. Splitting Water with Electricity. Each water molecule (H\u2082O) has 2 Hydrogen atoms and 1 Oxygen atom. Direct current (DC) splits water back into pure H\u2082 and O\u2082 gases!":"9d3c344693f0530e","2. Electrolyte Unlocks Conductivity. Pure water conducts electricity poorly. Adding Dilute Acid provides free ions so bubbles immediately stream off both electrodes!":"ec67df6bd27c2420","3. 2:1 Ratio & The Famous Pop Test. 2H\u2082O \u2192 2H\u2082 + O\u2082 means TWICE as much Hydrogen collects at the Cathode (\u2212) as Oxygen at the Anode (+). The virtual alert represents the characteristic pop from the hydrogen demonstration.":"bedef6c0fde339e3","1. Protons = Atomic Number (Z). The number of red Protons in the nucleus identifies the element! 1 is Hydrogen, 6 is Carbon, 11 is Sodium, and 12 is Magnesium.":"3e0027e4a0001d35","2. Mass Number (A) & Stability. Mass Number A = Protons + Neutrons. Grey Neutrons act like nuclear glue keeping the nucleus stable.":"beb71a040208f596","3. Bohr Shells (K=2, L=8, M=8) & Charge. Electrons fill K (2), L (8), then M (8). Equal Protons and Electrons = Neutral Atom. Losing an electron creates a positive Ion (like Na\u207a)!":"60c89ad5619c4839","1. The Metal Reactivity Series. Some metals are bullies! Magnesium (Mg) > Zinc (Zn) > Iron (Fe) > Copper (Cu). A more reactive metal kicks a weaker metal out of its salt solution!":"fdcef53bb0241cd9","2. Watching Displacement Live. Dip Zinc or Iron into blue Copper Sulphate (CuSO\u2084). The blue color fades as Copper metal gets pushed out and coats the strip in reddish-brown crystals!":"7e87aae2800a02a1","3. No Reaction Rule. If you dip weaker Copper into Iron Sulphate (FeSO\u2084), Copper cannot push out stronger Iron \u2014 so nothing happens!":"c42fcaf2f493ba87","1. Diaphragm & Ribcage Mechanics. When your dome-shaped diaphragm pulls DOWN and flattens, your ribcage expands, lung volume increases, and air pressure inside drops \u2014 pulling air in!":"294df3a678cf5c52","2. Exhalation Pushes CO\u2082 Out. When the diaphragm relaxes UP into a dome, chest space shrinks, pressure rises, and amber CO\u2082 waste gas is pushed out!":"78ac827f1d543cd3","3. Resting vs. Running. Running muscles burn more energy and need extra blue Oxygen (O\u2082), so your breathing speeds up from 14 to 32 breaths per minute!":"d1c4812b5fbcf0de","1. Mouth & Esophagus. Chewing breaks food physically while Salivary Amylase begins turning Starch into sweet sugars. The Esophagus glides the bolus down!":"e167a7905bbcecba","2. Stomach Acid & Pepsin. Inside the Stomach, Hydrochloric Acid (HCl) kills germs and Pepsin enzymes chop Proteins into smaller peptides!":"10316347b92fe87a","3. Small & Large Intestine. Bile & Lipase handle fats, and millions of tiny Villi in the Small Intestine absorb Glucose, Amino Acids, and Vitamins into your blood!":"bb3ba12b0dd5185e","1. Water Crosses the Semi-Permeable Membrane. Osmosis is the movement of water molecules from a region of high water concentration to low water concentration across a semi-permeable membrane!":"88683fbbbbc6901a","2. Pure Water (Hypotonic) \u2192 Turgid Cell. In Pure Water, water rushes INTO the central vacuole, swelling it until the cell presses firmly against its rigid Cell Wall \u2014 crisp and Turgid!":"2c56557c154cb26d","3. Salty Water (Hypertonic) \u2192 Plasmolysis. In Salty Water, water rushes OUT of the vacuole! The cell membrane shrinks away from the Cell Wall \u2014 called Plasmolysis!":"da930614bcf81e00","First, we make sure the soft Iron Core is inside the coil to concentrate the magnetic field.":"154ea9164e3625d9","Now let us raise the battery voltage to 12 volts so strong current flows through the copper wire.":"a687a7b9e993363e","Next, we wrap 25 copper turns around the nail. Watch all those paperclips fly up and stick!":"c416749115fed13b","Because magnetic strength B is proportional to turns times current, the Iron Core electromagnet easily lifts over 12 paperclips!":"e3d803e0d45a4675","First, let us pick the Glass Prism at 36 degrees to see white light split into a vivid VIBGYOR rainbow.":"47d5b9974f40008b","Now watch carefully as we switch to Diamond and steepen the angle to 55 degrees to trigger Total Internal Reflection!":"444d91bd1bb87fcf","Because Diamond has a huge refractive index of 2.42, the light hits steeper than the critical angle and bounces completely inside!":"12771f98b24f3833","Let us slide Frequency up to 780 Hertz so the air waves pack tightly together for a high pitch.":"b7ba621cc20c6e2b","Now let us raise Amplitude to 90 percent so the speaker cone vibrates strongly for a loud sound!":"c73aa44d31618376","High frequency creates a high pitch, and tall amplitude creates a loud volume!":"30b48848e6389bbd","First, let us switch the track to Frictionless Ice so the model ignores friction.":"ed338eda5d6f3354","With a 4 kilogram cart and a 32 Newton push, Net Force divided by Mass gives 8 meters per second squared!":"aae5a57957bdb39a","Newton\u2019s Second Law F equals m times a shows that a strong push on a light cart over Ice gives super fast acceleration!":"38b71140b366dc04","First, we add Dilute Acid so ions can carry electric current through the water.":"83c839a356ce13c2","Now we turn the battery to 10 volts. Watch twice as much Hydrogen gas collect at the Cathode as Oxygen at the Anode!":"444b64d0f0cfec27","We have collected plenty of Hydrogen gas! Select Pop Test to see the simulated result.":"333e9280a662ad78","Let us build Carbon-12 step by step. Carbon has Atomic Number 6, so we set Protons to 6.":"ed637c8d3ee112fc","Next, we set Neutrons to 6 so Mass Number A equals 6 plus 6, which is 12 \u2014 a stable nucleus!":"4f4b59c764296655","Finally, we set Electrons to 6: 2 fill the inner K-shell and 4 orbit the L-shell, making a Neutral Carbon-12 atom!":"37221bbd492d07f5","First, we fill the beaker with bright blue Copper Sulphate solution.":"9e302c1e12a59eba","Now watch as we dip a Zinc strip into the blue solution!":"78ee0037d3552f75","Because Zinc is more reactive than Copper, Zinc displaces Copper \u2014 fading the blue liquid and coating the strip in reddish-brown Copper!":"e2cb6479170dc764","Watch the diaphragm pull downward and flatten, expanding the lungs so blue Oxygen rushes in!":"1faf71db021711a7","Now let us switch to Running Mode so you can see breathing speed up from 14 to 32 breaths per minute!":"12c618cbe7bc0813","Let us pick Rice to watch how Starch is digested into Glucose.":"1b04b00850e35158","First, place the plant cell in Pure Water. Watch water molecules rush IN and swell the central vacuole until the cell is firm and Turgid!":"6b1c072cdf95a695","Now switch to Salty Water! Water rushes OUT and the membrane pulls away from the cell wall \u2014 demonstrating Plasmolysis!":"fbee55cda425fac2","Follow the instructions shown on the screen.":"538bbe48436eb8ad","POP! Hydrogen Gas Confirmed!. Hydrogen burns explosively with a sharp squeaky POP sound when touched by a burning splint!":"33eb7d6dcbdb5265","High-Pitched Loud Sound!. Tightly packed, tall waves mean high frequency (squeaky pitch) and large amplitude (loud volume)!":"24dbba1714077ae1","Low-Pitched Gentle Hum!. Wide, short waves create a calm, deep bass sound.":"d8e62b074985a108","Pure Water Cannot Conduct Well!. Add Dilute Acid (Electrolyte) so free ions allow electric current to split water!":"b0ba99c19ac47279","Turn Up DC Battery Voltage!. Slide voltage above 0V to start splitting water into 2 parts Hydrogen and 1 part Oxygen.":"3a3f8274423320e7","Splitting Water at 2:1 Ratio!. Notice twice as many Hydrogen bubbles rising at the Cathode (\u2212) as Oxygen at the Anode (+). Tap Pop Test \ud83d\udd25 when H\u2082 reaches 25%!":"ef0beb24a1655bf0","Mission Complete: Neutral Carbon-12!. 6 Protons, 6 Neutrons, and 6 Electrons (2 in K-shell, 4 in L-shell) make a stable Carbon-12 atom!":"c98ef25cecd2241a","Mission Complete: Sodium Ion (Na\u207a)!. 11 Protons and 10 Electrons give a +1 charge with a full outer L-shell of 8 electrons!":"99799015ed6db95d","Deep Inhalation!. The diaphragm pulled DOWN and flattened, expanding the ribcage so lower lung pressure draws fresh blue O\u2082 in!":"dcfadd4bde9c9fd2","Great Comparison: Resting vs. Running!. Running increases your breathing rate from 14 to 32 breaths per minute to supply extra oxygen to your muscles!":"5517ef5eaff65634","Plant Cell is Firm & Turgid!. In Pure Water (Hypotonic), water rushes INTO the central vacuole, pushing firmly against the rigid Cell Wall!":"c89191c118346325","Plasmolysis in Salty Water!. In Salty Water (Hypertonic), water rushes OUT of the vacuole and the cell membrane pulls away from the Cell Wall!":"c6387639f5c6cf47","Balanced Isotonic Solution. Equal numbers of water molecules enter and leave the cell. Try Pure Water or Salty Water to see dramatic osmosis!":"93d44075a9ff1e6a","Hello! Welcome to SharpStudy Pack 2. Explore any of the 10 brand-new Physics, Chemistry, or Biology labs and ask me questions anytime!":"2a221086873530c7"};
+    let labAudioSpeed = 1;
+    let playingMalar = null;
     const VoiceEngine = {
       enabled: true,
-      selectedVoice: null,
       currentAudio: null,
-
-      init() {
-        if (!('speechSynthesis' in window)) return;
-        const pick = () => {
-          const voices = window.speechSynthesis.getVoices();
-          if (!voices.length) return;
-          const preferred = [
-            'microsoft neerja online (natural)',
-            'neerja',
-            'veena',
-            'heera',
-            'kavya',
-            'ananya',
-            'priya',
-            'google english (india)',
-            'samantha',
-            'aria online (natural)'
-          ];
-          let best = null, bestScore = -1;
-          for (const v of voices) {
-            const name = v.name.toLowerCase();
-            const lang = (v.lang || '').toLowerCase();
-            let score = lang.includes('en-in') ? 65 : (lang.startsWith('en') ? 20 : 0);
-            preferred.forEach((p, idx) => {
-              if (name.includes(p)) score += (105 - idx * 9);
-            });
-            if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 15;
-            if (name.includes('female') || name.includes('woman')) score += 12;
-            if (/(male|ravi|prabhat|david|mark|daniel|george|alex)/i.test(name)) score -= 75;
-            if (score > bestScore) { bestScore = score; best = v; }
-          }
-          this.selectedVoice = best;
-        };
-        pick();
-        window.speechSynthesis.onvoiceschanged = pick;
-      },
-
-      stop() {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        if (this.currentAudio) {
-          this.currentAudio.pause();
-          this.currentAudio = null;
-        }
-      },
-
-      async speak(text, { slow = false } = {}) {
-        if (!this.enabled || !text) return;
-        this.stop();
-        const rate = slow ? LAB_CONFIG.SOLVE_SPEECH_RATE : LAB_CONFIG.NORMAL_SPEECH_RATE;
-
-        if (LAB_CONFIG.CUSTOM_TTS_ENDPOINT) {
-          try {
-            const res = await fetch(LAB_CONFIG.CUSTOM_TTS_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ text, rate, voice: 'en-IN-female-teacher' })
-            });
-            if (res.ok) {
-              const url = URL.createObjectURL(await res.blob());
-              this.currentAudio = new Audio(url);
-              this.currentAudio.playbackRate = slow ? 0.90 : 1.0;
-              await new Promise(r => {
-                this.currentAudio.onended = r;
-                this.currentAudio.onerror = r;
-                this.currentAudio.play().catch(r);
-              });
-              return;
-            }
-          } catch (_) {}
-        }
-
-        if (!('speechSynthesis' in window)) return;
-        return new Promise(resolve => {
-          const u = new SpeechSynthesisUtterance(text);
-          if (this.selectedVoice) u.voice = this.selectedVoice;
-          u.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-IN';
-          u.rate = rate;
-          u.pitch = 1.02;
-          u.onend = resolve;
-          u.onerror = resolve;
-          window.speechSynthesis.speak(u);
-        });
-      }
-    };
-    // The same Malar narration used in the SharpStudy site tour.
-    {
-      const clips = {"1. Electricity Makes a Magnet. When current from a battery flows through coiled copper wire, it creates a magnetic field around the coil \u2014 an electromagnet that you can switch on and off!":"03b6736193b2ecce","2. Soft Iron Supercharges the Pull. An Air Core produces a very weak field. Sliding a soft Iron Nail inside concentrates the magnetic lines dramatically, letting it snatch up lots of paperclips!":"2dda8a9518707287","3. More Turns & More Voltage = Stronger Pull. Boost Battery Voltage (0\u201312V) and wrap more copper turns (5\u201330) to increase magnetic strength B \u221d N \u00d7 I.":"0a5eea5689f4dc2f","1. White Sunlight Hides 7 Colors. White sunlight is a mix of 7 colors: Violet, Indigo, Blue, Green, Yellow, Orange, and Red (VIBGYOR)!":"b74466c4aacdf37e","2. Refraction Splits the Rainbow. Inside a Glass, Water, or Diamond prism, Violet slows down and bends the MOST, while Red bends the LEAST \u2014 fanning out into a bright rainbow!":"014261443dc42ed2","3. Total Internal Reflection (TIR). When the light hits the inner prism wall steeper than the critical angle (especially in Diamond!), it reflects 100% inside like a mirror!":"4ea97a436024d614","1. Vibrating Speaker Pushes Air Molecules. A vibrating speaker cone squeezes air molecules together (compressions) and spreads them apart (rarefactions) in a longitudinal wave!":"2db6448e5c06ffeb","2. Frequency = Pitch (Hz). Higher frequency (up to 900 Hz) packs waves tightly together, making a high squeaky pitch. Low frequency (150 Hz) makes a deep bass hum!":"010d78a8967e629a","3. Amplitude = Loudness (%). Larger amplitude makes the speaker vibrate wider and the oscilloscope wave taller \u2014 creating a louder sound!":"17bacf635848c02f","1. Applied Force vs. Surface Friction. When you push the lab cart forward, surface friction pushes backward. The leftover Net Force (F_net = F_applied \u2212 f_friction) moves the cart!":"a66c4f8d45382acf","2. Newton\u2019s 2nd Law: F_net = m \u00d7 a. Acceleration equals Net Force divided by Mass. Lighter carts accelerate faster; heavier carts resist speeding up!":"402e0d61e1532e1a","3. Ice, Wood & Rough Sand. Frictionless Ice (\u03bc = 0) lets the cart zoom effortlessly, Smooth Wood slows it slightly, and Rough Sand grips tightly until your push beats friction!":"28c4942fcd893d93","1. Splitting Water with Electricity. Each water molecule (H\u2082O) has 2 Hydrogen atoms and 1 Oxygen atom. Direct current (DC) splits water back into pure H\u2082 and O\u2082 gases!":"9d3c344693f0530e","2. Electrolyte Unlocks Conductivity. Pure water conducts electricity poorly. Adding Dilute Acid provides free ions so bubbles immediately stream off both electrodes!":"ec67df6bd27c2420","3. 2:1 Ratio & The Famous Pop Test. 2H\u2082O \u2192 2H\u2082 + O\u2082 means TWICE as much Hydrogen collects at the Cathode (\u2212) as Oxygen at the Anode (+). The virtual alert represents the characteristic pop from the hydrogen demonstration.":"bedef6c0fde339e3","1. Protons = Atomic Number (Z). The number of red Protons in the nucleus identifies the element! 1 is Hydrogen, 6 is Carbon, 11 is Sodium, and 12 is Magnesium.":"3e0027e4a0001d35","2. Mass Number (A) & Stability. Mass Number A = Protons + Neutrons. Grey Neutrons act like nuclear glue keeping the nucleus stable.":"beb71a040208f596","3. Bohr Shells (K=2, L=8, M=8) & Charge. Electrons fill K (2), L (8), then M (8). Equal Protons and Electrons = Neutral Atom. Losing an electron creates a positive Ion (like Na\u207a)!":"60c89ad5619c4839","1. The Metal Reactivity Series. Some metals are bullies! Magnesium (Mg) > Zinc (Zn) > Iron (Fe) > Copper (Cu). A more reactive metal kicks a weaker metal out of its salt solution!":"fdcef53bb0241cd9","2. Watching Displacement Live. Dip Zinc or Iron into blue Copper Sulphate (CuSO\u2084). The blue color fades as Copper metal gets pushed out and coats the strip in reddish-brown crystals!":"7e87aae2800a02a1","3. No Reaction Rule. If you dip weaker Copper into Iron Sulphate (FeSO\u2084), Copper cannot push out stronger Iron \u2014 so nothing happens!":"c42fcaf2f493ba87","1. Diaphragm & Ribcage Mechanics. When your dome-shaped diaphragm pulls DOWN and flattens, your ribcage expands, lung volume increases, and air pressure inside drops \u2014 pulling air in!":"294df3a678cf5c52","2. Exhalation Pushes CO\u2082 Out. When the diaphragm relaxes UP into a dome, chest space shrinks, pressure rises, and amber CO\u2082 waste gas is pushed out!":"78ac827f1d543cd3","3. Resting vs. Running. Running muscles burn more energy and need extra blue Oxygen (O\u2082), so your breathing speeds up from 14 to 32 breaths per minute!":"d1c4812b5fbcf0de","1. Mouth & Esophagus. Chewing breaks food physically while Salivary Amylase begins turning Starch into sweet sugars. The Esophagus glides the bolus down!":"e167a7905bbcecba","2. Stomach Acid & Pepsin. Inside the Stomach, Hydrochloric Acid (HCl) kills germs and Pepsin enzymes chop Proteins into smaller peptides!":"10316347b92fe87a","3. Small & Large Intestine. Bile & Lipase handle fats, and millions of tiny Villi in the Small Intestine absorb Glucose, Amino Acids, and Vitamins into your blood!":"bb3ba12b0dd5185e","1. Water Crosses the Semi-Permeable Membrane. Osmosis is the movement of water molecules from a region of high water concentration to low water concentration across a semi-permeable membrane!":"88683fbbbbc6901a","2. Pure Water (Hypotonic) \u2192 Turgid Cell. In Pure Water, water rushes INTO the central vacuole, swelling it until the cell presses firmly against its rigid Cell Wall \u2014 crisp and Turgid!":"2c56557c154cb26d","3. Salty Water (Hypertonic) \u2192 Plasmolysis. In Salty Water, water rushes OUT of the vacuole! The cell membrane shrinks away from the Cell Wall \u2014 called Plasmolysis!":"da930614bcf81e00","First, we make sure the soft Iron Core is inside the coil to concentrate the magnetic field.":"154ea9164e3625d9","Now let us raise the battery voltage to 12 volts so strong current flows through the copper wire.":"a687a7b9e993363e","Next, we wrap 25 copper turns around the nail. Watch all those paperclips fly up and stick!":"c416749115fed13b","Because magnetic strength B is proportional to turns times current, the Iron Core electromagnet easily lifts over 12 paperclips!":"e3d803e0d45a4675","First, let us pick the Glass Prism at 36 degrees to see white light split into a vivid VIBGYOR rainbow.":"47d5b9974f40008b","Now watch carefully as we switch to Diamond and steepen the angle to 55 degrees to trigger Total Internal Reflection!":"444d91bd1bb87fcf","Because Diamond has a huge refractive index of 2.42, the light hits steeper than the critical angle and bounces completely inside!":"12771f98b24f3833","Let us slide Frequency up to 780 Hertz so the air waves pack tightly together for a high pitch.":"b7ba621cc20c6e2b","Now let us raise Amplitude to 90 percent so the speaker cone vibrates strongly for a loud sound!":"c73aa44d31618376","High frequency creates a high pitch, and tall amplitude creates a loud volume!":"30b48848e6389bbd","First, let us switch the track to Frictionless Ice so the model ignores friction.":"ed338eda5d6f3354","With a 4 kilogram cart and a 32 Newton push, Net Force divided by Mass gives 8 meters per second squared!":"aae5a57957bdb39a","Newton\u2019s Second Law F equals m times a shows that a strong push on a light cart over Ice gives super fast acceleration!":"38b71140b366dc04","First, we add Dilute Acid so ions can carry electric current through the water.":"83c839a356ce13c2","Now we turn the battery to 10 volts. Watch twice as much Hydrogen gas collect at the Cathode as Oxygen at the Anode!":"444b64d0f0cfec27","We have collected plenty of Hydrogen gas! Select Pop Test to see the simulated result.":"333e9280a662ad78","Let us build Carbon-12 step by step. Carbon has Atomic Number 6, so we set Protons to 6.":"ed637c8d3ee112fc","Next, we set Neutrons to 6 so Mass Number A equals 6 plus 6, which is 12 \u2014 a stable nucleus!":"4f4b59c764296655","Finally, we set Electrons to 6: 2 fill the inner K-shell and 4 orbit the L-shell, making a Neutral Carbon-12 atom!":"37221bbd492d07f5","First, we fill the beaker with bright blue Copper Sulphate solution.":"9e302c1e12a59eba","Now watch as we dip a Zinc strip into the blue solution!":"78ee0037d3552f75","Because Zinc is more reactive than Copper, Zinc displaces Copper \u2014 fading the blue liquid and coating the strip in reddish-brown Copper!":"e2cb6479170dc764","Watch the diaphragm pull downward and flatten, expanding the lungs so blue Oxygen rushes in!":"1faf71db021711a7","Now let us switch to Running Mode so you can see breathing speed up from 14 to 32 breaths per minute!":"12c618cbe7bc0813","Let us pick Rice to watch how Starch is digested into Glucose.":"1b04b00850e35158","First, place the plant cell in Pure Water. Watch water molecules rush IN and swell the central vacuole until the cell is firm and Turgid!":"6b1c072cdf95a695","Now switch to Salty Water! Water rushes OUT and the membrane pulls away from the cell wall \u2014 demonstrating Plasmolysis!":"fbee55cda425fac2"};
-      const browserSpeak = VoiceEngine.speak.bind(VoiceEngine);
-      const browserStop = VoiceEngine.stop.bind(VoiceEngine);
-      let playing = null;
-      VoiceEngine.stop = function () {
-        if (playing) playing.finish(false);
-        browserStop();
-      };
-      VoiceEngine.speak = function (text, options = {}) {
+      stop() { playingMalar?.(); },
+      speak(text, options = {}) {
         if (!this.enabled || !text) return Promise.resolve();
-        const clip = Object.hasOwn(clips, text) ? clips[text] : null;
-        if (!clip || !/^https?:$/.test(location.protocol)) return browserSpeak(text, options);
-        this.stop();
-        return new Promise(resolve => {
-          const player = new Audio('/lab-audio/malar/' + clip + '.mp3');
-          player.playbackRate = options.slow ? 0.86 : 1;
-          const playback = { finish: fallback => {
-            if (playing !== playback) return;
-            playing = null;
-            player.onended = player.onerror = null;
-            player.pause();
-            player.removeAttribute('src');
-            if (fallback && this.enabled) browserSpeak(text, options).then(resolve, resolve);
-            else resolve();
-          } };
-          playing = playback;
-          player.onended = () => playback.finish(false);
-          player.onerror = () => playback.finish(true);
-          player.play().catch(error => playback.finish(error.name !== 'NotAllowedError'));
-        });
-      };
+        const exact = Object.hasOwn(recordedLabClips, text) ? recordedLabClips[text] : undefined;
+        if (exact) return playMalar(exact, text);
+        const lab = LABS.find(item => item.id === activeLabId);
+        const explanation = lab?.concepts[options.slow ? 1 : 0];
+        const caption = explanation ? explanation.t + ". " + explanation.d : "";
+        return playMalar(recordedLabClips[caption], caption);
+      },
+    };
+
+    function showMalarStatus(message) {
+      const status = document.getElementById('labVoiceStatus');
+      status.textContent = message;
+      status.hidden = !message;
     }
-    VoiceEngine.init();
+
+    function playMalar(clip, caption) {
+      if (!VoiceEngine.enabled) return Promise.resolve();
+      VoiceEngine.stop();
+      if (!clip || location.protocol === 'file:') {
+        showMalarStatus(location.protocol === 'file:' ? 'Malar audio is available on SharpStudy. Read the explanation on screen.' : '');
+        return Promise.resolve();
+      }
+      showMalarStatus(caption);
+      return new Promise(resolve => {
+        const audio = new Audio('/lab-audio/malar/' + clip + '.mp3');
+        VoiceEngine.currentAudio = audio;
+        audio.playbackRate = labAudioSpeed;
+        const finish = () => {
+          if (playingMalar !== finish) return;
+          playingMalar = null;
+          VoiceEngine.currentAudio = null;
+          audio.onended = audio.onerror = null;
+          audio.pause();
+          resolve();
+        };
+        const unavailable = () => {
+          if (playingMalar !== finish) return;
+          finish();
+          showMalarStatus('Malar audio could not play. Select Replay to try again.');
+        };
+        playingMalar = finish;
+        audio.onended = finish;
+        audio.onerror = unavailable;
+        audio.play().catch(unavailable);
+      });
+    }
+
+    document.getElementById('labAudioSpeed').addEventListener('change', event => {
+      labAudioSpeed = Number(event.currentTarget.value);
+      if (VoiceEngine.currentAudio) VoiceEngine.currentAudio.playbackRate = labAudioSpeed;
+    });
+
 
     function toggleVoice() {
       VoiceEngine.enabled = !VoiceEngine.enabled;
@@ -2820,6 +2773,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   const openButton = document.getElementById("labTutorToggle");
   const closeButton = document.getElementById("labTutorClose");
   const themeButton = document.getElementById("labThemeToggle");
+  const appearance = document.getElementById("labAppearance");
   const root = document.documentElement;
 
   function showTutor(open) {
@@ -2838,6 +2792,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
 
   function setTheme(theme) {
     root.dataset.labTheme = theme;
+    appearance.value = theme;
     const next = theme === "dark" ? "light" : "dark";
     const label = "Switch to " + next + " mode";
     themeButton.textContent = theme === "dark" ? "☀" : "☾";
@@ -2853,6 +2808,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     const theme = root.dataset.labTheme === "dark" ? "light" : "dark";
     setTheme(theme);
   });
+  appearance.addEventListener("change", () => setTheme(appearance.value));
   openButton.addEventListener("click", () => showTutor(tutor.hidden));
   closeButton.addEventListener("click", () => showTutor(false));
   tutor.addEventListener("keydown", event => {

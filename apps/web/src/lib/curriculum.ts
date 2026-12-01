@@ -38,17 +38,20 @@ export function readBoard(board: string, retry = false) {
 }
 
 /** Use the validated catalogue already on this device while a fresh copy loads. */
-export function useBoard(board: string, attempt = 0): Load<BoardCurriculum> {
+export function useBoard(board: string, attempt = 0, enabled = true): Load<BoardCurriculum> {
   const key = board.toUpperCase();
   const rules = useSettings().get(catalogVisibilityKey);
   const saved = useMemo(() => {
+    if (!enabled) return undefined;
     const cached = boards.peek(key, true);
     if (cached) return cached;
     const parsed = BoardCurriculum.safeParse(store.getJson<unknown>(`ss_tree_${key}`));
     return parsed.success ? parsed.data : undefined;
-  }, [key]);
+  }, [key, enabled]);
   const [response, setResponse] = useState<{ key: string; state: Load<BoardCurriculum> }>();
   useEffect(() => {
+    if (!enabled) return;
+    if (!enabled) return;
     let alive = true;
     readBoard(board, attempt > 0)
       .then((data) => { if (alive) setResponse({ key, state: { status: "ready", data } }); })
@@ -58,9 +61,9 @@ export function useBoard(board: string, attempt = 0): Load<BoardCurriculum> {
         setResponse({ key, state: cached ? { status: "ready", data: cached } : { status: "error" } });
       });
     return () => { alive = false; };
-  }, [board, key, attempt, saved]);
+  }, [board, key, attempt, saved, enabled]);
   const state = response?.key === key ? response.state : undefined;
-  const source = state?.status === "ready" ? state.data : boards.peek(key, true) ?? saved;
+  const source = enabled ? (state?.status === "ready" ? state.data : boards.peek(key, true) ?? saved) : undefined;
   const visible = useMemo(() => source && visibleBoard(source, rules), [source, rules]);
   return visible ? { status: "ready", data: visible } : state ?? { status: "loading" };
 }

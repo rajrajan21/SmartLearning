@@ -4,6 +4,7 @@ import { useSettings } from "../lib/settings";
 import { ui } from "../lib/i18n";
 import { useApp } from "../lib/useApp";
 import { gt } from "../lib/gk";
+import { usePublishedClassLinks } from "../lib/boards";
 
 /** Thumb-friendly tab bar for phones. Hidden by CSS on wide screens. */
 export function BottomNav() {
@@ -11,14 +12,14 @@ export function BottomNav() {
   const [loc] = useLocation();
   const { app } = useApp();
   const board = useActiveBoard().toLowerCase();
+  const [cls] = usePublishedClassLinks(board);
+  const subjects = cls ? `/${board}/${cls}` : "/";
   if (s.get("ui.bottomNav.enabled") !== true && !app) return null;
-  const open = s.openClasses(board);
-  const cls = open.length ? Math.min(...open) : 3;
   const mastery = s.get("feature.mastery") === true;
   const labels = s.get("ui.bottomNav.showLabels") === true;
   const items: { href: string; icon: string; label: string; on: boolean }[] = [
     { href: "/", icon: "🏠", label: ui("home", s.lang), on: loc === "/" },
-    { href: `/${board}/${cls}`, icon: "📚", label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) },
+    { href: subjects, icon: "📚", label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) },
   ];
   if (mastery && s.get("mastery.revision.enabled") === true) items.push({ href: "/revise", icon: "🔁", label: ui("navRevise", s.lang), on: loc.startsWith("/revise") });
   if (mastery && s.get("mastery.progressPage") === true) items.push({ href: "/progress", icon: "⭐", label: ui("myProgress", s.lang), on: loc.startsWith("/progress") });
@@ -26,10 +27,10 @@ export function BottomNav() {
   if (s.get("feature.gk") === true && s.get("gk.nav.show") !== false) items.push({ href: "/gk", icon: "💡", label: s.text("gk.tab.label") || gt("title", s.lang), on: loc.startsWith("/gk") });
   if (s.get("feature.accounts") === true) items.push({ href: "/account", icon: "🙂", label: ui("account", s.lang), on: loc.startsWith("/account") });
   if (app) {
-    const practice = mastery && s.get("mastery.revision.enabled") === true ? "/revise" : `/${board}/${cls}`;
+    const practice = mastery && s.get("mastery.revision.enabled") === true ? "/revise" : subjects;
     const tabs = [
       { href: "/", icon: "🏠", label: ui("appHome", s.lang), on: loc === "/" },
-      { href: `/${board}/${cls}`, icon: "📚", label: ui("appLearn", s.lang), on: loc.startsWith(`/${board}/`) || loc.startsWith("/explore") },
+      { href: subjects, icon: "📚", label: ui("appLearn", s.lang), on: loc.startsWith(`/${board}/`) || loc.startsWith("/explore") },
       { href: practice, icon: "✏️", label: ui("appPractice", s.lang), on: loc.startsWith("/revise"), centre: true },
       { href: mastery ? "/progress" : "/", icon: "⭐", label: ui("appProgress", s.lang), on: loc.startsWith("/progress") },
       { href: "/account", icon: "🙂", label: ui("appMe", s.lang), on: loc.startsWith("/account") || loc.startsWith("/parent") },

@@ -89,6 +89,12 @@
           <div class="tools">
             <button id="motion" type="button"></button>
             <button id="voice" type="button">Listen to Malar</button>
+            <label class="lab-audio-speed">Audio speed
+          <select id="labAudioSpeed" aria-label="Audio speed">
+            <option value="0.75">0.75×</option><option value="0.85">0.85×</option>
+            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+          </select>
+        </label>
           </div>
         </div>
         <canvas id="scene" width="800" height="450" role="img"></canvas>
@@ -350,6 +356,7 @@ const pink = "#f1a9b9";
 const white = "#e8f7fc";
 const grid = "#34515b";
 const audio = new Audio();
+byId("labAudioSpeed").addEventListener("change", event => { audio.playbackRate = Number(event.currentTarget.value); });
 let lab;
 let frame = 0;
 let playing = !reducedMotion.matches;
@@ -654,6 +661,7 @@ byId("voice").addEventListener("click", async () => {
   byId("voiceStatus").textContent = "";
   const next = new URL("../lab-audio/malar/" + lab.clip + ".mp3", location.href).href;
   if (audio.src !== next) audio.src = next;
+  audio.playbackRate = Number(byId("labAudioSpeed").value);
   audio.currentTime = 0;
   try { await audio.play(); byId("voice").textContent = "Stop narration"; }
   catch { byId("voiceStatus").textContent = "Malar audio could not play. You can read the explanation below."; }
