@@ -132,6 +132,9 @@ export function WorksheetPage() {
 
   const keyOn = s.get("worksheets.answerKey") === true;
   const studyKeyOn = s.get("worksheet.answerKey.allowToggle") !== false;
+  const confirmPopupOn = s.get("papers.answerKey.confirmPopup") !== false;
+  const trackPeekOn = s.get("papers.answerKey.trackEarlyPeek") !== false;
+  const confirmMsg = String(s.get<string>("papers.answerKey.confirmMessage") || "If you open the Answer Key now, it will be recorded on your scoresheet for your parents.");
   const interactiveOn = s.get("worksheet.interactive.enabled") !== false;
   const paperOn = s.get("exams.paper.enabled") === true;
   const objective = (q: PublicQuestion) => q.type === "mcq" || q.type === "true_false" || q.type === "multi" || q.type === "match" || q.type === "order";
@@ -156,15 +159,19 @@ export function WorksheetPage() {
         <button type="button" className="btn ghost" onClick={make} disabled={checking || paper.length >= all.length}>{ui("newWorksheet", lang)}</button>
         {studyKeyOn && (
           <button type="button" className="btn ghost" onClick={() => {
-            if (studyKey || graded) void toggleStudyKey();
-            else setConfirmKeyAction("study");
+            if (studyKey || graded || !confirmPopupOn) {
+              if (!studyKey && !graded && trackPeekOn && !peekInfo.peeked) setPeekInfo({ peeked: true, answeredAtPeek: answeredCount });
+              void toggleStudyKey();
+            } else setConfirmKeyAction("study");
           }}>
             👁 {studyKey ? "Hide Answer Key & Solutions" : "Show Answer Key & Solutions"}
           </button>
         )}
         {keyOn && acct.me && (key ? <button type="button" className="btn ghost" onClick={() => setKey(null)}>{ui("hideKey", lang)}</button> : <button type="button" className="btn ghost" onClick={() => {
-          if (graded) void showKey();
-          else setConfirmKeyAction("key");
+          if (graded || !confirmPopupOn) {
+            if (!graded && trackPeekOn && !peekInfo.peeked) setPeekInfo({ peeked: true, answeredAtPeek: answeredCount });
+            void showKey();
+          } else setConfirmKeyAction("key");
         }}>{ui("showKey", lang)}</button>)}
         {paperOn && <button type="button" className="btn ghost" aria-pressed={asPaper} onClick={() => setAsPaper((v) => !v)}>{asPaper ? ui("worksheetBack", lang) : ui("examPaperWord", lang)}</button>}
       </div>
@@ -182,14 +189,14 @@ export function WorksheetPage() {
         <div className="ak-modal-bg" role="dialog" aria-modal="true" aria-labelledby="ws-ak-title">
           <div className="ak-modal">
             <h3 id="ws-ak-title">⚠️ View Answer Key before checking your answers?</h3>
-            <p>You have answered <b>{answeredCount} of {shown.length}</b> questions so far. Try completing the worksheet first!</p>
-            <p>If you open the Answer Key now, it will be recorded on your scoresheet for your parents.</p>
+            <p>You have answered <b>{answeredCount} of {shown.length}</b> questions so far.</p>
+            <p>{confirmMsg}</p>
             <div className="actions">
               <button type="button" className="btn" onClick={() => setConfirmKeyAction(null)}>Keep Answering</button>
               <button type="button" className="btn ghost" onClick={() => {
                 const act = confirmKeyAction;
                 setConfirmKeyAction(null);
-                if (!graded && !peekInfo.peeked) setPeekInfo({ peeked: true, answeredAtPeek: answeredCount });
+                if (!graded && trackPeekOn && !peekInfo.peeked) setPeekInfo({ peeked: true, answeredAtPeek: answeredCount });
                 if (act === "study") void toggleStudyKey();
                 else void showKey();
               }}>Yes, Show Answer Key</button>

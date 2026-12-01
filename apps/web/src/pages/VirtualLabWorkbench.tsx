@@ -204,6 +204,8 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   const s = useSettings();
   const { mode } = s;
   const defaultBoard = String(s.get("virtualLab.defaultBoardMode") || "light");
+  const audioOn = s.get("virtualLab.audio.enabled") !== false ? "1" : "0";
+  const audioSpd = String(Number(s.get<number>("virtualLab.audio.defaultSpeed")) || 0.85);
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(980);
   const [, navigate] = useLocation();
@@ -236,7 +238,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   const filter = entry.topic
     ? (topic === entry.topic ? "&topic=" + entry.topic : "")
     : (subject === entry.subject ? "&subject=" + entry.subject : "");
-  const url = packs[entry.pack] + "?lab=" + entry.simulation + filter + "&theme=" + mode + "&board=" + defaultBoard;
+  const url = packs[entry.pack] + "?lab=" + entry.simulation + filter + "&theme=" + mode + "&board=" + defaultBoard + "&audio=" + audioOn + "&speed=" + audioSpd;
   return <section className="vl-workbench-page">
     <div className="vl-workbench-nav">
       <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "") + ((entry.pack === "arena" || entry.pack === "juniorGaming" || entry.pack === "seniorGaming") ? "&pack=" + entry.pack : "")}>← {back}</Link>

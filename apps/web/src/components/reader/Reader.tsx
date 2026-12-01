@@ -199,7 +199,8 @@ export function Reader({ book, open, onFail }: Props) {
   const MALAR_VOICE = "__malar__";
   const want = preferredLang(readLang, voiceSetting);
   const usable = useMemo(() => voicesFor(voices, want), [voices, want]);
-  const useMalar = readLang === "en" && (!voiceNames.en || voiceNames.en === MALAR_VOICE);
+  const malarEnabled = s.get("library.malarVoice.enabled") !== false;
+  const useMalar = malarEnabled && readLang === "en" && (!voiceNames.en || voiceNames.en === MALAR_VOICE);
   const voice = useMemo(() => pickVoice(voices, want, voiceNames[readLang]), [voices, want, voiceNames, readLang]);
   const canSpeak = Boolean(synth) || useMalar;
   const T = useRef({ state: "idle" as TtsState, i: 0, token: 0, empties: 0, list: [] as Spoken[], listKey: "", utter: null as SpeechSynthesisUtterance | null, audio: null as HTMLAudioElement | null, voice, useMalar, want, rate, autoTurn });

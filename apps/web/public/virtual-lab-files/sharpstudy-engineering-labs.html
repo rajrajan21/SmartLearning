@@ -403,10 +403,16 @@ function runAutoSolve() {
   }, 55);
 }
 
-let voiceEnabled = true;
-let audioSpeed = 0.85;
+let voiceEnabled = params.get("audio") !== "0";
+let audioSpeed = Number(params.get("speed")) || 0.85;
 let malarAudio = null;
 let lastSpokenPass = new Set();
+window.addEventListener("DOMContentLoaded", () => {
+  const vb = document.getElementById("voiceToggleBtn");
+  if (vb) vb.textContent = voiceEnabled ? "🔊 Voice On" : "🔇 Voice Off";
+  const spSel = document.getElementById("labAudioSpeed");
+  if (spSel) spSel.value = String(audioSpeed);
+});
 
 function cleanForSpeech(s) {
   return String(s || "")

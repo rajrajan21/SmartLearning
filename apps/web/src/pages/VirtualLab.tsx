@@ -37,8 +37,11 @@ export function VirtualLabHub() {
   const [query, setQuery] = useState("");
   const [pack, setPack] = useState(params.get("pack") ?? "all");
   if (s.get("feature.virtualLab") !== true) return <NotFound />;
-  const active = labSubjects.find(group => group.id === filter);
-  const matching = workbenches.filter(entry =>
+  const engOn = s.get("virtualLab.engineering.enabled") !== false;
+  const visibleSubjects = engOn ? labSubjects : labSubjects.filter(g => g.id !== "engineering");
+  const visibleWorkbenches = engOn ? workbenches : workbenches.filter(e => e.subject !== "engineering");
+  const active = visibleSubjects.find(group => group.id === filter);
+  const matching = visibleWorkbenches.filter(entry =>
     (!active || entry.subject === active.id) &&
     (active?.id !== "maths" || topic === "all" || entry.topic === topic) &&
     (pack === "all" || String(entry.pack) === pack) &&
@@ -87,13 +90,13 @@ export function VirtualLabHub() {
             <button className="vl-side-item" type="button" aria-pressed={!active && pack !== "discovery"} onClick={() => { chooseSubject("all"); setPack("all"); }}>
               <span className="vl-side-icon" aria-hidden="true">🧪</span>
               <span className="vl-side-name">All Subjects</span>
-              <span className="vl-side-count">{workbenches.length}</span>
+              <span className="vl-side-count">{visibleWorkbenches.length}</span>
             </button>
-            {labSubjects.map(group => (
+            {visibleSubjects.map(group => (
               <button className="vl-side-item" key={group.id} type="button" aria-pressed={active?.id === group.id} onClick={() => chooseSubject(group.id)}>
                 <span className="vl-side-icon" aria-hidden="true">{group.icon}</span>
                 <span className="vl-side-name">{group.name}</span>
-                <span className="vl-side-count">{workbenches.filter(entry => entry.subject === group.id).length}</span>
+                <span className="vl-side-count">{visibleWorkbenches.filter(entry => entry.subject === group.id).length}</span>
               </button>
             ))}
           </div>

@@ -119,7 +119,8 @@ export function TextbookPlayer({
   const [wide, setWide] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const [tourIdx, setTourIdx] = useState(0);
-  const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v3")) || 0.78);
+  const defaultSpeed = Number(s.get<number>("classroom.model3.defaultSpeed")) || 0.78;
+  const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v3")) || defaultSpeed);
   const [speedSaved, setSpeedSaved] = useState(false);
   const stepPauseMs = Math.max(2200, s.get<number>("classroom.stepPauseMs") || 2200);
   const beatPauseMs = 1400;

@@ -106,7 +106,7 @@ export function LibraryPage() {
     <main className="hub-page books library" data-testid="library">
       <header className="hub-topbar">
         <div className="hub-topbar-left">
-          <h1><LibraryLogo /> {lt("title", s.lang)}</h1>
+          <h1>{s.get<string>("library.logo.style") === "classic" ? <span aria-hidden="true">📖</span> : <LibraryLogo />} {lt("title", s.lang)}</h1>
         </div>
         {s.get("library.search.enabled") === true && (
           <div className="hub-topbar-search">

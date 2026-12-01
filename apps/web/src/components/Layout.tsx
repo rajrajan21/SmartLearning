@@ -55,6 +55,18 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
   const [loc] = useLocation();
   useEffect(() => { if (s.get("stats.enabled") === true && !previewFrame() && !loc.startsWith("/admin")) void fetch("/api/v1/track/view", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ path: loc }), keepalive: true }).catch(() => {}); }, [loc, s]);
   useEffect(() => { const r = document.documentElement; if (app) r.setAttribute("data-app", "true"); else r.removeAttribute("data-app"); return () => r.removeAttribute("data-app"); }, [app]);
+  useEffect(() => {
+    const r = document.documentElement;
+    const sw = Number(s.get<number>("layout.hub.sidebarWidth")) || 260;
+    const sh = Number(s.get<number>("layout.hub.searchHeight")) || 42;
+    const ts = Number(s.get<number>("layout.hub.titleSizePx")) || 24;
+    const ac = String(s.get<string>("layout.hub.accentColor") || "").trim();
+    r.style.setProperty("--hub-sidebar-w", `${sw}px`);
+    r.style.setProperty("--hub-search-h", `${sh}px`);
+    r.style.setProperty("--hub-title-size", `${ts}px`);
+    if (/^#[0-9a-fA-F]{3,8}$/.test(ac)) r.style.setProperty("--hub-accent", ac);
+    else r.style.removeProperty("--hub-accent");
+  }, [s]);
   const picker = s.get<string>("layout.picker");
   const classroomLesson = loc.startsWith("/classroom/");
   const labWorkbench = /^\/virtual-lab\/[^/]+\/?$/.test(loc);
@@ -99,7 +111,7 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
           {showAcct && (
             <Link href="/account" className="btn ghost acct-link" title={acct?.me?.childMode ? (lang === "ta" ? "மாணவரை மாற்று / பெற்றோர் பக்கம்" : "Switch student or return to parent board") : undefined}>
               {acct?.me?.childMode && acct.active
-                ? <><span aria-hidden="true">{AVATAR_EMOJI[acct.active.avatar] ?? "🙂"}</span> {acct.active.nickname} · {lang === "ta" ? "மாற்று" : "Switch"}</>
+                ? <><span aria-hidden="true">{AVATAR_EMOJI[acct.active.avatar] ?? "🙂"}</span> {acct.active.nickname}{s.get("accounts.quickSwitch.enabled") !== false ? ` · ${lang === "ta" ? "மாற்று" : "Switch"}` : ""}</>
                 : acct?.me ? ui("account", lang) : ui("signIn", lang)}
             </Link>
           )}

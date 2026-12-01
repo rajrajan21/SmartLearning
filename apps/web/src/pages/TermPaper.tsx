@@ -98,15 +98,24 @@ export function TermPaperPage() {
 
   const answeredCount = paper.filter((q) => (drafts[q.id] ?? "").trim().length > 0).length;
 
+  const interactiveTerm = s.get("papers.term.interactive") !== false;
+  const confirmPopupOn = s.get("papers.answerKey.confirmPopup") !== false;
+  const trackPeekOn = s.get("papers.answerKey.trackEarlyPeek") !== false;
+  const confirmMsg = String(s.get<string>("papers.answerKey.confirmMessage") || "Have you tried answering the questions on your own first? Opening the answer key before submitting will be recorded on your scoresheet for your parents to see.");
+
   const requestShowKey = () => {
     if (key) { setAnswers(null); return; }
-    if (submitted) { void fetchKey(); return; }
+    if (submitted || !confirmPopupOn) {
+      if (!submitted && trackPeekOn && !peekInfo.peeked) setPeekInfo({ peeked: true, answeredAtPeek: answeredCount });
+      void fetchKey();
+      return;
+    }
     setConfirmPeek(true);
   };
 
   const confirmShowKey = async () => {
     setConfirmPeek(false);
-    if (!submitted && !peekInfo.peeked) {
+    if (!submitted && trackPeekOn && !peekInfo.peeked) {
       setPeekInfo({ peeked: true, answeredAtPeek: answeredCount });
     }
     await fetchKey();
@@ -180,9 +189,11 @@ export function TermPaperPage() {
       {pool.status === "ready" && paper.length >= 4 && (
         <>
           <div className="actions noprint">
-            <button type="button" className="btn" disabled={grading} onClick={() => void submitPaper()}>
-              {grading ? "Checking…" : submitted ? "✓ Re-check Answers" : `✓ Submit & Check Answers (${answeredCount}/${paper.length})`}
-            </button>
+            {interactiveTerm && (
+              <button type="button" className="btn" disabled={grading} onClick={() => void submitPaper()}>
+                {grading ? "Checking…" : submitted ? "✓ Re-check Answers" : `✓ Submit & Check Answers (${answeredCount}/${paper.length})`}
+              </button>
+            )}
             <button type="button" className="btn ghost" onClick={() => window.print()}>{ui("printWorksheet", lang)}</button>
             <button type="button" className="btn ghost" onClick={() => { setReroll(value => value + 1); resetAttempt(); }}>{ui("termNew", lang)}</button>
             {acct.me && (
@@ -306,11 +317,13 @@ export function TermPaperPage() {
             })}
           </ol>
 
-          <div className="actions noprint" style={{ marginTop: "1rem" }}>
-            <button type="button" className="btn" disabled={grading} onClick={() => void submitPaper()}>
-              {grading ? "Checking…" : submitted ? "✓ Re-check Answers" : `✓ Submit & Check Answers (${answeredCount}/${paper.length})`}
-            </button>
-          </div>
+          {interactiveTerm && (
+            <div className="actions noprint" style={{ marginTop: "1rem" }}>
+              <button type="button" className="btn" disabled={grading} onClick={() => void submitPaper()}>
+                {grading ? "Checking…" : submitted ? "✓ Re-check Answers" : `✓ Submit & Check Answers (${answeredCount}/${paper.length})`}
+              </button>
+            </div>
+          )}
           <p className="small sheet-foot">{s.name(s.get("worksheets.footer"))}</p>
         </>
       )}
@@ -319,12 +332,8 @@ export function TermPaperPage() {
         <div className="ak-modal-bg" role="dialog" aria-modal="true" aria-labelledby="ak-confirm-title">
           <div className="ak-modal">
             <h3 id="ak-confirm-title">⚠️ View Answer Key before finishing?</h3>
-            <p>
-              You have answered <b>{answeredCount} of {paper.length}</b> questions so far. Try answering all questions first so you can truly test your understanding!
-            </p>
-            <p>
-              If you open the Answer Key now, your <b>scoresheet will record</b> that you looked at the answers before submitting.
-            </p>
+            <p>You have answered <b>{answeredCount} of {paper.length}</b> questions so far.</p>
+            <p>{confirmMsg}</p>
             <div className="actions">
               <button type="button" className="btn" onClick={() => setConfirmPeek(false)}>Keep Answering</button>
               <button type="button" className="btn ghost" onClick={() => void confirmShowKey()}>Yes, Show Answer Key</button>
