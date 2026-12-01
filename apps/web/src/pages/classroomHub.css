@@ -1,10 +1,13 @@
 .page:has(> .ch-hub) { max-width: min(1460px, 98vw); padding: .75rem 1.15rem 2rem; }
 .ch-hub { color: var(--ink); }
 .ch-topbar {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem;
-  padding: .65rem 1rem; margin-bottom: .95rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.1rem;
+  padding: .6rem 1rem; margin-bottom: .95rem;
   background: var(--surface); border: 1px solid var(--rule); border-radius: .85rem;
 }
+.ch-topbar-search { flex: 1 1 280px; max-width: 440px; }
+.ch-topbar-search .voice-wrap,
+.ch-topbar-search input { width: 100%; }
 .ch-topbar h1, html[data-headings="colourful"] .page .ch-hub .ch-topbar h1 {
   color: var(--ink); background: none; -webkit-text-fill-color: currentColor;
   font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.2; margin: 0; font-weight: 800;

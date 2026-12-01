@@ -69,16 +69,15 @@ export function ClassroomHub() {
     <div className="ch-hub">
       <header className="ch-topbar">
         <h1>{ui("classroomTitle", s.lang)}</h1>
+        <div className="ch-topbar-search">
+          <label className="sr" htmlFor="ch-search">{ta ? "வகுப்பறைப் பாடத்தைத் தேடுங்கள்" : "Find a Classroom lesson"}</label>
+          <VoiceSearchInput id="ch-search" onVoice={setQuery} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ta ? "வகுப்பறைப் பாடத்தைத் தேடுங்கள்..." : "Find a Classroom lesson (e.g. magnets, fractions)..."} />
+        </div>
         <p>{ui("classroomIntro", s.lang)}</p>
       </header>
 
       <div className="ch-layout">
         <aside className="ch-sidebar" aria-label={ta ? "பாட வடிகட்டிகள்" : "Classroom lesson filters"}>
-          <div className="ch-side-group">
-            <label className="ch-side-heading" htmlFor="ch-search">{ta ? "வகுப்பறைப் பாடத்தைத் தேடுங்கள்" : "Find a Classroom lesson"}</label>
-            <VoiceSearchInput id="ch-search" onVoice={setQuery} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ta ? "பாடம் அல்லது தலைப்பு" : "Try magnets, fractions, or English"} />
-          </div>
-
           <div className="ch-side-group">
             <div className="ch-side-headrow">
               <div className="ch-side-heading">{ta ? "பாடத்திட்டம்" : "Board"}</div>
