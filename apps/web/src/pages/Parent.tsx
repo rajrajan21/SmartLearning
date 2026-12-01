@@ -99,7 +99,7 @@ function SubjectCards({ child, board, of, today }: { child: ChildReport; board: 
   const { lang } = s;
   if (board.status !== "ready") return null;
   const w = weeklySummary(child, today, (ts) => dayNumber(new Date(ts)));
-  const cls = board.data.classes.find((c) => c.classLevel === child.profile.classLevel) ?? board.data.classes.find((c) => s.get<number[]>("catalog.openClasses").includes(c.classLevel));
+  const cls = board.data.classes.find((c) => c.classLevel === child.profile.classLevel) ?? board.data.classes.find((c) => s.openClasses(child.profile.boardCode).includes(c.classLevel));
   if (!cls) return null;
   const done = new Set(w.topicsDone), weak = new Set(w.weakTopics.map((x) => x.topicId));
   return (
@@ -152,7 +152,7 @@ function Report({ child, board, stems }: { child: ChildReport; board: Board; ste
   const allMastery = board.status === "ready" ? board.data.classes.flatMap((c) => c.subjects.flatMap((sub) => sub.chapters.flatMap((ch) => ch.topics.map((t) => of(t.id))))).filter((m): m is Mastery => m !== null) : [];
   const mastered = allMastery.filter((m) => m.level === "mastered").length;
   const quiet = child.attempts === 0 && child.activeDays.length === 0 && Object.keys(child.progress.lesson).length === 0;
-  const open = s.get<number[]>("catalog.openClasses");
+  const open = s.openClasses(child.profile.boardCode);
   return (
     <section className="report" aria-label={child.profile.nickname}>
       <h2><span aria-hidden="true">{AVATAR_EMOJI[child.profile.avatar] ?? "🙂"}</span> {child.profile.nickname} <span className="small">{ui("classWord", lang)} {child.profile.classLevel}</span></h2>

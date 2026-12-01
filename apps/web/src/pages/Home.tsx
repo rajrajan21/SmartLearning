@@ -5,6 +5,7 @@ import { useActiveBoard } from "../lib/activeBoard";
 import { BoardChips } from "../components/BoardChips";
 import { bandLabel, lt } from "../lib/library";
 import { useSettings } from "../lib/settings";
+import { isTextbookPilotClass } from "../lib/textbookPilot";
 import { ui } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { useBoard, useRetry } from "../lib/curriculum";
@@ -44,7 +45,7 @@ export function Home() {
   const [attempt, retry] = useRetry();
   const state = useBoard(board, attempt);
   const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
-  const open = new Set(s.get<number[]>("catalog.openClasses").filter(cls => !catalogIsHidden(hidden, catalogKey(board, cls))));
+  const open = new Set(s.openClasses(board).filter(cls => !catalogIsHidden(hidden, catalogKey(board, cls))));
   const due = useDueCount();
   const mastery = s.get("feature.mastery") === true;
   const classOn = s.get("feature.classroom") === true;
@@ -219,7 +220,7 @@ export function Home() {
           {state.status === "ready" && (
             <ul className="classes">
               {Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => (n <= 7 || open.has(n)) && !catalogIsHidden(hidden, catalogKey(board, n))).map((n) => {
-                const has = state.data.classes.some((c) => c.classLevel === n && c.subjects.length > 0);
+                const has = isTextbookPilotClass(board, n, s) || state.data.classes.some((c) => c.classLevel === n && c.subjects.length > 0);
                 const ok = open.has(n) && has;
                 return (
                   <li key={n}>

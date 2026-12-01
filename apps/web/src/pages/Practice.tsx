@@ -21,7 +21,7 @@ export function PracticePage() {
   const level = Number(cls);
   const [attempt, retry] = useRetry();
   const tree = useBoard(board, attempt);
-  const allowed = s.get<number[]>("catalog.openClasses").includes(level);
+  const allowed = s.openClasses(board).includes(level);
   const on = s.get("feature.practice");
   const detail = useTopic(board, level, subject, chapter, topic, allowed && on, attempt);
   const set = usePractice(board, level, subject, chapter, topic, allowed && on, attempt);

@@ -1,5 +1,6 @@
 import { SITE } from "@studysmart/shared";
 import { themeVars } from "../lib/theme";
+import { openClassesFor } from "../lib/settings";
 import type { Values } from "./api";
 
 /**
@@ -10,7 +11,7 @@ export function PreviewSite({ values, compact = false }: { values: Values; compa
   const prefersDark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
   const { vars, attrs } = themeVars(values, prefersDark);
   const title = (values["home.hero.title"] as { en: string } | undefined)?.en ?? "";
-  const open = (values["catalog.openClasses"] as number[] | undefined) ?? [];
+  const open = openClassesFor(key => values[key], String(values["catalog.defaultBoard"] ?? "CBSE"));
   return (
     <div className={`p-site ${compact ? "mini" : ""}`} style={vars as React.CSSProperties} data-theme={attrs["data-theme"]} data-palette={attrs["data-palette"]} data-rules={attrs["data-rules"]} data-margin={attrs["data-margin"]} data-mode={attrs["data-mode"]} data-motion="off" data-mobile="false">
       <header className="top">

@@ -60,7 +60,7 @@ export function Badges() {
 export function NextSuggestion({ tree, board }: { tree: TreeLike; board: string }) {
   const s = useSettings();
   const progress = useAllProgress();
-  const next = suggestNext(tree, progress, board, s.get<number[]>("catalog.openClasses"));
+  const next = suggestNext(tree, progress, board, s.openClasses(board));
   return (
     <section className="next-card" aria-label={ui("nextTitle", s.lang)}>
       <h2>{ui("nextTitle", s.lang)}</h2>

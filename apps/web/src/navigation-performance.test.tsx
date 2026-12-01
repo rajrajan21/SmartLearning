@@ -9,7 +9,8 @@ import { ProgressPage } from "./pages/Progress";
 import { RevisePage } from "./pages/Revise";
 import { preloadRevisionQuestions } from "./lib/revisionQuestions";
 import { preloadPractice, usePractice } from "./lib/practice";
-import { SettingsProvider } from "./lib/settings";
+import { SettingsProvider, openClassesFor } from "./lib/settings";
+import { defaults } from "@studysmart/shared";
 import type { ReactNode } from "react";
 import { Route } from "wouter";
 
@@ -33,6 +34,25 @@ it("shows Class 7 subjects from the saved board while the refresh is still pendi
   mount("/cbse/7", <Route path="/:board/:cls" component={ClassPage} />, { "catalog.openClasses": [7], "catalog.hiddenContent": "cbse/7/maths" });
   expect(screen.getByRole("link", { name: /Science Workshop/ })).toBeTruthy();
   expect(screen.queryByText("Hidden Maths")).toBeNull();
+});
+
+it("keeps the CBSE, TN Matric and Tamil Medium class selections independent", () => {
+  const values = { ...defaults(), "catalog.openClasses": [6], "catalog.openClasses.tnmatric": [7, 9], "catalog.openClasses.tnstate": [5] };
+  const get = (key: string) => values[key as keyof typeof values];
+  expect(openClassesFor(get, "CBSE")).toEqual([6]);
+  expect(openClassesFor(get, "TNMATRIC")).toEqual([7, 9]);
+  expect(openClassesFor(get, "TNSTATE")).toEqual([5]);
+  expect(openClassesFor(key => key === "catalog.openClasses.tnmatric" ? [] : get(key), "tnmatric")).toEqual([]);
+});
+
+it("makes the TN Matric Class 7 pilots discoverable when their class is open", () => {
+  holdCatalogues();
+  const route = <Route path="/:board/:cls" component={ClassPage} />;
+  mount("/tnmatric/7", route, { "feature.classroom": true, "catalog.openClasses": [7], "catalog.openClasses.tnmatric": [9, 10] });
+  expect(screen.queryByRole("link", { name: /Open the five Textbook pilots/ })).toBeNull();
+  cleanup();
+  mount("/tnmatric/7", route, { "feature.classroom": true, "catalog.openClasses": [6], "catalog.openClasses.tnmatric": [7, 9, 10] });
+  expect(screen.getByRole("link", { name: /Open the five Textbook pilots/ }).getAttribute("href")).toBe("/classroom/review");
 });
 
 it("displays the saved Classroom catalogue while requesting the catalogue without voices", () => {

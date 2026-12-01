@@ -9,6 +9,7 @@ import { ReportProblem } from "../components/ReportProblem";
 import { Link, Redirect, useParams } from "wouter";
 import { useClassroomIndex } from "../lib/classroom";
 import { useSettings } from "../lib/settings";
+import { isTextbookPilotClass } from "../lib/textbookPilot";
 import { ui } from "../lib/i18n";
 import { useBoard, useLesson, useLessonTopicIds, useRetry, useTopic } from "../lib/curriculum";
 import { useAllProgress, useTopicProgress } from "../lib/progress";
@@ -37,7 +38,7 @@ function useCurriculumScope() {
   const { board = "cbse", cls = "0" } = useParams<{ board: string; cls: string }>();
   const s = useSettings();
   const level = Number(cls);
-  const allowed = Number.isInteger(level) && (s.get<number[]>("catalog.openClasses")).includes(level);
+  const allowed = Number.isInteger(level) && (s.openClasses(board)).includes(level);
   return { board, level, allowed };
 }
 
@@ -63,6 +64,13 @@ export function ClassPage() {
   const progress = useAllProgress();
   const { board, level, allowed, state, retry } = useCurriculum();
   if (!allowed) return <NotFound />;
+  if (isTextbookPilotClass(board, level, s) && (state.status !== "ready" || !state.data.classes.some(c => c.classLevel === level))) {
+    return <div className="paper">
+      <h1>{ui("classWord", s.lang)} {level}</h1>
+      <p>Tamil Nadu Samacheer Kalvi · Term 1</p>
+      <Link className="btn" href="/classroom/review">Open the five Textbook pilots</Link>
+    </div>;
+  }
   if (state.status === "loading") return <div className="paper"><h1>{ui("classWord", s.lang)} {level}</h1><Loading /></div>;
   if (state.status === "error") return <ErrorBox onRetry={retry} />;
   const cls = state.data.classes.find((c) => c.classLevel === level);

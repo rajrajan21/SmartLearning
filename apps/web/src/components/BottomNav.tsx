@@ -12,7 +12,7 @@ export function BottomNav() {
   const { app } = useApp();
   const board = useActiveBoard().toLowerCase();
   if (s.get("ui.bottomNav.enabled") !== true && !app) return null;
-  const open = s.get<number[]>("catalog.openClasses");
+  const open = s.openClasses(board);
   const cls = open.length ? Math.min(...open) : 3;
   const mastery = s.get("feature.mastery") === true;
   const labels = s.get("ui.bottomNav.showLabels") === true;

@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useSettings } from "../lib/settings";
+import { isTextbookPilotClass } from "../lib/textbookPilot";
 import { ui } from "../lib/i18n";
 import { setChosenBoard, useVisibleBoards } from "../lib/boards";
 import { useActiveBoard } from "../lib/activeBoard";
@@ -32,7 +33,8 @@ export function BoardRailList() {
   return (
     <ul className="rail-boards">
       {ready.map((b) => {
-        const first = b.classes.find((c) => c.lessons > 0)?.classLevel;
+        const first = s.openClasses(b.code).includes(7) && isTextbookPilotClass(b.code, 7, s) ? 7
+          : b.classes.find((c) => c.lessons > 0 && s.openClasses(b.code).includes(c.classLevel))?.classLevel;
         return (
           <li key={b.code}>
             {b.code === board

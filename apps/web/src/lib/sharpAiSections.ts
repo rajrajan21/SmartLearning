@@ -6,7 +6,7 @@ type Section = Result & { keywords: RegExp };
 
 export function sections(s: Settings, board: string): Section[] {
   const ta = s.lang === "ta";
-  const cls = s.get<number[]>("catalog.openClasses")[0] ?? 3;
+  const cls = s.openClasses(board)[0] ?? 3;
   const mastery = s.get("feature.mastery") === true;
   const links: Section[] = [];
   const add = (enabled: boolean, href: string, label: string, detail: string, keywords: RegExp) => {

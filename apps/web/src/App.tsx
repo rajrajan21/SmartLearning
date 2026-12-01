@@ -114,6 +114,7 @@ export function Routes() {
   const academic = prefix === "play" ? parts.slice(2) : prefix && routesWithBoard.includes(prefix) ? parts.slice(1)
     : /^\d+$/.test(parts[1] ?? "") ? parts : [];
   const key = prefix === "path" ? catalogKey(parts[1]) : catalogKey(...academic.slice(0, 5));
+  if (academic[0] && ["cbse", "tnmatric", "tnstate"].includes(academic[0].toLowerCase()) && /^\d+$/.test(academic[1] ?? "") && !s.openClasses(academic[0]).includes(Number(academic[1]))) return <NotFound />;
   if (key && catalogIsHidden(hiddenCatalogKeys(s.get(catalogVisibilityKey)), key)) return <NotFound />;
   return (
     <PageBoundary key={path}>
@@ -183,7 +184,7 @@ export function Site() {
     if (target === "/papers" && s.get("feature.papers") === true) void preloadPapers().catch(() => {});
     const [prefix, board, cls, subject, chapter, topic] = target.split("/").filter(Boolean);
     if (prefix && board && /^\d+$/.test(board) && cls && subject && chapter && topic === "practice"
-      && s.get("feature.practice") === true && s.get<number[]>("catalog.openClasses").includes(Number(board))
+      && s.get("feature.practice") === true && s.openClasses(prefix).includes(Number(board))
       && !catalogIsHidden(hiddenCatalogKeys(s.get(catalogVisibilityKey)), catalogKey(prefix, board, cls, subject, chapter))) {
       void preloadPractice(prefix, Number(board), cls, subject, chapter).catch(() => {});
       void requestTopic(prefix, Number(board), cls, subject, chapter).catch(() => {});

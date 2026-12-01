@@ -39,7 +39,7 @@ export function ClassroomHub() {
   const [subject, setSubject] = useState("");
   if (!on) return <NotFound />;
   const ta = s.lang === "ta";
-  const items = idx.status === "ready" ? idx.data.items : [];
+  const items = idx.status === "ready" ? idx.data.items.filter(item => s.openClasses(item.board).includes(item.classLevel)) : [];
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = items.filter((item) => {
     const text = [item.title.en, item.title.ta, item.chapter, item.topic, item.board, item.classLevel, item.subject].join(" ");

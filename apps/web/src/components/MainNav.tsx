@@ -14,7 +14,7 @@ export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; 
   const [loc] = useLocation();
   const board = useActiveBoard().toLowerCase();
   const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
-  const open = s.get<number[]>("catalog.openClasses").filter(cls => !catalogIsHidden(hidden, catalogKey(board, cls)));
+  const open = s.openClasses(board).filter(cls => !catalogIsHidden(hidden, catalogKey(board, cls)));
   const cls = open.length ? Math.min(...open) : 3;
   const mastery = s.get("feature.mastery") === true;
   const items: { href: string; label: string; on: boolean }[] = [{ href: "/", label: ui("home", s.lang), on: loc === "/" }, { href: `/${board}/${cls}`, label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) }];

@@ -26,7 +26,7 @@ export function ProgressPage() {
   const state = useBoard(board, attempt);
   const of = useMastery(true);
   const due = useDueCount();
-  const open = s.get<number[]>("catalog.openClasses");
+  const open = s.openClasses(board);
   const [tab, setTab] = useState<number | null>(null);
   if (s.get("feature.mastery") !== true || s.get("mastery.progressPage") !== true) return <NotFound />;
   const allClasses = state.status === "ready" ? state.data.classes.filter((c) => open.includes(c.classLevel)) : [];

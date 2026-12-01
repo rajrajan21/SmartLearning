@@ -731,8 +731,12 @@ export const SETTINGS: SettingDef[] = [
 
   // ---------------- Classes and boards ----------------
   { key: "catalog.hiddenContent", panel: "catalog", section: "Content visibility", label: "Hidden curriculum and teaching modes", public: true, type: "text", maxLength: 140_000, default: "" },
-  { key: "catalog.openClasses", panel: "catalog", section: "Classes", label: "Classes open to students", public: true, type: "numberlist", default: [3, 4, 5, 6, 7], options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    help: "Other classes appear as 'coming soon'. A class opens only when its content is ready." },
+  { key: "catalog.openClasses", panel: "catalog", section: "Classes", label: "CBSE classes open to students", public: true, type: "numberlist", default: [3, 4, 5, 6, 7], options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    help: "Choose which CBSE classes students can open. Classes without published content appear as coming soon." },
+  { key: "catalog.openClasses.tnmatric", panel: "catalog", section: "Classes", label: "TN Matriculation / State Board classes open to students", public: true, type: "numberlist", default: [9, 10], options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    help: "Choose classes for the TN Matriculation / State Board catalogue. Class 7 currently contains five Term 1 Textbook pilots." },
+  { key: "catalog.openClasses.tnstate", panel: "catalog", section: "Classes", label: "State Board Tamil Medium classes open to students", public: true, type: "numberlist", default: [], options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    help: "Choose Tamil Medium classes independently. This board and its classes become available when published content is ready and the board is shown." },
   bool("catalog.showComingSoon", "catalog", "Boards", "Show boards that are not ready yet as 'coming soon'", true),
   { key: "catalog.defaultBoard", panel: "catalog", section: "Boards", label: "Default board (the one students see first)", public: true, type: "select", default: "CBSE",
     options: [{ value: "CBSE", label: "CBSE" }, { value: "TNSTATE", label: "Tamil Nadu State Board" }, { value: "TNMATRIC", label: "Tamil Nadu Matriculation" }],

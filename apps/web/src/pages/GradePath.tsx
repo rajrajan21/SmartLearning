@@ -14,7 +14,7 @@ export function GradePathPage() {
   const [attempt, retry] = useRetry();
   const state = useBoard(board, attempt);
   const of = useMastery(true);
-  const open = s.get<number[]>("catalog.openClasses");
+  const open = s.openClasses(board);
   if (s.get("browse.crossGrade.show") !== true) return <NotFound />;
   if (state.status === "loading") return <Loading />;
   if (state.status === "error") return <ErrorBox onRetry={retry} />;

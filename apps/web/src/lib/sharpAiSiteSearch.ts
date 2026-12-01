@@ -59,7 +59,7 @@ export async function findOnSite(input: string, board: string, visibleBoards: Bo
   if (s.get("feature.search") === true && (include("lesson") || term) && lessonWords) {
     for (const code of queryBoards) {
       const url = `/api/v1/curriculum/boards/${encodeURIComponent(code)}/search?q=${encodeURIComponent(lessonWords)}&limit=50`;
-      sources.push(readPublicJson<{ hits: SearchHit[] }>(url).then(({ hits }) => hits.filter(hit => classOk(hit.classLevel) && (!term || hit.kind === "subject")).slice(0, 4).map(hit => ({
+      sources.push(readPublicJson<{ hits: SearchHit[] }>(url).then(({ hits }) => hits.filter(hit => s.openClasses(code).includes(hit.classLevel) && (!grade || grade === hit.classLevel) && (!term || hit.kind === "subject")).slice(0, 4).map(hit => ({
         href: term ? `/term/${code.toLowerCase()}/${hit.classLevel}/${hit.subjectSlug}` : [`/${code.toLowerCase()}`, hit.classLevel, hit.subjectSlug, hit.chapterSlug, hit.topicSlug].filter(part => part !== undefined).join("/"),
         label: s.name(hit.name),
         detail: `${term ? "Term papers" : boardLabelFor(code)} · ${hit.context}`,

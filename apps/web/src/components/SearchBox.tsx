@@ -13,7 +13,9 @@ export function SearchBox({ board, compact }: { board: string; compact?: boolean
   const [q, setQ] = useState("");
   const [loc] = useLocation();
   const shortcut = s.get("search.shortcut.enabled") === true;
-  const { hits, busy } = useSearch(board, q, s.get<number>("site.search.maxResults"), s.get<number>("site.search.minChars"));
+  const { hits: results, busy } = useSearch(board, q, s.get<number>("site.search.maxResults"), s.get<number>("site.search.minChars"));
+  const open = s.openClasses(board);
+  const hits = results.filter(hit => open.includes(hit.classLevel));
   useEffect(() => { setQ(""); }, [loc]);
   useEffect(() => {
     if (!shortcut) return;

@@ -109,12 +109,13 @@ describe("admin settings", () => {
     expect((await admin(request(app).post("/api/v1/admin/settings/reset")).send({ keys: ["nope"] })).status).toBe(400);
   });
   it("exports and imports a backup", async () => {
-    await admin(request(app).put("/api/v1/admin/settings")).send({ changes: { "theme.radius": "round", "catalog.openClasses": [3, 4] } });
+    const changes = { "theme.radius": "round", "catalog.openClasses": [3, 4], "catalog.openClasses.tnmatric": [7, 9, 10], "catalog.openClasses.tnstate": [6] };
+    expect((await admin(request(app).put("/api/v1/admin/settings")).send({ changes })).status).toBe(200);
     const exp = await admin(request(app).get("/api/v1/admin/settings/export"));
-    expect(exp.body.values).toEqual({ "theme.radius": "round", "catalog.openClasses": [3, 4] });
-    await admin(request(app).post("/api/v1/admin/settings/reset")).send({ keys: ["theme.radius", "catalog.openClasses"] });
+    expect(exp.body.values).toEqual(changes);
+    await admin(request(app).post("/api/v1/admin/settings/reset")).send({ keys: Object.keys(changes) });
     const imp = await admin(request(app).post("/api/v1/admin/settings/import")).send({ values: exp.body.values });
-    expect(imp.body.values["theme.radius"]).toBe("round");
+    for (const [key, value] of Object.entries(changes)) expect(imp.body.values[key]).toEqual(value);
     expect((await admin(request(app).get("/api/v1/admin/settings/audit"))).body.entries.some((e: { action: string }) => e.action === "import")).toBe(true);
   });
 });

@@ -13,7 +13,7 @@ export function Footer() {
   const pagesOn = s.get("feature.sitePages") === true;
   const rich = pagesOn && s.get("pages.footerLinks") === true && s.get("pages.footerRich") === true;
   const board = useActiveBoard().toLowerCase();
-  const open = s.get<number[]>("catalog.openClasses");
+  const open = s.openClasses(board);
   const email = String(s.get("pages.contactEmail") ?? "").trim();
   const site = s.get<string>("site.name");
   const links: [string, string][] = [["/about", ui("aboutTitle", s.lang)], ["/faq", ui("faqTitle", s.lang)], ["/guidelines", ui("guidelinesTitle", s.lang)], ["/privacy", ui("privacyTitle", s.lang)], ["/terms", ui("termsTitle", s.lang)], ["/disclaimer", ui("disclaimerTitle", s.lang)], ["/grievance", ui("grievanceTitle", s.lang)], ["/contact", ui("contactTitle", s.lang)]];

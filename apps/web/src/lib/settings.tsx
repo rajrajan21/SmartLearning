@@ -12,6 +12,7 @@ interface Ctx {
   get<T extends SettingValue = boolean>(key: string): T;
   lang: Lang;
   mode: "light" | "dark";
+  openClasses(board: string): number[];
   setLang(l: Lang): void;
   /** localized text setting in the current language */
   text(key: string): string;
@@ -24,6 +25,13 @@ interface Ctx {
 }
 const SettingsContext = createContext<Ctx | null>(null);
 export const useSettings = () => { const c = useContext(SettingsContext); if (!c) throw new Error("SettingsProvider missing"); return c; };
+
+export function openClassesFor(get: (key: string) => unknown, board: string): number[] {
+  const code = board.toLowerCase();
+  const key = code === "tnmatric" || code === "tnstate" ? "catalog.openClasses." + code : "catalog.openClasses";
+  const saved = get(key);
+  return Array.isArray(saved) ? saved : code === "tnmatric" ? [9, 10] : [];
+}
 
 const CACHE_KEY = "ss_settings_v1";
 
@@ -96,6 +104,7 @@ export function SettingsProvider({ children, override, waitForLatest }: { childr
   }, [values, effectiveLang]);
   const name = useCallback((n: Named) => pickName(n, effectiveLang, values["lang.fallbackToEnglish"] !== false), [effectiveLang, values]);
 
-  const ctx = useMemo<Ctx>(() => ({ values, get, lang: effectiveLang, mode, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner }), [values, get, effectiveLang, mode, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner]);
+  const openClasses = useCallback((board: string) => openClassesFor(get, board), [get]);
+  const ctx = useMemo<Ctx>(() => ({ values, get, openClasses, lang: effectiveLang, mode, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner }), [values, get, openClasses, effectiveLang, mode, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner]);
   return <SettingsContext.Provider value={ctx}>{settled ? children : null}</SettingsContext.Provider>;
 }

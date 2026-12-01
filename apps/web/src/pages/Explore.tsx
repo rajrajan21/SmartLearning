@@ -17,7 +17,7 @@ export function ExplorePage() {
   const [attempt, retry] = useRetry();
   const state = useBoard(board, attempt);
   const progress = useAllProgress();
-  const open = s.get<number[]>("catalog.openClasses");
+  const open = s.openClasses(board);
   const [cls, setCls] = useState(0);
   const [subject, setSubject] = useState("");
   const [lang, setLang] = useState(false);

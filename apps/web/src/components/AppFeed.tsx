@@ -58,7 +58,7 @@ function QuickQuestion() {
 /** Home for phones: one bite-sized card per screen, swipe up for the next (CSS scroll-snap). */
 export function AppFeed({ tree, board, sampleHref, dailyGk, library }: { tree: TreeLike | null; board: string; sampleHref?: string; dailyGk?: ReactNode; library?: ReactNode }) {
   const s = useSettings();
-  const open = s.get<number[]>("catalog.openClasses");
+  const open = s.openClasses(board);
   const [cls, setCls] = useState(() => chosenClass(open));
   const [sheet, setSheet] = useState(false);
   const [tick, setTick] = useState(0);

@@ -56,11 +56,14 @@ function BoardPick({ value, onChange }: { value: string; onChange: (b: string) =
 function ChildForm({ initial, onSave, onCancel }: { initial?: PublicProfile; onSave: (c: ChildInput) => Promise<Result>; onCancel?: () => void }) {
   const s = useSettings();
   const { lang } = s;
-  const classes = s.get<number[]>("catalog.openClasses");
-  const [nickname, setNickname] = useState(initial?.nickname ?? "");
-  const [classLevel, setClassLevel] = useState(initial?.classLevel ?? classes[0] ?? 3);
-  const [avatar, setAvatar] = useState(initial?.avatar ?? "owl");
   const [board, setBoard] = useState(initial?.boardCode ?? defaultBoard(s));
+  const open = s.openClasses(board);
+  const current = initial?.boardCode === board ? initial.classLevel : undefined;
+  const classes = current !== undefined && !open.includes(current) ? [current, ...open] : open;
+  const [nickname, setNickname] = useState(initial?.nickname ?? "");
+  const [selectedClass, setClassLevel] = useState(initial?.classLevel);
+  const classLevel = selectedClass !== undefined && classes.includes(selectedClass) ? selectedClass : classes[0] ?? 0;
+  const [avatar, setAvatar] = useState(initial?.avatar ?? "owl");
   const [more, setMore] = useState<number[]>((initial?.classes ?? []).filter((c) => c !== initial?.classLevel));
   const [pin, setPin] = useState(""), [sq, setSq] = useState(initial?.secretQuestion ?? ""), [sa, setSa] = useState("");
   const [err, setErr] = useState("");
@@ -68,7 +71,7 @@ function ChildForm({ initial, onSave, onCancel }: { initial?: PublicProfile; onS
   const maxCl = s.get<number>("accounts.maxClassesPerChild");
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErr("");
-    const r = await onSave({ nickname: nickname.trim(), classLevel, extraClasses: more.filter((c) => c !== classLevel), boardCode: board, avatar, language: lang, ...(pin ? { pin } : {}), ...(sq.trim() && sa.trim() ? { secretQuestion: sq.trim(), secretAnswer: sa.trim() } : {}) });
+    const r = await onSave({ nickname: nickname.trim(), classLevel, extraClasses: more.filter((c) => c !== classLevel && (classes.includes(c) || (initial?.boardCode === board && initial.classes?.includes(c)))), boardCode: board, avatar, language: lang, ...(pin ? { pin } : {}), ...(sq.trim() && sa.trim() ? { secretQuestion: sq.trim(), secretAnswer: sa.trim() } : {}) });
     setBusy(false);
     if (!r.ok) setErr(r.message === "offline" ? ui("offlineNeeded", lang) : r.message);
   };
@@ -88,7 +91,7 @@ function ChildForm({ initial, onSave, onCancel }: { initial?: PublicProfile; onS
         ))}
       </fieldset>
       {err && <p className="err" role="alert">{err}</p>}
-      <div className="actions"><button className="btn" disabled={busy || !nickname.trim()}>{ui("saveChild", lang)}</button>{onCancel && <button type="button" className="btn ghost" onClick={onCancel}>{ui("cancel", lang)}</button>}</div>
+      <div className="actions"><button className="btn" disabled={busy || !nickname.trim() || !classLevel}>{ui("saveChild", lang)}</button>{onCancel && <button type="button" className="btn ghost" onClick={onCancel}>{ui("cancel", lang)}</button>}</div>
     </form>
   );
 }
@@ -100,12 +103,13 @@ function SignedOut() {
   const signupOpen = s.get("accounts.signup") === true && s.get("accounts.method.email") === true;
   const emailOn = s.get("accounts.method.email") === true;
   const childOn = s.get("accounts.child.login") === true;
-  const classes = s.get<number[]>("catalog.openClasses");
   const [who, setWho] = useState<"parent" | "child">("parent");
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState(""), [password, setPassword] = useState(""), [agree, setAgree] = useState(false);
   const [father, setFather] = useState(""), [mother, setMother] = useState("");
-  const [board, setBoard] = useState(defaultBoard(s)), [nick, setNick] = useState(""), [cls, setCls] = useState(classes[0] ?? 3), [avatar, setAvatar] = useState("owl");
+  const [board, setBoard] = useState(defaultBoard(s)), [nick, setNick] = useState(""), [selectedClass, setCls] = useState<number>(), [avatar, setAvatar] = useState("owl");
+  const classes = s.openClasses(board);
+  const cls = selectedClass !== undefined && classes.includes(selectedClass) ? selectedClass : classes[0] ?? 0;
   const [more, setMore] = useState<number[]>([]), [pin, setPin] = useState(""), [sq, setSq] = useState(""), [sa, setSa] = useState("");
   const [cName, setCName] = useState(""), [cPin, setCPin] = useState(""), [cAns, setCAns] = useState(""), [how, setHow] = useState<"pin" | "secret">("pin"), [question, setQuestion] = useState<string | null>(null);
   const [err, setErr] = useState(""), [busy, setBusy] = useState(false);
@@ -117,7 +121,7 @@ function SignedOut() {
     e.preventDefault(); setBusy(true); setErr("");
     if (who === "child") show(await acct.childLogin(email, cName.trim(), howNow === "pin" ? { pin: cPin } : { answer: cAns }));
     else if (mode === "in") show(await acct.login(email, password));
-    else show(await acct.register(email, password, { nickname: nick.trim(), classLevel: cls, extraClasses: more, boardCode: board, avatar, language: lang, ...(pin ? { pin } : {}), ...(sq.trim() && sa.trim() ? { secretQuestion: sq.trim(), secretAnswer: sa.trim() } : {}) }, s.get("accounts.parentEmails") === true ? { fatherEmail: father.trim(), motherEmail: mother.trim() } : undefined));
+    else show(await acct.register(email, password, { nickname: nick.trim(), classLevel: cls, extraClasses: more.filter((level) => classes.includes(level)), boardCode: board, avatar, language: lang, ...(pin ? { pin } : {}), ...(sq.trim() && sa.trim() ? { secretQuestion: sq.trim(), secretAnswer: sa.trim() } : {}) }, s.get("accounts.parentEmails") === true ? { fatherEmail: father.trim(), motherEmail: mother.trim() } : undefined));
     setBusy(false);
   };
   const lookup = async () => { if (howNow === "secret" && email && cName.trim()) setQuestion(await acct.childQuestion(email, cName.trim())); };
@@ -177,7 +181,7 @@ function SignedOut() {
             </>
           )}
           {err && <p className="err" role="alert">{err}</p>}
-          <button className="btn" disabled={busy || (who === "parent" && mode === "up" && (!agree || !nick.trim()))}>{who === "child" ? st("studentIn", lang) : mode === "in" ? ui("signIn", lang) : ui("createAccount", lang)}</button>
+          <button className="btn" disabled={busy || (who === "parent" && mode === "up" && (!agree || !nick.trim() || !cls))}>{who === "child" ? st("studentIn", lang) : mode === "in" ? ui("signIn", lang) : ui("createAccount", lang)}</button>
         </form>
       )}
       {who === "parent" && <SocialButtons onError={setErr} />}
