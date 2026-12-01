@@ -6,14 +6,18 @@ import { ui } from "../lib/i18n";
 import { gt } from "../lib/gk";
 import { lt } from "../lib/library";
 import { usePublishedClassLinks } from "../lib/boards";
+import { useAccountOptional } from "../lib/account";
 
 /** Clear top menu for wide screens. On phones the bottom tab bar does this job. */
 export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; extrasOnly?: boolean }) {
   const s = useSettings();
   const preset = usePreset();
   const [loc] = useLocation();
+  const acct = useAccountOptional();
   const board = useActiveBoard().toLowerCase();
-  const [cls] = usePublishedClassLinks(board);
+  const classes = usePublishedClassLinks(board);
+  const studentCls = acct?.active?.classLevel;
+  const cls = (studentCls && classes.includes(studentCls)) ? studentCls : classes[0];
   const mastery = s.get("feature.mastery") === true;
   const items: { href: string; label: string; on: boolean }[] = [{ href: "/", label: ui("home", s.lang), on: loc === "/" }];
   const subjectsHref = cls ? `/${board}/${cls}` : undefined;

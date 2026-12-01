@@ -13,6 +13,7 @@ export interface Session { userId: string; studentId: string | null; child?: boo
 const norm = (a: string) => a.trim().toLowerCase().replace(/\s+/g, " ");
 const secrets = (c: ChildData) => ({ ...(c.pin ? { pinHash: hashPassword(c.pin) } : {}), ...(c.secretQuestion && c.secretAnswer ? { secretQuestion: c.secretQuestion.trim(), secretAnswerHash: hashPassword(norm(c.secretAnswer)) } : {}) });
 const classesOf = (c: ChildData) => JSON.stringify([...new Set((c.extraClasses ?? []).filter((n) => n !== c.classLevel))].sort((a, b) => a - b));
+export interface SiblingProfile { id: string; nickname: string; classLevel: number; boardCode: string; avatar: string; hasPin: boolean }
 export interface AccountService {
   register(a: { email: string; password: string; child: ChildData; fatherEmail?: string; motherEmail?: string }, l: Limits): Promise<{ token: string; me: Me }>;
   /** Google or Facebook sign-in: finds or creates the parent (no children yet) */
@@ -29,6 +30,9 @@ export interface AccountService {
   updateChild(sess: Session, id: string, c: ChildData): Promise<Me>;
   removeChild(sess: Session, id: string, token: string): Promise<Me>;
   select(sess: Session, token: string, id: string, childMode?: boolean): Promise<Me>;
+  siblings(sess: Session): Promise<SiblingProfile[]>;
+  switchStudent(sess: Session, token: string, id: string, pin?: string): Promise<Me>;
+  exitStudentMode(sess: Session, token: string, password: string): Promise<Me>;
   deleteAccount(sess: Session, password: string): Promise<void>;
   getSync(sess: Session): Promise<SyncData>;
   putSync(sess: Session, d: SyncData): Promise<SyncData>;
@@ -189,6 +193,43 @@ export function createAccountService(db: Db): AccountService {
       const [selected] = await db.update(s.sessions).set({ studentId: id, child: childMode }).where(and(eq(s.sessions.tokenHash, hashToken(token)), eq(s.sessions.child, false), gt(s.sessions.expiresAt, new Date()))).returning({ studentId: s.sessions.studentId });
       if (!selected) throw new AccountError("Please sign in as a parent.", 403);
       return build(sess.userId, id, childMode);
+    },
+
+    async siblings(sess) {
+      const profiles = await profilesOf(sess.userId);
+      return profiles.map((p) => ({ id: p.id, nickname: p.nickname, classLevel: p.classLevel, boardCode: p.boardCode, avatar: p.avatar, hasPin: p.hasPin }));
+    },
+
+    async switchStudent(sess, token, id, pin) {
+      if (!(await owns(sess.userId, id))) throw new AccountError("Student not found", 404);
+      const [kid] = await db.select().from(s.studentProfiles).where(eq(s.studentProfiles.id, id));
+      if (!kid) throw new AccountError("Student not found", 404);
+      if (sess.child && kid.pinHash) {
+        const key = `switch|${sess.userId}|${id}`, rec = lockouts.get(key);
+        if (rec && rec.until > Date.now() && rec.n >= 5) throw new AccountError("Too many wrong tries. Wait 15 minutes or ask your parent.", 429);
+        if (!pin || !verifyPassword(pin, kid.pinHash)) {
+          lockouts.set(key, { n: rec && rec.until > Date.now() ? rec.n + 1 : 1, until: Date.now() + 15 * 60_000 });
+          throw new AccountError("Enter the student's 6-digit PIN to switch.", 401);
+        }
+        lockouts.delete(key);
+      }
+      await db.update(s.sessions).set({ studentId: id }).where(and(eq(s.sessions.tokenHash, hashToken(token)), gt(s.sessions.expiresAt, new Date())));
+      return build(sess.userId, id, !!sess.child);
+    },
+
+    async exitStudentMode(sess, token, password) {
+      const [u] = await db.select().from(s.users).where(eq(s.users.id, sess.userId));
+      if (!u) throw new AccountError("Not signed in", 401);
+      if (!u.passwordHash) throw new AccountError("Sign out and sign back in with your Google/Facebook parent account to manage profiles.", 400);
+      const key = `exit|${sess.userId}`, rec = lockouts.get(key);
+      if (rec && rec.until > Date.now() && rec.n >= 5) throw new AccountError("Too many wrong tries. Wait 15 minutes and try again.", 429);
+      if (!password || !verifyPassword(password, u.passwordHash)) {
+        lockouts.set(key, { n: rec && rec.until > Date.now() ? rec.n + 1 : 1, until: Date.now() + 15 * 60_000 });
+        throw new AccountError("That parent password did not match.", 401);
+      }
+      lockouts.delete(key);
+      await db.update(s.sessions).set({ child: false }).where(and(eq(s.sessions.tokenHash, hashToken(token)), gt(s.sessions.expiresAt, new Date())));
+      return build(sess.userId, sess.studentId, false);
     },
 
     async deleteAccount(sess, password) {

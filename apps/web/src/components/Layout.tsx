@@ -97,8 +97,10 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
             </button>
           )}
           {showAcct && (
-            <Link href="/account" className="btn ghost acct-link">
-              {acct?.me?.childMode && acct.active ? <><span aria-hidden="true">{AVATAR_EMOJI[acct.active.avatar] ?? "🙂"}</span> {acct.active.nickname}</> : acct?.me ? ui("account", lang) : ui("signIn", lang)}
+            <Link href="/account" className="btn ghost acct-link" title={acct?.me?.childMode ? (lang === "ta" ? "மாணவரை மாற்று / பெற்றோர் பக்கம்" : "Switch student or return to parent board") : undefined}>
+              {acct?.me?.childMode && acct.active
+                ? <><span aria-hidden="true">{AVATAR_EMOJI[acct.active.avatar] ?? "🙂"}</span> {acct.active.nickname} · {lang === "ta" ? "மாற்று" : "Switch"}</>
+                : acct?.me ? ui("account", lang) : ui("signIn", lang)}
             </Link>
           )}
         </nav>

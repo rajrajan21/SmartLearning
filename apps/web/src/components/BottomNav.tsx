@@ -5,14 +5,18 @@ import { ui } from "../lib/i18n";
 import { useApp } from "../lib/useApp";
 import { gt } from "../lib/gk";
 import { usePublishedClassLinks } from "../lib/boards";
+import { useAccountOptional } from "../lib/account";
 
 /** Thumb-friendly tab bar for phones. Hidden by CSS on wide screens. */
 export function BottomNav() {
   const s = useSettings();
   const [loc] = useLocation();
   const { app } = useApp();
+  const acct = useAccountOptional();
   const board = useActiveBoard().toLowerCase();
-  const [cls] = usePublishedClassLinks(board);
+  const classes = usePublishedClassLinks(board);
+  const studentCls = acct?.active?.classLevel;
+  const cls = (studentCls && classes.includes(studentCls)) ? studentCls : classes[0];
   const subjects = cls ? `/${board}/${cls}` : "/";
   if (s.get("ui.bottomNav.enabled") !== true && !app) return null;
   const mastery = s.get("feature.mastery") === true;

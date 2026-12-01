@@ -1,8 +1,8 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "wouter";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useLocation } from "wouter";
 import { AVATARS, type PublicProfile } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
-import { useAccount, type ChildInput, type Result } from "../lib/account";
+import { useAccount, type ChildInput, type Result, type SiblingProfile } from "../lib/account";
 import { ui } from "../lib/i18n";
 import { NotFound } from "../components/bits";
 import { MeSettings } from "../components/MeSettings";
@@ -190,16 +190,140 @@ function SignedOut() {
   );
 }
 
+function boardSlugOf(code?: string): string {
+  const c = (code ?? "CBSE").toUpperCase();
+  if (c === "TNMATRIC" || c === "MATRIC") return "matric";
+  if (c === "TNSTATE" || c === "STATE-TAMIL") return "state-tamil";
+  return "cbse";
+}
+
+function StudentModeCard({ kid, lang }: { kid: PublicProfile | undefined; lang: "en" | "ta" }) {
+  const acct = useAccount();
+  const [, navigate] = useLocation();
+  const [siblings, setSiblings] = useState<SiblingProfile[]>([]);
+  const [pickId, setPickId] = useState<string | null>(null);
+  const [pin, setPin] = useState("");
+  const [swErr, setSwErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [parentOpen, setParentOpen] = useState(false);
+  const [parentPw, setParentPw] = useState("");
+  const [parentErr, setParentErr] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    void acct.siblings().then((list) => { if (alive) setSiblings(list); });
+    return () => { alive = false; };
+  }, [acct, kid?.id]);
+
+  const others = siblings.filter((p) => p.id !== kid?.id);
+  const subjectsHref = kid ? `/${boardSlugOf(kid.boardCode)}/${kid.classLevel}` : "/";
+
+  const doSwitch = async (target: SiblingProfile, enteredPin?: string) => {
+    setBusy(true); setSwErr("");
+    const r = await acct.switchStudent(target.id, enteredPin);
+    setBusy(false);
+    if (!r.ok) { setSwErr(r.message); return; }
+    setPickId(null); setPin("");
+    navigate(`/${boardSlugOf(target.boardCode)}/${target.classLevel}`);
+  };
+
+  const unlockParent = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true); setParentErr("");
+    const r = await acct.exitStudentMode(parentPw);
+    setBusy(false);
+    if (!r.ok) { setParentErr(r.message); return; }
+    setParentPw(""); setParentOpen(false);
+  };
+
+  return (
+    <div className="paper acct signin-card">
+      <div className="signin-head">
+        <span className="shield" aria-hidden="true">{AVATAR_EMOJI[kid?.avatar ?? "owl"] ?? "🙂"}</span>
+        <div>
+          <h1>{st("hiChild", lang)} {kid?.nickname}!</h1>
+          {kid && <p className="small" style={{ margin: 0 }}>{ui("classWord", lang)} {kid.classLevel}</p>}
+        </div>
+      </div>
+
+      <div className="actions">
+        <Link className="btn" href={subjectsHref}>
+          {kid ? (lang === "ta" ? `வகுப்பு ${kid.classLevel} பாடங்கள்` : `Go to Class ${kid.classLevel} Subjects`) : st("childHome", lang)}
+        </Link>
+        <Link className="btn ghost" href="/">{ui("home", lang)}</Link>
+      </div>
+
+      {others.length > 0 && (
+        <div style={{ marginTop: "1.25rem", paddingTop: "1rem", borderTop: "1px solid var(--rule)" }}>
+          <h2 style={{ fontSize: "1.05rem", margin: "0 0 .5rem" }}>{lang === "ta" ? "வேறொரு மாணவருக்கு மாறு" : "Switch student"}</h2>
+          <ul className="kids">
+            {others.map((p) => (
+              <li key={p.id} className="kid">
+                <span className="kid-av" aria-hidden="true">{AVATAR_EMOJI[p.avatar] ?? "🙂"}</span>
+                <div className="kid-info">
+                  <b>{p.nickname}</b>
+                  <span className="small">{ui("classWord", lang)} {p.classLevel}{p.hasPin ? ` · ${st("hasPin", lang)}` : ""}</span>
+                </div>
+                <div className="kid-actions">
+                  {pickId === p.id ? (
+                    <form style={{ display: "flex", gap: ".4rem", alignItems: "center", flexWrap: "wrap" }} onSubmit={(e) => { e.preventDefault(); void doSwitch(p, pin); }}>
+                      <input type="password" inputMode="numeric" autoComplete="off" maxLength={6} placeholder="6-digit PIN" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} style={{ width: "8.2rem" }} autoFocus required />
+                      <button className="btn sm" disabled={busy || pin.length < 4}>{lang === "ta" ? "மாறு" : "Switch"}</button>
+                      <button type="button" className="btn ghost sm" onClick={() => { setPickId(null); setPin(""); setSwErr(""); }}>{ui("cancel", lang)}</button>
+                    </form>
+                  ) : (
+                    <button type="button" className="btn sm" disabled={busy} onClick={() => {
+                      setSwErr("");
+                      if (p.hasPin) { setPickId(p.id); setPin(""); }
+                      else void doSwitch(p);
+                    }}>{lang === "ta" ? "மாறு" : `Switch to ${p.nickname}`}</button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          {swErr && <p className="err" role="alert">{swErr}</p>}
+        </div>
+      )}
+
+      <div style={{ marginTop: "1.1rem", paddingTop: "1rem", borderTop: "1px solid var(--rule)" }}>
+        <div className="actions">
+          <button type="button" className="btn ghost" onClick={() => { setParentOpen(!parentOpen); setParentErr(""); }}>
+            {lang === "ta" ? "பெற்றோர் பக்கத்திற்கு திரும்பு" : "Back to parent board (Who is learning?)"}
+          </button>
+          <button type="button" className="btn ghost" onClick={() => void acct.logout()}>{ui("signOut", lang)}</button>
+        </div>
+        {parentOpen && (
+          <form className="acct-form" style={{ marginTop: ".75rem" }} onSubmit={(e) => void unlockParent(e)}>
+            <label htmlFor="parent-unlock-pw">{lang === "ta" ? "பெற்றோர் கடவுச்சொல்" : "Enter parent password to switch back to parent board"}</label>
+            <input id="parent-unlock-pw" type="password" autoComplete="current-password" value={parentPw} onChange={(e) => setParentPw(e.target.value)} required />
+            {parentErr && <p className="err" role="alert">{parentErr}</p>}
+            <div className="actions">
+              <button className="btn sm" disabled={busy || !parentPw}>{lang === "ta" ? "திற" : "Open parent board"}</button>
+              <button type="button" className="btn ghost sm" onClick={() => setParentOpen(false)}>{ui("cancel", lang)}</button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function SignedIn() {
   const s = useSettings();
   const { lang } = s;
   const acct = useAccount();
+  const [, navigate] = useLocation();
   const me = acct.me!;
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [entering, setEntering] = useState(false), [switchError, setSwitchError] = useState("");
-  const startStudent = async (id: string) => {
+  const startStudent = async (p: PublicProfile) => {
     setEntering(true); setSwitchError("");
-    try { const result = await acct.select(id, true); if (!result.ok) setSwitchError(result.message); }
+    try {
+      const result = await acct.select(p.id, true);
+      if (!result.ok) setSwitchError(result.message);
+      else navigate(`/${boardSlugOf(p.boardCode)}/${p.classLevel}`);
+    }
     finally { setEntering(false); }
   };
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
@@ -208,11 +332,7 @@ function SignedIn() {
   const [fa, setFa] = useState(me.user.fatherEmail ?? ""), [mo, setMo] = useState(me.user.motherEmail ?? ""), [cmsg, setCmsg] = useState("");
   const note = acct.sync === "saved" ? "syncSaved" : acct.sync === "syncing" ? "syncSyncing" : acct.sync === "offline" ? "syncOffline" : null;
   if (me.childMode) {
-    const kid = me.profiles[0];
-    return (
-      <div className="paper acct signin-card"><div className="signin-head"><span className="shield" aria-hidden="true">{AVATAR_EMOJI[kid?.avatar ?? "owl"] ?? "🙂"}</span><h1>{st("hiChild", lang)} {kid?.nickname}!</h1></div>
-        <div className="actions"><Link className="btn" href="/">{st("childHome", lang)}</Link><button type="button" className="btn ghost" onClick={() => void acct.logout()}>{ui("signOut", lang)}</button></div></div>
-    );
+    return <StudentModeCard kid={me.profiles[0]} lang={lang} />;
   }
   return (
     <div className="paper acct">
@@ -228,7 +348,7 @@ function SignedIn() {
                 <span className="kid-av" aria-hidden="true">{AVATAR_EMOJI[p.avatar] ?? "🙂"}</span>
                 <div className="kid-info"><b>{p.nickname}</b><span className="small">{ui("classWord", lang)} {p.classes.length > 1 ? p.classes.join(", ") : p.classLevel}{p.hasPin ? ` · ${st("hasPin", lang)}` : ""}{p.id === me.activeProfileId ? ` · ${ui("learningNow", lang)}` : ""}</span></div>
                 <div className="kid-actions">
-                  <button type="button" className="btn sm" disabled={entering} onClick={() => void startStudent(p.id)}>{lang === "ta" ? "மாணவர் முறையைத் தொடங்கு" : "Start student mode"}</button>
+                  <button type="button" className="btn sm" disabled={entering} onClick={() => void startStudent(p)}>{lang === "ta" ? "மாணவர் முறையைத் தொடங்கு" : "Start student mode"}</button>
                   <button type="button" className="btn ghost sm" onClick={() => setEditing(p.id)}>{ui("edit", lang)}</button>
                   {confirmRemove === p.id ? (
                     <span role="alert" className="confirm"><span className="small">{ui("removeChildAsk", lang)}</span> <button type="button" className="btn sm danger" onClick={() => { setConfirmRemove(null); void acct.removeChild(p.id); }}>{ui("remove", lang)}</button> <button type="button" className="btn ghost sm" onClick={() => setConfirmRemove(null)}>{ui("cancel", lang)}</button></span>

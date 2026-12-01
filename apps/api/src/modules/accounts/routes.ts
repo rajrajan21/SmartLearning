@@ -136,6 +136,19 @@ export function accountRoutes(svc: AccountService, settings: SettingsService, se
     if (!choice.success) return bad(res, choice.error);
     res.json(await svc.select(auth(res).session, auth(res).token, id.data, choice.data.childMode));
   }));
+  r.get("/siblings", needSession, guard(async (_req, res) => {
+    res.json(await svc.siblings(auth(res).session));
+  }));
+  r.post("/switch-student", sensitive, needSession, guard(async (req, res) => {
+    const b = z.object({ id: z.string().uuid(), pin: z.string().max(12).optional() }).safeParse(req.body);
+    if (!b.success) return bad(res, b.error);
+    res.json(await svc.switchStudent(auth(res).session, auth(res).token, b.data.id, b.data.pin));
+  }));
+  r.post("/exit-student-mode", sensitive, needSession, guard(async (req, res) => {
+    const b = z.object({ password: z.string().min(1).max(200) }).safeParse(req.body);
+    if (!b.success) return bad(res, b.error);
+    res.json(await svc.exitStudentMode(auth(res).session, auth(res).token, b.data.password));
+  }));
 
   r.post("/delete", sensitive, needSession, parentOnly, guard(async (req, res) => {
     const b = z.object({ password: z.string().max(200) }).safeParse(req.body); if (!b.success) return bad(res, b.error);

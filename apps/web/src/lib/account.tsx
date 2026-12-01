@@ -11,6 +11,7 @@ import { onNotesChange, readAllNotes, replaceAllNotes } from "./tier2";
 export type Result = { ok: true } | { ok: false; message: string };
 export interface ChildInput { boardCode?: string; nickname: string; classLevel: number; extraClasses?: number[]; avatar: string; language: "en" | "ta"; pin?: string; secretQuestion?: string; secretAnswer?: string }
 export interface Contacts { fatherEmail?: string; motherEmail?: string }
+export interface SiblingProfile { id: string; nickname: string; classLevel: number; boardCode: string; avatar: string; hasPin: boolean }
 export type SyncState = "idle" | "syncing" | "saved" | "offline";
 interface Ctx {
   /** undefined while loading, null when signed out */
@@ -28,6 +29,9 @@ interface Ctx {
   updateChild(id: string, c: ChildInput): Promise<Result>;
   removeChild(id: string): Promise<Result>;
   select(id: string, childMode?: boolean): Promise<Result>;
+  siblings(): Promise<SiblingProfile[]>;
+  switchStudent(id: string, pin?: string): Promise<Result>;
+  exitStudentMode(password: string): Promise<Result>;
   deleteAccount(password: string): Promise<Result>;
 }
 const AccountContext = createContext<Ctx | null>(null);
@@ -145,6 +149,17 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       if (r.ok && activeId && id !== activeId) clearDevice();
       return accept(r);
     },
+    siblings: async () => {
+      const r = await call("GET", "/siblings");
+      return r.ok && Array.isArray(r.data) ? (r.data as SiblingProfile[]) : [];
+    },
+    switchStudent: async (id, pin) => {
+      if (activeId && store.get(OWNER) === activeId && !(await push())) return { ok: false, message: "Could not save the current learner. Please try again." };
+      const r = await call("POST", "/switch-student", { id, ...(pin ? { pin } : {}) });
+      if (r.ok && activeId && id !== activeId) clearDevice();
+      return accept(r);
+    },
+    exitStudentMode: async (password) => accept(await call("POST", "/exit-student-mode", { password })),
     deleteAccount: async (password) => { const r = await call("POST", "/delete", { password }); if (r.ok) { clearDevice(); setMe(null); return { ok: true }; } return { ok: false, message: messageOf(r) }; },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [me, activeId, sync, push]);
