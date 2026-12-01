@@ -39,7 +39,7 @@
        "x": 202,
        "y": 80,
        "text": "+1",
-       "beat": 0,
+       "beat": 1,
        "color": "green"
       },
       {
@@ -47,7 +47,7 @@
        "x": 192,
        "y": 112,
        "text": "0 (Ground)",
-       "beat": 0,
+       "beat": 1,
        "color": "yellow"
       },
       {
@@ -55,7 +55,7 @@
        "x": 202,
        "y": 144,
        "text": "−1",
-       "beat": 1,
+       "beat": 2,
        "color": "pink"
       },
       {
@@ -63,7 +63,7 @@
        "x": 202,
        "y": 176,
        "text": "−2",
-       "beat": 1,
+       "beat": 2,
        "color": "pink"
       },
       {
@@ -71,7 +71,7 @@
        "x": 335,
        "y": 85,
        "text": "Start at +2, go down 4 floors:",
-       "beat": 1,
+       "beat": 3,
        "color": "yellow"
       },
       {
@@ -79,7 +79,7 @@
        "x": 335,
        "y": 125,
        "text": "(+2) + (−4) = −2",
-       "beat": 1,
+       "beat": 3,
        "color": "pink"
       }
      ]
@@ -95,8 +95,16 @@
       "speakEn": "Welcome to The Other Side of Zero! Think of Bela's building: ground floor is 0, floors above are +1 and +2, and basement floors below ground are  minus 1 and  minus 2."
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Integers include positive numbers (+1, +2 …), zero (0), and negative numbers (−1, −2 …) below zero.",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Integers include positive numbers (+1, +2 …), zero (0), and negative numbers ( minus 1,  minus 2 …) below zero."
+     },
+     {
       "en": "If you start at floor +2 and ride down 4 floors, you pass +1, 0, −1, and land at floor −2. That means +2 plus −4 equals −2!",
       "speakEn": "If you start at floor +2 and ride down 4 floors, you pass +1, 0,  minus 1, and land at floor  minus 2. That means +2 plus  minus 4 equals  minus 2!"
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: Start at +2, press −4 → land at −2.",
+      "speakEn": "Let us verify this with the textbook example on our board: Start at +2, press  minus 4  gives  land at  minus 2."
      }
     ],
     "cues": [
@@ -111,7 +119,7 @@
       "color": "yellow"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "oz1-2",
@@ -151,7 +159,7 @@
        "x": 195,
        "y": 85,
        "r": 22,
-       "beat": 0,
+       "beat": 1,
        "color": "pink"
       },
       {
@@ -159,7 +167,7 @@
        "x": 188,
        "y": 92,
        "text": "−",
-       "beat": 0,
+       "beat": 2,
        "color": "pink"
       },
       {
@@ -167,7 +175,7 @@
        "x": 245,
        "y": 92,
        "text": "= 0  (Zero Pair!)",
-       "beat": 0,
+       "beat": 2,
        "color": "yellow"
       },
       {
@@ -175,7 +183,7 @@
        "x": 115,
        "y": 158,
        "text": "Example: (+4) + (−7) → 4 zero pairs cancel → −3 left!",
-       "beat": 1,
+       "beat": 3,
        "color": "cyan"
       }
      ]
@@ -191,8 +199,16 @@
       "speakEn": "The token model makes integer addition effortless! One positive green token and one negative pink token cancel out to make zero."
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: One positive token (+) and one negative token (−) cancel each other to make 0 (a zero pair).",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: One positive token (+) and one negative token ( minus ) cancel each other to make 0 (a zero pair)."
+     },
+     {
       "en": "So for +4 plus −7, four positive tokens cancel four negative tokens, leaving exactly 3 negative tokens: the answer is −3!",
       "speakEn": "So for +4 plus  minus 7, four positive tokens cancel four negative tokens, leaving exactly 3 negative tokens: the answer is  minus 3!"
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: (+4) + (−7) = −3.",
+      "speakEn": "Let us verify this with the textbook example on our board: (+4) + ( minus 7)  equals   minus 3."
      }
     ],
     "cues": [
@@ -207,12 +223,99 @@
       "color": "yellow"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "oz2-2",
        "(+4) + (−7) = −3",
        1000
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-extra-worked-example",
+    "pill": "3. Extra Worked Example",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Real-Life Integers: Building Lift & Winter Temperature",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 42,
+       "text": "Lift Problem: Start at Floor +4, go down 7 floors",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 88,
+       "text": "Calculation: (+4) + (−7) = −3  (Basement Level 3!)",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 134,
+       "text": "Temperature: Shimla is −2°C, rises by +6°C",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 178,
+       "text": "New Temperature: (−2) + (+6) = +4°C ✓",
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 10 · Ganita Prakash Practice",
+     "concept": "Read the question calmly, identify the right rule, solve step by step, and always verify your final answer."
+    },
+    "beats": [
+     {
+      "en": "Let us solve two everyday integer problems using Bela's Building of Fun from NCERT Chapter 10. Suppose you get into a lift at Floor plus 4, and you press the button to go down 7 floors.",
+      "speakEn": "Let us solve two everyday integer problems using Bela's Building of Fun from NCERT Chapter 10. Suppose you get into a lift at Floor plus 4, and you press the button to go down 7 floors."
+     },
+     {
+      "en": "Going down 4 floors brings you to the ground floor, zero. You still have 3 more floors to go down below zero, so plus 4 plus minus 7 lands you on Basement Floor minus 3!",
+      "speakEn": "Going down 4 floors brings you to the ground floor, zero. You still have 3 more floors to go down below zero, so plus 4 plus minus 7 lands you on Basement Floor minus 3!"
+     },
+     {
+      "en": "Now let us try a winter temperature problem. Suppose the morning temperature in Shimla is minus 2 degrees Celsius, and by afternoon it warms up by 6 degrees.",
+      "speakEn": "Now let us try a winter temperature problem. Suppose the morning temperature in Shimla is minus 2 degrees Celsius, and by afternoon it warms up by 6 degrees."
+     },
+     {
+      "en": "Start at minus 2 on the thermometer and move 6 steps upward: 2 steps bring you to zero, and 4 more steps bring you to plus 4 degrees Celsius. Visualizing the number line makes integers effortless!",
+      "speakEn": "Start at minus 2 on the thermometer and move 6 steps upward: 2 steps bring you to zero, and 4 more steps bring you to plus 4 degrees Celsius. Visualizing the number line makes integers effortless!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "ex-1",
+       "Step 1: Read & identify the rule",
+       1100
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.2,
+      "type": [
+       "ex-2",
+       "Step 2: Calculate & verify the answer ✓",
+       1200
       ],
       "color": "green"
      }
@@ -234,6 +337,14 @@
      {
       "en": "Practice integer step sizes in the lab, then click Done!",
       "speakEn": "Practice integer step sizes in the lab, then click Done!"
+     },
+     {
+      "en": "Take your time experimenting in this interactive The Other Side of Zero lab. Try changing the values slowly and notice how the result responds on the screen.",
+      "speakEn": "Take your time experimenting in this interactive The Other Side of Zero lab. Try changing the values slowly and notice how the result responds on the screen."
+     },
+     {
+      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
+      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
      }
     ],
     "cues": [
@@ -275,8 +386,16 @@
       "speakEn": "Level 2 mastery: How do we compute +3 minus  minus 5? Think of Bela's lift: how many floors UP do you climb to go from  minus 5 to +3?"
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Subtracting a negative number moves UP the lift (same as adding a positive): a − (−b) = a + b.",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Subtracting a negative number moves UP the lift (same as adding a positive): a  minus  ( minus b)  equals  a + b."
+     },
+     {
       "en": "5 floors up to reach 0, plus 3 more to reach +3 equals 8 floors! So subtracting −5 is the exact same as adding +5: 3 plus 5 equals +8!",
       "speakEn": "5 floors up to reach 0, plus 3 more to reach +3 equals 8 floors! So subtracting  minus 5 is the exact same as adding +5: 3 plus 5 equals +8!"
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: (+3) − (−5) = 3 + 5 = +8.",
+      "speakEn": "Let us verify this with the textbook example on our board: (+3)  minus  ( minus 5)  equals  3 + 5  equals  +8."
      }
     ],
     "cues": [
@@ -291,7 +410,7 @@
       "color": "yellow"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "ozl2-2",
@@ -330,8 +449,16 @@
       "speakEn": "Watch out for the #1 integer trap:  minus 2 is GREATER than  minus 10! Think of temperature:  minus 2 degrees is warmer than  minus 10 degrees!"
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: On the number line, numbers ALWAYS increase as you move RIGHT: −10 < −2 < 0 < +2.",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: On the number line, numbers ALWAYS increase as you move RIGHT:  minus 10 <  minus 2 < 0 < +2."
+     },
+     {
       "en": "And zero is always greater than every negative number.",
       "speakEn": "And zero is always greater than every negative number."
+     },
+     {
+      "en": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead.",
+      "speakEn": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead."
      }
     ],
     "cues": [
@@ -346,7 +473,7 @@
       "color": "red"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "ozl2-t2",
@@ -373,6 +500,14 @@
      {
       "en": "Test Level 2 integer combinations, then click Done to unlock Practice and the Chapter Test!",
       "speakEn": "Test Level 2 integer combinations, then click Done to unlock Practice and the Chapter Test!"
+     },
+     {
+      "en": "Take your time experimenting in this interactive The Other Side of Zero lab. Try changing the values slowly and notice how the result responds on the screen.",
+      "speakEn": "Take your time experimenting in this interactive The Other Side of Zero lab. Try changing the values slowly and notice how the result responds on the screen."
+     },
+     {
+      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
+      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
      }
     ],
     "cues": [
@@ -385,6 +520,65 @@
        900
       ],
       "color": "cyan"
+     }
+    ]
+   },
+   {
+    "id": "l2-teacher-summary",
+    "pill": "4. Chapter Summary",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "concept-map",
+     "title": "Chapter 10 Summary & Teacher Checkpoint",
+     "items": [
+      "Core Definitions",
+      "Visual Proofs",
+      "Worked Examples",
+      "Exam Traps"
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 6 Ganita Prakash · Ch. 10 The Other Side of Zero",
+     "concept": "Review every key rule calmly before starting your practice questions."
+    },
+    "beats": [
+     {
+      "en": "Let us pause and review everything we discovered in The Other Side of Zero.",
+      "speakEn": "Let us pause and review everything we discovered in The Other Side of Zero."
+     },
+     {
+      "en": "Integers include all positive numbers, zero, and all negative numbers. Positive and negative numbers are exact opposites: plus 5 plus minus 5 always equals zero.",
+      "speakEn": "Integers include all positive numbers, zero, and all negative numbers. Positive and negative numbers are exact opposites: plus 5 plus minus 5 always equals zero."
+     },
+     {
+      "en": "On the number line, numbers always increase as you move right, so minus 2 is greater than minus 10, and zero is greater than every negative number.",
+      "speakEn": "On the number line, numbers always increase as you move right, so minus 2 is greater than minus 10, and zero is greater than every negative number."
+     },
+     {
+      "en": "Remember that subtracting a negative number is the same as adding its positive inverse. You are ready for the practice quiz!",
+      "speakEn": "Remember that subtracting a negative number is the same as adding its positive inverse. You are ready for the practice quiz!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "sum-1",
+       "✓ Completed: The Other Side of Zero",
+       1100
+      ],
+      "color": "green"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "sum-2",
+       "Ready for Practice & Chapter Test!",
+       1100
+      ],
+      "color": "yellow"
      }
     ]
    }

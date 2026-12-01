@@ -119,9 +119,10 @@ export function TextbookPlayer({
   const [wide, setWide] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const [tourIdx, setTourIdx] = useState(0);
-  const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v2")) || 0.78);
+  const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v3")) || 0.8);
   const [speedSaved, setSpeedSaved] = useState(false);
-  const stepPauseMs = s.get<number>("classroom.stepPauseMs") || 1000;
+  const stepPauseMs = Math.max(2200, s.get<number>("classroom.stepPauseMs") || 2200);
+  const beatPauseMs = 1400;
   const [voiceMode, setVoiceMode] = useState<VoiceMode>(review?.tamil ? "ta" : "en");
   const [mute, setMute] = useState(false);
   const [beatProg, setBeatProg] = useState(0);
@@ -138,7 +139,7 @@ export function TextbookPlayer({
   const spokenText = !beat ? "" : voiceMode === "ta" && beat.ta ? beat.speakTa ?? beat.ta
     : voiceMode === "tanglish" && beat.tanglish ? beat.speakTanglish ?? beat.tanglish
     : beat.speakEn ?? beat.en;
-  const estimatedBeatMs = Math.max(2600, Math.round((spokenText.length * 88) / speed));
+  const estimatedBeatMs = Math.max(4200, Math.round((spokenText.length * 112) / speed));
 
   useEffect(() => {
     const load = () => {
@@ -206,7 +207,7 @@ export function TextbookPlayer({
       advanced = true;
       setBeatProg(1);
       if (beatIdx + 1 < step.beats.length) {
-        window.setTimeout(() => { if (runRef.current === myRun) setBeatIdx((b) => b + 1); }, 450);
+        window.setTimeout(() => { if (runRef.current === myRun) setBeatIdx((b) => b + 1); }, beatPauseMs);
       } else if (step.kind === "interactive-lab" && step.autoStop !== false) {
         setPlaying(false);
       } else if (stepIdx + 1 < steps.length) {
@@ -482,7 +483,7 @@ export function TextbookPlayer({
                 <option value="1.25">1.25× Faster</option>
               </select>
             </label>
-            <button type="button" className="btn ghost" onClick={() => { store.set("ss_class_speed_v2", String(speed)); setSpeedSaved(true); }}>
+            <button type="button" className="btn ghost" onClick={() => { store.set("ss_class_speed_v3", String(speed)); setSpeedSaved(true); }}>
               {speedSaved ? "✓ Saved default" : "Set as default"}
             </button>
             {!review?.tamil && <label className="m3-ctrl">Mode

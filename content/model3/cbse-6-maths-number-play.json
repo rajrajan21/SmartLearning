@@ -40,7 +40,7 @@
        "y": 55,
        "width": 110,
        "height": 85,
-       "beat": 0,
+       "beat": 1,
        "color": "green"
       },
       {
@@ -48,7 +48,7 @@
        "x": 328,
        "y": 105,
        "text": "815 ★",
-       "beat": 0,
+       "beat": 1,
        "color": "green"
       },
       {
@@ -57,7 +57,7 @@
        "y": 55,
        "width": 110,
        "height": 85,
-       "beat": 0,
+       "beat": 2,
        "color": "cyan"
       },
       {
@@ -65,7 +65,7 @@
        "x": 465,
        "y": 105,
        "text": "590",
-       "beat": 0,
+       "beat": 2,
        "color": "white"
       },
       {
@@ -73,7 +73,7 @@
        "x": 185,
        "y": 175,
        "text": "815 > 240  and  815 > 590  →  Supercell!",
-       "beat": 1,
+       "beat": 3,
        "color": "yellow"
       }
      ]
@@ -89,8 +89,16 @@
       "speakEn": "Welcome to Number Play! A supercell is a number in a grid that is strictly bigger than every neighbour touching its sides."
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A cell in a number grid is a Supercell if its number is strictly greater than EVERY adjacent cell (left, right, up, down).",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A cell in a number grid is a Supercell if its number is strictly greater than EVERY adjacent cell (left, right, up, down)."
+     },
+     {
       "en": "Look at the row 240, 815, 590. Since 815 is greater than both 240 and 590, 815 is a supercell! Notice that two neighbouring cells can never both be supercells.",
       "speakEn": "Look at the row 240, 815, 590. Since 815 is greater than both 240 and 590, 815 is a supercell! Notice that two neighbouring cells can never both be supercells."
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: In [240, 815, 590], 815 is a supercell.",
+      "speakEn": "Let us verify this with the textbook example on our board: In [240, 815, 590], 815 is a supercell."
      }
     ],
     "cues": [
@@ -105,7 +113,7 @@
       "color": "yellow"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "np1-2",
@@ -137,7 +145,7 @@
        "x": 120,
        "y": 100,
        "text": "Step 1:  48 + 84  =  132",
-       "beat": 0,
+       "beat": 1,
        "color": "cyan"
       },
       {
@@ -145,7 +153,7 @@
        "x": 120,
        "y": 145,
        "text": "Step 2: 132 + 231  =  363  ✓ Palindrome!",
-       "beat": 1,
+       "beat": 2,
        "color": "green"
       }
      ]
@@ -161,8 +169,16 @@
       "speakEn": "A palindromic number reads the exact same left-to-right and right-to-left, like 363 or 1221."
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A palindrome reads the exact same forwards and backwards (like 121, 363, 4554). Reversing digits and adding often creates one!",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A palindrome reads the exact same forwards and backwards (like 121, 363, 4554). Reversing digits and adding often creates one!"
+     },
+     {
       "en": "Try reverse-and-add starting with 48: 48 plus 84 equals 132. Reverse 132 to 231 and add: 132 plus 231 equals 363 — a palindrome in just two steps!",
       "speakEn": "Try reverse-and-add starting with 48: 48 plus 84 equals 132. Reverse 132 to 231 and add: 132 plus 231 equals 363 — a palindrome in just two steps!"
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: 48 + 84 = 132 → 132 + 231 = 363.",
+      "speakEn": "Let us verify this with the textbook example on our board: 48 + 84  equals  132  gives  132 + 231  equals  363."
      }
     ],
     "cues": [
@@ -177,7 +193,7 @@
       "color": "cyan"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "np2-2",
@@ -212,8 +228,16 @@
       "speakEn": "Discover Indian mathematician D. R. Kaprekar's magic constant, 6174! Start with 3524. Make the largest number 5432 and smallest 2345, then subtract to get 3087."
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Take any 4-digit number (not all same digits). Subtract Smallest arrangement from Largest arrangement. Repeat — you ALWAYS reach 6174!",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Take any 4-digit number (not all same digits). Subtract Smallest arrangement from Largest arrangement. Repeat — you ALWAYS reach 6174!"
+     },
+     {
       "en": "Repeat: 8730 minus 0378 gives 8352. One more step: 8532 minus 2358 equals 6174 — and 7641 minus 1467 stays at 6174 forever!",
       "speakEn": "Repeat: 8730 minus 0378 gives 8352. One more step: 8532 minus 2358 equals 6174 — and 7641 minus 1467 stays at 6174 forever!"
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: 3524 → 3087 → 8352 → 6174.",
+      "speakEn": "Let us verify this with the textbook example on our board: 3524  gives  3087  gives  8352  gives  6174."
      }
     ],
     "cues": [
@@ -228,7 +252,7 @@
       "color": "yellow"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.18,
       "type": [
        "np3-2",
@@ -238,7 +262,7 @@
       "color": "cyan"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.55,
       "type": [
        "np3-3",
@@ -268,8 +292,16 @@
       "speakEn": "Here is another exciting number game called the Collatz journey! Start at 6. Since 6 is even, divide by 2 to get 3."
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: If a number is even, halve it (n ÷ 2). If it is odd, triple it and add 1 (3n + 1). Every tested number eventually lands on 1!",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: If a number is even, halve it (n  divided by  2). If it is odd, triple it and add 1 (3n + 1). Every tested number eventually lands on 1!"
+     },
+     {
       "en": "3 is odd, so compute 3 times 3 plus 1 equals 10. Then halve to 5, triple-plus-1 to 16, and halve down: 8, 4, 2, 1!",
       "speakEn": "3 is odd, so compute 3 times 3 plus 1 equals 10. Then halve to 5, triple-plus-1 to 16, and halve down: 8, 4, 2, 1!"
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1.",
+      "speakEn": "Let us verify this with the textbook example on our board: 6  gives  3  gives  10  gives  5  gives  16  gives  8  gives  4  gives  2  gives  1."
      }
     ],
     "cues": [
@@ -284,11 +316,98 @@
       "color": "yellow"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "np4-2",
        "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1",
+       1200
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-extra-worked-example",
+    "pill": "5. Extra Worked Example",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Reverse-and-Add Palindrome Builder",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 42,
+       "text": "Start with 48  ->  Reverse is 84",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 88,
+       "text": "Step 1: 48 + 84 = 132  (Not a palindrome yet)",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 134,
+       "text": "Step 2: 132 + 231 = 363  (Reads same both ways!)",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 178,
+       "text": "Supercell rule: Greater than ALL its immediate neighbours!",
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 3 · Ganita Prakash Practice",
+     "concept": "Read the question calmly, identify the right rule, solve step by step, and always verify your final answer."
+    },
+    "beats": [
+     {
+      "en": "Let us play with one of the most enjoyable puzzles from NCERT Chapter 3: building a palindrome number using the reverse-and-add method. Let us start with the number 48.",
+      "speakEn": "Let us play with one of the most enjoyable puzzles from NCERT Chapter 3: building a palindrome number using the reverse-and-add method. Let us start with the number 48."
+     },
+     {
+      "en": "First, reverse the digits of 48 to get 84. Now add them carefully: 48 plus 84 equals 132. Read 132 backwards: it is 231, so it is not a palindrome yet.",
+      "speakEn": "First, reverse the digits of 48 to get 84. Now add them carefully: 48 plus 84 equals 132. Read 132 backwards: it is 231, so it is not a palindrome yet."
+     },
+     {
+      "en": "No problem! Let us repeat the exact same step with 132. Reverse 132 to get 231, and add them: 132 plus 231 equals 363. Read 363 forward and backward — it is 363 both ways!",
+      "speakEn": "No problem! Let us repeat the exact same step with 132. Reverse 132 to get 231, and add them: 132 plus 231 equals 363. Read 363 forward and backward — it is 363 both ways!"
+     },
+     {
+      "en": "Remember our Supercell rule too: a cell in a grid is a supercell only if it is strictly greater than every single neighbour touching it. Take your time checking all sides!",
+      "speakEn": "Remember our Supercell rule too: a cell in a grid is a supercell only if it is strictly greater than every single neighbour touching it. Take your time checking all sides!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "ex-1",
+       "Step 1: Read & identify the rule",
+       1100
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.2,
+      "type": [
+       "ex-2",
+       "Step 2: Calculate & verify the answer ✓",
        1200
       ],
       "color": "green"
@@ -311,6 +430,14 @@
      {
       "en": "Test quick mental products in the interactive lab, then click Done.",
       "speakEn": "Test quick mental products in the interactive lab, then click Done."
+     },
+     {
+      "en": "Take your time experimenting in this interactive Number Play lab. Try changing the values slowly and notice how the result responds on the screen.",
+      "speakEn": "Take your time experimenting in this interactive Number Play lab. Try changing the values slowly and notice how the result responds on the screen."
+     },
+     {
+      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
+      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
      }
     ],
     "cues": [
@@ -376,7 +503,7 @@
        "y": 55,
        "width": 105,
        "height": 75,
-       "beat": 1,
+       "beat": 2,
        "color": "green"
       },
       {
@@ -384,7 +511,7 @@
        "x": 488,
        "y": 102,
        "text": "9",
-       "beat": 1,
+       "beat": 2,
        "color": "green"
       },
       {
@@ -392,7 +519,7 @@
        "x": 170,
        "y": 170,
        "text": "1 + 4 + 9 = 14  →  Smallest = 149!",
-       "beat": 1,
+       "beat": 3,
        "color": "green"
       }
      ]
@@ -408,8 +535,16 @@
       "speakEn": "Level 2 puzzle: What is the smallest 3-digit number whose digits add up to 14?"
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: To make the SMALLEST number with a target digit sum, put the largest digits (9) on the RIGHT and the smallest non-zero digit on the LEFT!",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: To make the SMALLEST number with a target digit sum, put the largest digits (9) on the RIGHT and the smallest non-zero digit on the LEFT!"
+     },
+     {
       "en": "Put 9 in the ones place to use up as much sum as possible on the right, keep 1 in the hundreds place, and the remaining 4 goes in the tens place — giving 149!",
       "speakEn": "Put 9 in the ones place to use up as much sum as possible on the right, keep 1 in the hundreds place, and the remaining 4 goes in the tens place — giving 149!"
+     },
+     {
+      "en": "Let us verify this with the textbook example on our board: Digit sum 14 (3 digits) → put 9 in ones, 1 in hundreds, 4 in tens → 149.",
+      "speakEn": "Let us verify this with the textbook example on our board: Digit sum 14 (3 digits)  gives  put 9 in ones, 1 in hundreds, 4 in tens  gives  149."
      }
     ],
     "cues": [
@@ -424,7 +559,7 @@
       "color": "yellow"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "npl2-2",
@@ -463,8 +598,16 @@
       "speakEn": "Remember two key exam rules: the smallest 4-digit number from 0, 1, 2, 3 is 1023 — never 0123 — because zero cannot lead!"
      },
      {
+      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A 4-digit number cannot start with 0, and Kaprekar's 6174 rule requires at least two different digits.",
+      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A 4-digit number cannot start with 0, and Kaprekar's 6174 rule requires at least two different digits."
+     },
+     {
       "en": "And in Kaprekar's routine, avoid 4 identical digits like 5555, which immediately drops to zero.",
       "speakEn": "And in Kaprekar's routine, avoid 4 identical digits like 5555, which immediately drops to zero."
+     },
+     {
+      "en": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead.",
+      "speakEn": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead."
      }
     ],
     "cues": [
@@ -479,7 +622,7 @@
       "color": "red"
      },
      {
-      "b": 1,
+      "b": 2,
       "at": 0.2,
       "type": [
        "npl2-t2",
@@ -506,6 +649,14 @@
      {
       "en": "Explore Level 2 number patterns, then click Done to start Practice.",
       "speakEn": "Explore Level 2 number patterns, then click Done to start Practice."
+     },
+     {
+      "en": "Take your time experimenting in this interactive Number Play lab. Try changing the values slowly and notice how the result responds on the screen.",
+      "speakEn": "Take your time experimenting in this interactive Number Play lab. Try changing the values slowly and notice how the result responds on the screen."
+     },
+     {
+      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
+      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
      }
     ],
     "cues": [
@@ -518,6 +669,65 @@
        900
       ],
       "color": "cyan"
+     }
+    ]
+   },
+   {
+    "id": "l2-teacher-summary",
+    "pill": "4. Chapter Summary",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "concept-map",
+     "title": "Chapter 3 Summary & Teacher Checkpoint",
+     "items": [
+      "Core Definitions",
+      "Visual Proofs",
+      "Worked Examples",
+      "Exam Traps"
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 6 Ganita Prakash · Ch. 3 Number Play",
+     "concept": "Review every key rule calmly before starting your practice questions."
+    },
+    "beats": [
+     {
+      "en": "Let us pause and review the exciting ideas from Number Play.",
+      "speakEn": "Let us pause and review the exciting ideas from Number Play."
+     },
+     {
+      "en": "Numbers tell stories when we compare neighbours in supercells, spot digit sums, and read palindromes forward and backward.",
+      "speakEn": "Numbers tell stories when we compare neighbours in supercells, spot digit sums, and read palindromes forward and backward."
+     },
+     {
+      "en": "We also explored Kaprekar's magic constant 6174 for 4-digit numbers and Collatz sequences where even numbers halve and odd numbers become 3n plus 1.",
+      "speakEn": "We also explored Kaprekar's magic constant 6174 for 4-digit numbers and Collatz sequences where even numbers halve and odd numbers become 3n plus 1."
+     },
+     {
+      "en": "In maths, curiosity and careful checking go hand in hand. Replay any step whenever you like, then try the practice questions!",
+      "speakEn": "In maths, curiosity and careful checking go hand in hand. Replay any step whenever you like, then try the practice questions!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "sum-1",
+       "✓ Completed: Number Play",
+       1100
+      ],
+      "color": "green"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "sum-2",
+       "Ready for Practice & Chapter Test!",
+       1100
+      ],
+      "color": "yellow"
      }
     ]
    }

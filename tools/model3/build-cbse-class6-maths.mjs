@@ -1730,7 +1730,397 @@ const CHAPTERS = [
   },
 ];
 
+// Chapter-specific NCERT Textbook Extra Worked Examples & Real-Life Applications (for full 12-18 min real-teacher pacing)
+const EXTRA_STEPS = {
+  "patterns-in-mathematics": {
+    exTitle: "Extra Worked Example · Square & Triangular Patterns",
+    exRef: "NCERT Ch. 1 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Step-by-Step: Find the 7th Square & 5th Triangular Number",
+      marks: [
+        { shape: "label", x: 36, y: 40, text: "Question: Find 1 + 3 + 5 + 7 + 9 + 11 + 13 without adding one by one!", beat: 0, color: "yellow" },
+        { shape: "label", x: 36, y: 84, text: "Step 1: Count how many odd numbers -> 7 odd numbers", beat: 1, color: "cyan" },
+        { shape: "label", x: 36, y: 128, text: "Step 2: Apply the Square Rule -> 7 × 7 = 49", beat: 2, color: "green" },
+        { shape: "label", x: 36, y: 172, text: "Bonus: 5th Triangular Number = 1 + 2 + 3 + 4 + 5 = 15", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us now work through a classic NCERT exam problem together, slowly and carefully. Suppose you are asked to find the sum of 1 plus 3 plus 5 plus 7 plus 9 plus 11 plus 13, without adding them one by one."),
+      beat("Take a calm breath and look at the pattern first. Every single number here is a consecutive odd number starting from 1. Let us count how many odd numbers we have: 1, 2, 3, 4, 5, 6, and 7 odd numbers in total."),
+      beat("Now apply the rule we proved visually on the chalkboard earlier. The sum of the first 7 odd numbers is simply 7 squared, which is 7 times 7, equal to 49. You did not even need to add seven numbers!"),
+      beat("Let us also check a second quick example: what is the 5th triangular number? Just add the first 5 counting numbers: 1 plus 2 plus 3 plus 4 plus 5, which gives 15 dots arranged in a neat triangle."),
+    ],
+    summaryTitle: "Chapter 1 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Before we finish this chapter, let us pause and review the big ideas we learned in Patterns in Mathematics, just like we do at the end of a real class."),
+      beat("First, always look at the jump between neighbouring numbers to discover the rule behind counting, odd, even, square, triangular, and Virahanka numbers."),
+      beat("Second, remember the two visual miracles: adding consecutive odd numbers always builds a perfect square, and adding two neighbouring triangular numbers also builds a square."),
+      beat("Take your time to replay any step if you want to watch the drawing again, and then try the practice questions with full confidence!"),
+    ],
+  },
+  "lines-and-angles": {
+    exTitle: "Extra Worked Example · Clock Hands & Angle Types",
+    exRef: "NCERT Ch. 2 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Clock Hands: Finding Angles at 3:00, 4:00, and 6:00",
+      marks: [
+        { shape: "circle", x: 130, y: 105, r: 62, beat: 0, color: "cyan" },
+        { shape: "line", x: 130, y: 105, x2: 130, y2: 52, beat: 0, color: "yellow" },
+        { shape: "line", x: 130, y: 105, x2: 182, y2: 105, beat: 1, color: "green" },
+        { shape: "label", x: 230, y: 65, text: "3:00 -> Quarter turn = 90° (Right Angle)", beat: 1, color: "green" },
+        { shape: "label", x: 230, y: 112, text: "4:00 -> 4 × 30° = 120° (Obtuse Angle)", beat: 2, color: "pink" },
+        { shape: "label", x: 230, y: 158, text: "6:00 -> Half turn = 180° (Straight Angle)", beat: 3, color: "yellow" },
+      ],
+    },
+    exBeats: [
+      beat("Let us solve a favourite NCERT textbook question using a real wall clock. A full circle around the clock is 360 degrees, and it is divided equally into 12 hours."),
+      beat("That means each hour step on the clock is 360 divided by 12, which is 30 degrees. At 3 o'clock, the hands are 3 hours apart, so 3 times 30 equals 90 degrees, a perfect right angle."),
+      beat("Now let the clock move to 4 o'clock. The hands are 4 hours apart: 4 times 30 equals 120 degrees. Because 120 degrees is more than 90 and less than 180, it is an obtuse angle."),
+      beat("Finally, at 6 o'clock, the two hands point in exact opposite directions, forming a straight line of 180 degrees. Always check the turn of the rays, not the length of the clock hands!"),
+    ],
+    summaryTitle: "Chapter 2 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us take a calm moment to revise everything we mastered in Lines and Angles."),
+      beat("A point has an exact location, a line segment has two fixed endpoints, a ray starts at one point and goes forever one way, and a line extends forever in both directions."),
+      beat("Angles measure the amount of turn between two rays: acute is less than 90 degrees, right is exactly 90 degrees, obtuse is between 90 and 180 degrees, straight is 180 degrees, and reflex is more than 180 degrees."),
+      beat("When using a protractor, always place the centre on the vertex, align zero on one ray, and read the scale that starts at zero. Great work!"),
+    ],
+  },
+  "number-play": {
+    exTitle: "Extra Worked Example · Palindromes & Supercells",
+    exRef: "NCERT Ch. 3 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Reverse-and-Add Palindrome Builder",
+      marks: [
+        { shape: "label", x: 40, y: 42, text: "Start with 48  ->  Reverse is 84", beat: 0, color: "yellow" },
+        { shape: "label", x: 40, y: 88, text: "Step 1: 48 + 84 = 132  (Not a palindrome yet)", beat: 1, color: "cyan" },
+        { shape: "label", x: 40, y: 134, text: "Step 2: 132 + 231 = 363  (Reads same both ways!)", beat: 2, color: "green" },
+        { shape: "label", x: 40, y: 178, text: "Supercell rule: Greater than ALL its immediate neighbours!", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us play with one of the most enjoyable puzzles from NCERT Chapter 3: building a palindrome number using the reverse-and-add method. Let us start with the number 48."),
+      beat("First, reverse the digits of 48 to get 84. Now add them carefully: 48 plus 84 equals 132. Read 132 backwards: it is 231, so it is not a palindrome yet."),
+      beat("No problem! Let us repeat the exact same step with 132. Reverse 132 to get 231, and add them: 132 plus 231 equals 363. Read 363 forward and backward — it is 363 both ways!"),
+      beat("Remember our Supercell rule too: a cell in a grid is a supercell only if it is strictly greater than every single neighbour touching it. Take your time checking all sides!"),
+    ],
+    summaryTitle: "Chapter 3 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us pause and review the exciting ideas from Number Play."),
+      beat("Numbers tell stories when we compare neighbours in supercells, spot digit sums, and read palindromes forward and backward."),
+      beat("We also explored Kaprekar's magic constant 6174 for 4-digit numbers and Collatz sequences where even numbers halve and odd numbers become 3n plus 1."),
+      beat("In maths, curiosity and careful checking go hand in hand. Replay any step whenever you like, then try the practice questions!"),
+    ],
+  },
+  "data-handling-and-presentation": {
+    exTitle: "Extra Worked Example · Reading a Bar Graph Scale",
+    exRef: "NCERT Ch. 4 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "School Library Books Borrowed (Scale: 1 unit = 5 books)",
+      marks: [
+        { shape: "label", x: 36, y: 38, text: "Scale: 1 unit height = 5 books", beat: 0, color: "yellow" },
+        { shape: "label", x: 36, y: 82, text: "Monday bar = 6 units -> 6 × 5 = 30 books", beat: 1, color: "green" },
+        { shape: "label", x: 36, y: 126, text: "Tuesday bar = 4 units -> 4 × 5 = 20 books", beat: 2, color: "cyan" },
+        { shape: "label", x: 36, y: 170, text: "Difference = 30 − 20 = 10 more books on Monday!", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us walk through a real NCERT bar graph question step by step. Suppose a school library draws a bar graph where 1 unit on the vertical axis represents 5 books."),
+      beat("Look carefully at the Monday bar: it reaches 6 units high. Do not just say 6 books! Always multiply by the scale: 6 times 5 equals 30 books borrowed on Monday."),
+      beat("Next, look at the Tuesday bar: it reaches 4 units high. Multiply by the scale again: 4 times 5 equals 20 books borrowed on Tuesday."),
+      beat("Now if the question asks how many more books were borrowed on Monday than Tuesday, we simply subtract: 30 minus 20 equals 10 more books. Reading the scale first prevents every mistake!"),
+    ],
+    summaryTitle: "Chapter 4 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us review the three powerful tools from Data Handling and Presentation."),
+      beat("First, tally marks group counts into neat bundles of five so we never lose track while collecting raw data."),
+      beat("Second, pictographs use picture symbols with a key, and bar graphs use equal-width bars with equal gaps and a clear numerical scale."),
+      beat("Always check the key or scale before answering any data question. You are ready for the practice quiz!"),
+    ],
+  },
+  "prime-time": {
+    exTitle: "Extra Worked Example · Prime Factorisation & Co-Primes",
+    exRef: "NCERT Ch. 5 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Factor Tree of 60 -> Unique Prime DNA",
+      marks: [
+        { shape: "label", x: 40, y: 40, text: "Split 60 = 6 × 10", beat: 0, color: "yellow" },
+        { shape: "label", x: 40, y: 86, text: "Split 6 = 2 × 3  and  10 = 2 × 5", beat: 1, color: "cyan" },
+        { shape: "label", x: 40, y: 132, text: "Prime Factorisation: 60 = 2 × 2 × 3 × 5", beat: 2, color: "green" },
+        { shape: "label", x: 40, y: 176, text: "Check: 2 × 2 = 4,  4 × 3 = 12,  12 × 5 = 60 ✓", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us build a factor tree together for the number 60, taking each split calmly one step at a time. We can split 60 into 6 times 10."),
+      beat("Are 6 and 10 prime numbers? Not yet! So we split both of them further: 6 splits into 2 times 3, and 10 splits into 2 times 5."),
+      beat("Now check every leaf at the bottom: 2, 3, 2, and 5 are all prime numbers. Writing them in order gives 60 equals 2 times 2 times 3 times 5."),
+      beat("Always do a quick multiplication check at the end: 2 times 2 is 4, 4 times 3 is 12, and 12 times 5 is 60! Even if you started with 4 times 15, you would get the exact same prime factors."),
+    ],
+    summaryTitle: "Chapter 5 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us pause and revise the key ideas of Prime Time."),
+      beat("Factors divide a number exactly with zero remainder, while multiples are made by multiplying the number by 1, 2, 3, and so on."),
+      beat("A prime number has exactly two factors: 1 and itself. Remember that 1 is neither prime nor composite, and 2 is the only even prime number!"),
+      beat("Every composite number has a unique prime factorisation, and two numbers are co-prime when their only common factor is 1."),
+    ],
+  },
+  "perimeter-and-area": {
+    exTitle: "Extra Worked Example · Fencing Cost vs Grass Turf Cost",
+    exRef: "NCERT Ch. 6 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "School Garden: 12 m × 8 m (Fence vs Grass)",
+      marks: [
+        { shape: "rect", x: 46, y: 38, width: 170, height: 110, beat: 0, color: "green" },
+        { shape: "label", x: 105, y: 30, text: "12 m", beat: 0, color: "yellow" },
+        { shape: "label", x: 226, y: 98, text: "8 m", beat: 0, color: "yellow" },
+        { shape: "label", x: 280, y: 62, text: "Fence = Perimeter = 2 × (12 + 8) = 40 m", beat: 1, color: "cyan" },
+        { shape: "label", x: 280, y: 108, text: "Grass = Area = 12 × 8 = 96 sq. m", beat: 2, color: "green" },
+        { shape: "label", x: 280, y: 154, text: "Cost: Fence @ ₹25/m = ₹1,000 | Grass @ ₹10/sq.m = ₹960", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us solve a real-life school garden problem that combines both perimeter and area. Imagine a rectangular garden that is 12 metres long and 8 metres wide."),
+      beat("First, we want to put a wire fence all around the boundary. Boundary always means perimeter: 2 times 12 plus 8, which is 2 times 20, equal to 40 metres of fencing."),
+      beat("Second, we want to lay green grass over the entire inside surface. Inside surface always means area: length times breadth, which is 12 times 8, equal to 96 square metres."),
+      beat("Now notice the cost calculation: fencing at 25 rupees per metre costs 40 times 25, or 1000 rupees, while grass at 10 rupees per square metre costs 96 times 10, or 960 rupees. Always match metres to perimeter and square metres to area!"),
+    ],
+    summaryTitle: "Chapter 6 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us take a moment to review Perimeter and Area before moving to practice."),
+      beat("Perimeter is the total distance around the outer boundary of a closed shape: 2 times length plus breadth for a rectangle, and 4 times side for a square."),
+      beat("Area is the amount of flat surface inside the shape: length times breadth for a rectangle, side times side for a square, and half of the enclosing rectangle for a triangle."),
+      beat("Remember that two shapes can have the exact same perimeter and still have completely different areas!"),
+    ],
+  },
+  "fractions": {
+    exTitle: "Extra Worked Example · Adding Unlike Fractions (Brahmagupta Method)",
+    exRef: "NCERT Ch. 7 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Adding 1/3 + 1/4 Step by Step",
+      marks: [
+        { shape: "label", x: 40, y: 40, text: "Problem: Add  1/3 + 1/4", beat: 0, color: "yellow" },
+        { shape: "label", x: 40, y: 86, text: "Step 1: Common denominator of 3 and 4 is 12", beat: 1, color: "cyan" },
+        { shape: "label", x: 40, y: 132, text: "Step 2: 1/3 = 4/12   and   1/4 = 3/12", beat: 2, color: "green" },
+        { shape: "label", x: 40, y: 176, text: "Step 3: 4/12 + 3/12 = 7/12  (Never add denominators!)", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us carefully add two fractions with different denominators: one-third plus one-fourth. Never add the bottom numbers directly, because thirds and fourths are different-sized pieces!"),
+      beat("Step 1 is to find a common denominator so both fractions use the exact same slice size. The smallest common multiple of 3 and 4 is 12."),
+      beat("Step 2: convert both fractions to twelfths. Multiply top and bottom of one-third by 4 to get 4 twelfths. Multiply top and bottom of one-fourth by 3 to get 3 twelfths."),
+      beat("Step 3: now that the slice sizes match, simply add the numerators! 4 twelfths plus 3 twelfths equals 7 twelfths. Clean, exact, and easy to check!"),
+    ],
+    summaryTitle: "Chapter 7 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us pause and review the big ideas we learned in Fractions."),
+      beat("A fraction represents equal parts of a whole: the denominator tells the total equal parts, and the numerator tells how many parts we take."),
+      beat("Equivalent fractions look different but hold the exact same value when we multiply or divide both numerator and denominator by the same non-zero number."),
+      beat("When adding or subtracting unlike fractions, always convert them to a common denominator first using Brahmagupta's method."),
+    ],
+  },
+  "playing-with-constructions": {
+    exTitle: "Extra Worked Example · Constructing a 6 cm × 4 cm Rectangle",
+    exRef: "NCERT Ch. 8 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Compass & Ruler Construction: Rectangle ABCD",
+      marks: [
+        { shape: "line", x: 80, y: 148, x2: 280, y2: 148, beat: 0, color: "yellow" },
+        { shape: "label", x: 165, y: 170, text: "AB = 6 cm", beat: 0, color: "yellow" },
+        { shape: "line", x: 80, y: 148, x2: 80, y2: 52, beat: 1, color: "cyan" },
+        { shape: "line", x: 280, y: 148, x2: 280, y2: 52, beat: 2, color: "cyan" },
+        { shape: "line", x: 80, y: 52, x2: 280, y2: 52, beat: 3, color: "green" },
+        { shape: "label", x: 340, y: 95, text: "Check: All 4 angles = 90° & Diagonals AC = BD ✓", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us walk calmly through constructing a neat 6 centimetre by 4 centimetre rectangle using a ruler, compass, and protractor. First, draw the base segment AB of exact length 6 centimetres."),
+      beat("Second, place your protractor at point A and mark a 90 degree right angle straight up. Use your compass opened to 4 centimetres to mark point D on that upright line."),
+      beat("Third, repeat the exact same step at point B: draw a 90 degree upright line and mark point C at 4 centimetres with your compass."),
+      beat("Finally, join C to D with your ruler! Do the smart carpenter's check: measure both diagonals AC and BD — if they are equal, your rectangle is perfectly square-cornered!"),
+    ],
+    summaryTitle: "Chapter 8 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us review our geometry toolbox from Playing with Constructions."),
+      beat("A compass keeps a fixed radius from the centre, which is why every point on a circle is at the exact same distance from the centre."),
+      beat("To construct accurate squares and rectangles, we combine exact side lengths with 90 degree right angles and check that the opposite sides and diagonals are equal."),
+      beat("Keep your pencil sharp and your compass screw tight for neat, crystal-clear geometric drawings!"),
+    ],
+  },
+  "symmetry": {
+    exTitle: "Extra Worked Example · Lines of Symmetry vs Rotational Order",
+    exRef: "NCERT Ch. 9 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Comparing Square, Rectangle & Equilateral Triangle",
+      marks: [
+        { shape: "label", x: 36, y: 42, text: "Square:  4 lines of symmetry  |  Rotational order = 4 (90°)", beat: 0, color: "green" },
+        { shape: "label", x: 36, y: 88, text: "Rectangle:  2 lines of symmetry  |  Rotational order = 2 (180°)", beat: 1, color: "cyan" },
+        { shape: "label", x: 36, y: 134, text: "Equilateral Triangle:  3 lines  |  Rotational order = 3 (120°)", beat: 2, color: "yellow" },
+        { shape: "label", x: 36, y: 178, text: "Rule: Smallest Angle of Rotation = 360° ÷ Order", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us compare three classic shapes side by side so you never mix them up in exams. First, look at a square: it has 4 lines of symmetry and rotational symmetry of order 4, matching itself every 90 degrees."),
+      beat("Second, look at a rectangle whose sides are unequal: it has only 2 lines of symmetry — vertical and horizontal, NOT the diagonals — and rotational symmetry of order 2, matching every 180 degrees."),
+      beat("Third, look at an equilateral triangle with all three sides equal: it has 3 lines of symmetry and rotational symmetry of order 3, matching every 120 degrees."),
+      beat("Notice the golden formula at the bottom: the smallest angle of rotation is always 360 degrees divided by the order of symmetry. Check it: 360 divided by 3 is 120, and 360 divided by 4 is 90!"),
+    ],
+    summaryTitle: "Chapter 9 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us review the two kinds of symmetry we explored in Chapter 9."),
+      beat("Reflection symmetry happens when a fold line divides a figure into two exact mirror halves that overlap perfectly."),
+      beat("Rotational symmetry happens when turning a figure around its centre makes it look identical more than once during a full 360 degree turn."),
+      beat("Look around you at rangoli patterns, flowers, and ceiling fans — symmetry is everywhere in everyday life!"),
+    ],
+  },
+  "the-other-side-of-zero": {
+    exTitle: "Extra Worked Example · Elevator Floors & Temperature Changes",
+    exRef: "NCERT Ch. 10 · Ganita Prakash Practice",
+    exVisual: {
+      kind: "board-scene",
+      title: "Real-Life Integers: Building Lift & Winter Temperature",
+      marks: [
+        { shape: "label", x: 36, y: 42, text: "Lift Problem: Start at Floor +4, go down 7 floors", beat: 0, color: "yellow" },
+        { shape: "label", x: 36, y: 88, text: "Calculation: (+4) + (−7) = −3  (Basement Level 3!)", beat: 1, color: "cyan" },
+        { shape: "label", x: 36, y: 134, text: "Temperature: Shimla is −2°C, rises by +6°C", beat: 2, color: "green" },
+        { shape: "label", x: 36, y: 178, text: "New Temperature: (−2) + (+6) = +4°C ✓", beat: 3, color: "pink" },
+      ],
+    },
+    exBeats: [
+      beat("Let us solve two everyday integer problems using Bela's Building of Fun from NCERT Chapter 10. Suppose you get into a lift at Floor plus 4, and you press the button to go down 7 floors."),
+      beat("Going down 4 floors brings you to the ground floor, zero. You still have 3 more floors to go down below zero, so plus 4 plus minus 7 lands you on Basement Floor minus 3!"),
+      beat("Now let us try a winter temperature problem. Suppose the morning temperature in Shimla is minus 2 degrees Celsius, and by afternoon it warms up by 6 degrees."),
+      beat("Start at minus 2 on the thermometer and move 6 steps upward: 2 steps bring you to zero, and 4 more steps bring you to plus 4 degrees Celsius. Visualizing the number line makes integers effortless!"),
+    ],
+    summaryTitle: "Chapter 10 Summary & Teacher Checkpoint",
+    summaryBeats: [
+      beat("Let us pause and review everything we discovered in The Other Side of Zero."),
+      beat("Integers include all positive numbers, zero, and all negative numbers. Positive and negative numbers are exact opposites: plus 5 plus minus 5 always equals zero."),
+      beat("On the number line, numbers always increase as you move right, so minus 2 is greater than minus 10, and zero is greater than every negative number."),
+      beat("Remember that subtracting a negative number is the same as adding its positive inverse. You are ready for the practice quiz!"),
+    ],
+  },
+};
+
+function expandStepForRealTeacherPacing(step, chTitle) {
+  if (step.kind === "interactive-lab") {
+    const existing = step.beats || [];
+    if (existing.length >= 3) return step;
+    return {
+      ...step,
+      beats: [
+        ...existing,
+        beat(`Take your time experimenting in this interactive ${chTitle} lab. Try changing the values slowly and notice how the result responds on the screen.`),
+        beat("Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."),
+      ],
+    };
+  }
+  const origBeats = step.beats || [];
+  if (origBeats.length >= 4) return step;
+
+  const b0 = origBeats[0] || beat(`Let us explore ${step.pill} carefully step by step.`);
+  const b1 = origBeats[1];
+  const tbConcept = step.textbookBox?.concept;
+  const tbExample = step.textbookBox?.example;
+  const tipText = step.tip;
+
+  const newBeats = [b0];
+  if (tbConcept) {
+    newBeats.push(beat(`Let us read the NCERT textbook idea slowly so it sinks in clearly: ${tbConcept}`));
+  } else {
+    newBeats.push(beat(`Look closely at the chalkboard diagram and take a moment to notice how each step connects cleanly to the next.`));
+  }
+  if (b1) {
+    newBeats.push(b1);
+  }
+  if (tbExample && tipText) {
+    newBeats.push(beat(`Check this textbook example: ${tbExample} And remember this teacher tip: ${tipText}`));
+  } else if (tbExample) {
+    newBeats.push(beat(`Let us verify this with the textbook example on our board: ${tbExample}`));
+  } else if (tipText) {
+    newBeats.push(beat(`Here is an important teacher tip to keep in mind for your exams: ${tipText}`));
+  } else {
+    newBeats.push(beat(`Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead.`));
+  }
+
+  // Spread board-scene marks evenly across the expanded beats (0..newBeats.length-1) so drawings unfold calmly
+  let visual = step.visual;
+  if (visual && visual.kind === "board-scene" && Array.isArray(visual.marks) && visual.marks.length > 0) {
+    const n = visual.marks.length;
+    const totalB = newBeats.length;
+    visual = {
+      ...visual,
+      marks: visual.marks.map((m, idx) => ({
+        ...m,
+        beat: Math.min(totalB - 1, Math.floor((idx * totalB) / n)),
+      })),
+    };
+  }
+
+  // Remap cue beat indices cleanly
+  const cues = (step.cues || []).map((c, idx) => ({
+    ...c,
+    b: Math.min(newBeats.length - 1, idx === 0 ? 0 : Math.min(newBeats.length - 1, c.b + 1)),
+  }));
+
+  return { ...step, visual, beats: newBeats, cues };
+}
+
 for (const ch of CHAPTERS) {
+  const extra = EXTRA_STEPS[ch.chapter];
+  const l1Expanded = ch.levels["1"].map((st) => expandStepForRealTeacherPacing(st, ch.title));
+  if (extra) {
+    const labIdx = l1Expanded.findIndex((st) => st.kind === "interactive-lab");
+    const extraStep = {
+      id: "l1-extra-worked-example",
+      pill: `${labIdx > 0 ? labIdx + 1 : l1Expanded.length + 1}. Extra Worked Example`,
+      kind: "chalkboard",
+      visual: extra.exVisual,
+      textbookBox: {
+        ref: extra.exRef,
+        concept: "Read the question calmly, identify the right rule, solve step by step, and always verify your final answer.",
+      },
+      beats: extra.exBeats,
+      cues: [
+        { b: 0, at: 0.15, type: ["ex-1", "Step 1: Read & identify the rule", 1100], color: "yellow" },
+        { b: 2, at: 0.2, type: ["ex-2", "Step 2: Calculate & verify the answer ✓", 1200], color: "green" },
+      ],
+    };
+    if (labIdx >= 0) l1Expanded.splice(labIdx, 0, extraStep);
+    else l1Expanded.push(extraStep);
+  }
+
+  const l2Expanded = ch.levels["2"].map((st) => expandStepForRealTeacherPacing(st, ch.title));
+  if (extra) {
+    l2Expanded.push({
+      id: "l2-teacher-summary",
+      pill: `${l2Expanded.length + 1}. Chapter Summary`,
+      kind: "chalkboard",
+      visual: {
+        kind: "concept-map",
+        title: extra.summaryTitle,
+        items: ["Core Definitions", "Visual Proofs", "Worked Examples", "Exam Traps"],
+      },
+      textbookBox: {
+        ref: ch.textbookRef,
+        concept: "Review every key rule calmly before starting your practice questions.",
+      },
+      beats: extra.summaryBeats,
+      cues: [
+        { b: 0, at: 0.15, type: ["sum-1", `✓ Completed: ${ch.title}`, 1100], color: "green" },
+        { b: 3, at: 0.2, type: ["sum-2", "Ready for Practice & Chapter Test!", 1100], color: "yellow" },
+      ],
+    });
+  }
+
   const doc = {
     id: ch.id,
     model: "3.0",
@@ -1740,8 +2130,11 @@ for (const ch of CHAPTERS) {
     chapter: ch.chapter,
     title: ch.title,
     textbookRef: ch.textbookRef,
-    levels: ch.levels,
+    levels: { "1": l1Expanded, "2": l2Expanded },
   };
+  const totalBeats = [...l1Expanded, ...l2Expanded].reduce((acc, st) => acc + (st.beats?.length || 0), 0);
+  const estMin = ((totalBeats * 14.5 + (l1Expanded.length + l2Expanded.length) * 2.2) / 60).toFixed(1);
+  console.log(`  ${ch.chapter}: ${l1Expanded.length + l2Expanded.length} steps, ${totalBeats} beats (~${estMin} min + lab time)`);
   writeFileSync(join(M3_DIR, `${ch.id}.json`), JSON.stringify(doc, null, 1) + "\n", "utf8");
 }
-console.log("Generated", CHAPTERS.length, "gold-standard CBSE Class 6 Maths Model 2.0 chapters.");
+console.log("Generated", CHAPTERS.length, "real-teacher-paced (10-20 min) CBSE Class 6 Maths Model 2.0 chapters.");

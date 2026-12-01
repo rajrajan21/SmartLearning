@@ -21,10 +21,10 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
   const cInk = lightBoard ? "#0f172a" : "#f1f5f9";
   const cMuted = lightBoard ? "#64748b" : "#94a3b8";
 
-  // Overall reveal progress (instant if paused/scrubbed, progressive if playing)
-  const p0 = !playing && beatProg >= 1 ? 1 : beatIdx > 0 ? 1 : Math.min(1, beatProg * 1.4);
-  const p1 = !playing && beatProg >= 1 ? 1 : beatIdx > 1 ? 1 : beatIdx === 1 ? Math.min(1, beatProg * 1.35) : 0.25;
-  const p2 = !playing && beatProg >= 1 ? 1 : beatIdx >= 2 ? Math.min(1, beatProg * 1.35) : beatIdx === 1 ? 0.3 : 0.15;
+  // Overall reveal progress (instant if paused/scrubbed, calm progressive draw if playing)
+  const p0 = !playing && beatProg >= 1 ? 1 : beatIdx > 0 ? 1 : Math.min(1, beatProg);
+  const p1 = !playing && beatProg >= 1 ? 1 : beatIdx > 1 ? 1 : beatIdx === 1 ? Math.min(1, beatProg) : 0.18;
+  const p2 = !playing && beatProg >= 1 ? 1 : beatIdx >= 2 ? Math.min(1, beatProg) : beatIdx === 1 ? 0.22 : 0.12;
 
   const items = visual.items?.length ? visual.items : ["Concept", "Rule", "Example"];
   const title = visual.title || "";
@@ -284,19 +284,26 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
               const col = colMap[m.color];
               const isPast = m.beat < beatIdx || (!playing && beatProg >= 1);
               if (m.beat > beatIdx && !isPast) return null;
-              const prog = isPast ? 1 : Math.min(1, beatProg * 1.45);
+              // Stagger marks within the same beat smoothly across the full beat duration so students can follow every stroke
+              const sameBeat = visual.marks!.filter((x) => x.beat === m.beat);
+              const posInBeat = Math.max(0, sameBeat.indexOf(m));
+              const totalInBeat = Math.max(1, sameBeat.length);
+              const sliceStart = (posInBeat / totalInBeat) * 0.72;
+              const sliceSpan = Math.max(0.24, (1 / totalInBeat) * 0.85);
+              const prog = isPast ? 1 : Math.max(0, Math.min(1, (beatProg - sliceStart) / sliceSpan));
+              if (!isPast && prog <= 0.01) return null;
               if (m.shape === "rect") {
-                return <rect key={idx} x={m.x} y={m.y} width={m.width} height={m.height} rx="6" fill={col} fillOpacity="0.14" stroke={col} strokeWidth="3" {...dash(prog, (m.width + m.height) * 2.2)} />;
+                return <rect key={idx} x={m.x} y={m.y} width={m.width} height={m.height} rx="6" fill={col} fillOpacity={0.14 * prog} stroke={col} strokeWidth="3" {...dash(prog, (m.width + m.height) * 2.2)} />;
               }
               if (m.shape === "circle") {
-                return <circle key={idx} cx={m.x} cy={m.y} r={m.r} fill={col} fillOpacity="0.14" stroke={col} strokeWidth="3.5" {...dash(prog, Math.max(40, m.r * 6.5))} />;
+                return <circle key={idx} cx={m.x} cy={m.y} r={m.r} fill={col} fillOpacity={0.14 * prog} stroke={col} strokeWidth="3.5" {...dash(prog, Math.max(40, m.r * 6.5))} />;
               }
               if (m.shape === "line") {
                 const len = Math.hypot(m.x2 - m.x, m.y2 - m.y) + 10;
                 return <line key={idx} x1={m.x} y1={m.y} x2={m.x2} y2={m.y2} stroke={col} strokeWidth="3.5" strokeLinecap="round" {...dash(prog, len)} />;
               }
               if (m.shape === "polygon") {
-                return <polygon key={idx} points={m.points.map((pt) => pt.join(",")).join(" ")} fill={col} fillOpacity="0.15" stroke={col} strokeWidth="3.5" strokeLinejoin="round" {...dash(prog, 900)} />;
+                return <polygon key={idx} points={m.points.map((pt) => pt.join(",")).join(" ")} fill={col} fillOpacity={0.15 * prog} stroke={col} strokeWidth="3.5" strokeLinejoin="round" {...dash(prog, 900)} />;
               }
               return (
                 <text key={idx} x={m.x} y={m.y} fill={col} fontSize="15" fontWeight="700" className="m3-svg-chalk" opacity={prog}>
