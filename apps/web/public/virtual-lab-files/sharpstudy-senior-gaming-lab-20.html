@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab-base="dark" data-lab-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -720,6 +720,71 @@
     }
     html[data-embedded] .modal-backdrop { align-items: flex-start; padding-top: clamp(16px, 7vw, 92px); }
   </style>
+<style>
+html { color-scheme: light; }
+html[data-lab-theme="dark"] { color-scheme: dark; }
+.workspace:not([data-tutor-open]) { grid-template-columns: minmax(0, 1fr); }
+.tutor-panel[hidden] { display: none; }
+.lab-tool {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--lab-tool-color, #255a49);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--lab-tool-color, #255a49);
+  font: 700 19px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.lab-tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lab-tool[aria-expanded="true"] { background: var(--lab-tool-color, #255a49); color: var(--surface); }
+.tutor-header { position: relative; padding-right: 55px; }
+.tutor-close { position: absolute; top: 8px; right: 9px; color: #fff; background: #172554; border-color: #bfdbfe; }
+html[data-lab-theme="dark"] { --lab-tool-color: #a7f3d0; }
+
+/* The simulation canvases keep their authored drawing palettes. */
+html[data-lab-theme="dark"][data-lab-base="light"] {
+  --bg: #101525; --surface: #192133; --surface-soft: #131b2b;
+  --border: #3b4964; --text: #eef3fd; --muted: #b6c4da;
+  --primary: #8dbaff; --accent: #83d6ff; --primary-soft: #253551;
+  --purple: #d4bdfe; --purple-soft: #352952;
+  --success: #84e6ac; --success-soft: #163c2d;
+  --warn: #ffd08c; --warn-soft: #3e2d1b; --danger: #ffb4ba; --danger-soft: #48242e;
+  --p1: #8dbaff; --p1-soft: #203c66; --p1-border: #628ac4;
+  --p2: #ff9eba; --p2-soft: #532d43; --p2-border: #a45877;
+  --shadow: 0 10px 30px #080b1470;
+}
+html[data-lab-theme="light"][data-lab-base="dark"] {
+  --bg: #edf3fc; --bg-soft: #f0f5fc; --surface: #fff; --surface-2: #e8effa;
+  --border: #bccbe1; --text: #182741; --muted: #425775;
+  --cyan: #075c83; --blue: #204da8; --purple: #6037a2;
+  --pink: #a01c66; --green: #16663f; --amber: #884b05; --red: #a22b35;
+  --shadow: 0 10px 30px #18304621;
+}
+html[data-lab-theme="light"][data-lab-base="dark"] body { background: var(--bg); }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.topbar, .live-state-pill, .coach-icon, .msg-speak, .modal-card, .modal-top, .modal-footer, .chat-input-row, .chat-input-row input, .search-box, .search-input, .control-box, .lab-header, .missions-bar, .deep-drawer, .deep-box, .choice-card:not(.active), .lab-tab:not(.active), .filter-pill:not(.active), .chip, .cls-tag, .mode-switch, .btn:not(.btn-primary):not(.active):not(.tutor-close), .step-dot) {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.brand h1, .lab-title-group h2, .coach-title, .coach-text, .control-head, .control-head .badge, .missions-label, .deep-box h4, .deep-box p, .modal-body p, .modal-body h4, .pill-tag, .board-badge) { color: var(--text); }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.mission-chip, .btn-voice.active, .xp-pill, .metric-pill, .status-badge.good) { color: #154d38; }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.btn-sfx.active, .status-badge, .mission-chip.active:not(.done)) { color: #16456d; }
+html[data-lab-theme="light"][data-lab-base="dark"] .btn.btn-save { background: #6336a3; color: #fff; }
+html[data-lab-theme="light"][data-lab-base="dark"] .subj-btn:not(.active):hover { color: var(--text); }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.btn-primary, .lab-tab.active, .choice-card.active, .filter-pill.active) { background: #4440a2; color: #fff; }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.btn-primary, .lab-tab.active, .choice-card.active, .filter-pill.active) :is(small, .cls-tag) { color: #fff; }
+html[data-lab-theme="dark"][data-lab-base="light"] :is(.topbar, .live-state-pill, .coach-icon, .msg-speak, .modal-card, .modal-top, .modal-footer, .chat-input-row, .chat-input-row input, .search-box, .search-input, .control-box, .lab-header, .missions-bar, .deep-drawer, .deep-box, .choice-card:not(.active), .lab-pill:not(.active), .filter-pill:not(.active), .chip, .coach-bar, .btn:not(.btn-primary):not(.active):not(.tutor-close), .step-dot) {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-lab-theme="dark"][data-lab-base="light"] :is(.brand h1, .lab-title-group h2, .coach-title, .coach-text, .control-head, .control-head .badge, .missions-label, .deep-box h4, .deep-box p, .modal-body p, .modal-body h4) { color: var(--text); }
+html[data-lab-theme="dark"][data-lab-base="light"] :is(.btn-primary, .lab-pill.active, .choice-card.active, .filter-pill.active) { background: #29479e; color: #fff; }
+html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { color: #dbeafe; }
+</style>
 </head>
 <body>
 
@@ -739,6 +804,8 @@
       </div>
 
       <div class="top-actions">
+        <button class="lab-tool" id="labTutorToggle" type="button" aria-label="Open Lab Tutor" title="Open Lab Tutor" aria-controls="labTutor" aria-expanded="false">?</button>
+        <button class="lab-tool" id="labThemeToggle" type="button" aria-label="Switch lab theme" title="Switch lab theme">◐</button>
         <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
         <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
         <button class="btn btn-sfx active" id="sfxToggleBtn" onclick="toggleSfx()">🎵 SFX On</button>
@@ -822,8 +889,9 @@
     </section>
 
     <!-- RIGHT COLUMN: DOCKED GEMINI AI VIVA & LAB TUTOR -->
-    <aside class="tutor-panel">
+    <aside class="tutor-panel" id="labTutor" aria-label="Lab Tutor" hidden>
       <div class="tutor-header">
+        <button class="lab-tool tutor-close" id="labTutorClose" type="button" aria-label="Close Lab Tutor">×</button>
         <h3>✨ Lab Tutor</h3>
         <p>Live Telemetry • Board Formulas • Viva Voce Coach</p>
       </div>
@@ -1551,6 +1619,7 @@
     }
 
     function replayCoachAudio() {
+      if (activeLabId === 'optics') return speakOpticsMode();
       VoiceEngine.speak(lastCoachSpeech, { slow: false });
     }
 
@@ -1640,8 +1709,8 @@
           <div class="control-box" id="ctrlOptMode">
             <div class="control-head"><span>1. Instrument</span><span class="badge">${op.mode}</span></div>
             <div class="choice-grid">
-              <button class="choice-card ${op.mode==='Microscope'?'active':''}" id="btnOptMic" onclick="S.optics={mode:'Microscope',fo:2.0,fe:4.0,tube:16}; renderControls(); updateLabState(true);"><strong>🔬 Microscope</strong><small>Cell</small></button>
-              <button class="choice-card ${op.mode==='Telescope'?'active':''}" id="btnOptTel" onclick="S.optics={mode:'Telescope',fo:80,fe:4.0,tube:84}; renderControls(); updateLabState(true);"><strong>🔭 Telescope</strong><small>Saturn</small></button>
+              <button class="choice-card ${op.mode==='Microscope'?'active':''}" id="btnOptMic" onclick="S.optics={mode:'Microscope',fo:2.0,fe:4.0,tube:16}; renderControls(); updateLabState(false); speakOpticsMode();"><strong>🔬 Microscope</strong><small>Cell</small></button>
+              <button class="choice-card ${op.mode==='Telescope'?'active':''}" id="btnOptTel" onclick="S.optics={mode:'Telescope',fo:80,fe:4.0,tube:84}; renderControls(); updateLabState(false); speakOpticsMode();"><strong>🔭 Telescope</strong><small>Saturn</small></button>
             </div>
           </div>
           <div class="control-box" id="ctrlOptFo">
@@ -3052,10 +3121,17 @@
       speakCurrentConcept();
     }
     const malarBriefings = {"lcr":[{"text":"1. Reactance Tug-of-War (XL vs XC). An Inductor (L) resists fast AC changes, while a Capacitor (C) resists slow AC changes. They pull voltage phasors in exact opposite directions!","id":"234ff7234fb98b95"},{"text":"2. Resonance: XL Cancels XC!. Tune AC frequency until XL = XC! The opposite phasors cancel out, impedance drops to just R, and maximum current blasts power to the radio tower!","id":"307ba6e6f6a803c9"},{"text":"3. Sharpness & Radio Tuning. This exact resonance principle lets your car radio lock onto one station frequency while rejecting all other stations!","id":"b5ba7676939c9de1"}],"cyclotron":[{"text":"1. Two Hollow Metal Dees. Protons spin inside two D-shaped chambers bathed in a perpendicular magnetic field B that curves them into semicircles.","id":"bd85ae1f35548a4e"},{"text":"2. Electric Kick Across the Gap. Every time a proton crosses the central gap, the alternating voltage flips polarity and kicks it faster — making its spiral radius grow larger!","id":"19bb92da8189e5bc"},{"text":"3. Target Collision!. Once the proton spirals out to the outer rim, it shoots out the deflector window and smashes the glowing target!","id":"73387429fc1e0aa3"}],"optics":[{"text":"1. Two Lenses Work Together. Both Microscopes and Telescopes use an Objective lens (front) and an Eyepiece lens (near your eye) to multiply magnification!","id":"b0f1e92c1a511c32"},{"text":"2. Compound Microscope (Tiny Cells). Uses a short focal-length objective to magnify a nearby microscopic cell up to 50×–100×!","id":"8530e6a7a187d14a"},{"text":"3. Astronomical Telescope (Distant Saturn). Uses a long focal-length objective (fo) and short eyepiece (fe) so M = fo / fe brings distant planets into crisp focus!","id":"4297b2731b6ac29b"}],"rutherford":[{"text":"1. Rutherford’s Gold Foil Surprise. Firing positive alpha particles at thin gold foil: almost all zip straight through empty space, but a rare head-on hit bounces right back!","id":"ff0f700aa54c62fc"},{"text":"2. Bohr’s Quantized Energy Levels. Electrons orbit only in fixed energy shells (n = 1, 2, 3, 4, 5). Jumping down releases a photon of exact color!","id":"2f0e34b54b6f1064"},{"text":"3. Visible Balmer Rainbow. Drops to n = 2 emit visible Balmer photons: n=3→2 is glowing Red (656nm), n=4→2 is Cyan (486nm), and n=5→2 is Violet!","id":"bae95cb557ad515a"}],"escape":[{"text":"1. Crash vs. Circular Orbit. Launch too slowly and gravity pulls the rocket down. Hit orbital speed vo (7.9 km/s on Earth) and it circles the planet endlessly!","id":"9f80a034ba6138c8"},{"text":"2. Elliptical Orbit. Launch between vo and ve (e.g. 9.5 km/s) and the satellite swings out into a stretched oval ellipse!","id":"3a073ea4e14f2ebf"},{"text":"3. Escape Velocity (ve = √2·vo). Hit 11.2 km/s on Earth (or just 2.4 km/s on the Moon!) and the rocket breaks free of gravity into deep space!","id":"7bc995c98133a2a2"}],"doppler":[{"text":"1. Bunching Wavefronts. As a siren or jet races forward, it chases its own sound waves — squishing wavefronts in front (higher pitch) and stretching them behind (lower pitch)!","id":"8d41871c1c64817d"},{"text":"2. Breaking Mach 1.0 (Sound Barrier). At Mach 1.0 (343 m/s), the jet catches up to its own sound waves, piling them into a super-dense pressure wall!","id":"b10574edd984cb1b"},{"text":"3. Supersonic Mach Cone. Above Mach 1.0, the jet outruns its own sound, trailing a glowing V-shaped Mach Cone that hits observers as a thunderous Sonic Boom!","id":"ef4047e9614754c4"}],"logic":[{"text":"1. Binary Signals (0 = OFF, 1 = ON). Computers think in neon electrical pulses: 0 means LOW voltage (off) and 1 means HIGH voltage (on).","id":"258f0c1edaefa2f1"},{"text":"2. Basic & Universal Gates. Swap between AND, OR, NOT, NAND, NOR, and XOR gates to watch how neon pulses combine to unlock the Cyber-Vault!","id":"f07bb2d0b5c8e1c3"},{"text":"3. Live Truth Table. Every toggle highlights the exact active row in the Boolean Truth Table on screen!","id":"318b753648015a82"}],"vsepr":[{"text":"1. Electron Pairs Push Each Other Away. Negative electron clouds around a central atom repel each other into symmetric 3D shapes like Trigonal Planar (120°) and Tetrahedral (109.5°)!","id":"77132fb2e4567cd2"},{"text":"2. Lone Pairs Are Extra Bulky!. Replacing a bond with a glowing Lone Pair squeezes the remaining bonds closer together: CH₄ (109.5°) → NH₃ (107°) → H₂O (104.5°)!","id":"3e81a9dd76dae23a"},{"text":"3. 3D Rotating Molecules. Switch between 5 classic CBSE molecules and watch them rotate live in 3D with glowing lone-pair lobes!","id":"5af9708d10ff344d"}],"buffer":[{"text":"1. Plain Water Has Zero Defense. Drop strong HCl acid into Plain Water and pH crashes from 7.0 straight down to 2.0!","id":"61dc1e9991c52826"},{"text":"2. Meet the Buffer Shield Team. An Acetate Buffer holds both Weak Acid (CH₃COOH) and Acetate Ions (CH₃COO⁻) ready to neutralize both acid and base attacks!","id":"d34ce12f8f78fb21"},{"text":"3. Defending Human Blood & Labs. This exact buffer chemistry keeps your human blood safely locked at pH 7.4!","id":"731457e7c72b974c"}],"electroplating":[{"text":"1. Key at Cathode (−), Pure Metal at Anode (+). Positive metal ions (Cu²⁺ or Ag⁺) swim toward the negative Cathode key, gain electrons, and coat it in gleaming metal!","id":"b678fbce581b2e6c"},{"text":"2. Faraday’s Law: m = Z × I × t. Higher Current (I) and longer Time (t) pass more Coulombs of charge, plating a thicker, heavier metallic layer!","id":"2115c20dca02447e"},{"text":"3. Copper vs. Silver Equivalent Weight. Because Silver has a higher electrochemical equivalent Z than Copper, the same current plates over 3× more mass of Silver!","id":"87ba7e3f8bb31e1f"}],"maxwell":[{"text":"1. Not All Molecules Have the Same Speed. In any gas, some molecules crawl, most move at medium speed, and a few super-fast ones sit in the high-energy tail!","id":"0c268420ab7f66e6"},{"text":"2. Crossing the Activation Energy (Ea) Wall. Only molecules in the glowing green shaded zone past Ea collide hard enough to react!","id":"260f97124d0bc817"},{"text":"3. Heat vs. Catalyst Superpower. Heating shifts the whole curve right; adding a Catalyst moves the Ea wall LEFT — unlocking a huge wave of reacting molecules!","id":"2225aaab5c37ec8c"}],"lattice":[{"text":"1. Three Classic Cubic Unit Cells. Explore 3D-rotating Simple Cubic (SC), Body-Centered (BCC), and Face-Centered (FCC) crystal structures!","id":"14197d731279b46c"},{"text":"2. Counting Shared Atoms (Z). Each corner contributes 1/8, each face center contributes 1/2, and a body center contributes 1 full atom!","id":"919f1404d6f31c0a"},{"text":"3. Packing Efficiency. FCC packs spheres tightest at 74% (like Gold & Copper), BCC packs at 68% (Iron), and SC at 52.4%!","id":"6bb8b52f3152e3cf"}],"sn1sn2":[{"text":"1. SN2: One-Step Backside Attack. On an uncrowded 1° carbon, the Nucleophile (OH⁻) attacks from the back while the Leaving Group (Br⁻) pops off the front!","id":"213b5c98be4935df"},{"text":"2. Walden Umbrella Inversion. Just like an umbrella flipping inside-out in a gust of wind, the three bonds invert 100%!","id":"11b77a90925307a3"},{"text":"3. SN1: Two-Step Planar Carbocation. On a crowded 3° carbon, Br⁻ leaves first, creating a flat carbocation that OH⁻ can attack equally from left or right (50:50 Racemic)!","id":"465579af5a65ffe8"}],"carnot":[{"text":"1. Four Reversible Thermodynamic Strokes. Watch the glowing piston expand and compress while a live tracer loops around the Pressure-Volume (P-V) diagram!","id":"496aae89a21a701b"},{"text":"2. Enclosed Area = Useful Work (W). The glowing shaded area inside the P-V loop equals the exact mechanical work extracted each cycle!","id":"94513afbe1bcde83"},{"text":"3. Efficiency η = 1 − TC / TH. Boost Hot Source TH and cool Cold Sink TC (in Kelvin!) to maximize efficiency!","id":"0a538fdade2932fe"}],"dogma":[{"text":"1. Step 1: Transcription (DNA → mRNA). RNA Polymerase unzips the DNA double helix and builds a single-stranded mRNA copy using Uracil (U) in place of Thymine!","id":"c48c653556536b7c"},{"text":"2. Step 2: Translation at the Ribosome. The mRNA slides into the Ribosome factory, which reads genetic letters 3 at a time (Codons like AUG, GGC, UUU)!","id":"42cfc1fcc2c3e933"},{"text":"3. Assembling the Protein Chain. Matching tRNA carriers dock and snap Amino Acids together into a glowing polypeptide protein!","id":"70f53210444e1679"}],"action":[{"text":"1. Resting Potential (−70 mV). At rest, your neuron membrane is polarized at −70 mV with Na⁺ waiting outside and K⁺ inside.","id":"d582daa7001a0f52"},{"text":"2. Depolarization Spike (+30 mV). Fire a strong stimulus past −55 mV! Na⁺ channels burst open and the oscilloscope shoots up to +30 mV!","id":"29c0dc19f0872333"},{"text":"3. Saltatory Jumping Along Myelin. In myelinated axons, the nerve impulse leaps rapidly from Node to Node of Ranvier — up to 10× faster!","id":"e3d600c5eb4f396c"}],"pcr":[{"text":"1. Denaturation (94°C). High heat breaks hydrogen bonds, unzipping double-stranded DNA into two single templates!","id":"5772e98a2f1d5eb2"},{"text":"2. Annealing (55°C). Cooling lets short DNA Primers lock onto the exact target region!","id":"93b409dfa9bcdf8d"},{"text":"3. Extension (72°C) & 2ⁿ Growth. Heat-proof Taq Polymerase zips along both strands, doubling DNA every cycle: 1 → 2 → 4 → 8 → 16 → 32!","id":"a8d1a302ddf73b00"}],"cardiac":[{"text":"1. Four-Chamber Double Circulation. Blue deoxygenated blood enters Right Atrium → Right Ventricle → Lungs; Red oxygenated blood enters Left Atrium → Left Ventricle → Body!","id":"b38bd5ae6ec8370a"},{"text":"2. Live Scrolling P-QRS-T ECG. Watch the neon green hospital ECG trace P (Atria contract), QRS (Ventricles pump), and T (Ventricles reset) in perfect sync!","id":"a7a784ab79a1e45f"},{"text":"3. Exercise Mode Boost. Switch to Exercise Mode to see Heart Rate climb to 140 BPM and Cardiac Output (SV × HR) surge!","id":"029f9728b8953281"}],"lightrxn":[{"text":"1. Photons Excite Chlorophyll (PS-II). Fire sunlight photons at Photosystem II to split water (releasing O₂!) and launch glowing electrons down the membrane!","id":"bd176b91eb4995da"},{"text":"2. Proton (H⁺) Gradient Builds Up. As electrons race through Cytochrome b6f to PS-I (forming NADPH), H⁺ protons pile up inside the thylakoid lumen!","id":"53e4df5a90d0e8f3"},{"text":"3. Spinning ATP Synthase Turbine. Protons rush back through ATP Synthase, spinning the rotor to forge glowing ATP energy coins!","id":"178a7c02ab18ee5a"}],"lacoperon":[{"text":"1. Default State: Operon OFF (Repressor Locked). When no Lactose is around, bacteria save energy! The red Repressor locks onto the Operator like a roadblock, stopping RNA Polymerase.","id":"7e793ac69dd29f2b"},{"text":"2. Lactose Unlocks the Switch!. Add Lactose! Glowing Lactose molecules bind to the Repressor, changing its shape so it pops off the DNA!","id":"84b58f3d4baf7341"},{"text":"3. Full Transcription (lacZ, lacY, lacA). With Low Glucose + Lactose present, RNA Polymerase zooms across the DNA, producing β-galactosidase to digest Lactose!","id":"042b2630f9c3ecb6"}]};
+    function speakOpticsMode() {
+      const clip = malarBriefings.optics[S.optics.mode === 'Microscope' ? 1 : 2];
+      playMalar(clip, clip.text, false);
+    }
+
     function speakCurrentConcept() {
       const s = LABS.find(l => l.id === activeLabId).concepts[modalStep];
-      const text = `${s.t}. ${s.d}`;
-      const clip = malarBriefings[activeLabId]?.[modalStep];
+      playMalar(malarBriefings[activeLabId]?.[modalStep], `${s.t}. ${s.d}`, true);
+    }
+
+    function playMalar(clip, text, allowFallback) {
       if (!VoiceEngine.enabled) return;
       if (clip?.text !== text || location.protocol === 'file:') {
         return VoiceEngine.speak(text);
@@ -3066,7 +3142,9 @@
       audio.playbackRate = 1;
       const fallback = () => {
         if (VoiceEngine.currentAudio !== audio) return;
-        VoiceEngine.speak(text);
+        VoiceEngine.stop();
+        if (allowFallback) VoiceEngine.speak(text);
+        else document.getElementById('coachText').textContent = 'Malar audio is unavailable. Select Replay to try again.';
       };
       audio.onerror = fallback;
       void audio.play().catch(fallback);
@@ -3204,5 +3282,52 @@
       mainLoop();
     };
   </script>
+<script>
+(() => {
+  const workspace = document.querySelector(".workspace");
+  const tutor = document.getElementById("labTutor");
+  const openButton = document.getElementById("labTutorToggle");
+  const closeButton = document.getElementById("labTutorClose");
+  const themeButton = document.getElementById("labThemeToggle");
+  const root = document.documentElement;
+
+  function showTutor(open) {
+    tutor.hidden = !open;
+    workspace.toggleAttribute("data-tutor-open", open);
+    openButton.setAttribute("aria-expanded", String(open));
+    openButton.setAttribute("aria-label", open ? "Close Lab Tutor" : "Open Lab Tutor");
+    openButton.title = open ? "Close Lab Tutor" : "Open Lab Tutor";
+    if (open) {
+      tutor.scrollIntoView({ block: "nearest" });
+      closeButton.focus({ preventScroll: true });
+    } else {
+      openButton.focus();
+    }
+  }
+
+  function setTheme(theme) {
+    root.dataset.labTheme = theme;
+    const next = theme === "dark" ? "light" : "dark";
+    const label = "Switch to " + next + " mode";
+    themeButton.textContent = theme === "dark" ? "☀" : "☾";
+    themeButton.setAttribute("aria-label", label);
+    themeButton.title = label;
+  }
+
+  const siteTheme = new URLSearchParams(location.search).get("theme");
+  setTheme(siteTheme === "light" || siteTheme === "dark"
+    ? siteTheme
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  themeButton.addEventListener("click", () => {
+    const theme = root.dataset.labTheme === "dark" ? "light" : "dark";
+    setTheme(theme);
+  });
+  openButton.addEventListener("click", () => showTutor(tutor.hidden));
+  closeButton.addEventListener("click", () => showTutor(false));
+  tutor.addEventListener("keydown", event => {
+    if (event.key === "Escape") showTutor(false);
+  });
+})();
+</script>
 </body>
 </html>

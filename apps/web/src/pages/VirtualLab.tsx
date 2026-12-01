@@ -141,6 +141,10 @@ export function CompactVirtualLabPage() {
 }
 
 function Experiment({ lab, back }: { lab: typeof labs[number]; back: string }) {
+  const { mode } = useSettings();
+  const [themeOverride, setThemeOverride] = useState<"light" | "dark" | null>(null);
+  const theme = themeOverride ?? mode;
+  const nextTheme = theme === "light" ? "dark" : "light";
   const [step, setStep] = useState(seen(lab.id) ? -1 : 0);
   const [playing, setPlaying] = useState(false);
   const [audioError, setAudioError] = useState(false);
@@ -166,10 +170,13 @@ function Experiment({ lab, back }: { lab: typeof labs[number]; back: string }) {
     const player = audio.current;
     return () => { audioRequest.current++; player?.pause(); };
   }, []);
-  return <div className="paper vl">
+  return <div className="paper vl vl-compact" data-lab-theme={theme}>
     <header className="vl-title">
       <div><Link href="/virtual-lab">← {back}</Link><h1>{lab.title}</h1><p>{lab.level} · {lab.description}</p></div>
-      <button className="btn ghost" type="button" onClick={() => { stop(); setStep(0); }}>How to use</button>
+      <div className="vl-compact-tools">
+        <button className="btn ghost" type="button" aria-label={`Switch to ${nextTheme} mode`} onClick={() => setThemeOverride(nextTheme)}>{theme === "light" ? "☾" : "☀"}</button>
+        <button className="btn ghost" type="button" onClick={() => { stop(); setStep(0); }}>How to use</button>
+      </div>
     </header>
     <audio ref={audio} preload="none" onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setAudioError(true); }} />
     {lab.id === "transformer" ? <Transformer onVoice={play} active={playing ? activeCue : null} /> : <Chemistry onVoice={play} active={playing ? activeCue : null} />}

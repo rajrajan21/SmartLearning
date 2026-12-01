@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { defaults, PALETTES, publicSettings, type SettingValue } from "@studysmart/shared";
 import { store } from "./storage";
-import { applyTheme } from "./theme";
+import { applyTheme, resolveMode } from "./theme";
 import { useThemePref } from "./appview";
 import type { Lang, Named } from "./i18n";
 import { pickName } from "./i18n";
@@ -11,6 +11,7 @@ interface Ctx {
   values: Values;
   get<T extends SettingValue = boolean>(key: string): T;
   lang: Lang;
+  mode: "light" | "dark";
   setLang(l: Lang): void;
   /** localized text setting in the current language */
   text(key: string): string;
@@ -63,6 +64,7 @@ export function SettingsProvider({ children, override, waitForLatest }: { childr
 
   const values = useMemo(() => ({ ...fetched, ...(override ?? {}) }), [fetched, override]);
   const themePref = useThemePref();
+  const mode = resolveMode(String((values["app.theme.control"] !== false && themePref) || values["theme.mode"]), prefersDark);
   const [{ owner: paletteOwner, palette }, setPaletteState] = useState<{ owner: string | null; palette: string }>({ owner: null, palette: "" });
   const setPaletteOwner = useCallback((owner: string | null) => {
     const saved = owner ? store.get(`ss_palette:${owner}`) : "";
@@ -94,6 +96,6 @@ export function SettingsProvider({ children, override, waitForLatest }: { childr
   }, [values, effectiveLang]);
   const name = useCallback((n: Named) => pickName(n, effectiveLang, values["lang.fallbackToEnglish"] !== false), [effectiveLang, values]);
 
-  const ctx = useMemo<Ctx>(() => ({ values, get, lang: effectiveLang, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner }), [values, get, effectiveLang, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner]);
+  const ctx = useMemo<Ctx>(() => ({ values, get, lang: effectiveLang, mode, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner }), [values, get, effectiveLang, mode, setLang, text, name, online, palette, paletteOwner, setPalette, setPaletteOwner]);
   return <SettingsContext.Provider value={ctx}>{settled ? children : null}</SettingsContext.Provider>;
 }

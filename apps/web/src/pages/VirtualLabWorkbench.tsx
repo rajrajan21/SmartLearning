@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
+import { useSettings } from "../lib/settings";
 
 export const packs = {
   1: "/virtual-lab-files/sharpstudy-10-virtual-labs.html",
@@ -183,6 +184,7 @@ export const workbenches: Entry[] = [
 ];
 
 export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: string }) {
+  const { mode } = useSettings();
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(980);
   const [, navigate] = useLocation();
@@ -215,7 +217,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   const filter = entry.topic
     ? (topic === entry.topic ? "&topic=" + entry.topic : "")
     : (subject === entry.subject ? "&subject=" + entry.subject : "");
-  const url = packs[entry.pack] + "?lab=" + entry.simulation + filter;
+  const url = packs[entry.pack] + "?lab=" + entry.simulation + filter + "&theme=" + mode;
   return <section className="vl-workbench-page">
     <div className="vl-workbench-nav">
       <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "") + ((entry.pack === "arena" || entry.pack === "juniorGaming" || entry.pack === "seniorGaming") ? "&pack=" + entry.pack : "")}>← {back}</Link>

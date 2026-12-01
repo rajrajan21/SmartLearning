@@ -195,7 +195,11 @@
 .papers-catalog .papers-list > li { display: flex; min-width: 0; }
 .papers-catalog .papers-card { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .papers-count { margin-block: .5rem; color: var(--muted); }
-[data-classroom-lesson] > :is(.top,.foot,.tabbar,.app-pill,.banner) { display: none !important; }
+[data-classroom-lesson] > :is(.top,.foot,.tabbar,.app-pill,.banner),
+[data-lab-workbench] > :is(.top,.foot,.tabbar,.app-pill,.banner,.appbar) { display: none !important; }
+[data-lab-workbench] > .body-row > :not(.page) { display: none; }
+[data-lab-workbench] > .body-row { display: block; margin-block: 0; }
+[data-lab-workbench] .page { padding-block: .35rem; margin-block: 0; }
 [data-classroom-lesson] .page > .classroom { padding: clamp(.65rem,2vw,1.4rem); margin-block-start: 0; }
 [data-classroom-lesson] .classroom > h1 { font-size: clamp(1.25rem,2.4vw,2.15rem); line-height: 1.15; margin-block: .35rem; }
 [data-classroom-lesson] .classroom > p { margin-block: .35rem; }

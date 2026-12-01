@@ -1,5 +1,16 @@
 .vl { --vl-line: var(--line, #cbdad1); --vl-ink: var(--ink, #152e27); }
 .vl h1 { margin: .4rem 0; }
+.vl-compact-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.vl-compact[data-lab-theme="dark"] {
+  color-scheme: dark; --surface: #192133; --ink: #eef3fd; --brand: #a7e9d2; --rule: #435471;
+  background: var(--surface); color: var(--ink); --vl-line: var(--rule);
+}
+.vl-compact[data-lab-theme="light"] {
+  color-scheme: light; --surface: #fff; --ink: #17273c; --brand: #255a49; --rule: #cad7e4;
+  background: var(--surface); color: var(--ink); --vl-line: var(--rule);
+}
+.vl-compact .vl-title h1 { color: var(--ink); background: none; -webkit-text-fill-color: currentColor; }
+.vl-compact .vl-title a, .vl-compact .btn.ghost { color: var(--brand); }
 .vl select { min-height: 44px; padding: .35rem .75rem; max-width: 100%; }
 .vl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
 .vl-card { border: 1px solid var(--vl-line); border-radius: 1rem; overflow: hidden; text-decoration: none; color: inherit; }

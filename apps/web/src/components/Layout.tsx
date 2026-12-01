@@ -57,8 +57,9 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
   useEffect(() => { const r = document.documentElement; if (app) r.setAttribute("data-app", "true"); else r.removeAttribute("data-app"); return () => r.removeAttribute("data-app"); }, [app]);
   const picker = s.get<string>("layout.picker");
   const classroomLesson = loc.startsWith("/classroom/");
+  const labWorkbench = /^\/virtual-lab\/[^/]+\/?$/.test(loc);
   const libraryReader = /^\/library\/(?!contribute(?:\/|$)|my-contributions(?:\/|$))[^/]+\/?$/.test(loc);
-  const onLesson = loc.startsWith("/virtual-lab/") || libraryReader || classroomLesson || loc.endsWith("/learn") || loc.startsWith("/books/") || loc.startsWith("/play/");
+  const onLesson = labWorkbench || libraryReader || classroomLesson || loc.endsWith("/learn") || loc.startsWith("/books/") || loc.startsWith("/play/");
   const banner = s.get("home.announcement.show") && s.text("home.announcement.text");
   const prepareLink = (event: { target: EventTarget | null }) => {
     if (maintenance || !(event.target instanceof Element)) return;
@@ -69,7 +70,7 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
   return (
     <PresetContext.Provider value={preset}>
     <SpotlightProvider board={activeBoard}>
-    <div className="shell" onPointerOver={prepareLink} onPointerDown={prepareLink} onFocus={prepareLink} data-site-preset={preset} data-classroom-lesson={classroomLesson || undefined} data-classroom-fit={classroomLesson && s.get("classroom.fitViewport") !== false ? "true" : undefined} data-route={loc.endsWith("/learn") || (preset !== "classic" && loc.startsWith("/classroom/")) ? "lesson" : preset !== "classic" && /^\/[^/]+\/\d+\/[^/]+$/.test(loc) ? "subject" : undefined}>
+    <div className="shell" onPointerOver={prepareLink} onPointerDown={prepareLink} onFocus={prepareLink} data-site-preset={preset} data-classroom-lesson={classroomLesson || undefined} data-lab-workbench={labWorkbench || undefined} data-classroom-fit={classroomLesson && s.get("classroom.fitViewport") !== false ? "true" : undefined} data-route={loc.endsWith("/learn") || (preset !== "classic" && loc.startsWith("/classroom/")) ? "lesson" : preset !== "classic" && /^\/[^/]+\/\d+\/[^/]+$/.test(loc) ? "subject" : undefined}>
       <ScrollToTop />
       <ScrollAids />
       <InstallPopup />

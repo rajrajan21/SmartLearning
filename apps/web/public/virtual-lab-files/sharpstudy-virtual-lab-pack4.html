@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab-base="light" data-lab-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
@@ -631,6 +631,71 @@
       padding-top: clamp(16px, 7vw, 92px);
     }
   </style>
+<style>
+html { color-scheme: light; }
+html[data-lab-theme="dark"] { color-scheme: dark; }
+.workspace:not([data-tutor-open]) { grid-template-columns: minmax(0, 1fr); }
+.tutor-panel[hidden] { display: none; }
+.lab-tool {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--lab-tool-color, #255a49);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--lab-tool-color, #255a49);
+  font: 700 19px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.lab-tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lab-tool[aria-expanded="true"] { background: var(--lab-tool-color, #255a49); color: var(--surface); }
+.tutor-header { position: relative; padding-right: 55px; }
+.tutor-close { position: absolute; top: 8px; right: 9px; color: #fff; background: #172554; border-color: #bfdbfe; }
+html[data-lab-theme="dark"] { --lab-tool-color: #a7f3d0; }
+
+/* The simulation canvases keep their authored drawing palettes. */
+html[data-lab-theme="dark"][data-lab-base="light"] {
+  --bg: #101525; --surface: #192133; --surface-soft: #131b2b;
+  --border: #3b4964; --text: #eef3fd; --muted: #b6c4da;
+  --primary: #8dbaff; --accent: #83d6ff; --primary-soft: #253551;
+  --purple: #d4bdfe; --purple-soft: #352952;
+  --success: #84e6ac; --success-soft: #163c2d;
+  --warn: #ffd08c; --warn-soft: #3e2d1b; --danger: #ffb4ba; --danger-soft: #48242e;
+  --p1: #8dbaff; --p1-soft: #203c66; --p1-border: #628ac4;
+  --p2: #ff9eba; --p2-soft: #532d43; --p2-border: #a45877;
+  --shadow: 0 10px 30px #080b1470;
+}
+html[data-lab-theme="light"][data-lab-base="dark"] {
+  --bg: #edf3fc; --bg-soft: #f0f5fc; --surface: #fff; --surface-2: #e8effa;
+  --border: #bccbe1; --text: #182741; --muted: #425775;
+  --cyan: #075c83; --blue: #204da8; --purple: #6037a2;
+  --pink: #a01c66; --green: #16663f; --amber: #884b05; --red: #a22b35;
+  --shadow: 0 10px 30px #18304621;
+}
+html[data-lab-theme="light"][data-lab-base="dark"] body { background: var(--bg); }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.topbar, .live-state-pill, .coach-icon, .msg-speak, .modal-card, .modal-top, .modal-footer, .chat-input-row, .chat-input-row input, .search-box, .search-input, .control-box, .lab-header, .missions-bar, .deep-drawer, .deep-box, .choice-card:not(.active), .lab-tab:not(.active), .filter-pill:not(.active), .chip, .cls-tag, .mode-switch, .btn:not(.btn-primary):not(.active):not(.tutor-close), .step-dot) {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.brand h1, .lab-title-group h2, .coach-title, .coach-text, .control-head, .control-head .badge, .missions-label, .deep-box h4, .deep-box p, .modal-body p, .modal-body h4, .pill-tag, .board-badge) { color: var(--text); }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.mission-chip, .btn-voice.active, .xp-pill, .metric-pill, .status-badge.good) { color: #154d38; }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.btn-sfx.active, .status-badge, .mission-chip.active:not(.done)) { color: #16456d; }
+html[data-lab-theme="light"][data-lab-base="dark"] .btn.btn-save { background: #6336a3; color: #fff; }
+html[data-lab-theme="light"][data-lab-base="dark"] .subj-btn:not(.active):hover { color: var(--text); }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.btn-primary, .lab-tab.active, .choice-card.active, .filter-pill.active) { background: #4440a2; color: #fff; }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.btn-primary, .lab-tab.active, .choice-card.active, .filter-pill.active) :is(small, .cls-tag) { color: #fff; }
+html[data-lab-theme="dark"][data-lab-base="light"] :is(.topbar, .live-state-pill, .coach-icon, .msg-speak, .modal-card, .modal-top, .modal-footer, .chat-input-row, .chat-input-row input, .search-box, .search-input, .control-box, .lab-header, .missions-bar, .deep-drawer, .deep-box, .choice-card:not(.active), .lab-pill:not(.active), .filter-pill:not(.active), .chip, .coach-bar, .btn:not(.btn-primary):not(.active):not(.tutor-close), .step-dot) {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-lab-theme="dark"][data-lab-base="light"] :is(.brand h1, .lab-title-group h2, .coach-title, .coach-text, .control-head, .control-head .badge, .missions-label, .deep-box h4, .deep-box p, .modal-body p, .modal-body h4) { color: var(--text); }
+html[data-lab-theme="dark"][data-lab-base="light"] :is(.btn-primary, .lab-pill.active, .choice-card.active, .filter-pill.active) { background: #29479e; color: #fff; }
+html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { color: #dbeafe; }
+</style>
 </head>
 <body>
 
@@ -653,6 +718,8 @@
       </div>
 
       <div class="top-actions">
+        <button class="lab-tool" id="labTutorToggle" type="button" aria-label="Open Lab Tutor" title="Open Lab Tutor" aria-controls="labTutor" aria-expanded="false">?</button>
+        <button class="lab-tool" id="labThemeToggle" type="button" aria-label="Switch lab theme" title="Switch lab theme">◐</button>
         <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
         <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
         <button class="btn btn-save" onclick="saveHtmlFile()" title="Download Pack 4 as a standalone HTML file">⬇️ Save HTML</button>
@@ -710,8 +777,9 @@
     </section>
 
     <!-- RIGHT COLUMN: DOCKED GEMINI AI LAB TUTOR -->
-    <aside class="tutor-panel">
+    <aside class="tutor-panel" id="labTutor" aria-label="Lab Tutor" hidden>
       <div class="tutor-header">
+        <button class="lab-tool tutor-close" id="labTutorClose" type="button" aria-label="Close Lab Tutor">×</button>
         <h3>✨ Sharp Teacher AI</h3>
         <p>Built-in lab explanations</p>
       </div>
@@ -3044,5 +3112,52 @@
       mainLoop();
     };
   </script>
+<script>
+(() => {
+  const workspace = document.querySelector(".workspace");
+  const tutor = document.getElementById("labTutor");
+  const openButton = document.getElementById("labTutorToggle");
+  const closeButton = document.getElementById("labTutorClose");
+  const themeButton = document.getElementById("labThemeToggle");
+  const root = document.documentElement;
+
+  function showTutor(open) {
+    tutor.hidden = !open;
+    workspace.toggleAttribute("data-tutor-open", open);
+    openButton.setAttribute("aria-expanded", String(open));
+    openButton.setAttribute("aria-label", open ? "Close Lab Tutor" : "Open Lab Tutor");
+    openButton.title = open ? "Close Lab Tutor" : "Open Lab Tutor";
+    if (open) {
+      tutor.scrollIntoView({ block: "nearest" });
+      closeButton.focus({ preventScroll: true });
+    } else {
+      openButton.focus();
+    }
+  }
+
+  function setTheme(theme) {
+    root.dataset.labTheme = theme;
+    const next = theme === "dark" ? "light" : "dark";
+    const label = "Switch to " + next + " mode";
+    themeButton.textContent = theme === "dark" ? "☀" : "☾";
+    themeButton.setAttribute("aria-label", label);
+    themeButton.title = label;
+  }
+
+  const siteTheme = new URLSearchParams(location.search).get("theme");
+  setTheme(siteTheme === "light" || siteTheme === "dark"
+    ? siteTheme
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  themeButton.addEventListener("click", () => {
+    const theme = root.dataset.labTheme === "dark" ? "light" : "dark";
+    setTheme(theme);
+  });
+  openButton.addEventListener("click", () => showTutor(tutor.hidden));
+  closeButton.addEventListener("click", () => showTutor(false));
+  tutor.addEventListener("keydown", event => {
+    if (event.key === "Escape") showTutor(false);
+  });
+})();
+</script>
 </body>
 </html>
