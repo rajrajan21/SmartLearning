@@ -122,6 +122,17 @@
   .metric span { display: block; font-size: .7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
   .metric b { font-size: .92rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 </style>
+<script id="ss-board-default-init">
+(function () {
+  var b = new URLSearchParams(location.search).get("board");
+  if (b !== "light" && b !== "dark" && b !== "auto") b = "light";
+  document.documentElement.setAttribute("data-lab-board", b);
+  window.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("labBoardTheme") || document.getElementById("labBoard");
+    if (sel) sel.value = b;
+  });
+})();
+</script>
 </head>
 <body>
   <header class="topbar">

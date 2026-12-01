@@ -1232,6 +1232,17 @@ html[data-lab-theme="light"] #indianConnText {
   };
 })();
 </script>
+<script id="ss-board-default-init">
+(function () {
+  var b = new URLSearchParams(location.search).get("board");
+  if (b !== "light" && b !== "dark" && b !== "auto") b = "light";
+  document.documentElement.setAttribute("data-lab-board", b);
+  window.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("labBoardTheme") || document.getElementById("labBoard");
+    if (sel) sel.value = b;
+  });
+})();
+</script>
 </head>
 <body>
 

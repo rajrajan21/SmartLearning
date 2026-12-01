@@ -201,7 +201,9 @@ export const workbenches: Entry[] = [
 ];
 
 export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: string }) {
-  const { mode } = useSettings();
+  const s = useSettings();
+  const { mode } = s;
+  const defaultBoard = String(s.get("virtualLab.defaultBoardMode") || "light");
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(980);
   const [, navigate] = useLocation();
@@ -234,7 +236,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
   const filter = entry.topic
     ? (topic === entry.topic ? "&topic=" + entry.topic : "")
     : (subject === entry.subject ? "&subject=" + entry.subject : "");
-  const url = packs[entry.pack] + "?lab=" + entry.simulation + filter + "&theme=" + mode;
+  const url = packs[entry.pack] + "?lab=" + entry.simulation + filter + "&theme=" + mode + "&board=" + defaultBoard;
   return <section className="vl-workbench-page">
     <div className="vl-workbench-nav">
       <Link href={"/virtual-lab?subject=" + entry.subject + (entry.topic ? "&topic=" + entry.topic : "") + (entry.grades?.includes(grade) ? "&grade=" + grade : "") + ((entry.pack === "arena" || entry.pack === "juniorGaming" || entry.pack === "seniorGaming") ? "&pack=" + entry.pack : "")}>← {back}</Link>
@@ -242,7 +244,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
     </div>
     <h1 className="sr">{entry.title}</h1>
     <iframe ref={frame} title={entry.title + " workbench"} className="vl-workbench-frame" style={{ height }}
-      src={url + "&embedded=1&v=20261201d"} referrerPolicy="no-referrer" />
+      src={url + "&embedded=1&v=20261201e"} referrerPolicy="no-referrer" />
     {(entry.id === "transformer" || entry.id === "indicator") &&
       <Link className="vl-compact-link" href={"/virtual-lab/" + entry.id + "?view=compact"}>Open compact lab view</Link>}
   </section>;

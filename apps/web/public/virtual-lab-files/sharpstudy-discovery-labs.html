@@ -83,6 +83,17 @@ main { max-width: 100% !important; padding: 6px 10px 10px !important; }
 .layout { grid-template-columns: minmax(0, 1.8fr) minmax(300px, 0.9fr) !important; gap: 10px !important; }
 .stage canvas { max-height: min(56vh, 460px) !important; object-fit: contain !important; }
 </style>
+<script id="ss-board-default-init">
+(function () {
+  var b = new URLSearchParams(location.search).get("board");
+  if (b !== "light" && b !== "dark" && b !== "auto") b = "light";
+  document.documentElement.setAttribute("data-lab-board", b);
+  window.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("labBoardTheme") || document.getElementById("labBoard");
+    if (sel) sel.value = b;
+  });
+})();
+</script>
 </head>
 <body>
   <main>
