@@ -11,6 +11,7 @@ import { GkVisual } from "../components/gk/visuals";
 import { GkVideo } from "../components/gk/GkVideo";
 import { useNarrator } from "../lib/narrator";
 import { csv, gkDone, gt, markGkDone, narrationOf, orderCategories, pickDaily, saveAge, savedAge, sortItems, useGkIndex, useGkLesson, visibleItems, type GkLessonOut } from "../lib/gk";
+import "../components/hubLayout.css";
 
 const speedOf = (v: unknown) => (v === "slow" ? 0.6 : v === "fast" ? 1.6 : 1);
 
@@ -194,59 +195,87 @@ export function GkPage() {
     { title: lang === "ta" ? "அறிவு" : "Knowledge", list: cats.filter((c) => c.group === "knowledge") },
     { title: lang === "ta" ? "சிந்தனை மற்றும் புதிர்கள்" : "Puzzles and brain training", list: cats.filter((c) => c.group === "thinking") },
   ];
+  const hasFilters = Boolean(age || kind !== "all" || cat || q.trim());
+  const clearFilters = () => { chooseAge(""); setKind("all"); setCat(""); setQ(""); };
   return (
-    <main className="gk" data-testid="gk-page">
-      <Crumbs items={[{ href: "/", label: "Home" }, { label: title }]} />
-      <h1>{title}</h1>
-      <p className="lead">{intro}</p>
-      <GkTodayCards />
-      <ProjectOfWeek />
-      <div className="gk-filters noprint">
-        {s.get("gk.showSearch") === true && <VoiceSearchInput className="gk-search" onVoice={setQ} value={q} onChange={(e) => setQ(e.target.value)} placeholder={gt("search", lang)} aria-label={gt("search", lang)} />}
-        {s.get("gk.showAgeFilter") === true && (
-          <div className="gk-chips" role="group" aria-label={gt("age", lang)}>
-            <button type="button" className={`chip${age === "" ? " on" : ""}`} aria-pressed={age === ""} onClick={() => chooseAge("")}>{gt("anyAge", lang)}</button>
-            {bandList.map((a) => <button key={a} type="button" className={`chip${age === a ? " on" : ""}`} aria-pressed={age === a} onClick={() => chooseAge(a)} title={GK_AGE_LABEL[a]}>{a}{showCounts ? ` (${countOf((i) => i.age === a)})` : ""}</button>)}
-          </div>
-        )}
-        {s.get("gk.showKindFilter") === true && (
-          <div className="gk-chips" role="group" aria-label="Type">
-            {(["all", "lesson", "puzzle"] as const).map((k) => <button key={k} type="button" className={`chip${kind === k ? " on" : ""}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{gt(k === "all" ? "kindAll" : k === "lesson" ? "kindLesson" : "kindPuzzle", lang)}</button>)}
-          </div>
-        )}
-        {s.get("gk.showCategoryFilter") === true && (
-          <div className="gk-chips" role="group" aria-label={gt("cat", lang)}>
-            <button type="button" className={`chip${cat === "" ? " on" : ""}`} aria-pressed={cat === ""} onClick={() => setCat("")}>{gt("all", lang)}</button>
-            {cats.map((c) => <button key={c.id} type="button" className={`chip${cat === c.id ? " on" : ""}`} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.emoji} {c.title}{showCounts ? ` (${countOf((i) => i.category === c.id && (!age || i.age === age))})` : ""}</button>)}
-          </div>
-        )}
-      </div>
-      {!filtering && featured.length > 0 && !age && kind === "all" && <section><h2>⭐ {gt("featured", lang)}</h2><Grid items={featured} done={done} compact={compact} /></section>}
-      {filtered.length === 0 && <p className="notice">{all.length === 0 ? gt("none", lang) : gt("noMatch", lang)}</p>}
-      {filtered.length > 0 && view === "categories" && groups.map((g) => g.list.length > 0 && (
-        <div key={g.title}>
-          <h2 className="gk-group">{g.title}</h2>
-          {g.list.map((c) => {
-            const its = filtered.filter((i) => i.category === c.id);
-            if (!its.length) return null;
-            return (
-              <section key={c.id} className="gk-shelf" aria-label={c.title}>
-                <h3>{c.emoji} {c.title} <span className="small">{c.blurb}</span></h3>
-                <Grid items={its.slice(0, shelf)} done={done} compact={compact} />
-                {its.length > shelf && <button type="button" className="btn ghost sm" onClick={() => { setCat(c.id); }}>{gt("seeAll", lang)} ({its.length})</button>}
-              </section>
-            );
-          })}
+    <main className="hub-page gk" data-testid="gk-page">
+      <header className="hub-topbar">
+        <div className="hub-topbar-left">
+          <h1>{title}</h1>
         </div>
-      ))}
-      {filtered.length > 0 && view === "ages" && bandList.map((a) => { const its = filtered.filter((i) => i.age === a); return its.length > 0 && <section key={a}><h2>{GK_AGE_LABEL[a]}</h2><Grid items={its.slice(0, shelf * 2)} done={done} compact={compact} /></section>; })}
-      {filtered.length > 0 && view === "list" && (
-        <section>
-          <Grid items={filtered.slice(0, shown)} done={done} compact={compact} />
-          {filtered.length > shown && <button type="button" className="btn ghost" onClick={() => setShown((n) => n + per)}>{gt("more", lang)}</button>}
-        </section>
-      )}
-      <p className="small">{all.length} {gt("items", lang)} · {data.counts.animations} animations</p>
+        {s.get("gk.showSearch") === true && (
+          <div className="hub-topbar-search">
+            <VoiceSearchInput className="gk-search" onVoice={setQ} value={q} onChange={(e) => setQ(e.target.value)} placeholder={gt("search", lang)} aria-label={gt("search", lang)} />
+          </div>
+        )}
+        <p className="hub-topbar-sub">{intro}</p>
+      </header>
+
+      <div className="hub-layout">
+        <aside className="hub-sidebar noprint" aria-label={gt("cat", lang)}>
+          {s.get("gk.showAgeFilter") === true && (
+            <div className="hub-side-group">
+              <div className="hub-side-heading">{gt("age", lang)}</div>
+              <div className="hub-pills" role="group" aria-label={gt("age", lang)}>
+                <button type="button" className="hub-pill" aria-pressed={age === ""} onClick={() => chooseAge("")}>{gt("anyAge", lang)}</button>
+                {bandList.map((a) => <button key={a} type="button" className="hub-pill" aria-pressed={age === a} onClick={() => chooseAge(a)} title={GK_AGE_LABEL[a]}>{a}{showCounts ? ` (${countOf((i) => i.age === a)})` : ""}</button>)}
+              </div>
+            </div>
+          )}
+          {s.get("gk.showKindFilter") === true && (
+            <div className="hub-side-group">
+              <div className="hub-side-heading">{lang === "ta" ? "வகை" : "Type"}</div>
+              <div className="hub-pills" role="group" aria-label="Type">
+                {(["all", "lesson", "puzzle"] as const).map((k) => <button key={k} type="button" className="hub-pill" aria-pressed={kind === k} onClick={() => setKind(k)}>{gt(k === "all" ? "kindAll" : k === "lesson" ? "kindLesson" : "kindPuzzle", lang)}</button>)}
+              </div>
+            </div>
+          )}
+          {s.get("gk.showCategoryFilter") === true && (
+            <div className="hub-side-group">
+              <div className="hub-side-heading">{gt("cat", lang)}</div>
+              <div className="hub-pill-list" role="group" aria-label={gt("cat", lang)}>
+                <button type="button" className="hub-pill" aria-pressed={cat === ""} onClick={() => setCat("")}><span>{gt("all", lang)}</span></button>
+                {cats.map((c) => <button key={c.id} type="button" className="hub-pill" aria-pressed={cat === c.id} onClick={() => setCat(cat === c.id ? "" : c.id)}><span>{c.emoji} {c.title}</span>{showCounts && <span>{countOf((i) => i.category === c.id && (!age || i.age === age))}</span>}</button>)}
+              </div>
+            </div>
+          )}
+          <div className="hub-side-footer">
+            <span className="hub-count">{filtered.length} {gt("items", lang)}</span>
+            {hasFilters && <button type="button" className="btn ghost hub-clear" onClick={clearFilters}>{lang === "ta" ? "அழி" : "Clear"}</button>}
+          </div>
+        </aside>
+
+        <div className="hub-main">
+          <GkTodayCards />
+          <ProjectOfWeek />
+          {!filtering && featured.length > 0 && !age && kind === "all" && <section><h2>⭐ {gt("featured", lang)}</h2><Grid items={featured} done={done} compact={compact} /></section>}
+          {filtered.length === 0 && <p className="notice">{all.length === 0 ? gt("none", lang) : gt("noMatch", lang)}</p>}
+          {filtered.length > 0 && view === "categories" && groups.map((g) => g.list.length > 0 && (
+            <div key={g.title}>
+              <h2 className="gk-group">{g.title}</h2>
+              {g.list.map((c) => {
+                const its = filtered.filter((i) => i.category === c.id);
+                if (!its.length) return null;
+                return (
+                  <section key={c.id} className="gk-shelf" aria-label={c.title}>
+                    <h3>{c.emoji} {c.title} <span className="small">{c.blurb}</span></h3>
+                    <Grid items={its.slice(0, shelf)} done={done} compact={compact} />
+                    {its.length > shelf && <button type="button" className="btn ghost sm" onClick={() => { setCat(c.id); }}>{gt("seeAll", lang)} ({its.length})</button>}
+                  </section>
+                );
+              })}
+            </div>
+          ))}
+          {filtered.length > 0 && view === "ages" && bandList.map((a) => { const its = filtered.filter((i) => i.age === a); return its.length > 0 && <section key={a}><h2>{GK_AGE_LABEL[a]}</h2><Grid items={its.slice(0, shelf * 2)} done={done} compact={compact} /></section>; })}
+          {filtered.length > 0 && view === "list" && (
+            <section>
+              <Grid items={filtered.slice(0, shown)} done={done} compact={compact} />
+              {filtered.length > shown && <button type="button" className="btn ghost" onClick={() => setShown((n) => n + per)}>{gt("more", lang)}</button>}
+            </section>
+          )}
+          <p className="small">{all.length} {gt("items", lang)} · {data.counts.animations} animations</p>
+        </div>
+      </div>
     </main>
   );
 }

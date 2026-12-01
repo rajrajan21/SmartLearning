@@ -81,7 +81,7 @@
 .classroom[data-sample="true"] .class-stage { border-color: #31726b; }
 
 /* Activity Hub keeps the menu in a separate, single-line navigation row. */
-.shell .activity-header.top { --header-control-height: max(44px, 2.75rem); display: grid; grid-template-columns: max-content max-content minmax(12rem, 24rem) max-content minmax(0, 1fr); gap: .65rem 1rem; align-items: center; }
+.shell .activity-header.top { --header-control-height: max(42px, 2.6rem); display: grid; grid-template-columns: max-content max-content minmax(9rem, 1fr) max-content max-content; gap: .5rem .65rem; align-items: center; }
 .shell .activity-header.top :is(.activity-menu, .activity-classroom, .top-actions .btn, .search.compact input) {
   box-sizing: border-box;
   block-size: var(--header-control-height);
@@ -98,7 +98,9 @@
 .activity-header > .search.compact { grid-column: 3; width: 100%; min-width: 0; max-width: none; }
 .activity-header .brand { white-space: nowrap; }
 .activity-header .activity-classroom { grid-column: 4; }
-.activity-header .top-actions { grid-column: 5; justify-content: end; flex-wrap: wrap; }
+.activity-header .top-actions { grid-column: 5; justify-content: end; flex-wrap: nowrap; gap: .38rem; }
+.activity-header .top-actions .btn { padding-inline: .65rem; white-space: nowrap; }
+.activity-header .top-actions .acct-link { max-width: 14.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .activity-nav { grid-column: 1 / -1; min-width: 0; }
 .activity-nav[hidden] { display: none; }
 .activity-header .bare-nav { display: flex; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin: 0; padding: .15rem .25rem .3rem; }

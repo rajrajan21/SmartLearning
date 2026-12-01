@@ -7,6 +7,7 @@ import { store } from "../lib/storage";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
 import { publicResource, readPublicJson } from "../lib/publicResource";
 import { paperIndex, paperListUrl } from "../lib/paperIndex";
+import "../components/hubLayout.css";
 
 const HISTORY = "papers.history";
 type Hist = Record<string, { total: number; of: number; at: string }>;
@@ -56,37 +57,95 @@ export function PapersListPage() {
   const heading = T(lang, "Question papers and quizzes", "வினாத்தாள்கள் மற்றும் வினாடி வினா");
   if (st.status !== "ready") return <section className="paper papers papers-catalog"><h1>{heading}</h1>{st.status === "loading" ? <Loading /> : <ErrorBox onRetry={retry} />}</section>;
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
+  const hasFilters = Boolean(f.board || f.cls || f.subject || f.kind || f.q.trim());
+  const clearFilters = () => setF({ board: "", cls: "", subject: "", kind: "", q: "" });
   const shown = rows.slice(page * per, page * per + per);
   return (
-    <section className="paper papers papers-catalog">
-      <h1>{heading}</h1>
-      <p className="muted">{T(lang, "Free papers collected from official and open sources. Write your answers, pick options, then check your marks.", "அதிகாரப்பூர்வ மற்றும் திறந்த மூலங்களிலிருந்து சேகரித்த இலவச வினாத்தாள்கள். பதில் எழுதி, மதிப்பெண்களைச் சரிபாருங்கள்.")}</p>
-      {showHiTab && <div className="papers-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === "main"} className={tab === "main" ? "btn" : "btn ghost"} onClick={() => setTab("main")}>{T(lang, "Question papers", "வினாத்தாள்கள்")} ({all.length - hiCount})</button>
-        <button type="button" role="tab" aria-selected={tab === "hi"} className={tab === "hi" ? "btn" : "btn ghost"} onClick={() => setTab("hi")}>{T(lang, "Hindi question papers", "இந்தி வினாத்தாள்கள்")} ({hiCount})</button>
-      </div>}
-      {s.get("papers.list.showFilters") !== false && <div className="papers-filters">
-        <select aria-label="Board" value={f.board} onChange={set("board")}><option value="">{T(lang, "All boards", "எல்லா வாரியங்கள்")}</option>{Object.entries(BOARD_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <select aria-label="Class" value={f.cls} onChange={set("cls")}><option value="">{T(lang, "All classes", "எல்லா வகுப்புகள்")}</option>{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => <option key={n} value={n}>{T(lang, "Class", "வகுப்பு")} {n}</option>)}</select>
-        <select aria-label="Subject" value={f.subject} onChange={set("subject")}><option value="">{T(lang, "All subjects", "எல்லா பாடங்கள்")}</option>{subjects.map((x) => <option key={x}>{x}</option>)}</select>
-        <select aria-label="Kind" value={f.kind} onChange={set("kind")}><option value="">{T(lang, "All kinds", "எல்லா வகை")}</option>{Object.entries(KIND_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <VoiceSearchInput onVoice={q => setF(prev => ({ ...prev, q }))} aria-label="Search" placeholder={T(lang, "Search title or chapter", "தேடுக")} value={f.q} onChange={set("q")} />
-      </div>}
-      <p className="papers-count small" role="status">{rows.length} {T(lang, rows.length === 1 ? "paper" : "papers", "வினாத்தாள்கள்")}</p>
-      {rows.length === 0 ? <div className="notice"><p>{all.length === 0 ? T(lang, "No papers yet. They appear here after the collector job runs.", "இன்னும் வினாத்தாள்கள் இல்லை.") : T(lang, "No papers match these filters.", "பொருந்தும் வினாத்தாள் இல்லை.")}</p></div> : (
-        <ul className="papers-list">
-          {shown.map((p) => (
-            <li key={p.id}><Link href={`/papers/${p.id}`} className="papers-card">
-              <b>{p.title}</b>
-              <span>{BOARD_NAME[p.board]} · {T(lang, "Class", "வகுப்பு")} {p.cls} · {p.subject}{p.year ? ` · ${p.year}` : ""}</span>
-              <span>{KIND_NAME[p.kind]} · {p.questions} {T(lang, "questions", "கேள்விகள்")}{p.mcq ? ` (${p.mcq} ${T(lang, "multiple choice", "பல தேர்வு")})` : ""}{p.maxMarks ? ` · ${p.maxMarks} ${T(lang, "marks", "மதிப்பெண்")}` : ""}</span>
-              {s.get("papers.list.showSource") !== false && <small>{T(lang, "Source", "மூலம்")}: {p.source.site}</small>}
-              {s.get("papers.list.showLastScore") !== false && hist[p.id] && <strong className="papers-last">{T(lang, "Last score", "கடைசி மதிப்பெண்")}: {hist[p.id]!.total} / {hist[p.id]!.of}</strong>}
-            </Link></li>
-          ))}
-        </ul>
-      )}
-      {rows.length > per && <p className="papers-pager"><button className="btn ghost sm" disabled={page === 0} onClick={() => setPage(page - 1)}>‹</button> {page + 1} / {Math.ceil(rows.length / per)} <button className="btn ghost sm" disabled={(page + 1) * per >= rows.length} onClick={() => setPage(page + 1)}>›</button></p>}
+    <section className="hub-page papers papers-catalog">
+      <header className="hub-topbar">
+        <div className="hub-topbar-left">
+          <h1>{heading}</h1>
+        </div>
+        {s.get("papers.list.showFilters") !== false && (
+          <div className="hub-topbar-search">
+            <VoiceSearchInput onVoice={q => setF(prev => ({ ...prev, q }))} aria-label="Search" placeholder={T(lang, "Search title or chapter...", "தேடுக...")} value={f.q} onChange={set("q")} />
+          </div>
+        )}
+        <p className="hub-topbar-sub">{T(lang, "Free papers collected from official and open sources. Write your answers, pick options, then check your marks.", "அதிகாரப்பூர்வ மற்றும் திறந்த மூலங்களிலிருந்து சேகரித்த இலவச வினாத்தாள்கள். பதில் எழுதி, மதிப்பெண்களைச் சரிபாருங்கள்.")}</p>
+      </header>
+
+      <div className="hub-layout">
+        <aside className="hub-sidebar" aria-label={T(lang, "Question paper filters", "வினாத்தாள் வடிகட்டிகள்")}>
+          {showHiTab && (
+            <div className="hub-side-group">
+              <div className="hub-side-heading">{T(lang, "Collection", "தொகுப்பு")}</div>
+              <div className="hub-pill-list" role="tablist">
+                <button type="button" role="tab" aria-selected={tab === "main"} className="hub-pill" onClick={() => setTab("main")}>
+                  <span>{T(lang, "Question papers", "வினாத்தாள்கள்")}</span><span>{all.length - hiCount}</span>
+                </button>
+                <button type="button" role="tab" aria-selected={tab === "hi"} className="hub-pill" onClick={() => setTab("hi")}>
+                  <span>{T(lang, "Hindi question papers", "இந்தி வினாத்தாள்கள்")}</span><span>{hiCount}</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {s.get("papers.list.showFilters") !== false && (
+            <>
+              <div className="hub-side-group">
+                <label className="hub-side-heading" htmlFor="pp-board">{T(lang, "Board", "வாரியம்")}</label>
+                <select id="pp-board" aria-label="Board" value={f.board} onChange={set("board")}>
+                  <option value="">{T(lang, "All boards", "எல்லா வாரியங்கள்")}</option>
+                  {Object.entries(BOARD_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </div>
+              <div className="hub-side-group">
+                <label className="hub-side-heading" htmlFor="pp-cls">{T(lang, "Class", "வகுப்பு")}</label>
+                <select id="pp-cls" aria-label="Class" value={f.cls} onChange={set("cls")}>
+                  <option value="">{T(lang, "All classes", "எல்லா வகுப்புகள்")}</option>
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => <option key={n} value={n}>{T(lang, "Class", "வகுப்பு")} {n}</option>)}
+                </select>
+              </div>
+              <div className="hub-side-group">
+                <label className="hub-side-heading" htmlFor="pp-subj">{T(lang, "Subject", "பாடம்")}</label>
+                <select id="pp-subj" aria-label="Subject" value={f.subject} onChange={set("subject")}>
+                  <option value="">{T(lang, "All subjects", "எல்லா பாடங்கள்")}</option>
+                  {subjects.map((x) => <option key={x}>{x}</option>)}
+                </select>
+              </div>
+              <div className="hub-side-group">
+                <label className="hub-side-heading" htmlFor="pp-kind">{T(lang, "Paper type", "வகை")}</label>
+                <select id="pp-kind" aria-label="Kind" value={f.kind} onChange={set("kind")}>
+                  <option value="">{T(lang, "All kinds", "எல்லா வகை")}</option>
+                  {Object.entries(KIND_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </div>
+            </>
+          )}
+
+          <div className="hub-side-footer">
+            <span className="hub-count" role="status">{rows.length} {T(lang, rows.length === 1 ? "paper" : "papers", "வினாத்தாள்கள்")}</span>
+            {hasFilters && <button type="button" className="btn ghost hub-clear" onClick={clearFilters}>{T(lang, "Clear filters", "அழி")}</button>}
+          </div>
+        </aside>
+
+        <div className="hub-main">
+          {rows.length === 0 ? <div className="notice"><p>{all.length === 0 ? T(lang, "No papers yet. They appear here after the collector job runs.", "இன்னும் வினாத்தாள்கள் இல்லை.") : T(lang, "No papers match these filters.", "பொருந்தும் வினாத்தாள் இல்லை.")}</p></div> : (
+            <ul className="papers-list">
+              {shown.map((p) => (
+                <li key={p.id}><Link href={`/papers/${p.id}`} className="papers-card">
+                  <b>{p.title}</b>
+                  <span>{BOARD_NAME[p.board]} · {T(lang, "Class", "வகுப்பு")} {p.cls} · {p.subject}{p.year ? ` · ${p.year}` : ""}</span>
+                  <span>{KIND_NAME[p.kind]} · {p.questions} {T(lang, "questions", "கேள்விகள்")}{p.mcq ? ` (${p.mcq} ${T(lang, "multiple choice", "பல தேர்வு")})` : ""}{p.maxMarks ? ` · ${p.maxMarks} ${T(lang, "marks", "மதிப்பெண்")}` : ""}</span>
+                  {s.get("papers.list.showSource") !== false && <small>{T(lang, "Source", "மூலம்")}: {p.source.site}</small>}
+                  {s.get("papers.list.showLastScore") !== false && hist[p.id] && <strong className="papers-last">{T(lang, "Last score", "கடைசி மதிப்பெண்")}: {hist[p.id]!.total} / {hist[p.id]!.of}</strong>}
+                </Link></li>
+              ))}
+            </ul>
+          )}
+          {rows.length > per && <p className="papers-pager"><button className="btn ghost sm" disabled={page === 0} onClick={() => setPage(page - 1)}>‹</button> {page + 1} / {Math.ceil(rows.length / per)} <button className="btn ghost sm" disabled={(page + 1) * per >= rows.length} onClick={() => setPage(page + 1)}>›</button></p>}
+        </div>
+      </div>
     </section>
   );
 }

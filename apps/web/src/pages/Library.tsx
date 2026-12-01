@@ -8,6 +8,25 @@ import { bandLabel, coverUrl, fileUrl, lt, mb, useLibrary, type LibBook } from "
 import type { PdfBook } from "../lib/reader/pdf";
 import { BookTools } from "../components/BookTools";
 import { contribApi, ct } from "../lib/contrib";
+import "../components/hubLayout.css";
+
+function LibraryLogo() {
+  return (
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
+      <rect width="36" height="36" rx="10" fill="url(#libGrad)" />
+      <path d="M8 11.5C11.5 10 15.2 10.6 18 12.6C20.8 10.6 24.5 10 28 11.5V25.5C24.5 24 20.8 24.5 18 26.5C15.2 24.5 11.5 24 8 25.5V11.5Z" fill="#fff" fillOpacity=".96" />
+      <path d="M18 12.6V26.5" stroke="#6d28d9" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M11 15.5H15.2M11 19H15.2M20.8 15.5H25M20.8 19H25" stroke="#7c3aed" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="27.5" cy="8.5" r="2.2" fill="#fde047" />
+      <defs>
+        <linearGradient id="libGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#6366f1" />
+          <stop offset="1" stopColor="#8b5cf6" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
 
 const csv = (v: unknown) => String(v ?? "").split(",").map((x) => x.trim()).filter(Boolean);
 
@@ -81,40 +100,78 @@ export function LibraryPage() {
   const intro = s.text("library.intro") || lt("intro", s.lang);
   const newDays = Number(s.get("library.newBadgeDays") ?? 14);
   const isNew = (b: LibBook) => newDays > 0 && Date.now() - Date.parse(b.addedAt) < newDays * 864e5;
+  const hasFilters = Boolean(age !== "all" || lang || q.trim());
+  const clearFilters = () => { setAge("all"); setLang(""); setQ(""); };
   return (
-    <main className="books library" data-testid="library">
-      <Crumbs items={[{ href: "/", label: "Home" }, { label: lt("title", s.lang) }]} />
-      <h1>📖 {lt("title", s.lang)}</h1>
-      <p className="lead">{intro}</p>
-      {s.get("contrib.enabled") === true && <p className="actions"><Link className="btn" href="/library/contribute">＋ {ct("title", s.lang)}</Link> <Link href="/library/my-contributions">{ct("mine", s.lang)}</Link></p>}
+    <main className="hub-page books library" data-testid="library">
+      <header className="hub-topbar">
+        <div className="hub-topbar-left">
+          <h1><LibraryLogo /> {lt("title", s.lang)}</h1>
+        </div>
+        {s.get("library.search.enabled") === true && (
+          <div className="hub-topbar-search">
+            <VoiceSearchInput onVoice={setQ} value={q} onChange={(e) => setQ(e.target.value)} placeholder={lt("search", s.lang)} aria-label={lt("search", s.lang)} />
+          </div>
+        )}
+        {s.get("contrib.enabled") === true && (
+          <div className="hub-topbar-actions">
+            <Link className="btn sm" href="/library/contribute">＋ {ct("title", s.lang)}</Link>
+            <Link className="btn ghost sm" href="/library/my-contributions">{ct("mine", s.lang)}</Link>
+          </div>
+        )}
+        <p className="hub-topbar-sub">{intro}</p>
+      </header>
+
       <ContinueShelf books={data?.books ?? []} lang={s.lang} />
       {state === "error" || !data || data.books.length === 0 ? <p className="empty">{lt("none", s.lang)}</p> : (
-        <>
-          <div className="lib-filters">
-            <div className="lib-ages" role="group" aria-label={lt("age", s.lang)}>
-              {["all", ...bands].map((b) => <button key={b} type="button" className={`chip${age === b ? " on" : ""}`} aria-pressed={age === b} onClick={() => setAge(b)}>{bandLabel(b, s.lang)}</button>)}
+        <div className="hub-layout">
+          <aside className="hub-sidebar" aria-label={lt("age", s.lang)}>
+            <div className="hub-side-group">
+              <div className="hub-side-heading">{lt("age", s.lang)}</div>
+              <div className="hub-pills" role="group" aria-label={lt("age", s.lang)}>
+                {["all", ...bands].map((b) => <button key={b} type="button" className="hub-pill" aria-pressed={age === b} onClick={() => setAge(b)}>{bandLabel(b, s.lang)}</button>)}
+              </div>
             </div>
-            <div className="lib-row">
-              {langs.length > 1 && <label>{lt("lang", s.lang)} <select value={lang} onChange={(e) => setLang(e.target.value)}><option value="">{lt("anyLang", s.lang)}</option>{langs.map((l) => <option key={l.code} value={l.code}>{l.code} ({l.count})</option>)}</select></label>}
-              <label>{lt("sort", s.lang)} <select value={sort} onChange={(e) => setSort(e.target.value)}><option value="new">{lt("sNew", s.lang)}</option><option value="title">{lt("sTitle", s.lang)}</option><option value="short">{lt("sShort", s.lang)}</option></select></label>
-              {s.get("library.search.enabled") === true && <VoiceSearchInput onVoice={setQ} value={q} onChange={(e) => setQ(e.target.value)} placeholder={lt("search", s.lang)} aria-label={lt("search", s.lang)} />}
+            {langs.length > 1 && (
+              <div className="hub-side-group">
+                <label className="hub-side-heading" htmlFor="lib-lang">{lt("lang", s.lang)}</label>
+                <select id="lib-lang" value={lang} onChange={(e) => setLang(e.target.value)}>
+                  <option value="">{lt("anyLang", s.lang)}</option>
+                  {langs.map((l) => <option key={l.code} value={l.code}>{l.code} ({l.count})</option>)}
+                </select>
+              </div>
+            )}
+            <div className="hub-side-group">
+              <label className="hub-side-heading" htmlFor="lib-sort">{lt("sort", s.lang)}</label>
+              <select id="lib-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
+                <option value="new">{lt("sNew", s.lang)}</option>
+                <option value="title">{lt("sTitle", s.lang)}</option>
+                <option value="short">{lt("sShort", s.lang)}</option>
+              </select>
             </div>
+            <div className="hub-side-footer">
+              <span className="hub-count">{rows.length} {s.lang === "ta" ? "புத்தகங்கள்" : rows.length === 1 ? "book" : "books"}</span>
+              {hasFilters && <button type="button" className="btn ghost hub-clear" onClick={clearFilters}>{s.lang === "ta" ? "அழி" : "Clear"}</button>}
+            </div>
+          </aside>
+
+          <div className="hub-main">
+            <InBookSearch q={q} on={s.get("contrib.publish.crossLibrarySearch") !== false && s.get("contrib.enabled") === true} lang={s.lang} />
+            {rows.length === 0 ? <p className="empty">{lt("noMatch", s.lang)}</p> : (
+              <ul className="bk-list lib-list">
+                {rows.slice(0, shown).map((b) => (
+                  <li key={b.id}><Link className="bk-link" href={`/library/${encodeURIComponent(b.id)}`}>
+                    <Cover book={b} show={s.get("library.showCovers") === true} />
+                    <span className="bk-title">{b.contributed ? "🤝 " : ""}{b.title}{isNew(b) && <em className="lib-new">{lt("newBadge", s.lang)}</em>}</span>
+                    <span className="bk-meta small">{[b.ageBand, b.language, s.get("library.showPages") === true && b.pages ? `${b.pages} ${lt("pages", s.lang)}` : ""].filter(Boolean).join(" · ")}</span>
+                    {s.get("library.showLicence") === true && <span className="small lib-lic">{b.licence.name}</span>}
+                  </Link></li>
+                ))}
+              </ul>
+            )}
+            {rows.length > shown && <p className="actions"><button type="button" className="btn" onClick={() => setShown((n) => n + per)}>+ {rows.length - shown}</button></p>}
           </div>
-          <InBookSearch q={q} on={s.get("contrib.publish.crossLibrarySearch") !== false && s.get("contrib.enabled") === true} lang={s.lang} />
-          {rows.length === 0 ? <p className="empty">{lt("noMatch", s.lang)}</p> : (
-            <ul className="bk-list lib-list">
-              {rows.slice(0, shown).map((b) => (
-                <li key={b.id}><Link className="bk-link" href={`/library/${encodeURIComponent(b.id)}`}>
-                  <Cover book={b} show={s.get("library.showCovers") === true} />
-                  <span className="bk-title">{b.contributed ? "🤝 " : ""}{b.title}{isNew(b) && <em className="lib-new">{lt("newBadge", s.lang)}</em>}</span>
-                  <span className="bk-meta small">{[b.ageBand, b.language, s.get("library.showPages") === true && b.pages ? `${b.pages} ${lt("pages", s.lang)}` : ""].filter(Boolean).join(" · ")}</span>
-                  {s.get("library.showLicence") === true && <span className="small lib-lic">{b.licence.name}</span>}
-                </Link></li>
-              ))}
-            </ul>
-          )}
-          {rows.length > shown && <p className="actions"><button type="button" className="btn" onClick={() => setShown((n) => n + per)}>+ {rows.length - shown}</button></p>}
-        </>
+        </div>
       )}
     </main>
   );

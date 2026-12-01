@@ -8,6 +8,7 @@ import { fetchStudyKey, formatStudentAnswer, sendAnswer, type StudyKeyItem } fro
 import { recordMistake } from "../lib/mistakes";
 import { useChapterPool } from "../lib/chapterTools";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
+import "../components/hubLayout.css";
 import { pickWorksheetQuestions } from "../lib/paperSelection";
 import { useChapterScope } from "./Exam";
 
@@ -34,6 +35,8 @@ export function WorksheetPage() {
   const [key, setKey] = useState<Record<string, { en: string; ta?: string }> | null>(null);
   const [studyKey, setStudyKey] = useState<Record<string, StudyKeyItem> | null>(null);
   const [keyErr, setKeyErr] = useState(false);
+  const [confirmKeyAction, setConfirmKeyAction] = useState<"study" | "key" | null>(null);
+  const [peekInfo, setPeekInfo] = useState<{ peeked: boolean; answeredAtPeek: number }>({ peeked: false, answeredAtPeek: 0 });
   const [asPaper, setAsPaper] = useState(false);
 
   // Interactive online worksheet state
@@ -152,11 +155,17 @@ export function WorksheetPage() {
         <Link className="btn ghost" href={backTo}>← {backLabel}</Link>
         <button type="button" className="btn ghost" onClick={make} disabled={checking || paper.length >= all.length}>{ui("newWorksheet", lang)}</button>
         {studyKeyOn && (
-          <button type="button" className="btn ghost" onClick={() => void toggleStudyKey()}>
+          <button type="button" className="btn ghost" onClick={() => {
+            if (studyKey || graded) void toggleStudyKey();
+            else setConfirmKeyAction("study");
+          }}>
             👁 {studyKey ? "Hide Answer Key & Solutions" : "Show Answer Key & Solutions"}
           </button>
         )}
-        {keyOn && acct.me && (key ? <button type="button" className="btn ghost" onClick={() => setKey(null)}>{ui("hideKey", lang)}</button> : <button type="button" className="btn ghost" onClick={() => void showKey()}>{ui("showKey", lang)}</button>)}
+        {keyOn && acct.me && (key ? <button type="button" className="btn ghost" onClick={() => setKey(null)}>{ui("hideKey", lang)}</button> : <button type="button" className="btn ghost" onClick={() => {
+          if (graded) void showKey();
+          else setConfirmKeyAction("key");
+        }}>{ui("showKey", lang)}</button>)}
         {paperOn && <button type="button" className="btn ghost" aria-pressed={asPaper} onClick={() => setAsPaper((v) => !v)}>{asPaper ? ui("worksheetBack", lang) : ui("examPaperWord", lang)}</button>}
       </div>
       {paper.length >= all.length && <p className="small noprint">{lang === "ta" ? "இந்தத் தாளில் கிடைக்கும் அனைத்து வினாக்களும் உள்ளன." : "This worksheet already includes every available question."}</p>}
@@ -164,6 +173,30 @@ export function WorksheetPage() {
       {keyErr && <p className="err noprint" role="alert">{ui("keySignIn", lang)}</p>}
 
       <h1>{asPaper ? `${s.get<string>("exams.paper.title")}: ` : `${ui("worksheetWord", lang)}: `}{s.name(sc.ch.name)}</h1>
+      {peekInfo.peeked && (
+        <p className="ak-badge-peek" role="status" style={{ display: "inline-block", margin: ".45rem 0" }}>
+          ⚠️ Answer Key viewed before checking ({peekInfo.answeredAtPeek}/{shown.length} answered before peeking) — recorded on scoresheet.
+        </p>
+      )}
+      {confirmKeyAction && (
+        <div className="ak-modal-bg" role="dialog" aria-modal="true" aria-labelledby="ws-ak-title">
+          <div className="ak-modal">
+            <h3 id="ws-ak-title">⚠️ View Answer Key before checking your answers?</h3>
+            <p>You have answered <b>{answeredCount} of {shown.length}</b> questions so far. Try completing the worksheet first!</p>
+            <p>If you open the Answer Key now, it will be recorded on your scoresheet for your parents.</p>
+            <div className="actions">
+              <button type="button" className="btn" onClick={() => setConfirmKeyAction(null)}>Keep Answering</button>
+              <button type="button" className="btn ghost" onClick={() => {
+                const act = confirmKeyAction;
+                setConfirmKeyAction(null);
+                if (!graded && !peekInfo.peeked) setPeekInfo({ peeked: true, answeredAtPeek: answeredCount });
+                if (act === "study") void toggleStudyKey();
+                else void showKey();
+              }}>Yes, Show Answer Key</button>
+            </div>
+          </div>
+        </div>
+      )}
       <p className="sheet-lines">
         <span>{ui("paperClass", lang)} {sc.cls}</span>
         <span>{ui("paperMarks", lang)}: {totalMarks}</span>
