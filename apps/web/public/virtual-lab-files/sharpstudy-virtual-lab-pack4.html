@@ -705,12 +705,10 @@ html[data-lab-theme="dark"] { color-scheme: dark; }
 html[data-lab-theme="dark"] { --lab-tool-color: #a7f3d0; }
 
 /* Match the animation surface and briefing diagrams to the selected appearance. */
-html[data-lab-theme="light"][data-lab-base="dark"] :is(.stage-wrap, canvas.mini-visual),
 html[data-lab-theme="dark"][data-lab-base="light"] :is(.stage-wrap, canvas.mini-visual) {
   filter: invert(1) hue-rotate(180deg);
 }
 /* Formula labels are HTML overlays with their own foreground and background colors. */
-html[data-lab-theme="light"][data-lab-base="dark"] .stage-wrap .formula-pill,
 html[data-lab-theme="dark"][data-lab-base="light"] .stage-wrap .formula-pill {
   filter: invert(1) hue-rotate(180deg);
 }
@@ -923,15 +921,37 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
     const VoiceEngine = {
       enabled: true,
       currentAudio: null,
-      stop() { playingMalar?.(); },
+      stop() {
+        playingMalar?.();
+        if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      },
       speak(text, options = {}) {
         if (!this.enabled || !text) return Promise.resolve();
         const exact = Object.hasOwn(recordedLabClips, text) ? recordedLabClips[text] : undefined;
         if (exact) return playMalar(exact, text);
-        const lab = LABS.find(item => item.id === activeLabId);
-        const explanation = lab?.concepts[options.slow ? 1 : 0];
-        const caption = explanation ? explanation.t + ". " + explanation.d : "";
-        return playMalar(recordedLabClips[caption], caption);
+        this.stop();
+        showMalarStatus(text);
+        if (typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return Promise.resolve();
+        return new Promise(resolve => {
+          const spoken = String(text)
+            .replace(/Ω/g, " ohms")
+            .replace(/μF|µF/g, " microfarads")
+            .replace(/\bmH\b/g, " millihenries")
+            .replace(/\bHz\b/g, " hertz")
+            .replace(/\bXL\b/g, "X L")
+            .replace(/\bXC\b/g, "X C")
+            .replace(/=/g, " equals ");
+          const u = new SpeechSynthesisUtterance(spoken);
+          const vs = window.speechSynthesis.getVoices();
+          const pref = vs.find(v => /AvaMultilingual|Neerja|Sonia|Google US English/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang));
+          if (pref) u.voice = pref;
+          u.lang = "en-IN";
+          u.rate = Math.max(0.7, Math.min(1.4, (labAudioSpeed || 1) * (options.slow ? 0.88 : 0.95)));
+          u.pitch = 1;
+          u.onend = () => resolve();
+          u.onerror = () => resolve();
+          window.speechSynthesis.speak(u);
+        });
       },
     };
 
