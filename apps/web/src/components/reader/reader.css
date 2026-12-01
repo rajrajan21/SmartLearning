@@ -28,6 +28,13 @@
 .rd-wrap .rd-ico-pause { display:none }
 .rd-wrap [data-tts="playing"] .rd-ico-pause { display:block }
 .rd-wrap [data-tts="playing"] .rd-ico-play { display:none }
+/* Expand outer page container so every e-book & textbook fills the full browser window */
+.page:has(.rd-wrap) {
+  max-width: min(1760px, 99.5vw) !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin-block: 0 !important;
+}
 .rd-wrap .rd-stage { position:relative;display:flex;overflow:hidden;min-width:0;min-height:0;touch-action:pan-y;overscroll-behavior:contain }
 .rd-wrap .rd-zoomed .rd-stage { overflow:auto;touch-action:pan-x pan-y;cursor:grab }
 .rd-wrap .rd-book { position:relative;flex:none;margin:auto;perspective:2600px;transition:transform var(--turn-ms,700ms) cubic-bezier(.42,.02,.28,1) }
@@ -81,7 +88,7 @@
 .rd-a .rd-plate:active { transform:translateY(1px);box-shadow:0 1px 2px rgba(0,0,0,.5) }
 .rd-a .rd-plate:disabled { opacity:.42;box-shadow:none }
 .rd-a .rd-plate.rd-sq { padding:0 }
-.rd-a .rd-stage { grid-column:1;grid-row:2;padding:30px 84px 34px }
+.rd-a .rd-stage { grid-column:1;grid-row:2;padding:12px 22px 14px }
 .rd-a .rd-arrow { position:absolute;top:50%;z-index:8;width:56px;height:56px;margin-top:-28px;border-radius:50%;padding:0; border:1.5px solid var(--brass-deep);background:rgba(34,19,11,.72);color:var(--brass);display:grid;place-items:center }
 .rd-a .rd-arrow:hover { background:#22130b;color:#fff3cf }
 .rd-a .rd-arrow:disabled { opacity:.25 }
@@ -210,7 +217,7 @@
 .rd-b .rd-pill.rd-solid { background:var(--violet);color:#fff }
 .rd-b .rd-pill.rd-solid:hover { background:var(--violet-d);box-shadow:none }
 .rd-b .rd-canvas { grid-area:stage;position:relative;display:grid;min-width:0;min-height:0;border-radius:28px;background:var(--white) }
-.rd-b .rd-stage { grid-area:1/1;padding:22px 84px }
+.rd-b .rd-stage { grid-area:1/1;padding:12px 22px }
 .rd-b .rd-round { position:absolute;top:50%;margin-top:-30px;width:60px;height:60px;border-radius:50%;border:0;padding:0;background:var(--sky);color:var(--ink);display:grid;place-items:center;z-index:8 }
 .rd-b .rd-round svg { width:30px;height:30px;stroke-width:2.6 }
 .rd-b .rd-round:hover { background:var(--violet);color:#fff }
@@ -318,7 +325,7 @@
 .rd-c { --wall:#dfe8d6; --wall2:#cfdcc4; --ink:#1d3a30; --soft:#4b6257; --oak:#b98552; --oak-d:#8d5f35; --card:#fbf7ea; --line:#c9d3bd; --green:#1f4c3e; --green-h:#2b6351; --ribbon:#c22f4c; --ribbon-d:#8f1c33; --paper:#fffdf6; --hl:#ffd84a; --turn-ms:900ms; --glow:rgba(255,236,170,.0); font-family:'Atkinson Next',system-ui,sans-serif; color:var(--ink); font-size:16px; }
 .rd-c .rd-night { --wall:#151c33; --wall2:#111730; --ink:#ece5d0; --soft:#b3b6c9; --oak:#4a3a52; --oak-d:#2c2238; --card:#1f2743; --line:#39426a; --green:#f0c96a; --green-h:#ffdf8f; --paper:#1b1d27; --hl:#ffd84a; }
 .rd-c { background:var(--wall) }
-.rd-c .rd-reader { height:100vh;height:100dvh;display:grid;grid-template:"shelf shelf shelf" auto "rail nook card" minmax(0,1fr) "rail nav card" auto/auto minmax(0,1fr) 318px; color:var(--ink);transition:background-color .5s,color .5s; background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(29,58,48,.05) 46px 48px),linear-gradient(180deg,var(--wall),var(--wall2)) }
+.rd-c .rd-reader { height:100vh;height:100dvh;display:grid;grid-template:"shelf shelf shelf" auto "rail nook card" minmax(0,1fr) "rail nav card" auto/auto minmax(0,1fr) 272px; color:var(--ink);transition:background-color .5s,color .5s; background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(29,58,48,.05) 46px 48px),linear-gradient(180deg,var(--wall),var(--wall2)) }
 .rd-c .rd-night.rd-reader { background:radial-gradient(520px 420px at 50% 46%,rgba(255,214,130,.13),transparent 70%), radial-gradient(2px 2px at 12% 30%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 83% 42%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 62%,#fff7 50%,transparent 51%), linear-gradient(180deg,var(--wall),var(--wall2)) }
 .rd-c :focus-visible { outline:3px solid var(--ribbon);outline-offset:3px;border-radius:8px }
 .rd-c .rd-night :focus-visible { outline-color:#ffdf8f }
@@ -341,15 +348,15 @@
 .rd-c .rd-btn[aria-pressed="true"] { background:var(--green);color:var(--card) }
 .rd-c .rd-night .rd-btn[aria-pressed="true"] { color:#151c33 }
 .rd-c .rd-btn.rd-sq { padding:0 }
-.rd-c .rd-rail { grid-area:rail;display:flex;flex-direction:column;gap:8px;padding:18px 0 14px 16px;width:86px;overflow:auto }
-.rd-c .rd-tool { display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;width:70px;padding:5px 2px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:12.5px;line-height:1.15;font-weight:600;text-decoration:none;text-align:center }
+.rd-c .rd-rail { grid-area:rail;display:flex;flex-direction:column;gap:6px;padding:12px 0 12px 10px;width:72px;overflow:auto }
+.rd-c .rd-tool { display:grid;justify-items:center;align-content:center;gap:2px;min-height:54px;width:62px;padding:4px 2px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:12px;line-height:1.15;font-weight:600;text-decoration:none;text-align:center }
 .rd-c .rd-tool:hover, .rd-c .rd-tool[aria-pressed="true"] { background:var(--card);box-shadow:0 0 0 1.5px var(--line) }
 .rd-c .rd-tool:disabled { opacity:.38;background:none;box-shadow:none }
 .rd-c .rd-tool[aria-pressed="true"] svg { fill:var(--ribbon);stroke:var(--ribbon) }
-.rd-c .rd-rail hr { width:44px;border:0;border-top:1.5px solid var(--line);margin:2px 13px }
-.rd-c .rd-rail output { font-size:13px;font-weight:700;text-align:center;width:70px }
+.rd-c .rd-rail hr { width:40px;border:0;border-top:1.5px solid var(--line);margin:2px 11px }
+.rd-c .rd-rail output { font-size:13px;font-weight:700;text-align:center;width:62px }
 .rd-c .rd-nook { grid-area:nook;position:relative;display:grid;min-width:0;min-height:0 }
-.rd-c .rd-stage { grid-area:1/1;padding:34px 70px 30px }
+.rd-c .rd-stage { grid-area:1/1;padding:10px 16px 10px }
 .rd-c .rd-book { filter:drop-shadow(0 18px 14px rgba(20,40,30,.28)) }
 .rd-c .rd-night .rd-book { filter:drop-shadow(0 0 60px rgba(255,214,130,.16)) drop-shadow(0 18px 14px rgba(0,0,0,.5)) }
 .rd-c .rd-book.rd-at-front { transform:translateX(-25%) rotate(-2.2deg) }
