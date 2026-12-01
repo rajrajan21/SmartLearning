@@ -1,0 +1,86 @@
+/* Enhanced My Notebook — Student Study Workspace */
+.nb-workspace { display: grid; gap: 1rem; }
+.nb-card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: .95rem;
+  padding: 1rem 1.1rem; display: grid; gap: .75rem;
+}
+.nb-card h2 { margin: 0; font-size: 1.12rem; display: flex; align-items: center; gap: .45rem; }
+.nb-form { display: grid; gap: .6rem; }
+.nb-row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.nb-input, .nb-textarea, .nb-select {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--rule); border-radius: .6rem; padding: .5rem .75rem;
+}
+.nb-input { flex: 1 1 200px; min-height: 40px; }
+.nb-select { min-height: 40px; }
+.nb-textarea { width: 100%; min-height: 88px; resize: vertical; line-height: 1.45; }
+
+/* Study Notes grid */
+.nb-notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .8rem; }
+.nb-note {
+  border: 1px solid var(--rule); border-left: 5px solid var(--note-accent, var(--brand));
+  border-radius: .8rem; padding: .85rem .9rem; background: var(--surface);
+  display: grid; gap: .45rem; align-content: start;
+}
+.nb-note-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .4rem; }
+.nb-note-title { font-weight: 800; font-size: .98rem; margin: 0; }
+.nb-note-body { margin: 0; font-size: .9rem; white-space: pre-wrap; line-height: 1.45; color: var(--ink); }
+.nb-note-meta { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex-wrap: wrap; font-size: .78rem; color: var(--muted); }
+.nb-tag { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-weight: 700; font-size: .75rem; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); }
+.nb-note-actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+.nb-note-actions .btn { padding: .24rem .55rem; min-height: 30px; font-size: .78rem; }
+
+/* Flashcards */
+.nb-fc-stage {
+  border: 2px solid color-mix(in srgb, var(--brand) 30%, var(--rule));
+  border-radius: 1rem; padding: 1.5rem 1.25rem; text-align: center;
+  background: color-mix(in srgb, var(--brand) 4%, var(--surface));
+  cursor: pointer; display: grid; gap: .6rem; min-height: 170px; place-content: center;
+  transition: transform .15s, border-color .15s;
+}
+.nb-fc-stage:hover { border-color: var(--brand); }
+.nb-fc-side { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.nb-fc-text { font-size: 1.22rem; font-weight: 750; line-height: 1.4; }
+.nb-fc-list { display: grid; gap: .45rem; }
+.nb-fc-item {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+  padding: .55rem .75rem; border: 1px solid var(--rule); border-radius: .65rem; font-size: .88rem;
+}
+
+/* Scratchpad canvas */
+.nb-pad-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.nb-swatch {
+  width: 28px; height: 28px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; padding: 0;
+}
+.nb-swatch.active { border-color: var(--ink); transform: scale(1.12); }
+.nb-canvas-wrap {
+  border: 1.5px solid var(--rule); border-radius: .8rem; overflow: hidden;
+  background: #ffffff; touch-action: none;
+}
+.nb-canvas { display: block; width: 100%; height: 360px; cursor: crosshair; }
+
+/* Checklist & Pomodoro Timer */
+.nb-timer-box {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: .85rem 1rem; border-radius: .85rem;
+  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--brand) 25%, var(--rule));
+}
+.nb-timer-clock { font-size: 2rem; font-weight: 850; font-variant-numeric: tabular-nums; color: var(--brand); }
+.nb-todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.nb-todo-item {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .5rem .75rem; border: 1px solid var(--rule); border-radius: .65rem;
+}
+.nb-todo-item label { display: flex; align-items: center; gap: .55rem; flex: 1; cursor: pointer; font-size: .93rem; }
+.nb-todo-item.done label span { text-decoration: line-through; color: var(--muted); }
+.nb-progress-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.nb-progress-fill { height: 100%; background: var(--brand); transition: width .2s; }
+
+/* Scoresheet history */
+.nb-scores-list { display: grid; gap: .65rem; }
+.nb-score-card {
+  border: 1px solid var(--rule); border-radius: .8rem; padding: .8rem .95rem;
+  display: grid; gap: .35rem; background: var(--surface);
+}
+.nb-score-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
