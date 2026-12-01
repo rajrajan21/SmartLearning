@@ -6,36 +6,286 @@
  "subject": "maths",
  "chapter": "lines-and-angles",
  "title": "Lines and Angles",
- "textbookRef": "CBSE Class 6 maths · Lines and Angles",
+ "textbookRef": "NCERT Class 6 Ganita Prakash · Ch. 2 Lines and Angles",
  "levels": {
   "1": [
    {
-    "id": "l1-overview",
-    "pill": "1. Chapter Overview",
+    "id": "l1-point-line-ray",
+    "pill": "1. Point, Segment, Ray & Line",
     "kind": "chalkboard",
     "visual": {
-     "kind": "shapes-gallery",
-     "title": "Lines and Angles · Key Shapes",
-     "items": [
-      "Types of angles",
-      "Pairs of lines and mea",
-      "Angles in daily life a",
-      "Point, line segment, l"
+     "kind": "board-scene",
+     "title": "Building Blocks of Geometry",
+     "marks": [
+      {
+       "shape": "circle",
+       "x": 95,
+       "y": 65,
+       "r": 6,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 75,
+       "y": 105,
+       "text": "Point A",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 200,
+       "y": 65,
+       "x2": 330,
+       "y2": 65,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 200,
+       "y": 65,
+       "r": 5,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 330,
+       "y": 65,
+       "r": 5,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 215,
+       "y": 105,
+       "text": "Segment AB",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 420,
+       "y": 65,
+       "x2": 560,
+       "y2": 65,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 420,
+       "y": 65,
+       "r": 5,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 435,
+       "y": 105,
+       "text": "Ray AB →",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 180,
+       "y": 160,
+       "x2": 520,
+       "y2": 160,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 265,
+       "y": 192,
+       "text": "← Line AB (endless both ways) →",
+       "beat": 1,
+       "color": "pink"
+      }
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Lines and Angles · Chapter Map",
-     "concept": "Vidya opens the cover of her book a little, then more, then flat on the table, then all the way around. At every stage the cover and the first page make an angle, and the angle keeps growing."
+     "ref": "NCERT Ch. 2 · Point, Line Segment, Ray, Line",
+     "concept": "A point marks an exact location. A line segment has 2 endpoints; a ray starts at 1 point and goes endlessly one way; a line goes endlessly both ways.",
+     "example": "Sunbeam = Ray · Ruler edge = Line segment."
     },
-    "tip": "Look at how all parts of Lines and Angles connect together.",
     "beats": [
      {
-      "en": "Welcome to Lines and Angles. Today we will cover the full chapter step by step with visual drawings on the chalkboard.",
-      "speakEn": "Welcome to Lines and Angles. Today we will cover the full chapter step by step with visual drawings on the chalkboard."
+      "en": "Welcome to Lines and Angles! A point marks an exact spot with no size. Joining two points A and B gives a line segment with a fixed length.",
+      "speakEn": "Welcome to Lines and Angles! A point marks an exact spot with no size. Joining two points A and B gives a line segment with a fixed length."
      },
      {
-      "en": "Vidya opens the cover of her book a little, then more, then flat on the table, then all the way around. At every stage the cover and the first page make an angle, and the angle keeps growing.",
-      "speakEn": "Vidya opens the cover of her book a little, then more, then flat on the table, then all the way around. At every stage the cover and the first page make an angle, and the angle keeps growing."
+      "en": "A ray starts at one point like a torch beam and goes on forever in one direction. A straight line extends endlessly in both directions!",
+      "speakEn": "A ray starts at one point like a torch beam and goes on forever in one direction. A straight line extends endlessly in both directions!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "la1-1",
+       "Line Segment AB = 2 fixed endpoints",
+       1000
+      ],
+      "color": "green"
+     },
+     {
+      "b": 1,
+      "at": 0.2,
+      "type": [
+       "la1-2",
+       "Ray = 1 endpoint · Line = 0 endpoints (endless)",
+       1100
+      ],
+      "color": "cyan"
+     }
+    ]
+   },
+   {
+    "id": "l1-angle-types",
+    "pill": "2. Types of Angles",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "geometry-angles",
+     "title": "Acute, Right (90°), and Obtuse Angles"
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 2 · Comparing & Classifying Angles",
+     "concept": "An angle is formed by two rays meeting at a vertex. Acute < 90°, Right = 90°, Obtuse is between 90° and 180°, Straight = 180°.",
+     "example": "Corner of a book = 90° (Right angle)."
+    },
+    "tip": "Remember: the size of an angle depends ONLY on how wide the arms open — NOT on how long the arms are drawn!",
+    "beats": [
+     {
+      "en": "When two rays meet at a corner called the vertex, they form an angle. Look at the three main angles on the board.",
+      "speakEn": "When two rays meet at a corner called the vertex, they form an angle. Look at the three main angles on the board."
+     },
+     {
+      "en": "An acute angle is sharp and smaller than 90 degrees. A right angle is an exact square corner of 90 degrees, and an obtuse angle opens wider than 90 degrees but less than 180 degrees!",
+      "speakEn": "An acute angle is sharp and smaller than 90 degrees. A right angle is an exact square corner of 90 degrees, and an obtuse angle opens wider than 90 degrees but less than 180 degrees!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "la2-1",
+       "Acute < 90°  ·  Right = 90°  ·  Obtuse: 90° to 180°",
+       1200
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.2,
+      "type": [
+       "la2-2",
+       "Straight Angle = 180°  ·  Full Turn = 360°",
+       1200
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-ex1",
+    "pill": "3. Worked Example 1",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Clock Hands & Angles",
+     "marks": [
+      {
+       "shape": "circle",
+       "x": 180,
+       "y": 105,
+       "r": 68,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 180,
+       "y": 105,
+       "x2": 180,
+       "y2": 50,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 180,
+       "y": 105,
+       "x2": 235,
+       "y2": 105,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 145,
+       "y": 194,
+       "text": "3:00 = 90° (Right)",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 510,
+       "y": 105,
+       "r": 68,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 510,
+       "y": 105,
+       "x2": 510,
+       "y2": 45,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 510,
+       "y": 105,
+       "x2": 510,
+       "y2": 165,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 455,
+       "y": 194,
+       "text": "6:00 = 180° (Straight)",
+       "beat": 1,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 2 · Clock Angle Example",
+     "concept": "Each hour mark on a clock is 360° ÷ 12 = 30° apart.",
+     "example": "3:00 → 3 × 30° = 90° (Right) · 6:00 → 6 × 30° = 180° (Straight)."
+    },
+    "beats": [
+     {
+      "en": "Let us solve Textbook Example 1: What angle do the hands of a clock make at 3 o'clock and at 6 o'clock?",
+      "speakEn": "Let us solve Textbook Example 1: What angle do the hands of a clock make at 3 o'clock and at 6 o'clock?"
+     },
+     {
+      "en": "A full clock circle is 360 degrees divided into 12 hours, so each hour is 30 degrees. At 3 o'clock, 3 times 30 equals 90 degrees, a right angle. At 6 o'clock, 6 times 30 equals 180 degrees, a straight angle!",
+      "speakEn": "A full clock circle is 360 degrees divided into 12 hours, so each hour is 30 degrees. At 3 o'clock, 3 times 30 equals 90 degrees, a right angle. At 6 o'clock, 6 times 30 equals 180 degrees, a straight angle!"
      }
     ],
     "cues": [
@@ -43,161 +293,8 @@
       "b": 0,
       "at": 0.12,
       "type": [
-       "ov-h",
-       "Topic: Lines and Angles",
-       900
-      ],
-      "color": "yellow"
-     },
-     {
-      "b": 1,
-      "at": 0.15,
-      "type": [
-       "ov-s",
-       "Vidya opens the cover of her book a little, then more, then flat on the table, then all the way around.",
-       1200
-      ],
-      "color": "green"
-     }
-    ]
-   },
-   {
-    "id": "l1-core-1",
-    "pill": "2. Core Concepts (1)",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "shapes-gallery",
-     "title": "Flat Shapes: Sides & Corners",
-     "items": [
-      "Types of angles",
-      "Pairs of lines and mea",
-      "Angles in daily life a",
-      "Point, line segment, l"
-     ]
-    },
-    "textbookBox": {
-     "ref": "CBSE Class 6 maths · Lines and Angles · Textbook Concepts",
-     "concept": "A point is a precise location. It has no length, breadth or height. The tip of a sharpened pencil or a needle gives an idea of a point, and we name points with capital letters like Z, P and T."
-    },
-    "tip": "Look closely at the diagram on the board as we explain each property.",
-    "beats": [
-     {
-      "en": "A point is a precise location. It has no length, breadth or height. The tip of a sharpened pencil or a needle gives an idea of a point, and we name points with capital letters like Z, P and T.",
-      "speakEn": "A point is a precise location. It has no length, breadth or height. The tip of a sharpened pencil or a needle gives an idea of a point, and we name points with capital letters like Z, P and T."
-     },
-     {
-      "en": "An angle is formed by two rays with a common starting point. The common starting point is the vertex and the two rays are the arms. For rays BD and BE with vertex B, we write angle DBE or angle EBD, using the symbol ∠.",
-      "speakEn": "An angle is formed by two rays with a common starting point. The common starting point is the vertex and the two rays are the arms. For rays BD and BE with vertex B, we write angle DBE or angle EBD, using the symbol ∠."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "c1-a",
-       "Key Concept: A point is a precise location. It has no length, breadth or height.",
-       1200
-      ],
-      "color": "green"
-     },
-     {
-      "b": 1,
-      "at": 0.2,
-      "type": [
-       "c1-b",
-       "Rule: An angle is formed by two rays with a common starting point.",
-       1200
-      ],
-      "color": "cyan"
-     }
-    ]
-   },
-   {
-    "id": "l1-core-2",
-    "pill": "3. Core Concepts (2)",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "shapes-gallery",
-     "title": "Flat Shapes: Sides & Corners",
-     "items": [
-      "Types of angles",
-      "Pairs of lines and mea",
-      "Angles in daily life a"
-     ]
-    },
-    "textbookBox": {
-     "ref": "CBSE Class 6 maths · Lines and Angles · Deeper Textbook Ideas",
-     "concept": "To compare two angles, trace one and place it over the other so that the vertices coincide and one arm lies on the same line. This is called superimposition."
-    },
-    "beats": [
-     {
-      "en": "To compare two angles, trace one and place it over the other so that the vertices coincide and one arm lies on the same line. This is called superimposition. The angle whose second arm lies outside is the larger one.",
-      "speakEn": "To compare two angles, trace one and place it over the other so that the vertices coincide and one arm lies on the same line. This is called superimposition. The angle whose second arm lies outside is the larger one."
-     },
-     {
-      "en": "Turn the book cover through a half turn so it lies flat. The two arms now lie on one straight line, and the angle is called a straight angle. Fold the paper so one arm falls on the other arm.",
-      "speakEn": "Turn the book cover through a half turn so it lies flat. The two arms now lie on one straight line, and the angle is called a straight angle. Fold the paper so one arm falls on the other arm."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "c2-a",
-       "To compare two angles, trace one and place it over the other so that the vertices coincide and one",
-       1200
-      ],
-      "color": "yellow"
-     },
-     {
-      "b": 1,
-      "at": 0.2,
-      "type": [
-       "c2-b",
-       "Turn the book cover through a half turn so it lies flat.",
-       1200
-      ],
-      "color": "green"
-     }
-    ]
-   },
-   {
-    "id": "l1-example",
-    "pill": "4. Worked Example",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "shapes-gallery",
-     "title": "Flat Shapes: Sides & Corners",
-     "items": [
-      "Read Problem",
-      "Apply Rule",
-      "Verify Answer"
-     ]
-    },
-    "textbookBox": {
-     "ref": "CBSE Class 6 maths · Lines and Angles · Textbook Example 1",
-     "concept": "Which of these has no end points at all?",
-     "example": "Step 1: Identify the key concept from the question: Which of these has no end points at all?. Step 2: A line extends forever in both directions."
-    },
-    "beats": [
-     {
-      "en": "Let us solve a textbook example carefully: Which of these has no end points at all?",
-      "speakEn": "Let us solve a textbook example carefully: Which of these has no end points at all?"
-     },
-     {
-      "en": "Step by step: Step 1: Identify the key concept from the question: Which of these has no end points at all?. Step 2: A line extends forever in both directions.",
-      "speakEn": "Step by step: Step 1: Identify the key concept from the question: Which of these has no end points at all?. Step 2: A line extends forever in both directions."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "ex1-q",
-       "Given: Which of these has no end points at all?",
+       "lae1-1",
+       "1 hour gap = 360° ÷ 12 = 30°",
        1100
       ],
       "color": "yellow"
@@ -206,9 +303,60 @@
       "b": 1,
       "at": 0.2,
       "type": [
-       "ex1-s",
-       "Step 1: Step 1: Identify the key concept from the question: Which of these has no end points at all?.",
-       1400
+       "lae1-2",
+       "3:00 → 3 × 30° = 90°   |   6:00 → 6 × 30° = 180°",
+       1200
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-ex2",
+    "pill": "4. Extra Example 2",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "flow-diagram",
+     "title": "Measuring With a Protractor",
+     "items": [
+      "Centre on Vertex",
+      "Align 0° Baseline",
+      "Read Matching Scale"
+     ]
+    },
+    "textbookBox": {
+     "ref": "Extra Practice · Reading a Protractor",
+     "concept": "Always start counting from the 0° mark that lies on your base ray!",
+     "example": "An acute angle opening to the right reads 65° on the inner scale (not 115°)."
+    },
+    "beats": [
+     {
+      "en": "Here is a practical example: Place the protractor centre right on the vertex and line up the base ray with zero degrees.",
+      "speakEn": "Here is a practical example: Place the protractor centre right on the vertex and line up the base ray with zero degrees."
+     },
+     {
+      "en": "If the angle looks sharper than a square corner, it is acute — so choose 65 degrees on the scale starting from zero, not 115 degrees!",
+      "speakEn": "If the angle looks sharper than a square corner, it is acute — so choose 65 degrees on the scale starting from zero, not 115 degrees!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "lae2-1",
+       "Step 1: Place centre on vertex & align 0°",
+       1000
+      ],
+      "color": "cyan"
+     },
+     {
+      "b": 1,
+      "at": 0.2,
+      "type": [
+       "lae2-2",
+       "Step 2: Sharp corner → Acute = 65° (not 115°)",
+       1100
       ],
       "color": "green"
      }
@@ -219,17 +367,17 @@
     "pill": "5. Interactive Lab",
     "kind": "interactive-lab",
     "autoStop": true,
-    "confirmPrompt": "Done exploring this Level 1 Interactive Lab?",
+    "confirmPrompt": "Done exploring Level 1 Lines & Angles?",
     "labType": "concept-explorer",
-    "labTitle": "Lines and Angles · Live Explorer",
+    "labTitle": "Lines & Angles · Clock Degree Calculator (30° per hour)",
     "labParams": {
-     "defaultA": 6,
-     "defaultB": 4
+     "defaultA": 3,
+     "defaultB": 30
     },
     "beats": [
      {
-      "en": "Now try the Interactive Chalkboard Lab! Adjust the sliders or switches yourself to see the rule in action.",
-      "speakEn": "Now try the Interactive Chalkboard Lab! Adjust the sliders or switches yourself to see the rule in action."
+      "en": "Try multiplying hour gaps by 30 degrees in the lab to find clock angles, then click Done.",
+      "speakEn": "Try multiplying hour gaps by 30 degrees in the lab to find clock angles, then click Done."
      }
     ],
     "cues": [
@@ -237,8 +385,8 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "lab1-h",
-       "🧪 Interactive Lab: Lines and Angles",
+       "lal1-h",
+       "🧪 Interactive Lab: Hours × 30° = Angle",
        900
       ],
       "color": "pink"
@@ -248,98 +396,125 @@
   ],
   "2": [
    {
-    "id": "l2-example-2",
-    "pill": "1. Example 2 & Method",
+    "id": "l2-reflex",
+    "pill": "1. Reflex & Straight Line",
     "kind": "chalkboard",
     "visual": {
-     "kind": "shapes-gallery",
-     "title": "Flat Shapes: Sides & Corners",
-     "items": [
-      "Identify Data",
-      "Choose Method",
-      "Check Result"
+     "kind": "board-scene",
+     "title": "Angles on a Straight Line Sum to 180°",
+     "marks": [
+      {
+       "shape": "line",
+       "x": 100,
+       "y": 145,
+       "x2": 620,
+       "y2": 145,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 145,
+       "x2": 470,
+       "y2": 48,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 215,
+       "y": 118,
+       "text": "115°",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 430,
+       "y": 118,
+       "text": "x = ?",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 200,
+       "y": 185,
+       "text": "x = 180° − 115° = 65°",
+       "beat": 1,
+       "color": "green"
+      }
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Lines and Angles · Level 2 Worked Example",
-     "concept": "In ∠DBE, the vertex is",
-     "example": "Step 1: Identify the key concept from the question: In ∠DBE, the vertex is. Step 2: The vertex is always the middle letter."
+     "ref": "NCERT Ch. 2 · Level 2 Angle Reasoning",
+     "concept": "Two angles forming a straight line add up to 180°. A reflex angle is between 180° and 360° (360° − inner angle).",
+     "example": "Inner angle 60° → Reflex angle = 360° − 60° = 300°."
     },
-    "tip": "Break multi-step textbook problems into small steps on the board.",
     "beats": [
      {
-      "en": "Welcome to Level 2 Advanced Mastery for Lines and Angles. Let us work through a deeper textbook problem.",
-      "speakEn": "Welcome to Level 2 Advanced Mastery for Lines and Angles. Let us work through a deeper textbook problem."
+      "en": "In Level 2, we solve missing angles without a protractor! Look at the straight line on the board: one side is 115 degrees.",
+      "speakEn": "In Level 2, we solve missing angles without a protractor! Look at the straight line on the board: one side is 115 degrees."
      },
      {
-      "en": "Problem: In ∠DBE, the vertex is",
-      "speakEn": "Problem: In ∠DBE, the vertex is"
-     },
-     {
-      "en": "Solution: Step 1: Identify the key concept from the question: In ∠DBE, the vertex is. Step 2: The vertex is always the middle letter.",
-      "speakEn": "Solution: Step 1: Identify the key concept from the question: In ∠DBE, the vertex is. Step 2: The vertex is always the middle letter."
+      "en": "Because a straight line is always 180 degrees, the missing angle x equals 180 minus 115, which is 65 degrees!",
+      "speakEn": "Because a straight line is always 180 degrees, the missing angle x equals 180 minus 115, which is 65 degrees!"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.12,
-      "type": [
-       "l2-e-h",
-       "Level 2 · Lines and Angles",
-       900
-      ],
-      "color": "pink"
-     },
-     {
-      "b": 1,
       "at": 0.15,
       "type": [
-       "l2-e-q",
-       "Given: In ∠DBE, the vertex is",
+       "lal2-1",
+       "115° + x = 180° (Straight line)",
        1100
       ],
       "color": "yellow"
      },
      {
-      "b": 2,
+      "b": 1,
       "at": 0.2,
       "type": [
-       "l2-e-s",
-       "Step 1: Step 1: Identify the key concept from the question: In ∠DBE, the vertex is.",
-       1400
+       "lal2-2",
+       "x = 180° − 115° = 65°",
+       1100
       ],
       "color": "green"
      }
     ]
    },
    {
-    "id": "l2-reverse",
-    "pill": "2. Reverse & Exam Trap",
+    "id": "l2-traps",
+    "pill": "2. Common Traps",
     "kind": "chalkboard",
     "visual": {
-     "kind": "shapes-gallery",
-     "title": "Flat Shapes: Sides & Corners",
-     "items": [
-      "Spot the Trap",
-      "Work Backwards",
-      "Verify"
+     "kind": "compare-table",
+     "title": "Angle Mistakes vs Right Rule",
+     "pairs": [
+      [
+       "Longer arms mean a bigger angle",
+       "Only the opening between arms matters"
+      ],
+      [
+       "Reading wrong protractor scale",
+       "Always start from 0° on the base ray"
+      ]
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Lines and Angles · Exam Challenge",
-     "concept": "HOTS Challenge (Lines and Angles): Which statement best explains a deep principle from this topic? (Focus: place protractor centre line)",
-     "example": "Step 1: Recall the textbook principle on \"place protractor centre line\". Step 2: Verify the accurate statement: \"To draw ∠TIN of 30°, draw ray IN, place the"
+     "ref": "Exam Trap Check · Ch. 2",
+     "concept": "Extending the rays of an angle never changes its degree measure."
     },
-    "tip": "Watch out for common exam traps — double-check units, labels, and signs!",
     "beats": [
      {
-      "en": "Let us test our understanding with a challenge problem: HOTS Challenge (Lines and Angles): Which statement best explains a deep principle from this topic? (Focus: place protractor centre line)",
-      "speakEn": "Let us test our understanding with a challenge problem: HOTS Challenge (Lines and Angles): Which statement best explains a deep principle from this topic? (Focus: place protractor centre line)"
+      "en": "Big exam trap: drawing longer arms does NOT make an angle bigger — only the amount of turn between the two rays changes the angle!",
+      "speakEn": "Big exam trap: drawing longer arms does NOT make an angle bigger — only the amount of turn between the two rays changes the angle!"
      },
      {
-      "en": "Check carefully: Step 1: Recall the textbook principle on \"place protractor centre line\". Step 2: Verify the accurate statement: \"To draw ∠TIN of 30°, draw ray IN, place the protractor centre at I with IN on the 0° line, count 30° from",
-      "speakEn": "Check carefully: Step 1: Recall the textbook principle on \"place protractor centre line\". Step 2: Verify the accurate statement: \"To draw ∠TIN of 30°, draw ray IN, place the protractor centre at I with IN on the 0° line, count 30° from"
+      "en": "And always double-check whether your angle is acute or obtuse before reading the protractor scale.",
+      "speakEn": "And always double-check whether your angle is acute or obtuse before reading the protractor scale."
      }
     ],
     "cues": [
@@ -347,77 +522,40 @@
       "b": 0,
       "at": 0.15,
       "type": [
-       "l2-q",
-       "Challenge: HOTS Challenge (Lines and Angles): Which statement best explains a deep principle from this",
-       1200
+       "lal2-t1",
+       "Trap: Longer rays ≠ bigger angle!",
+       1000
       ],
-      "color": "yellow"
+      "color": "red"
      },
      {
       "b": 1,
       "at": 0.2,
       "type": [
-       "l2-s",
-       "Step 1: Step 1: Recall the textbook principle on \"place protractor centre line\".",
-       1300
+       "lal2-t2",
+       "Check: Acute < 90° < Obtuse < 180°",
+       1000
       ],
       "color": "green"
      }
     ]
    },
    {
-    "id": "l2-recap",
-    "pill": "3. Chapter Recap",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "shapes-gallery",
-     "title": "Flat Shapes: Sides & Corners",
-     "items": [
-      "Types of angles",
-      "Pairs of lines and mea",
-      "Angles in daily life a",
-      "Point, line segment, l"
-     ]
-    },
-    "textbookBox": {
-     "ref": "CBSE Class 6 maths · Lines and Angles · Complete Summary",
-     "concept": "To give an angle a number, mathematicians divided the angle at the centre of a circle into 360 equal parts. The size of each part is 1 degree, written 1°."
-    },
-    "beats": [
-     {
-      "en": "Let us review the key takeaway from Lines and Angles: To give an angle a number, mathematicians divided the angle at the centre of a circle into 360 equal parts. The size of each part is 1 degree, written 1°.",
-      "speakEn": "Let us review the key takeaway from Lines and Angles: To give an angle a number, mathematicians divided the angle at the centre of a circle into 360 equal parts. The size of each part is 1 degree, written 1°."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "l2-recap",
-       "Summary: To give an angle a number, mathematicians divided the angle at the centre of a circle into 360 equal",
-       1200
-      ],
-      "color": "cyan"
-     }
-    ]
-   },
-   {
     "id": "l2-lab",
-    "pill": "4. Level 2 Lab",
+    "pill": "3. Level 2 Lab",
     "kind": "interactive-lab",
     "autoStop": true,
-    "confirmPrompt": "Done with the Level 2 Interactive Lab? Ready for Practice?",
+    "confirmPrompt": "Done with Level 2 Angles? Ready for Practice!",
     "labType": "concept-explorer",
-    "labTitle": "Lines and Angles · Level 2 Sandbox",
+    "labTitle": "Level 2 · Angle Explorer",
     "labParams": {
-     "defaultA": 9,
-     "defaultB": 5
+     "defaultA": 5,
+     "defaultB": 30
     },
     "beats": [
      {
-      "en": "Test your mastery in this Level 2 Sandbox before moving on to the Practice, Worksheet, and Chapter Test tabs.",
-      "speakEn": "Test your mastery in this Level 2 Sandbox before moving on to the Practice, Worksheet, and Chapter Test tabs."
+      "en": "Explore Level 2 angle multiples, then click Done to start Practice and the Chapter Test.",
+      "speakEn": "Explore Level 2 angle multiples, then click Done to start Practice and the Chapter Test."
      }
     ],
     "cues": [
@@ -425,7 +563,7 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "lab2-h",
+       "lal2-l",
        "🧪 Level 2 Sandbox: Lines and Angles",
        900
       ],

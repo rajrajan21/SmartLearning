@@ -130,6 +130,7 @@ export function TextbookPlayer({
   const viewportRef = useRef<HTMLDivElement>(null);
   const runRef = useRef(0);
   const rafRef = useRef<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const steps = useMemo(() => lesson.levels[level].map(prepareLessonReview), [lesson, level]);
   const step = steps[stepIdx] ?? steps[0]!;
@@ -159,6 +160,11 @@ export function TextbookPlayer({
   const stopSpeech = useCallback(() => {
     runRef.current++;
     if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = "";
+      audioRef.current = null;
+    }
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
   }, []);
 
@@ -213,6 +219,39 @@ export function TextbookPlayer({
         }, stepPauseMs);
       }
     };
+
+    const clipUrl = !mute
+      ? (voiceMode === "ta" ? beat?.audio?.ta?.url : beat?.audio?.en?.url)
+      : undefined;
+
+    if (clipUrl && typeof Audio !== "undefined") {
+      const a = new Audio(clipUrl);
+      audioRef.current = a;
+      a.playbackRate = speed;
+      const syncAudio = () => {
+        if (runRef.current !== myRun) return;
+        const dur = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : (beat?.audio?.en?.ms || estimatedBeatMs) / 1000;
+        setBeatProg(Math.min(1, a.currentTime / Math.max(0.2, dur)));
+        if (!a.ended && !a.paused) rafRef.current = requestAnimationFrame(syncAudio);
+      };
+      const doneClip = () => {
+        if (runRef.current !== myRun) return;
+        speechDone = true;
+        animDone = true;
+        if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
+        tryAdvance();
+      };
+      a.onended = doneClip;
+      a.onerror = doneClip;
+      a.play().then(() => {
+        if (runRef.current === myRun) rafRef.current = requestAnimationFrame(syncAudio);
+      }).catch(doneClip);
+      return () => {
+        if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
+        a.pause();
+        a.src = "";
+      };
+    }
 
     const tick = (now: number) => {
       if (runRef.current !== myRun) return;

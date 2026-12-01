@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { ClassroomIndex, ClassroomLesson, PublicClassroom } from "@studysmart/shared";
+import type { ClassroomIndex, ClassroomLesson, Model3Lesson, PublicClassroom } from "@studysmart/shared";
 import type { AudioStore } from "../audio/manifest.js";
 import { perf } from "../perf/config.js";
 import { throttled } from "../perf/throttle.js";
@@ -9,6 +9,7 @@ import { composeAll, composeIncremental, emptyComposeCache, type ComposeCache } 
 export interface ClassroomService {
   index(catalogOnly?: boolean): ClassroomIndex;
   get(board: string, classLevel: number, subject: string, chapter: string, topic: string, voice?: string): PublicClassroom | null;
+  attachModel3Audio?(lesson: Model3Lesson, voice?: string): Model3Lesson;
   /** build everything now (called shortly after start so the first visitor does not wait) */
   warm?(): { lessons: number; ms: number; reused: number; built: number };
   /** forget what was built and build again from the files (Admin > Site and performance > rebuild) */
@@ -132,6 +133,32 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
       const pref = perf().defaultAudioVoice || "maya";
       const use = voice && Object.values(voicesReadyByLanguage).some(ids => ids.includes(voice)) ? voice : (([...new Set([pref, "maya", "kani", "priya2", DEFAULT_VOICE])].find((v) => ready.includes(v)) ?? ready[0]) ?? DEFAULT_VOICE);
       return { ...withAudio(l, use), voicesReady: ready, voicesReadyByLanguage, voiceUsed: use };
+    },
+    attachModel3Audio(lesson: Model3Lesson, voice?: string): Model3Lesson {
+      if (!audio) return lesson;
+      const use = voice || "malar";
+      const mapSteps = (steps: Model3Lesson["levels"]["1"]) =>
+        steps.map((st) => ({
+          ...st,
+          beats: st.beats.map((b) => {
+            const refs = pairedAudio(use, { en: b.speakEn ?? b.en, ta: b.speakTa ?? b.ta });
+            if (!refs?.en && !refs?.ta) return b;
+            return {
+              ...b,
+              audio: {
+                ...(refs.en ? { en: { url: refs.en.url, ms: refs.en.durationMs } } : {}),
+                ...(refs.ta ? { ta: { url: refs.ta.url, ms: refs.ta.durationMs } } : {}),
+              },
+            };
+          }),
+        }));
+      return {
+        ...lesson,
+        levels: {
+          "1": mapSteps(lesson.levels["1"]),
+          "2": mapSteps(lesson.levels["2"]),
+        },
+      };
     },
     warm() {
       const t0 = Date.now(); stamp = ""; const before = Object.keys(compose.lessons).length; load();

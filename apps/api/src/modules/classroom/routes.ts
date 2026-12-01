@@ -37,7 +37,8 @@ export function classroomRoutes(svc: ClassroomService, enabled: () => Promise<bo
     try {
       const parsed = Model3Lesson.safeParse(JSON.parse(readFileSync(file, "utf8")));
       if (!parsed.success) return void res.status(500).json({ error: { code: "invalid_model3", message: "Invalid textbook lesson" } });
-      return void res.json(parsed.data);
+      const v = typeof req.query.voice === "string" && /^[a-z0-9-]{1,20}$/.test(req.query.voice) ? req.query.voice : undefined;
+      return void res.json(svc.attachModel3Audio ? svc.attachModel3Audio(parsed.data, v) : parsed.data);
     } catch {
       return void res.status(404).json({ error: { code: "not_found", message: "Textbook lesson not found" } });
     }

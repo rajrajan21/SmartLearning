@@ -276,6 +276,94 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
             )}
           </g>
         )}
+
+        {visual.kind === "board-scene" && visual.marks && (
+          <g>
+            {visual.marks.map((m, idx) => {
+              const colMap = { green: cGreen, yellow: cYellow, cyan: cCyan, pink: cPink, white: cInk } as const;
+              const col = colMap[m.color];
+              const isPast = m.beat < beatIdx || (!playing && beatProg >= 1);
+              if (m.beat > beatIdx && !isPast) return null;
+              const prog = isPast ? 1 : Math.min(1, beatProg * 1.45);
+              if (m.shape === "rect") {
+                return <rect key={idx} x={m.x} y={m.y} width={m.width} height={m.height} rx="6" fill={col} fillOpacity="0.14" stroke={col} strokeWidth="3" {...dash(prog, (m.width + m.height) * 2.2)} />;
+              }
+              if (m.shape === "circle") {
+                return <circle key={idx} cx={m.x} cy={m.y} r={m.r} fill={col} fillOpacity="0.14" stroke={col} strokeWidth="3.5" {...dash(prog, Math.max(40, m.r * 6.5))} />;
+              }
+              if (m.shape === "line") {
+                const len = Math.hypot(m.x2 - m.x, m.y2 - m.y) + 10;
+                return <line key={idx} x1={m.x} y1={m.y} x2={m.x2} y2={m.y2} stroke={col} strokeWidth="3.5" strokeLinecap="round" {...dash(prog, len)} />;
+              }
+              if (m.shape === "polygon") {
+                return <polygon key={idx} points={m.points.map((pt) => pt.join(",")).join(" ")} fill={col} fillOpacity="0.15" stroke={col} strokeWidth="3.5" strokeLinejoin="round" {...dash(prog, 900)} />;
+              }
+              return (
+                <text key={idx} x={m.x} y={m.y} fill={col} fontSize="15" fontWeight="700" className="m3-svg-chalk" opacity={prog}>
+                  {m.text}
+                </text>
+              );
+            })}
+          </g>
+        )}
+
+        {visual.kind === "geometry-angles" && (
+          <g>
+            <g opacity={p0 > 0.05 ? 1 : 0.25}>
+              <line x1="60" y1="150" x2="180" y2="150" stroke={cGreen} strokeWidth="3.5" {...dash(p0, 140)} />
+              <line x1="60" y1="150" x2="145" y2="70" stroke={cGreen} strokeWidth="3.5" {...dash(p0, 140)} />
+              <path d="M 105 150 A 45 45 0 0 0 92 118" fill="none" stroke={cYellow} strokeWidth="2.5" />
+              <text x="120" y="182" textAnchor="middle" fill={cGreen} fontSize="14" fontWeight="700" className="m3-svg-chalk">Acute (&lt; 90°)</text>
+            </g>
+            <g opacity={p1 > 0.1 ? 1 : 0.25}>
+              <line x1="290" y1="150" x2="410" y2="150" stroke={cCyan} strokeWidth="3.5" {...dash(p1, 140)} />
+              <line x1="290" y1="150" x2="290" y2="45" stroke={cCyan} strokeWidth="3.5" {...dash(p1, 140)} />
+              <rect x="290" y="128" width="22" height="22" fill="none" stroke={cYellow} strokeWidth="2.5" />
+              <text x="350" y="182" textAnchor="middle" fill={cCyan} fontSize="14" fontWeight="700" className="m3-svg-chalk">Right (= 90°)</text>
+            </g>
+            <g opacity={p2 > 0.1 ? 1 : 0.25}>
+              <line x1="560" y1="150" x2="670" y2="150" stroke={cPink} strokeWidth="3.5" {...dash(p2, 140)} />
+              <line x1="560" y1="150" x2="495" y2="68" stroke={cPink} strokeWidth="3.5" {...dash(p2, 140)} />
+              <path d="M 602 150 A 42 42 0 0 0 534 117" fill="none" stroke={cYellow} strokeWidth="2.5" />
+              <text x="580" y="182" textAnchor="middle" fill={cPink} fontSize="14" fontWeight="700" className="m3-svg-chalk">Obtuse (&gt; 90°)</text>
+            </g>
+          </g>
+        )}
+
+        {visual.kind === "bar-chart" && (
+          <g>
+            <line x1="90" y1="168" x2="640" y2="168" stroke={cInk} strokeWidth="2.5" />
+            <line x1="90" y1="28" x2="90" y2="168" stroke={cInk} strokeWidth="2.5" />
+            {items.slice(0, 4).map((lbl, i) => {
+              const heights = [78, 118, 96, 132];
+              const cols = [cGreen, cYellow, cCyan, cPink];
+              const h = heights[i % heights.length]! * (i === 0 ? p0 : i < 3 ? p1 : p2);
+              const x = 135 + i * 125;
+              const col = cols[i % cols.length]!;
+              return (
+                <g key={i}>
+                  <rect x={x} y={168 - h} width="72" height={Math.max(4, h)} rx="6" fill={col} fillOpacity="0.3" stroke={col} strokeWidth="2.8" />
+                  <text x={x + 36} y="188" textAnchor="middle" fill={cInk} fontSize="12" fontWeight="700">{lbl.slice(0, 14)}</text>
+                </g>
+              );
+            })}
+          </g>
+        )}
+
+        {visual.kind === "compare-table" && (
+          <g>
+            <rect x="42" y="20" width="305" height="172" rx="12" fill="rgba(248,113,113,0.1)" stroke={cPink} strokeWidth="2.5" opacity={p0} />
+            <text x="194" y="48" textAnchor="middle" fill={cPink} fontSize="15" fontWeight="800" className="m3-svg-chalk">❌ Watch Out / Common Trap</text>
+            <rect x="373" y="20" width="305" height="172" rx="12" fill="rgba(74,222,128,0.12)" stroke={cGreen} strokeWidth="2.5" opacity={p1} />
+            <text x="525" y="48" textAnchor="middle" fill={cGreen} fontSize="15" fontWeight="800" className="m3-svg-chalk">✅ Correct Rule</text>
+            {(visual.pairs?.length ? visual.pairs : [[items[0] || "Watch units", items[1] || "Verify every step"]]).slice(0, 3).map(([left, right], i) => (
+              <g key={i} opacity={i === 0 ? p0 : p1}>
+                <text x="60" y={84 + i * 36} fill={cInk} fontSize="13" fontWeight="600">{`• ${(left ?? "").slice(0, 34)}`}</text>
+                <text x="392" y={84 + i * 36} fill={cGreen} fontSize="13" fontWeight="700">{`✓ ${(right ?? "").slice(0, 34)}`}</text>
+              </g>
+            ))}
+          </g>
+        )}
       </svg>
     </div>
   );

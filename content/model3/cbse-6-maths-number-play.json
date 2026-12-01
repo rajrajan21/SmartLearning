@@ -6,90 +6,163 @@
  "subject": "maths",
  "chapter": "number-play",
  "title": "Number Play",
- "textbookRef": "CBSE Class 6 maths · Number Play",
+ "textbookRef": "NCERT Class 6 Ganita Prakash · Ch. 3 Number Play",
  "levels": {
   "1": [
    {
-    "id": "l1-overview",
-    "pill": "1. Chapter Overview",
+    "id": "l1-supercells",
+    "pill": "1. Supercells in Grids",
     "kind": "chalkboard",
     "visual": {
-     "kind": "concept-map",
-     "title": "Number Play",
-     "items": [
-      "Number Play: patterns",
-      "Even, odd and number p",
-      "Simple estimation and",
-      "Palindromes, supercell",
-      "Magic squares and numb"
+     "kind": "board-scene",
+     "title": "Spot the Supercell (Larger Than All Neighbours)",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 160,
+       "y": 55,
+       "width": 110,
+       "height": 85,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 195,
+       "y": 105,
+       "text": "240",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 295,
+       "y": 55,
+       "width": 110,
+       "height": 85,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 328,
+       "y": 105,
+       "text": "815 ★",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 430,
+       "y": 55,
+       "width": 110,
+       "height": 85,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 465,
+       "y": 105,
+       "text": "590",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 185,
+       "y": 175,
+       "text": "815 > 240  and  815 > 590  →  Supercell!",
+       "beat": 1,
+       "color": "yellow"
+      }
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Number Play · Chapter Map",
-     "concept": "Take any 4-digit number with at least two different digits, say 6382. Arrange its digits to make the biggest number and the smallest number, and subtract. Repeat with the answer."
+     "ref": "NCERT Ch. 3 · Supercells",
+     "concept": "A cell in a number grid is a Supercell if its number is strictly greater than EVERY adjacent cell (left, right, up, down).",
+     "example": "In [240, 815, 590], 815 is a supercell."
     },
-    "tip": "Look at how all parts of Number Play connect together.",
     "beats": [
      {
-      "en": "Welcome to Number Play. Today we will cover the full chapter step by step with visual drawings on the chalkboard.",
-      "speakEn": "Welcome to Number Play. Today we will cover the full chapter step by step with visual drawings on the chalkboard."
+      "en": "Welcome to Number Play! A supercell is a number in a grid that is strictly bigger than every neighbour touching its sides.",
+      "speakEn": "Welcome to Number Play! A supercell is a number in a grid that is strictly bigger than every neighbour touching its sides."
      },
      {
-      "en": "Take any 4-digit number with at least two different digits, say 6382. Arrange its digits to make the biggest number and the smallest number, and subtract. Repeat with the answer.",
-      "speakEn": "Take any 4-digit number with at least two different digits, say 6382. Arrange its digits to make the biggest number and the smallest number, and subtract. Repeat with the answer."
+      "en": "Look at the row 240, 815, 590. Since 815 is greater than both 240 and 590, 815 is a supercell! Notice that two neighbouring cells can never both be supercells.",
+      "speakEn": "Look at the row 240, 815, 590. Since 815 is greater than both 240 and 590, 815 is a supercell! Notice that two neighbouring cells can never both be supercells."
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.12,
+      "at": 0.15,
       "type": [
-       "ov-h",
-       "Topic: Number Play",
-       900
+       "np1-1",
+       "Supercell = strictly greater than all side neighbours",
+       1000
       ],
       "color": "yellow"
      },
      {
       "b": 1,
-      "at": 0.15,
+      "at": 0.2,
       "type": [
-       "ov-s",
-       "Take any 4-digit number with at least two different digits, say 6382.",
-       1200
+       "np1-2",
+       "815 > 240  and  815 > 590  →  815 is a Supercell!",
+       1100
       ],
       "color": "green"
      }
     ]
    },
    {
-    "id": "l1-core-1",
-    "pill": "2. Core Concepts (1)",
+    "id": "l1-palindromes",
+    "pill": "2. Palindromes",
     "kind": "chalkboard",
     "visual": {
-     "kind": "number-line",
-     "title": "Number Line & Jumps",
-     "items": [
-      "Number Play: patterns",
-      "Even, odd and number p",
-      "Simple estimation and",
-      "Palindromes, supercell",
-      "Magic squares and numb"
+     "kind": "board-scene",
+     "title": "Reverse-and-Add Makes Palindromes!",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 120,
+       "y": 55,
+       "text": "Start:  48",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 120,
+       "y": 100,
+       "text": "Step 1:  48 + 84  =  132",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 120,
+       "y": 145,
+       "text": "Step 2: 132 + 231  =  363  ✓ Palindrome!",
+       "beat": 1,
+       "color": "green"
+      }
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Number Play · Textbook Concepts",
-     "concept": "Numbers do much more than count. A group of children in a line each says the number of taller neighbours they have. 0 means no taller neighbour, 1 means one, and 2 means both neighbours are taller."
+     "ref": "NCERT Ch. 3 · Palindromic Numbers",
+     "concept": "A palindrome reads the exact same forwards and backwards (like 121, 363, 4554). Reversing digits and adding often creates one!",
+     "example": "48 + 84 = 132 → 132 + 231 = 363."
     },
-    "tip": "Look closely at the diagram on the board as we explain each property.",
     "beats": [
      {
-      "en": "Numbers do much more than count. A group of children in a line each says the number of taller neighbours they have. 0 means no taller neighbour, 1 means one, and 2 means both neighbours are taller.",
-      "speakEn": "Numbers do much more than count. A group of children in a line each says the number of taller neighbours they have. 0 means no taller neighbour, 1 means one, and 2 means both neighbours are taller."
+      "en": "A palindromic number reads the exact same left-to-right and right-to-left, like 363 or 1221.",
+      "speakEn": "A palindromic number reads the exact same left-to-right and right-to-left, like 363 or 1221."
      },
      {
-      "en": "In a table of numbers, a cell is a supercell if its number is greater than all its neighbouring cells. In a row, the neighbours are the cells immediately to the left and right.",
-      "speakEn": "In a table of numbers, a cell is a supercell if its number is greater than all its neighbouring cells. In a row, the neighbours are the cells immediately to the left and right."
+      "en": "Try reverse-and-add starting with 48: 48 plus 84 equals 132. Reverse 132 to 231 and add: 132 plus 231 equals 363 — a palindrome in just two steps!",
+      "speakEn": "Try reverse-and-add starting with 48: 48 plus 84 equals 132. Reverse 132 to 231 and add: 132 plus 231 equals 363 — a palindrome in just two steps!"
      }
     ],
     "cues": [
@@ -97,68 +170,18 @@
       "b": 0,
       "at": 0.15,
       "type": [
-       "c1-a",
-       "Key Concept: Numbers do much more than count. A group of children in a line each says the number of taller",
-       1200
-      ],
-      "color": "green"
-     },
-     {
-      "b": 1,
-      "at": 0.2,
-      "type": [
-       "c1-b",
-       "Rule: In a table of numbers, a cell is a supercell if its number is greater than all its",
-       1200
+       "np2-1",
+       "Step 1: 48 + 84 = 132",
+       1000
       ],
       "color": "cyan"
-     }
-    ]
-   },
-   {
-    "id": "l1-core-2",
-    "pill": "3. Core Concepts (2)",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "number-line",
-     "title": "Number Line & Jumps",
-     "items": [
-      "Number Play: patterns",
-      "Even, odd and number p",
-      "Simple estimation and"
-     ]
-    },
-    "textbookBox": {
-     "ref": "CBSE Class 6 maths · Number Play · Deeper Textbook Ideas",
-     "concept": "On a number line from 1000 to 10,000, we can place numbers such as 2180, 2754, 5030 and 9950 by finding which thousand they are between and how far along."
-    },
-    "beats": [
-     {
-      "en": "On a number line from 1000 to 10,000, we can place numbers such as 2180, 2754, 5030 and 9950 by finding which thousand they are between and how far along.",
-      "speakEn": "On a number line from 1000 to 10,000, we can place numbers such as 2180, 2754, 5030 and 9950 by finding which thousand they are between and how far along."
-     },
-     {
-      "en": "The digit sum of a number is the sum of its digits. The digit sum of 68 is 14, and so is that of 176 (1 + 7 + 6) and 545 (5 + 4 + 5).",
-      "speakEn": "The digit sum of a number is the sum of its digits. The digit sum of 68 is 14, and so is that of 176 (1 + 7 + 6) and 545 (5 + 4 + 5)."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "c2-a",
-       "On a number line from 1000 to 10,000, we can place numbers such as 2180, 2754, 5030 and 9950 by",
-       1200
-      ],
-      "color": "yellow"
      },
      {
       "b": 1,
       "at": 0.2,
       "type": [
-       "c2-b",
-       "The digit sum of a number is the sum of its digits.",
+       "np2-2",
+       "Step 2: 132 + 231 = 363 (reads same both ways!)",
        1200
       ],
       "color": "green"
@@ -166,31 +189,31 @@
     ]
    },
    {
-    "id": "l1-example",
-    "pill": "4. Worked Example",
+    "id": "l1-kaprekar",
+    "pill": "3. Worked Example: 6174",
     "kind": "chalkboard",
     "visual": {
-     "kind": "number-line",
-     "title": "Number Line & Jumps",
+     "kind": "flow-diagram",
+     "title": "Kaprekar's Constant 6174",
      "items": [
-      "Read Problem",
-      "Apply Rule",
-      "Verify Answer"
+      "5432 − 2345 = 3087",
+      "8730 − 0378 = 8352",
+      "8532 − 2358 = 6174!"
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Number Play · Textbook Example 1",
-     "concept": "How many two-digit numbers are there?",
-     "example": "Step 1: Identify the key concept from the question: How many two-digit numbers are there?."
+     "ref": "NCERT Ch. 3 · Kaprekar's Magic Number 6174",
+     "concept": "Take any 4-digit number (not all same digits). Subtract Smallest arrangement from Largest arrangement. Repeat — you ALWAYS reach 6174!",
+     "example": "3524 → 3087 → 8352 → 6174."
     },
     "beats": [
      {
-      "en": "Let us solve a textbook example carefully: How many two-digit numbers are there?",
-      "speakEn": "Let us solve a textbook example carefully: How many two-digit numbers are there?"
+      "en": "Discover Indian mathematician D. R. Kaprekar's magic constant, 6174! Start with 3524. Make the largest number 5432 and smallest 2345, then subtract to get 3087.",
+      "speakEn": "Discover Indian mathematician D. R. Kaprekar's magic constant, 6174! Start with 3524. Make the largest number 5432 and smallest 2345, then subtract to get 3087."
      },
      {
-      "en": "Step by step: Step 1: Identify the key concept from the question: How many two-digit numbers are there?. Step 2: The two-digit numbers go from 10 to 99, which is 99 - 10 + 1 = 90.",
-      "speakEn": "Step by step: Step 1: Identify the key concept from the question: How many two-digit numbers are there?. Step 2: The two-digit numbers go from 10 to 99, which is 99 - 10 + 1  equals  90."
+      "en": "Repeat: 8730 minus 0378 gives 8352. One more step: 8532 minus 2358 equals 6174 — and 7641 minus 1467 stays at 6174 forever!",
+      "speakEn": "Repeat: 8730 minus 0378 gives 8352. One more step: 8532 minus 2358 equals 6174 — and 7641 minus 1467 stays at 6174 forever!"
      }
     ],
     "cues": [
@@ -198,19 +221,75 @@
       "b": 0,
       "at": 0.15,
       "type": [
-       "ex1-q",
-       "Given: How many two-digit numbers are there?",
+       "np3-1",
+       "Step 1: 5432 − 2345 = 3087",
        1100
       ],
       "color": "yellow"
      },
      {
       "b": 1,
+      "at": 0.18,
+      "type": [
+       "np3-2",
+       "Step 2: 8730 − 0378 = 8352",
+       1100
+      ],
+      "color": "cyan"
+     },
+     {
+      "b": 1,
+      "at": 0.55,
+      "type": [
+       "np3-3",
+       "Step 3: 8532 − 2358 = 6174 (Kaprekar Constant!)",
+       1100
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-collatz",
+    "pill": "4. Extra Example: Collatz",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "number-line",
+     "title": "Collatz Hailstone Rule: Even ÷ 2, Odd × 3 + 1"
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 3 · The Collatz Conjecture",
+     "concept": "If a number is even, halve it (n ÷ 2). If it is odd, triple it and add 1 (3n + 1). Every tested number eventually lands on 1!",
+     "example": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1."
+    },
+    "beats": [
+     {
+      "en": "Here is another exciting number game called the Collatz journey! Start at 6. Since 6 is even, divide by 2 to get 3.",
+      "speakEn": "Here is another exciting number game called the Collatz journey! Start at 6. Since 6 is even, divide by 2 to get 3."
+     },
+     {
+      "en": "3 is odd, so compute 3 times 3 plus 1 equals 10. Then halve to 5, triple-plus-1 to 16, and halve down: 8, 4, 2, 1!",
+      "speakEn": "3 is odd, so compute 3 times 3 plus 1 equals 10. Then halve to 5, triple-plus-1 to 16, and halve down: 8, 4, 2, 1!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.15,
+      "type": [
+       "np4-1",
+       "Even: ÷ 2   |   Odd: × 3 + 1",
+       1000
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
       "at": 0.2,
       "type": [
-       "ex1-s",
-       "Step 1: Step 1: Identify the key concept from the question: How many two-digit numbers are there?.",
-       1400
+       "np4-2",
+       "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1",
+       1200
       ],
       "color": "green"
      }
@@ -221,17 +300,17 @@
     "pill": "5. Interactive Lab",
     "kind": "interactive-lab",
     "autoStop": true,
-    "confirmPrompt": "Done exploring this Level 1 Interactive Lab?",
+    "confirmPrompt": "Done exploring Level 1 Number Play?",
     "labType": "concept-explorer",
-    "labTitle": "Number Play · Live Explorer",
+    "labTitle": "Number Play · Mental Multiplication & Estimation",
     "labParams": {
-     "defaultA": 6,
-     "defaultB": 4
+     "defaultA": 12,
+     "defaultB": 6
     },
     "beats": [
      {
-      "en": "Now try the Interactive Chalkboard Lab! Adjust the sliders or switches yourself to see the rule in action.",
-      "speakEn": "Now try the Interactive Chalkboard Lab! Adjust the sliders or switches yourself to see the rule in action."
+      "en": "Test quick mental products in the interactive lab, then click Done.",
+      "speakEn": "Test quick mental products in the interactive lab, then click Done."
      }
     ],
     "cues": [
@@ -239,8 +318,8 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "lab1-h",
-       "🧪 Interactive Lab: Number Play",
+       "npl1-h",
+       "🧪 Interactive Lab: Number Play Explorer",
        900
       ],
       "color": "pink"
@@ -250,98 +329,142 @@
   ],
   "2": [
    {
-    "id": "l2-example-2",
-    "pill": "1. Example 2 & Method",
+    "id": "l2-digitsum",
+    "pill": "1. Digit-Sum Puzzles",
     "kind": "chalkboard",
     "visual": {
-     "kind": "number-line",
-     "title": "Number Line & Jumps",
-     "items": [
-      "Identify Data",
-      "Choose Method",
-      "Check Result"
+     "kind": "board-scene",
+     "title": "Smallest 3-Digit Number With Digit Sum = 14",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 145,
+       "y": 55,
+       "width": 105,
+       "height": 75,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 188,
+       "y": 102,
+       "text": "1",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 295,
+       "y": 55,
+       "width": 105,
+       "height": 75,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 338,
+       "y": 102,
+       "text": "4",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 445,
+       "y": 55,
+       "width": 105,
+       "height": 75,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 488,
+       "y": 102,
+       "text": "9",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 170,
+       "y": 170,
+       "text": "1 + 4 + 9 = 14  →  Smallest = 149!",
+       "beat": 1,
+       "color": "green"
+      }
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Number Play · Level 2 Worked Example",
-     "concept": "What is the smallest number whose digits add up to 14?",
-     "example": "Step 1: Identify the key concept from the question: What is the smallest number whose digits add up to 14?."
+     "ref": "NCERT Ch. 3 · Level 2 Digit-Sum Strategy",
+     "concept": "To make the SMALLEST number with a target digit sum, put the largest digits (9) on the RIGHT and the smallest non-zero digit on the LEFT!",
+     "example": "Digit sum 14 (3 digits) → put 9 in ones, 1 in hundreds, 4 in tens → 149."
     },
-    "tip": "Break multi-step textbook problems into small steps on the board.",
     "beats": [
      {
-      "en": "Welcome to Level 2 Advanced Mastery for Number Play. Let us work through a deeper textbook problem.",
-      "speakEn": "Welcome to Level 2 Advanced Mastery for Number Play. Let us work through a deeper textbook problem."
+      "en": "Level 2 puzzle: What is the smallest 3-digit number whose digits add up to 14?",
+      "speakEn": "Level 2 puzzle: What is the smallest 3-digit number whose digits add up to 14?"
      },
      {
-      "en": "Problem: What is the smallest number whose digits add up to 14?",
-      "speakEn": "Problem: What is the smallest number whose digits add up to 14?"
-     },
-     {
-      "en": "Solution: Step 1: Identify the key concept from the question: What is the smallest number whose digits add up to 14?. Step 2: A two-digit number has the smallest value when its tens digit is small, so 5 and 9 give 59.",
-      "speakEn": "Solution: Step 1: Identify the key concept from the question: What is the smallest number whose digits add up to 14?. Step 2: A two-digit number has the smallest value when its tens digit is small, so 5 and 9 give 59."
+      "en": "Put 9 in the ones place to use up as much sum as possible on the right, keep 1 in the hundreds place, and the remaining 4 goes in the tens place — giving 149!",
+      "speakEn": "Put 9 in the ones place to use up as much sum as possible on the right, keep 1 in the hundreds place, and the remaining 4 goes in the tens place — giving 149!"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.12,
+      "at": 0.15,
       "type": [
-       "l2-e-h",
-       "Level 2 · Number Play",
-       900
+       "npl2-1",
+       "Target: Smallest 3-digit number with sum = 14",
+       1000
       ],
-      "color": "pink"
+      "color": "yellow"
      },
      {
       "b": 1,
-      "at": 0.15,
+      "at": 0.2,
       "type": [
-       "l2-e-q",
-       "Given: What is the smallest number whose digits add up to 14?",
+       "npl2-2",
+       "1 + 4 + 9 = 14  →  Answer = 149",
        1100
       ],
-      "color": "yellow"
-     },
-     {
-      "b": 2,
-      "at": 0.2,
-      "type": [
-       "l2-e-s",
-       "Step 1: Step 1: Identify the key concept from the question: What is the smallest number whose digits add up to",
-       1400
-      ],
       "color": "green"
      }
     ]
    },
    {
-    "id": "l2-reverse",
-    "pill": "2. Reverse & Exam Trap",
+    "id": "l2-traps",
+    "pill": "2. Common Traps",
     "kind": "chalkboard",
     "visual": {
-     "kind": "number-line",
-     "title": "Number Line & Jumps",
-     "items": [
-      "Spot the Trap",
-      "Work Backwards",
-      "Verify"
+     "kind": "compare-table",
+     "title": "Number Play Traps vs Right Method",
+     "pairs": [
+      [
+       "Starting a 4-digit number with 0",
+       "Keep leading digit ≥ 1 (e.g. 1023)"
+      ],
+      [
+       "Using 4 identical digits in Kaprekar",
+       "All 4 digits cannot be identical (5555→0)"
+      ]
      ]
     },
     "textbookBox": {
-     "ref": "CBSE Class 6 maths · Number Play · Exam Challenge",
-     "concept": "HOTS Challenge (Number Play): Which statement best explains a deep principle from this topic? (Focus: digits zero nine 9990)",
-     "example": "Step 1: Recall the textbook principle on \"digits zero nine 9990\". Step 2: Verify the accurate statement: \"The digits zero, nine, nine and nine give 9,990 minus"
+     "ref": "Exam Trap Check · Ch. 3",
+     "concept": "A 4-digit number cannot start with 0, and Kaprekar's 6174 rule requires at least two different digits."
     },
-    "tip": "Watch out for common exam traps — double-check units, labels, and signs!",
     "beats": [
      {
-      "en": "Let us test our understanding with a challenge problem: HOTS Challenge (Number Play): Which statement best explains a deep principle from this topic? (Focus: digits zero nine 9990)",
-      "speakEn": "Let us test our understanding with a challenge problem: HOTS Challenge (Number Play): Which statement best explains a deep principle from this topic? (Focus: digits zero nine 9990)"
+      "en": "Remember two key exam rules: the smallest 4-digit number from 0, 1, 2, 3 is 1023 — never 0123 — because zero cannot lead!",
+      "speakEn": "Remember two key exam rules: the smallest 4-digit number from 0, 1, 2, 3 is 1023 — never 0123 — because zero cannot lead!"
      },
      {
-      "en": "Check carefully: Step 1: Recall the textbook principle on \"digits zero nine 9990\". Step 2: Verify the accurate statement: \"The digits zero, nine, nine and nine give 9,990 minus 999, which is 8,991. Continue and check each round.",
-      "speakEn": "Check carefully: Step 1: Recall the textbook principle on \"digits zero nine 9990\". Step 2: Verify the accurate statement: \"The digits zero, nine, nine and nine give 9,990 minus 999, which is 8,991. Continue and check each round."
+      "en": "And in Kaprekar's routine, avoid 4 identical digits like 5555, which immediately drops to zero.",
+      "speakEn": "And in Kaprekar's routine, avoid 4 identical digits like 5555, which immediately drops to zero."
      }
     ],
     "cues": [
@@ -349,78 +472,40 @@
       "b": 0,
       "at": 0.15,
       "type": [
-       "l2-q",
-       "Challenge: HOTS Challenge (Number Play): Which statement best explains a deep principle from this topic?",
-       1200
+       "npl2-t1",
+       "Smallest 4-digit from 0,1,2,3 = 1023 (not 0123)",
+       1100
       ],
-      "color": "yellow"
+      "color": "red"
      },
      {
       "b": 1,
       "at": 0.2,
       "type": [
-       "l2-s",
-       "Step 1: Step 1: Recall the textbook principle on \"digits zero nine 9990\".",
-       1300
+       "npl2-t2",
+       "Kaprekar 6174 needs ≥ 2 distinct digits",
+       1000
       ],
       "color": "green"
-     }
-    ]
-   },
-   {
-    "id": "l2-recap",
-    "pill": "3. Chapter Recap",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "number-line",
-     "title": "Number Line & Jumps",
-     "items": [
-      "Number Play: patterns",
-      "Even, odd and number p",
-      "Simple estimation and",
-      "Palindromes, supercell",
-      "Magic squares and numb"
-     ]
-    },
-    "textbookBox": {
-     "ref": "CBSE Class 6 maths · Number Play · Complete Summary",
-     "concept": "A palindrome reads the same from left to right and right to left, like 66, 848, 575 and 1111. A 3-digit palindrome is of the form aba."
-    },
-    "beats": [
-     {
-      "en": "Let us review the key takeaway from Number Play: A palindrome reads the same from left to right and right to left, like 66, 848, 575 and 1111. A 3-digit palindrome is of the form aba.",
-      "speakEn": "Let us review the key takeaway from Number Play: A palindrome reads the same from left to right and right to left, like 66, 848, 575 and 1111. A 3-digit palindrome is of the form aba."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "l2-recap",
-       "Summary: A palindrome reads the same from left to right and right to left, like 66, 848, 575 and 1111.",
-       1200
-      ],
-      "color": "cyan"
      }
     ]
    },
    {
     "id": "l2-lab",
-    "pill": "4. Level 2 Lab",
+    "pill": "3. Level 2 Lab",
     "kind": "interactive-lab",
     "autoStop": true,
-    "confirmPrompt": "Done with the Level 2 Interactive Lab? Ready for Practice?",
+    "confirmPrompt": "Done with Level 2 Number Play?",
     "labType": "concept-explorer",
-    "labTitle": "Number Play · Level 2 Sandbox",
+    "labTitle": "Level 2 · Number Play Sandbox",
     "labParams": {
      "defaultA": 9,
-     "defaultB": 5
+     "defaultB": 7
     },
     "beats": [
      {
-      "en": "Test your mastery in this Level 2 Sandbox before moving on to the Practice, Worksheet, and Chapter Test tabs.",
-      "speakEn": "Test your mastery in this Level 2 Sandbox before moving on to the Practice, Worksheet, and Chapter Test tabs."
+      "en": "Explore Level 2 number patterns, then click Done to start Practice.",
+      "speakEn": "Explore Level 2 number patterns, then click Done to start Practice."
      }
     ],
     "cues": [
@@ -428,7 +513,7 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "lab2-h",
+       "npl2-l",
        "🧪 Level 2 Sandbox: Number Play",
        900
       ],

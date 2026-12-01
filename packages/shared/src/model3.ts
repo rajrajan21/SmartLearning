@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+export const Model3AudioClip = z.object({
+  url: z.string().min(1),
+  ms: z.number().optional(),
+});
+
 export const Model3Beat = z.object({
   en: z.string().min(1),
   speakEn: z.string().optional(),
@@ -7,6 +12,10 @@ export const Model3Beat = z.object({
   speakTanglish: z.string().optional(),
   ta: z.string().optional(),
   speakTa: z.string().optional(),
+  audio: z.object({
+    en: Model3AudioClip.optional(),
+    ta: Model3AudioClip.optional(),
+  }).optional(),
 });
 export type Model3Beat = z.infer<typeof Model3Beat>;
 
@@ -17,6 +26,15 @@ export const Model3Cue = z.object({
   color: z.enum(["green", "yellow", "cyan", "pink", "red", "white"]).optional(),
 });
 export type Model3Cue = z.infer<typeof Model3Cue>;
+
+const coord = z.number().min(0).max(720);
+const boardMark = z.discriminatedUnion("shape", [
+  z.object({ shape: z.literal("rect"), x: coord, y: coord, width: coord, height: coord }),
+  z.object({ shape: z.literal("circle"), x: coord, y: coord, r: coord }),
+  z.object({ shape: z.literal("line"), x: coord, y: coord, x2: coord, y2: coord }),
+  z.object({ shape: z.literal("polygon"), points: z.array(z.tuple([coord, coord])).min(3).max(24) }),
+  z.object({ shape: z.literal("label"), x: coord, y: coord, text: z.string().min(1).max(90) }),
+]).and(z.object({ beat: z.number().int().nonnegative(), color: z.enum(["green", "yellow", "cyan", "pink", "white"]) }));
 
 export const Model3Visual = z.object({
   kind: z.enum([
@@ -30,10 +48,16 @@ export const Model3Visual = z.object({
     "circuit",
     "flow-diagram",
     "concept-map",
+    "geometry-angles",
+    "bar-chart",
+    "compare-table",
+    "board-scene",
   ]),
   title: z.string().optional(),
   items: z.array(z.string()).optional(),
   highlight: z.string().optional(),
+  marks: z.array(boardMark).min(1).max(150).optional(),
+  pairs: z.array(z.tuple([z.string(), z.string()])).optional(),
 });
 export type Model3Visual = z.infer<typeof Model3Visual>;
 
