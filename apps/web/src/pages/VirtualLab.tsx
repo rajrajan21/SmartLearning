@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearch } from "wouter";
+import { LabCoverSvg } from "../components/LabCoverSvg";
 import { useSettings } from "../lib/settings";
 import { NotFound } from "../components/bits";
 import { allPacks, labSubjects, mathsTopics, packLabel, packs, VirtualLabWorkbench, workbenches } from "./VirtualLabWorkbench";
@@ -54,7 +55,7 @@ export function VirtualLabHub() {
     return <div className="vl-cards">
       {entries.map(entry => (
         <Link className="vl-card" href={"/virtual-lab/" + entry.id + (grade === "all" ? "" : "?grade=" + grade)} key={entry.id}>
-          {entry.icon ? <span className="vl-card-preview vl-gaming-preview" aria-hidden="true">{entry.icon}</span>
+          {entry.icon ? <LabCoverSvg id={entry.id} subject={entry.subject} title={entry.title} icon={entry.icon} />
             : <img className="vl-card-preview" src={`/lab-covers/${entry.id}.webp`} alt="" loading="lazy" decoding="async" width="448" height="192" />}
           <span className="vl-meta">{entry.pack === "arena" ? labSubjects.find(group => group.id === entry.subject)?.name : entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
           <h3>{entry.title}</h3>

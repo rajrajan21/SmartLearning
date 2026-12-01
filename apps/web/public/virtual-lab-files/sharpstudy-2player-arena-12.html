@@ -735,7 +735,7 @@ html[data-lab-theme="light"] :is(.stage-wrap, canvas.lab-canvas, canvas.arena-ca
 html[data-lab-theme="light"][data-lab-base="dark"] .stage-wrap { filter: none; }
 html[data-lab-theme="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas, canvas.mini-visual) {
   background: #141522;
-  filter: invert(1) hue-rotate(180deg) brightness(1.14);
+  filter: invert(1) hue-rotate(180deg) brightness(1.04) contrast(1.12) saturate(1.22);
 }
 html[data-lab-theme="light"][data-lab-base] .stage-wrap .formula-pill {
   filter: none; background: #fff6e3; color: #653b07; border-color: #e0b86a;
@@ -749,7 +749,7 @@ html[data-lab-board="dark"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.
 html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap { filter: invert(1) hue-rotate(180deg) !important; }
 html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap .formula-pill { filter: invert(1) hue-rotate(180deg) !important; }
 html[data-lab-board="light"][data-lab-base="dark"] .stage-wrap { background: #fff !important; border-color: #ded8ef !important; filter: none !important; }
-html[data-lab-board="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #141522 !important; filter: invert(1) hue-rotate(180deg) brightness(1.14) !important; }
+html[data-lab-board="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #141522 !important; filter: invert(1) hue-rotate(180deg) brightness(1.04) contrast(1.12) saturate(1.22) !important; }
 html[data-lab-board="light"][data-lab-base="light"] .stage-wrap { background: #fff !important; filter: none !important; }
 html[data-lab-board="light"][data-lab-base="light"] .stage-wrap .formula-pill { filter: none !important; }
 
@@ -3209,6 +3209,43 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       renderHud("✨ Challenge paused while Show Me How demonstrates the solution. Click Play Again to try it yourself!", true);
     }
   });
+})();
+</script>
+<script>
+(function(){
+  // Upgrade all 2D lab canvases to crisp HiDPI / Retina (up to 2.5x physical pixels) while keeping all logical coordinates identical.
+  const dpr = Math.min(2.5, Math.max(1, window.devicePixelRatio || 1));
+  if (dpr <= 1.05) return;
+  const upgraded = new WeakSet();
+  function upgradeCanvas(c) {
+    if (!c || upgraded.has(c)) return;
+    const lw = Number(c.getAttribute("width")) || c.width;
+    const lh = Number(c.getAttribute("height")) || c.height;
+    if (!lw || !lh || lw > 2000) return;
+    upgraded.add(c);
+    c.dataset.logicalW = String(lw);
+    c.dataset.logicalH = String(lh);
+    c.width = Math.round(lw * dpr);
+    c.height = Math.round(lh * dpr);
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    const origSetTransform = ctx.setTransform.bind(ctx);
+    ctx.setTransform = function(a, b, c2, d, e, f) {
+      if (typeof a === "number") return origSetTransform(a * dpr, b * dpr, c2 * dpr, d * dpr, e * dpr, f * dpr);
+      return origSetTransform(a);
+    };
+    if (ctx.resetTransform) {
+      ctx.resetTransform = function() { origSetTransform(dpr, 0, 0, dpr, 0, 0); };
+    }
+    const origClear = ctx.clearRect.bind(ctx);
+    ctx.clearRect = function(x, y, w, h) {
+      origClear(x, y, Math.max(w, lw), Math.max(h, lh));
+    };
+  }
+  document.querySelectorAll("canvas").forEach(upgradeCanvas);
 })();
 </script>
 </body>
