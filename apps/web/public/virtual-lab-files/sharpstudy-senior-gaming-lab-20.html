@@ -765,6 +765,17 @@ html[data-lab-theme="light"][data-lab-base] .stage-wrap .formula-pill {
   filter: none; background: #fff6e3; color: #653b07; border-color: #e0b86a;
   box-shadow: 0 3px 14px #4a260d17;
 }
+
+.pulse-target { outline: 3px solid #f59e0b !important; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28) !important; transition: box-shadow .25s ease; }
+
+html[data-lab-board="dark"][data-lab-base="dark"] .stage-wrap { background: #0b1020 !important; border-color: #334155 !important; filter: none !important; }
+html[data-lab-board="dark"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #0b1020 !important; filter: none !important; }
+html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap .formula-pill { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-lab-board="light"][data-lab-base="dark"] .stage-wrap { background: #fff !important; border-color: #ded8ef !important; filter: none !important; }
+html[data-lab-board="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #141522 !important; filter: invert(1) hue-rotate(180deg) brightness(1.14) !important; }
+html[data-lab-board="light"][data-lab-base="light"] .stage-wrap { background: #fff !important; filter: none !important; }
+html[data-lab-board="light"][data-lab-base="light"] .stage-wrap .formula-pill { filter: none !important; }
 </style>
 <style>
 .lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
@@ -932,13 +943,18 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
           <div class="coach-actions">
           <label class="lab-audio-speed">Audio speed
           <select id="labAudioSpeed" aria-label="Audio speed">
-            <option value="0.75">0.75×</option><option value="0.85">0.85×</option>
-            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+            <option value="0.75">0.75×</option><option value="0.85" selected>0.85×</option>
+            <option value="1">1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
           </select>
         </label>
           <label class="lab-audio-speed">Lab appearance
           <select id="labAppearance" aria-label="Lab appearance">
             <option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
+          <label class="lab-audio-speed">Board
+          <select id="labBoardTheme" aria-label="Simulation board appearance">
+            <option value="auto" selected>Match lab</option><option value="light">Light board</option><option value="dark">Dark board</option>
           </select>
         </label>
             <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
@@ -1027,7 +1043,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
        2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE + WEB AUDIO SFX
     ===================================================================== */
     const recordedLabClips = {"1. Reactance Tug-of-War (XL vs XC). An Inductor (L) resists fast AC changes, while a Capacitor (C) resists slow AC changes. They pull voltage phasors in exact opposite directions!":"234ff7234fb98b95","2. Resonance: XL Cancels XC!. Tune AC frequency until XL = XC! The opposite phasors cancel out, impedance drops to just R, and maximum current blasts power to the radio tower!":"307ba6e6f6a803c9","3. Sharpness & Radio Tuning. This exact resonance principle lets your car radio lock onto one station frequency while rejecting all other stations!":"b5ba7676939c9de1","1. Two Hollow Metal Dees. Protons spin inside two D-shaped chambers bathed in a perpendicular magnetic field B that curves them into semicircles.":"bd85ae1f35548a4e","2. Electric Kick Across the Gap. Every time a proton crosses the central gap, the alternating voltage flips polarity and kicks it faster \u2014 making its spiral radius grow larger!":"19bb92da8189e5bc","3. Target Collision!. Once the proton spirals out to the outer rim, it shoots out the deflector window and smashes the glowing target!":"73387429fc1e0aa3","1. Two Lenses Work Together. Both Microscopes and Telescopes use an Objective lens (front) and an Eyepiece lens (near your eye) to multiply magnification!":"b0f1e92c1a511c32","2. Compound Microscope (Tiny Cells). Uses a short focal-length objective to magnify a nearby microscopic cell up to 50\u00d7\u2013100\u00d7!":"8530e6a7a187d14a","3. Astronomical Telescope (Distant Saturn). Uses a long focal-length objective (fo) and short eyepiece (fe) so M = fo / fe brings distant planets into crisp focus!":"4297b2731b6ac29b","1. Rutherford\u2019s Gold Foil Surprise. Firing positive alpha particles at thin gold foil: almost all zip straight through empty space, but a rare head-on hit bounces right back!":"ff0f700aa54c62fc","2. Bohr\u2019s Quantized Energy Levels. Electrons orbit only in fixed energy shells (n = 1, 2, 3, 4, 5). Jumping down releases a photon of exact color!":"2f0e34b54b6f1064","3. Visible Balmer Rainbow. Drops to n = 2 emit visible Balmer photons: n=3\u21922 is glowing Red (656nm), n=4\u21922 is Cyan (486nm), and n=5\u21922 is Violet!":"bae95cb557ad515a","1. Crash vs. Circular Orbit. Launch too slowly and gravity pulls the rocket down. Hit orbital speed vo (7.9 km/s on Earth) and it circles the planet endlessly!":"9f80a034ba6138c8","2. Elliptical Orbit. Launch between vo and ve (e.g. 9.5 km/s) and the satellite swings out into a stretched oval ellipse!":"3a073ea4e14f2ebf","3. Escape Velocity (ve = \u221a2\u00b7vo). Hit 11.2 km/s on Earth (or just 2.4 km/s on the Moon!) and the rocket breaks free of gravity into deep space!":"7bc995c98133a2a2","1. Bunching Wavefronts. As a siren or jet races forward, it chases its own sound waves \u2014 squishing wavefronts in front (higher pitch) and stretching them behind (lower pitch)!":"8d41871c1c64817d","2. Breaking Mach 1.0 (Sound Barrier). At Mach 1.0 (343 m/s), the jet catches up to its own sound waves, piling them into a super-dense pressure wall!":"b10574edd984cb1b","3. Supersonic Mach Cone. Above Mach 1.0, the jet outruns its own sound, trailing a glowing V-shaped Mach Cone that hits observers as a thunderous Sonic Boom!":"ef4047e9614754c4","1. Binary Signals (0 = OFF, 1 = ON). Computers think in neon electrical pulses: 0 means LOW voltage (off) and 1 means HIGH voltage (on).":"258f0c1edaefa2f1","2. Basic & Universal Gates. Swap between AND, OR, NOT, NAND, NOR, and XOR gates to watch how neon pulses combine to unlock the Cyber-Vault!":"f07bb2d0b5c8e1c3","3. Live Truth Table. Every toggle highlights the exact active row in the Boolean Truth Table on screen!":"318b753648015a82","1. Electron Pairs Push Each Other Away. Negative electron clouds around a central atom repel each other into symmetric 3D shapes like Trigonal Planar (120\u00b0) and Tetrahedral (109.5\u00b0)!":"77132fb2e4567cd2","2. Lone Pairs Are Extra Bulky!. Replacing a bond with a glowing Lone Pair squeezes the remaining bonds closer together: CH\u2084 (109.5\u00b0) \u2192 NH\u2083 (107\u00b0) \u2192 H\u2082O (104.5\u00b0)!":"3e81a9dd76dae23a","3. 3D Rotating Molecules. Switch between 5 classic CBSE molecules and watch them rotate live in 3D with glowing lone-pair lobes!":"5af9708d10ff344d","1. Plain Water Has Zero Defense. Drop strong HCl acid into Plain Water and pH crashes from 7.0 straight down to 2.0!":"61dc1e9991c52826","2. Meet the Buffer Shield Team. An Acetate Buffer holds both Weak Acid (CH\u2083COOH) and Acetate Ions (CH\u2083COO\u207b) ready to neutralize both acid and base attacks!":"d34ce12f8f78fb21","3. Defending Human Blood & Labs. This exact buffer chemistry keeps your human blood safely locked at pH 7.4!":"731457e7c72b974c","1. Key at Cathode (\u2212), Pure Metal at Anode (+). Positive metal ions (Cu\u00b2\u207a or Ag\u207a) swim toward the negative Cathode key, gain electrons, and coat it in gleaming metal!":"b678fbce581b2e6c","2. Faraday\u2019s Law: m = Z \u00d7 I \u00d7 t. Higher Current (I) and longer Time (t) pass more Coulombs of charge, plating a thicker, heavier metallic layer!":"2115c20dca02447e","3. Copper vs. Silver Equivalent Weight. Because Silver has a higher electrochemical equivalent Z than Copper, the same current plates over 3\u00d7 more mass of Silver!":"87ba7e3f8bb31e1f","1. Not All Molecules Have the Same Speed. In any gas, some molecules crawl, most move at medium speed, and a few super-fast ones sit in the high-energy tail!":"0c268420ab7f66e6","2. Crossing the Activation Energy (Ea) Wall. Only molecules in the glowing green shaded zone past Ea collide hard enough to react!":"260f97124d0bc817","3. Heat vs. Catalyst Superpower. Heating shifts the whole curve right; adding a Catalyst moves the Ea wall LEFT \u2014 unlocking a huge wave of reacting molecules!":"2225aaab5c37ec8c","1. Three Classic Cubic Unit Cells. Explore 3D-rotating Simple Cubic (SC), Body-Centered (BCC), and Face-Centered (FCC) crystal structures!":"14197d731279b46c","2. Counting Shared Atoms (Z). Each corner contributes 1/8, each face center contributes 1/2, and a body center contributes 1 full atom!":"919f1404d6f31c0a","3. Packing Efficiency. FCC packs spheres tightest at 74% (like Gold & Copper), BCC packs at 68% (Iron), and SC at 52.4%!":"6bb8b52f3152e3cf","1. SN2: One-Step Backside Attack. On an uncrowded 1\u00b0 carbon, the Nucleophile (OH\u207b) attacks from the back while the Leaving Group (Br\u207b) pops off the front!":"213b5c98be4935df","2. Walden Umbrella Inversion. Just like an umbrella flipping inside-out in a gust of wind, the three bonds invert 100%!":"11b77a90925307a3","3. SN1: Two-Step Planar Carbocation. On a crowded 3\u00b0 carbon, Br\u207b leaves first, creating a flat carbocation that OH\u207b can attack equally from left or right (50:50 Racemic)!":"465579af5a65ffe8","1. Four Reversible Thermodynamic Strokes. Watch the glowing piston expand and compress while a live tracer loops around the Pressure-Volume (P-V) diagram!":"496aae89a21a701b","2. Enclosed Area = Useful Work (W). The glowing shaded area inside the P-V loop equals the exact mechanical work extracted each cycle!":"94513afbe1bcde83","3. Efficiency \u03b7 = 1 \u2212 TC / TH. Boost Hot Source TH and cool Cold Sink TC (in Kelvin!) to maximize efficiency!":"0a538fdade2932fe","1. Step 1: Transcription (DNA \u2192 mRNA). RNA Polymerase unzips the DNA double helix and builds a single-stranded mRNA copy using Uracil (U) in place of Thymine!":"c48c653556536b7c","2. Step 2: Translation at the Ribosome. The mRNA slides into the Ribosome factory, which reads genetic letters 3 at a time (Codons like AUG, GGC, UUU)!":"42cfc1fcc2c3e933","3. Assembling the Protein Chain. Matching tRNA carriers dock and snap Amino Acids together into a glowing polypeptide protein!":"70f53210444e1679","1. Resting Potential (\u221270 mV). At rest, your neuron membrane is polarized at \u221270 mV with Na\u207a waiting outside and K\u207a inside.":"d582daa7001a0f52","2. Depolarization Spike (+30 mV). Fire a strong stimulus past \u221255 mV! Na\u207a channels burst open and the oscilloscope shoots up to +30 mV!":"29c0dc19f0872333","3. Saltatory Jumping Along Myelin. In myelinated axons, the nerve impulse leaps rapidly from Node to Node of Ranvier \u2014 up to 10\u00d7 faster!":"e3d600c5eb4f396c","1. Denaturation (94\u00b0C). High heat breaks hydrogen bonds, unzipping double-stranded DNA into two single templates!":"5772e98a2f1d5eb2","2. Annealing (55\u00b0C). Cooling lets short DNA Primers lock onto the exact target region!":"93b409dfa9bcdf8d","3. Extension (72\u00b0C) & 2\u207f Growth. Heat-proof Taq Polymerase zips along both strands, doubling DNA every cycle: 1 \u2192 2 \u2192 4 \u2192 8 \u2192 16 \u2192 32!":"a8d1a302ddf73b00","1. Four-Chamber Double Circulation. Blue deoxygenated blood enters Right Atrium \u2192 Right Ventricle \u2192 Lungs; Red oxygenated blood enters Left Atrium \u2192 Left Ventricle \u2192 Body!":"b38bd5ae6ec8370a","2. Live Scrolling P-QRS-T ECG. Watch the neon green hospital ECG trace P (Atria contract), QRS (Ventricles pump), and T (Ventricles reset) in perfect sync!":"a7a784ab79a1e45f","3. Exercise Mode Boost. Switch to Exercise Mode to see Heart Rate climb to 140 BPM and Cardiac Output (SV \u00d7 HR) surge!":"029f9728b8953281","1. Photons Excite Chlorophyll (PS-II). Fire sunlight photons at Photosystem II to split water (releasing O\u2082!) and launch glowing electrons down the membrane!":"bd176b91eb4995da","2. Proton (H\u207a) Gradient Builds Up. As electrons race through Cytochrome b6f to PS-I (forming NADPH), H\u207a protons pile up inside the thylakoid lumen!":"53e4df5a90d0e8f3","3. Spinning ATP Synthase Turbine. Protons rush back through ATP Synthase, spinning the rotor to forge glowing ATP energy coins!":"178a7c02ab18ee5a","1. Default State: Operon OFF (Repressor Locked). When no Lactose is around, bacteria save energy! The red Repressor locks onto the Operator like a roadblock, stopping RNA Polymerase.":"7e793ac69dd29f2b","2. Lactose Unlocks the Switch!. Add Lactose! Glowing Lactose molecules bind to the Repressor, changing its shape so it pops off the DNA!":"84b58f3d4baf7341","3. Full Transcription (lacZ, lacY, lacA). With Low Glucose + Lactose present, RNA Polymerase zooms across the DNA, producing \u03b2-galactosidase to digest Lactose!":"042b2630f9c3ecb6"};
-    let labAudioSpeed = 1;
+    let labAudioSpeed = 0.85;
     let playingMalar = null;
     const VoiceEngine = {
       enabled: true,
@@ -2384,7 +2400,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
         if (!alive()) return false;
         if (highlightId) {
           const el = document.getElementById(highlightId);
-          if (el) el.classList.add('pulse-target');
+          if (el) { el.classList.add('pulse-target'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
         }
         setCoach('✨', title, msg, 'state-solving', false);
         await VoiceEngine.speak(msg, { slow: true });
@@ -2398,9 +2414,29 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       };
 
       if (activeLabId === 'lcr') {
+        const glideFreq = async (targetF) => {
+          const startF = S.lcr.f;
+          const frames = 16;
+          for (let i = 1; i <= frames; i++) {
+            if (!alive()) return false;
+            S.lcr.f = Math.round(startF + ((targetF - startF) * i) / frames);
+            renderControls();
+            updateLabState(false);
+            await sleep(45);
+          }
+          S.lcr.f = targetF; renderControls(); updateLabState(false);
+          return alive();
+        };
         const f0 = Math.round(getLcrMetrics().f0);
-        if (!(await step(`Tuning AC Frequency to Resonance (${f0} Hz)`, `At ${f0} Hertz, inductive reactance XL equals capacitive reactance XC, dropping impedance to minimum R!`, 'ctrlLcrF'))) return;
-        S.lcr.f = f0; renderControls();
+        if (!(await step(`Mission 1: Sliding AC Frequency to ${f0} Hz`, `Watch the AC frequency slider move to ${f0} hertz so inductive reactance X L equals capacitive reactance X C and powers the radio tower!`, 'ctrlLcrF'))) return;
+        if (!(await glideFreq(f0))) return;
+        await sleep(600);
+        if (!(await step(`Mission 2: Selecting 50 mH Inductance`, `Now let us select 50 millihenries for Inductance L. Lower inductance means we will need a higher frequency to reach resonance!`, 'ctrlLcrL'))) return;
+        S.lcr.L = 50; renderControls(); updateLabState(false);
+        await sleep(500);
+        const f0New = Math.round(getLcrMetrics().f0);
+        if (!(await step(`Re-Tuning AC Frequency to ${f0New} Hz`, `With Inductance at 50 millihenries, let us slide the frequency up to ${f0New} hertz to lock onto resonance again!`, 'ctrlLcrF'))) return;
+        if (!(await glideFreq(f0New))) return;
       } else if (activeLabId === 'cyclotron') {
         S.cyclotron.B = 2.0; S.cyclotron.V = 80; renderControls();
         if (!(await step('Injecting High-Energy Proton into Cyclotron', 'Watch the proton spiral faster on every Dee gap crossing until it smashes the target!', 'btnCycFire'))) return;
@@ -3404,6 +3440,25 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   closeButton.addEventListener("click", () => showTutor(false));
   tutor.addEventListener("keydown", event => {
     if (event.key === "Escape") showTutor(false);
+  });
+})();
+</script>
+<script>
+(function(){
+  const sel = document.getElementById("labBoardTheme");
+  if (!sel) return;
+  const apply = (v) => {
+    if (v === "light" || v === "dark") document.documentElement.dataset.labBoard = v;
+    else delete document.documentElement.dataset.labBoard;
+  };
+  try {
+    const saved = localStorage.getItem("ss_lab_board_theme");
+    if (saved === "light" || saved === "dark") { sel.value = saved; apply(saved); }
+  } catch {}
+  sel.addEventListener("change", () => {
+    const v = sel.value;
+    apply(v);
+    try { if (v === "auto") localStorage.removeItem("ss_lab_board_theme"); else localStorage.setItem("ss_lab_board_theme", v); } catch {}
   });
 })();
 </script>

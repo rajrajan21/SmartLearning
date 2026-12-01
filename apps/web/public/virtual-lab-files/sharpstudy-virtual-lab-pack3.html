@@ -680,6 +680,17 @@ html[data-lab-theme="light"][data-lab-base] .stage-wrap .formula-pill {
   filter: none; background: #fff6e3; color: #653b07; border-color: #e0b86a;
   box-shadow: 0 3px 14px #4a260d17;
 }
+
+.pulse-target { outline: 3px solid #f59e0b !important; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28) !important; transition: box-shadow .25s ease; }
+
+html[data-lab-board="dark"][data-lab-base="dark"] .stage-wrap { background: #0b1020 !important; border-color: #334155 !important; filter: none !important; }
+html[data-lab-board="dark"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #0b1020 !important; filter: none !important; }
+html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap .formula-pill { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-lab-board="light"][data-lab-base="dark"] .stage-wrap { background: #fff !important; border-color: #ded8ef !important; filter: none !important; }
+html[data-lab-board="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #141522 !important; filter: invert(1) hue-rotate(180deg) brightness(1.14) !important; }
+html[data-lab-board="light"][data-lab-base="light"] .stage-wrap { background: #fff !important; filter: none !important; }
+html[data-lab-board="light"][data-lab-base="light"] .stage-wrap .formula-pill { filter: none !important; }
 </style>
 <style>
 .lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
@@ -836,13 +847,18 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
         <div class="coach-actions">
           <label class="lab-audio-speed">Audio speed
           <select id="labAudioSpeed" aria-label="Audio speed">
-            <option value="0.75">0.75×</option><option value="0.85">0.85×</option>
-            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+            <option value="0.75">0.75×</option><option value="0.85" selected>0.85×</option>
+            <option value="1">1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
           </select>
         </label>
           <label class="lab-audio-speed">Lab appearance
           <select id="labAppearance" aria-label="Lab appearance">
             <option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
+          <label class="lab-audio-speed">Board
+          <select id="labBoardTheme" aria-label="Simulation board appearance">
+            <option value="auto" selected>Match lab</option><option value="light">Light board</option><option value="dark">Dark board</option>
           </select>
         </label>
           <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
@@ -920,7 +936,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
        2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
     ===================================================================== */
     const recordedLabClips = {"1. Upthrust vs. Weight. When you drop an object into a liquid, gravity pulls it DOWN (Weight) while the liquid pushes it UP (Upthrust / Buoyant Force).":"cd40e476096cc84c","2. Archimedes\u2019 Principle. The upward Buoyant Force equals the EXACT weight of the liquid spilled out through the overflow spout!":"4bc2012190ee14cf","3. Density Decides Float or Sink. If the object is less dense than the liquid (like Wood in Water), it floats! Salty Dead Sea Brine is super dense (1.25 g/cm\u00b3), pushing objects even higher!":"f4212d85fa6946bb","1. Solar Eclipse (Sun \u2192 Moon \u2192 Earth). When the Moon slips directly between the Sun and Earth, its dark inner shadow (Umbra) falls on Earth and reveals the glowing solar corona!":"9120a995c91b257f","2. Lunar Eclipse (Sun \u2192 Earth \u2192 Moon). When Earth steps between the Sun and a Full Moon, Earth\u2019s shadow covers the Moon \u2014 bending red sunset light onto it to create a Blood Moon!":"9adf2dd80282df03","3. The 5\u00b0 Orbital Tilt Secret. The Moon\u2019s orbit is tilted by 5 degrees, so most months its shadow passes slightly above or below Earth instead of lining up!":"b24640a7022ea4f1","1. Parabolic Curved Path. A cannonball moves forward at steady horizontal speed (vx) while gravity pulls its vertical speed (vy) downward \u2014 tracing a smooth parabola!":"c67e65eb36a27a4b","2. The Magic 45\u00b0 Angle. Low angles hit the ground too soon; steep angles go high but not far. 45\u00b0 balances forward speed and hang-time for maximum range!":"148cb509392316bc","3. Planet Gravity Changes Everything. On Earth (9.8 m/s\u00b2) gravity pulls hard. On the Moon (1.6 m/s\u00b2), the exact same cannon shot soars 6 times farther!":"78be50f204260bed","1. Series Circuit (Single Lane). In Series, electrons flow through one single loop. Adding more bulbs increases total resistance, so every bulb gets dimmer!":"210d769584dae672","2. Parallel Circuit (Multi-Lane Highway). In Parallel, each bulb gets its own direct 12V lane! Adding more bulbs keeps every single bulb shining at full brightness!":"e7c70e35b57ef550","3. Fuse Safety (> 4.0A Trips!). Too many parallel branches or a Short Circuit draws huge current. A thin wire inside the glass Fuse melts and snaps safely before wires overheat!":"34c7a7872243f8cd","1. Collision Theory. For Blue (A) and Amber (B) molecules to turn into Green Product (AB), they must collide hard enough to climb the Activation Energy (Ea) hill!":"6753e61f9bbb4602","2. Temperature & Concentration. Higher temperature makes molecules zoom faster with stronger collisions. Higher concentration packs more molecules so they bump more often!":"5873f908af3df787","3. Catalysts Are Energy Shortcuts. Adding a Platinum/Enzyme Catalyst lowers the Activation Energy hill \u2014 letting far more collisions succeed without the catalyst getting used up!":"29a883a5b535e701","1. Different Boiling Points. Every liquid boils at its own temperature! Ethanol boils at 78\u00b0C, while pure Water boils at 100\u00b0C \u2014 and dissolved salt never evaporates!":"967516c5f242c4f9","2. Evaporation \u2192 Condensation. Heating turns the lower-boiling liquid into rising vapor. The vapor travels into the slanted Liebig Condenser tube.":"35d2c0259777ad0b","3. Cold-Water Cooling Jacket. Flowing cold blue water around the condenser cools the hot vapor back into sparkling pure liquid droplets in the receiving flask!":"83f4ab8af8ddcc9c","1. Atoms Want Full Outer Shells. Atoms are happiest when their outermost electron shell is full (2 for Hydrogen, 8 for most others \u2014 the Octet Rule)!":"09d6c2befe3499ca","2. Ionic Bond = Give & Take (Transfer). Sodium (Na) transfers its lone outer electron to Chlorine (Cl), forming Na\u207a and Cl\u207b ions that snap together by opposite electric charges!":"978703368fa5ead3","3. Covalent Bond = Sharing Electrons. Non-metals like Hydrogen (H\u2082), Oxygen (O=O), and Water (H\u2082O) share valence electron pairs smoothly in overlapping orbital clouds!":"64a5129f7ea7d089","1. Receptor \u2192 Sensory Neuron. Touch a hot flame and skin receptors fire a blazing electrical signal along the Sensory Neuron at ~100 meters per second!":"f5db609a164216cc","2. Spinal Cord Shortcut (Relay Neuron). To save precious milliseconds, the Spinal Cord\u2019s Relay Interneuron sends an instant command straight back \u2014 without waiting for the brain!":"df0823c6d4070314","3. Motor Neuron \u2192 Muscle Pulls Back!. The Motor Neuron signals your Biceps Muscle (Effector) to yank your hand to safety in ~0.15s, compared to ~0.45s for voluntary brain decisions!":"f6791d6c904c2ee3","1. The Twisted Ladder of Life. DNA is a double helix \u2014 two sugar-phosphate ribbons twisted like a spiral staircase, connected by chemical rungs called nitrogenous bases!":"c1ef9aa4bf841e89","2. Chargaff\u2019s Complementary Rule. Adenine (A) ALWAYS pairs with Thymine (T), and Guanine (G) ALWAYS pairs with Cytosine (C) \u2014 like puzzle pieces that only fit their match!":"ff2103a1fb00790f","3. Hydrogen Bonds Lock the Rungs. A and T are held by 2 Hydrogen bonds (A=T), while G and C are held even tighter by 3 Hydrogen bonds (G\u2261C)!":"225ce03726f9bf56","1. Pollination: Anther \u2192 Stigma. A buzzing honeybee (or gentle wind) carries golden pollen grains from the male Anther onto the sticky female Stigma.":"b9bd46f5a2197244","2. Pollen Tube & Fertilization. The pollen grain germinates and grows a glowing Pollen Tube down the Style right into the Ovule, where male and female gametes fuse into a Zygote!":"96050ea4026c6177","3. Ovule \u2192 Seed, Ovary \u2192 Fruit!. After fertilization, petals fall away, each fertilized Ovule develops into a Seed, and the surrounding Ovary swells into a delicious Fruit!":"1cbde30fb780bd3c","Let us select Fresh Water and drop a dense Iron block to compare Weight and Upthrust.":"ac45371fc75a02d2","Iron has density 7.8, much heavier than Water at 1.0, so Weight beats Upthrust and Iron sinks!":"06a95e83594185fa","First, let us drop an Ice block with density 0.92.":"3a2e9a33c4e89747","Now switch to salty Dead Sea Brine with density 1.25. Watch Ice bob higher because dense brine gives stronger Upthrust!":"0e45bc948268dc58","Higher liquid density increases Upthrust so the Ice block floats noticeably higher!":"aeff6c01f147e2bc","Let us pick Wood and Fresh Water and watch the displaced water pour into the measuring cylinder.":"cd3e626b6d6f3b2b","Wood has density 0.6, less than Water at 1.0, so it floats while displacing 180 cubic centimeters of water!":"c651d885057db6fb","First, we align the Moon\u2019s orbit to 0 degrees so it passes directly through the shadow line.":"b201caa1df7153ae","Now watch the Moon move behind Earth into Earth\u2019s dark Umbra shadow \u2014 creating a glowing Blood Moon Lunar Eclipse!":"03d318546149f8e9","Now watch the Moon glide directly between the Sun and Earth \u2014 blocking sunlight to create a Total Solar Eclipse!":"81321ad1e2ad8450","Look at the View from Earth inset \u2014 exact alignment creates a spectacular eclipse!":"540f8658ee34026d","First, let us pick Earth and aim the brass cannon at 45 degrees \u2014 the ideal angle for maximum range.":"e532fecba417e420","Next, we set Launch Speed to 24 meters per second so the formula v squared divided by g lands right at 60 meters!":"7b2a8ec854b4f419","Ready, aim, fire! Watch the glowing parabolic arc and velocity arrows score a bullseye!":"e68e60216eb4f606","Let us wire the circuit in Parallel so every bulb gets its own direct 12 volt lane.":"e2afad5ec16bc43f","Now we connect 3 bulbs. Notice how all 3 bulbs shine at full brightness while total current stays safely under 4 Amps!":"6206b24fd9b1f3b6","That is why homes use Parallel circuits with a safety fuse \u2014 every light stays bright!":"9b9fe1933ca4fcd9","First, let us heat the chamber to 90 degrees so molecules zoom faster with energetic collisions.":"c70ac797f8f67dd6","Next, we choose High Concentration so many more A and B molecules bump into each other.":"ed4834fa4107a68c","Finally, drop in the Catalyst! Watch the Activation Energy hill drop on the right graph and reaction speed soar!":"74364d69a18b3f20","Let us pour Ethanol and Water into the round-bottom flask. Ethanol boils at 78 degrees while Water boils at 100 degrees.":"dfbac1f3fdfaccfa","Next, we turn on the cold blue cooling water jacket so hot vapor condenses into pure drops.":"fe5d7bbed40709a7","Now we dial the Bunsen burner to 80 degrees \u2014 hot enough to boil pure Ethanol at 78 degrees while leaving Water behind!":"39bd8439a2f867b6","Watch closely as the atoms come together!":"44fbddb2696f5dac","Let us switch to Slow Motion so you can clearly trace every neuron and synapse.":"1088142220c9c120","Watch the golden impulse race from the finger through the Sensory Neuron, across the Spinal Cord Relay, and down the Motor Neuron to pull the hand back in 0.15 seconds!":"6025a7ebfcbfead9","Let us complete this DNA strand slowly! Remember: A always pairs with T, and G always pairs with C.":"02767394bb2f5418","Follow the instructions shown on the screen.":"538bbe48436eb8ad","DNA Strand 100% Complete!. Every base paired accurately: A with T (2 H-bonds) and G with C (3 H-bonds)!":"48664963ace69760","Why Eclipses Don\u2019t Happen Every Month!. With the real 5\u00b0 orbital tilt turned ON, the Moon passes slightly above or below Earth\u2019s shadow cone!":"17b142e03b5fce0d","Total Solar Eclipse! (Sun \u2192 Moon \u2192 Earth). The Moon blocks the Sun\u2019s disc completely, casting its dark Umbra on Earth and revealing the glowing solar corona!":"af986c260f571ef6","Blood Moon Lunar Eclipse! (Sun \u2192 Earth \u2192 Moon). Earth\u2019s shadow falls across the Full Moon, bending red sunset light onto its surface!":"e1fc61e7efe3db75","Sweep the Moon to Align an Eclipse!. Set 180\u00b0 for a Solar Eclipse or 0\u00b0 for a Blood Moon Lunar Eclipse (with 0\u00b0 Aligned tilt).":"b92ed6ea692f819e","Safety Fuse Snapped to Protect the Circuit!. Current exceeded 4 Amps! The thin wire inside the glass fuse melted safely. Tap \ud83d\udd27 Fix Fuse to restore power.":"acfe7859baa324b6","Circuit Open (Switch OFF). Electrons cannot complete the loop while the switch is open.":"0ee957df1c9b801b","Separating Pure Ethanol at 78\u00b0C!. Ethanol boils at 78\u00b0C and condenses in the cold Liebig jacket, while Water stays behind below 100\u00b0C!":"5c3967acd6958d33","Collecting Pure Distilled Water at 100\u00b0C!. Water evaporates at 100\u00b0C, condenses into pure drops, and leaves all salt crystals behind!":"2eafdb9f38a25206","Turn ON Condenser Cooling Water!. Vapor is boiling out of the flask, but without cold cooling water it cannot condense into pure droplets!":"bd90dadb1b65d433","Hello! Welcome to SharpStudy Pack 3. Explore any of these 10 brand-new Physics, Chemistry, or Biology labs and ask me questions anytime!":"e17fdd33732bf305"};
-    let labAudioSpeed = 1;
+    let labAudioSpeed = 0.85;
     let playingMalar = null;
     const VoiceEngine = {
       enabled: true,
@@ -1959,7 +1975,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       const step = async (title, msg, highlightId = null) => {
         if (highlightId) {
           const el = document.getElementById(highlightId);
-          if (el) el.classList.add('pulse-target');
+          if (el) { el.classList.add('pulse-target'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
         }
         setCoach('✨', title, msg, 'state-solving', false);
         await VoiceEngine.speak(msg, { slow: true });
@@ -3208,6 +3224,25 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   closeButton.addEventListener("click", () => showTutor(false));
   tutor.addEventListener("keydown", event => {
     if (event.key === "Escape") showTutor(false);
+  });
+})();
+</script>
+<script>
+(function(){
+  const sel = document.getElementById("labBoardTheme");
+  if (!sel) return;
+  const apply = (v) => {
+    if (v === "light" || v === "dark") document.documentElement.dataset.labBoard = v;
+    else delete document.documentElement.dataset.labBoard;
+  };
+  try {
+    const saved = localStorage.getItem("ss_lab_board_theme");
+    if (saved === "light" || saved === "dark") { sel.value = saved; apply(saved); }
+  } catch {}
+  sel.addEventListener("change", () => {
+    const v = sel.value;
+    apply(v);
+    try { if (v === "auto") localStorage.removeItem("ss_lab_board_theme"); else localStorage.setItem("ss_lab_board_theme", v); } catch {}
   });
 })();
 </script>

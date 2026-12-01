@@ -679,6 +679,17 @@ html[data-lab-theme="light"][data-lab-base] .stage-wrap .formula-pill {
   filter: none; background: #fff6e3; color: #653b07; border-color: #e0b86a;
   box-shadow: 0 3px 14px #4a260d17;
 }
+
+.pulse-target { outline: 3px solid #f59e0b !important; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28) !important; transition: box-shadow .25s ease; }
+
+html[data-lab-board="dark"][data-lab-base="dark"] .stage-wrap { background: #0b1020 !important; border-color: #334155 !important; filter: none !important; }
+html[data-lab-board="dark"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #0b1020 !important; filter: none !important; }
+html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-lab-board="dark"][data-lab-base="light"] .stage-wrap .formula-pill { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-lab-board="light"][data-lab-base="dark"] .stage-wrap { background: #fff !important; border-color: #ded8ef !important; filter: none !important; }
+html[data-lab-board="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas) { background: #141522 !important; filter: invert(1) hue-rotate(180deg) brightness(1.14) !important; }
+html[data-lab-board="light"][data-lab-base="light"] .stage-wrap { background: #fff !important; filter: none !important; }
+html[data-lab-board="light"][data-lab-base="light"] .stage-wrap .formula-pill { filter: none !important; }
 </style>
 <style>
 .lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
@@ -835,13 +846,18 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
         <div class="coach-actions">
           <label class="lab-audio-speed">Audio speed
           <select id="labAudioSpeed" aria-label="Audio speed">
-            <option value="0.75">0.75×</option><option value="0.85">0.85×</option>
-            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+            <option value="0.75">0.75×</option><option value="0.85" selected>0.85×</option>
+            <option value="1">1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
           </select>
         </label>
           <label class="lab-audio-speed">Lab appearance
           <select id="labAppearance" aria-label="Lab appearance">
             <option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
+          <label class="lab-audio-speed">Board
+          <select id="labBoardTheme" aria-label="Simulation board appearance">
+            <option value="auto" selected>Match lab</option><option value="light">Light board</option><option value="dark">Dark board</option>
           </select>
         </label>
           <button class="btn-solve" id="solveBtn" onclick="runAutoSolve()">✨ Show Me How (Auto-Solve)</button>
@@ -918,7 +934,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
        2. NATURAL INDIAN-ENGLISH FEMALE VOICE ENGINE
     ===================================================================== */
     const recordedLabClips = {"1. Wiggle Power (AC) vs. Flat Power (DC). AC pushes electricity back and forth like ocean waves, creating moving magnetic waves. DC flows flat in one direction, so magnetic waves freeze and transformers stop!":"29f596f181250fa3","2. The Magic Iron Bridge. The Left Sender Coil turns wiggling AC into magnetic waves that travel through the iron core and wake up the Right Receiver Coil without touching!":"4dce27e68552c1d2","3. Step-Up vs. Step-Down. More copper loops on the Right Coil boosts voltage (Step-Up for Giant Robot). Fewer loops shrinks voltage safely (Step-Down for Phone).":"f0c2e5882302bf1c","1. Voltage (V) is the Push. A battery provides Voltage (V) \u2014 the electrical push that drives tiny electrons around the copper wire loop.":"9bcd488b9fc54e41","2. Resistance (R) is the Squeeze. A resistor squeezes the path like a narrow pipe. Higher resistance slows electrons down; lower resistance lets more current rush through.":"2b6967aab1329418","3. Current I = V / R & Safety Fuse. Current (Amps) equals Voltage divided by Resistance. If current goes above 3 Amps, our safety fuse trips to protect the bulb!":"a6be133105f9ea4a","1. How a Convex Lens Bends Light. A convex lens is thicker in the middle. Parallel rays of light bend inward and meet at a special point called the Focus (F).":"289235389d9c74ac","2. Real & Inverted Image (u > f). When the candle is farther than the focal length, light rays actually cross on the other side, forming an upside-down (inverted) real image!":"fe3638afa2ae1e07","3. Magnifying Glass Magic (u \u003c f). Bring the candle closer than the focal length! Rays spread apart and trace back to form a giant, upright virtual image \u2014 just like a magnifying glass!":"4452573705991fd3","1. What is Time Period (T)?. Time Period is the exact number of seconds a pendulum takes to complete one full swing \u2014 from left to right and back to left.":"e276e8a717c40c7e","2. String Length (L) Controls Speed. A shorter string swings back and forth rapidly. A longer string takes much more time for each swing!":"39bb33e005f983ee","3. Gravity (g) Across Planets. Earth pulls strongly (9.8 m/s\u00b2), Mars is lighter (3.7 m/s\u00b2), and the Moon is super gentle (1.6 m/s\u00b2) \u2014 making the pendulum float in slow motion!":"b6bb3d38ba3934d1","1. Meet Reactive Metals (Li, Na, K, Ca). Group 1 metals like Lithium, Sodium, and Potassium love reacting with water \u2014 fizzing, darting around, and even sparking lilac flames!":"e435928037dec48e","2. Phenolphthalein Turns Pink. Metal + Water creates an alkaline base (hydroxide) plus Hydrogen gas. Phenolphthalein indicator stays clear in plain water and turns bright pink in a base!":"87be8ff823e337f1","3. Heating & Boiling at 100\u00b0C. Turn on the Bunsen burner to watch water temperature rise to 100\u00b0C as fast steam bubbles boil to the top.":"15824358433bb8cd","1. The Rainbow pH Scale (0 to 14). Acids (like Lemon Juice or HCl) have low pH 0\u20136 (red/orange). Bases (like Baking Soda or NaOH) have high pH 8\u201314 (blue/purple).":"4e4af1f27e0815fd","2. Neutral Water is Green (pH 7.0). Pure water sits right in the middle at pH 7.0, turning Universal Indicator a calm emerald green.":"15537ee0e9ae082c","3. Neutralization Reaction. Mix an Acid and a Base together and they cancel each other out to form Salt + Water, bringing the pH smoothly back to 7.0!":"9e0af8c7990cc41f","1. Solid Ice (Below 0\u00b0C). When water is freezing cold, molecules lock tightly into a neat crystal grid and only wiggle gently in place.":"fe86f4d4a947c448","2. Liquid Water (0\u00b0C to 100\u00b0C). Add heat and molecules gain energy! They break free from the grid and slide smoothly past one another as flowing liquid.":"98d845ec94f3b8c9","3. Gas / Steam (Above 100\u00b0C). Above 100\u00b0C, molecules zoom rapidly in every direction, bouncing off the walls to fill the whole container as steam!":"89a5bdfa62a61569","1. Plants Are Solar Food Factories. Green leaves use Chlorophyll to trap Sunlight and combine Water (H\u2082O) + Carbon Dioxide (CO\u2082) to make Glucose sugar!":"5b2ec171c08cc685","2. Counting Oxygen (O\u2082) Bubbles. As the plant makes food, it releases pure Oxygen gas as tiny rising bubbles. Faster bubbles = faster photosynthesis!":"c7711873b5c4778d","3. Limiting Factors. If Sunlight, Water, or CO\u2082 drops to zero, the food factory pauses \u2014 even if the other two ingredients are at 100%!":"c042e2ba10409443","1. Four Muscular Chambers. Your heart has two upper receiving rooms (Right & Left Atrium) and two strong lower pumping rooms (Right & Left Ventricle).":"9dd867e81dcdfc91","2. Blue vs. Red Blood Flow. The Right side pumps oxygen-poor blood (shown blue) to the Lungs to pick up fresh oxygen. The Left side pumps oxygen-rich blood (red) to your whole body!":"646c4803d2a0ed86","3. Heart Rate Adapts to Activity. When you rest, your heart beats calmly (~70 BPM). When you run, your muscles need more oxygen, so your heart usually beats faster (140 BPM in this example)!":"153b9032f0a35c17","1. Cells Are the Building Blocks of Life. Every plant and animal is made of microscopic cells, each packed with tiny organs called organelles doing special jobs.":"beb64ad68c3fa398","2. Shared Organelles. Both Plant and Animal cells have a Nucleus (control center), Mitochondria (energy powerhouse), and Cell Membrane (gatekeeper).":"86e3666cc26a3424","3. Plant Cell Exclusives. Only Plant cells have a rigid Cell Wall for boxy strength, green Chloroplasts for photosynthesis, and a huge Central Vacuole for storing water!":"5fd72853ec932b76","First, we switch to Wiggle Power A C so magnetic waves can cross the iron bridge.":"805bebc2101d7c7a","Let us set Voltage to 12 volts and Resistance to 6 ohms so current is a bright, safe 2 Amps.":"df08f1ce30752f50","Current is exactly 2.0 Amps \u2014 the bulb glows brightly and the 3 Amp fuse stays safe!":"06c5e497eafe5d9c","Let us move the candle closer than the 10 centimeter focus \u2014 down to 6 centimeters!":"64706a8f8fd21792","Because the candle is inside the focus, the convex lens magnifies it into a giant upright virtual image!":"43ae028daf865f9a","Let us set the planet to Earth and string length to 1.0 meter.":"b338401e055add0b","On Earth, a 1 meter pendulum swings with a steady 2 second time period!":"d8446e992610bb03","First, let us add Phenolphthalein indicator drops to the clear water.":"2cd42aafaaee8a3d","Now watch carefully as we drop Sodium into the beaker.":"e35832edeea59cc1","Sodium formed Sodium Hydroxide, turning the indicator bright magenta-pink!":"cdadf6e0994a80db","Let us carefully balance the acid and base drops until the beaker turns emerald green at pH 7.0.":"9d5e9c9bb1c8645f","The acid and base neutralized each other into salt and neutral green water!":"527632c44feed5f1","First, watch the molecules lock into a neat ice crystal at minus 12 degrees.":"c82635f9850e2b5e","Now let us heat it past 100 degrees so the molecules zoom around as gas!":"49b2602d1f68566b","Heat gives water molecules kinetic energy to change from solid ice, to liquid, to fast gas!":"67f1c9089a57adbd","Let us boost Sunlight, Carbon Dioxide, and Water all to 95 percent.":"a3053b903e6ba98e","With all three ingredients abundant, the green leaf produces a rapid stream of oxygen bubbles!":"b90e394de58ecc91","Watch the four heart chambers in slow motion: blue blood goes to the lungs, red blood goes to the body.":"ce79d0ec00acf5cd","Now switch to Running Mode and watch how fast the heart pumps to supply oxygen!":"f6a74962ba48ea96","Let us switch to Plant Cell and highlight the green Chloroplast that performs photosynthesis!":"5ef851330a18d1a0","Follow the instructions shown on the screen.":"538bbe48436eb8ad","Receiver Coil Fell Asleep (0V). Flat DC power does not wiggle, so magnetic waves freeze. Switch to Wiggle Power (AC) to wake it up!":"7ad93f5c05418fe9","Candle is Exactly at the Focus!. Light rays leave parallel and form an image at infinity. Move the candle slightly closer or farther.":"111d6009e75a4487","Bright Pink Alkaline Water!. The metal reacted with water to form a base (hydroxide), turning Phenolphthalein bright magenta-pink!":"bf9c110a914a1776","Water is Boiling at 100\u00b0C!. Fast steam bubbles are rising as liquid water turns into water vapour!":"a09b5933b856390e","Alkali Metals + Water Ready. Turn on Phenolphthalein and drop Sodium (Na) or Potassium (K), or light the Bunsen burner!":"fb38062ceed16dbe","Solid Ice Crystal Lattice!. Below 0\u00b0C, water molecules lock into a neat rigid pattern and only vibrate gently in place.":"267b24c68ca1a749","Fast-Moving Gas (Steam)!. Above 100\u00b0C, molecules have high kinetic energy and zoom rapidly in all directions!":"dd6d9b5f9bd13156","Flowing Liquid Water!. Between 0\u00b0C and 100\u00b0C, molecules stay close together but slide freely past each other.":"14a43a5094225956","Photosynthesis Paused in the Dark!. Without Sunlight, chlorophyll cannot power the reaction, so oxygen bubbles stop completely.":"ba91178d4d9c277d","Running Fast \u2014 140 BPM!. Your leg muscles need extra oxygen, so your heart beats twice as fast to pump red oxygenated blood!":"7bd82ab634c95c7e","Slow-Motion Valve Inspection (35 BPM). Watch blue oxygen-poor blood enter RA \u2192 RV \u2192 Lungs, and red oxygen-rich blood flow LA \u2192 LV \u2192 Body!":"e95e0077a29dc641","Calm Resting Heartbeat (70 BPM). Try Running Mode to speed up circulation or Slow-Motion to trace every chamber.":"276b856998207259","Hello! I am your Sharp Teacher AI. Pick any of the 10 Physics, Chemistry, or Biology labs and ask me anything!":"5b3f8c62d97d3e2f"};
-    let labAudioSpeed = 1;
+    let labAudioSpeed = 0.85;
     let playingMalar = null;
     const VoiceEngine = {
       enabled: true,
@@ -1723,7 +1739,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       const step = async (title, msg, highlightId = null) => {
         if (highlightId) {
           const el = document.getElementById(highlightId);
-          if (el) el.classList.add('pulse-target');
+          if (el) { el.classList.add('pulse-target'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
         }
         setCoach('✨', title, msg, 'state-solving', false);
         await VoiceEngine.speak(msg, { slow: true });
@@ -2556,6 +2572,25 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   closeButton.addEventListener("click", () => showTutor(false));
   tutor.addEventListener("keydown", event => {
     if (event.key === "Escape") showTutor(false);
+  });
+})();
+</script>
+<script>
+(function(){
+  const sel = document.getElementById("labBoardTheme");
+  if (!sel) return;
+  const apply = (v) => {
+    if (v === "light" || v === "dark") document.documentElement.dataset.labBoard = v;
+    else delete document.documentElement.dataset.labBoard;
+  };
+  try {
+    const saved = localStorage.getItem("ss_lab_board_theme");
+    if (saved === "light" || saved === "dark") { sel.value = saved; apply(saved); }
+  } catch {}
+  sel.addEventListener("change", () => {
+    const v = sel.value;
+    apply(v);
+    try { if (v === "auto") localStorage.removeItem("ss_lab_board_theme"); else localStorage.setItem("ss_lab_board_theme", v); } catch {}
   });
 })();
 </script>
