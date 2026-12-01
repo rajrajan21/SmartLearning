@@ -13,6 +13,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { correctLessonVisuals } from "./lesson-visuals.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const CUR_DIR = join(ROOT, "content", "curriculum");
@@ -98,7 +99,7 @@ function pickVisual(ch, stage, items) {
   if (ch.subject === "maths" && /number|integer|addition|subtraction|multipl|division|time|place/.test(s)) {
     return { kind: "number-line", title: "Number Line & Jumps", items: safeItems };
   }
-  if (ch.subject === "science" && /electric|circuit|current|magnet/.test(s)) {
+  if (ch.subject === "science" && /electric|circuit|current/.test(s)) {
     return { kind: "circuit", title: "Electric Circuit Diagram", items: safeItems };
   }
   if (stage === "example" || stage === "part2") {
@@ -401,11 +402,19 @@ function buildModel3(ch) {
   };
 
   const outFile = join(M3_DIR, `${doc.id}.json`);
-  writeFileSync(outFile, JSON.stringify(doc, null, 1) + "\n", "utf8");
+  // Preserve hand-authored scenes when a bulk template build is rerun.
+  if (existsSync(outFile)) {
+    const existing = JSON.parse(readFileSync(outFile, "utf8"));
+    if (Object.values(existing.levels).some(steps => steps.some(step => step.visual?.kind === "board-scene"))) {
+      console.log(`[model3] kept authored scenes in ${doc.id}`);
+      return false;
+    }
+  }
+  writeFileSync(outFile, JSON.stringify(correctLessonVisuals(doc), null, 1) + "\n", "utf8");
   return doc.id;
 }
 
 const all = loadChapters().filter(matchesFilter);
 const mine = all.filter((_, i) => i % shardTotal === shardIdx);
-for (const ch of mine) buildModel3(ch);
-console.log(`[model3 filter=${filterArg} shard=${shardIdx}/${shardTotal}] generated ${mine.length} chapters`);
+const generated = mine.map(buildModel3).filter(Boolean).length;
+console.log(`[model3 filter=${filterArg} shard=${shardIdx}/${shardTotal}] generated ${generated} chapters`);

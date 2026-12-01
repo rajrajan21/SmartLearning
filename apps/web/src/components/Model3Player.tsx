@@ -4,10 +4,14 @@ import type { Model3Lesson, Model3Step } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
 import { ChalkVisual } from "./ChalkVisual";
+import { ClassroomReview, isLessonReview, prepareLessonReview } from "./ClassroomReview";
 import { LessonAssessments, type LessonTab } from "./LessonAssessments";
 
 type LevelKey = "1" | "2";
 type VoiceMode = "tanglish" | "en" | "en-ta" | "ta";
+
+// Symbols that indicate an equation or calculation, rather than punctuation in prose.
+const hasCalculation = (text: string) => /[=×÷≤≥≈]|\d\s*[+−*/-]\s*\d/u.test(text);
 
 function pickCloudVoices(): SpeechSynthesisVoice[] {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
@@ -16,7 +20,7 @@ function pickCloudVoices(): SpeechSynthesisVoice[] {
   return cloud.length > 0 ? cloud : all.filter((v) => /^(en|ta)/i.test(v.lang));
 }
 
-function ChalkLab({ step, onContinue }: { step: Model3Step; onContinue: () => void }) {
+function ChalkLab({ step, previous, onContinue }: { step: Model3Step; previous?: Model3Step["textbookBox"]; onContinue: () => void }) {
   const [valA, setValA] = useState(Number(step.labParams?.defaultA ?? 7));
   const [valB, setValB] = useState(Number(step.labParams?.defaultB ?? 4));
   const [sw, setSw] = useState(true);
@@ -71,22 +75,14 @@ function ChalkLab({ step, onContinue }: { step: Model3Step; onContinue: () => vo
             <button type="button" className="btn" onClick={() => setSw((x) => !x)}>{sw ? "Open Switch" : "Close Switch"}</button>
           </div>
         )}
-        {!["circle-radius-slider", "area-perimeter-grid", "fraction-explorer", "circuit-builder"].includes(lab) && (
-          <div className="m3-lab-calc">
-            <p className="m3-chalk-cyan">{step.labTitle || "Interactive Concept Explorer"} · Parameter: <b>{valA}</b> → Result: <b>{valA * valB}</b></p>
-            <div className="m3-lab-bar">
-              <label>Adjust Value: <b>{valA}</b> <input type="range" min={1} max={12} value={valA} onChange={(e) => setValA(Number(e.target.value))} /></label>
-              <label>Multiplier: <b>{valB}</b> <input type="range" min={1} max={10} value={valB} onChange={(e) => setValB(Number(e.target.value))} /></label>
-            </div>
-          </div>
-        )}
+        {isLessonReview(step) && <ClassroomReview key={step.id} step={step} previous={previous} />}
       </div>
 
       {step.autoStop !== false && (
         <div className="m3-lab-gate" role="region" aria-label="Interactive Lab Checkpoint">
           <span>🧪 Take your time exploring! {step.confirmPrompt || "Done with this Interactive Lab?"}</span>
           <div className="m3-lab-gate-btns">
-            <button type="button" className="btn ghost" onClick={() => setValA((x) => (x % 10) + 2)}>Keep Exploring</button>
+            {!isLessonReview(step) && <button type="button" className="btn ghost" onClick={() => setValA((x) => (x % 10) + 2)}>Keep Exploring</button>}
             <button type="button" className="btn" onClick={onContinue}>✓ Done — Continue to Next Step →</button>
           </div>
         </div>
@@ -135,8 +131,13 @@ export function TextbookPlayer({
   const runRef = useRef(0);
   const rafRef = useRef<number | null>(null);
 
-  const steps = lesson.levels[level];
+  const steps = useMemo(() => lesson.levels[level].map(prepareLessonReview), [lesson, level]);
   const step = steps[stepIdx] ?? steps[0]!;
+  const beat = step.beats[beatIdx];
+  const spokenText = !beat ? "" : voiceMode === "ta" && beat.ta ? beat.speakTa ?? beat.ta
+    : voiceMode === "tanglish" && beat.tanglish ? beat.speakTanglish ?? beat.tanglish
+    : beat.speakEn ?? beat.en;
+  const estimatedBeatMs = Math.max(2600, Math.round((spokenText.length * 88) / speed));
 
   useEffect(() => {
     const load = () => {
@@ -184,16 +185,10 @@ export function TextbookPlayer({
 
   useEffect(() => {
     if (!playing || tab !== "lesson" || done) return;
-    const curBeat = step.beats[beatIdx];
-    if (!curBeat) return;
+    if (!spokenText) return;
     const myRun = ++runRef.current;
     setBeatProg(0);
 
-    const text = voiceMode === "ta" && curBeat.ta ? (curBeat.speakTa ?? curBeat.ta)
-      : voiceMode === "tanglish" && curBeat.tanglish ? (curBeat.speakTanglish ?? curBeat.tanglish)
-      : (curBeat.speakEn ?? curBeat.en);
-
-    const estMs = Math.max(2600, Math.round((text.length * 88) / speed));
     const started = performance.now();
     let speechDone = mute || typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined";
     let animDone = false;
@@ -221,7 +216,7 @@ export function TextbookPlayer({
 
     const tick = (now: number) => {
       if (runRef.current !== myRun) return;
-      const p = Math.min(1, (now - started) / estMs);
+      const p = Math.min(1, (now - started) / estimatedBeatMs);
       setBeatProg((prev) => Math.max(prev, p));
       if (p < 1) {
         rafRef.current = requestAnimationFrame(tick);
@@ -233,53 +228,55 @@ export function TextbookPlayer({
     };
     rafRef.current = requestAnimationFrame(tick);
 
+    let fallbackTimer: number | undefined;
     if (!speechDone) {
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(spokenText);
       const pickedVoice = voices.find((v) => v.voiceURI === voiceUri);
       if (pickedVoice) u.voice = pickedVoice;
       u.lang = voiceMode === "ta" ? "ta-IN" : "en-IN";
       u.rate = speed;
       u.pitch = 1;
       u.onboundary = (ev) => {
-        if (runRef.current === myRun && text.length > 0) {
-          setBeatProg((prev) => Math.max(prev, Math.min(0.99, ev.charIndex / text.length)));
+        if (runRef.current === myRun && spokenText.length > 0) {
+          setBeatProg((prev) => Math.max(prev, Math.min(0.99, ev.charIndex / spokenText.length)));
         }
       };
       const markSpeechDone = () => {
         if (runRef.current !== myRun) return;
         speechDone = true;
+        animDone = true;
+        if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
         tryAdvance();
       };
       u.onend = markSpeechDone;
       u.onerror = markSpeechDone;
       window.speechSynthesis.speak(u);
       // Safety fallback if a browser TTS engine silently drops onend
-      window.setTimeout(markSpeechDone, estMs + 4000);
+      fallbackTimer = window.setTimeout(markSpeechDone, estimatedBeatMs + 4000);
     }
 
     return () => {
+      window.clearTimeout(fallbackTimer);
       if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
     };
-  }, [playing, tab, done, stepIdx, beatIdx, step, steps.length, speed, voiceMode, mute, voices, voiceUri, stepPauseMs]);
+  }, [playing, tab, done, stepIdx, beatIdx, step, steps.length, speed, voiceMode, mute, voices, voiceUri, stepPauseMs, spokenText, estimatedBeatMs]);
 
   useEffect(() => () => stopSpeech(), [stopSpeech]);
 
-  // Show pencil writing only for formulas, calculations, or equations; display plain explanatory lines straight away
-  const visibleCues = useMemo(() => {
-    const isFormulaOrCalc = (txt: string) => /[=×÷+\-−π²³]|Formula:|Step\s*\d|^\s*\d+\)/i.test(txt);
-    return step.cues.map((c) => {
-      const [id, fullText] = c.type;
-      if (c.b < beatIdx || (!playing && beatProg >= 1)) return { id, text: fullText, done: true, color: c.color ?? "green" };
-      if (c.b > beatIdx) return null;
-      if (!isFormulaOrCalc(fullText)) {
-        return beatProg >= Math.min(0.1, c.at) ? { id, text: fullText, done: true, color: c.color ?? "green" } : null;
-      }
-      if (beatProg < c.at) return null;
-      const frac = Math.min(1, (beatProg - c.at) / Math.max(0.15, 1 - c.at));
-      const chars = Math.max(1, Math.round(fullText.length * frac));
-      return { id, text: fullText.slice(0, chars), done: chars >= fullText.length, color: c.color ?? "green" };
-    }).filter((x): x is NonNullable<typeof x> => x !== null);
-  }, [step.cues, beatIdx, beatProg, playing]);
+  const visibleCues = useMemo(() => step.cues.flatMap((cue) => {
+    if (cue.b > beatIdx) return [];
+    const [id, text, durationMs] = cue.type;
+    const color = cue.color ?? "green";
+    if (cue.b < beatIdx || beatProg >= 1 || !hasCalculation(text)) {
+      return [{ id, text, done: true, color }];
+    }
+    const start = Math.min(cue.at, 0.9);
+    if (beatProg < start) return [];
+    const duration = Math.min(durationMs / speed, 1100, (1 - start) * estimatedBeatMs);
+    const progress = Math.min(1, (beatProg - start) * estimatedBeatMs / duration);
+    const characters = Math.max(1, Math.ceil(text.length * progress));
+    return [{ id, text: text.slice(0, characters), done: characters >= text.length, color }];
+  }), [step.cues, beatIdx, beatProg, estimatedBeatMs, speed]);
 
   return (
     <div className={`m3-shell${lightBoard ? " light-board" : ""}${wide ? " board-wide" : ""}`}>
@@ -387,7 +384,7 @@ export function TextbookPlayer({
                         <button type="button" className="btn" onClick={() => jumpTo(stepIdx + 1, 0, true)}>
                           {review.tamil ? "தொடரவும்" : "Done — Continue"}
                         </button>
-                      </div> : <ChalkLab step={step} onContinue={() => jumpTo(stepIdx + 1, 0, true)} />
+                      </div> : <ChalkLab key={step.id} step={step} previous={steps[stepIdx - 1]?.textbookBox} onContinue={() => jumpTo(stepIdx + 1, 0, true)} />
                     )}
                   </div>
                 )}
