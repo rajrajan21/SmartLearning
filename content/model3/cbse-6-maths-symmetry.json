@@ -6,75 +6,392 @@
  "subject": "maths",
  "chapter": "symmetry",
  "title": "Symmetry",
- "textbookRef": "NCERT Class 6 Ganita Prakash · Ch. 9 Symmetry",
+ "textbookRef": "NCERT Class 6 Ganita Prakash · Ch. 9 Symmetry (pp. 217–240)",
  "levels": {
   "1": [
    {
-    "id": "l1-line-sym",
+    "id": "l1-line-symmetry",
     "pill": "1. Line Symmetry",
     "kind": "chalkboard",
     "visual": {
      "kind": "shapes-gallery",
-     "title": "Lines of Symmetry in Flat Shapes"
+     "title": "Lines of Symmetry (Exact Mirror Folds)"
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 9 · Line (Reflection) Symmetry",
-     "concept": "A line of symmetry folds a shape into two EXACT matching halves. Rectangle = 2, Equilateral Triangle = 3, Square = 4, Circle = infinitely many!",
-     "example": "Capital letters A, M, T, U, V have 1 vertical line of symmetry."
+     "ref": "NCERT Ch. 9 · Section 9.1 Line of Symmetry (pp. 217–220)",
+     "concept": "A line of symmetry folds a shape into two EXACT matching mirror halves. Rectangle = 2, Equilateral Triangle = 3, Square = 4, Regular Hexagon = 6, Circle = infinitely many!",
+     "example": "Letters A, M, T, U, V, W have 1 vertical line; H, I, O, X have 2 lines!"
     },
+    "tip": "Imagine folding along the line — if every single corner overlaps cleanly, it is a true line of symmetry!",
     "beats": [
      {
-      "en": "Welcome to Symmetry! If you can fold a figure along a line so both halves match edge-for-edge like a mirror, that fold is a line of symmetry.",
-      "speakEn": "Welcome to Symmetry! If you can fold a figure along a line so both halves match edge-for-edge like a mirror, that fold is a line of symmetry."
+      "en": "Hello everyone, and welcome to Chapter 9: Symmetry! A figure has Line Symmetry when a fold line splits it into two exact mirror halves that overlap edge for edge.",
+      "speakEn": "Hello everyone, and welcome to Chapter 9: Symmetry! A figure has Line Symmetry when a fold line splits it into two exact mirror halves that overlap edge for edge."
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A line of symmetry folds a shape into two EXACT matching halves. Rectangle = 2, Equilateral Triangle = 3, Square = 4, Circle = infinitely many!",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A line of symmetry folds a shape into two EXACT matching halves. Rectangle  equals  2, Equilateral Triangle  equals  3, Square  equals  4, Circle  equals  infinitely many!"
+      "en": "Count carefully across classic shapes: an equilateral triangle has 3 lines of symmetry, a non-square rectangle has 2 (vertical and horizontal), and a square has 4!",
+      "speakEn": "Count carefully across classic shapes: an equilateral triangle has 3 lines of symmetry, a non-square rectangle has 2 (vertical and horizontal), and a square has 4!"
      },
      {
-      "en": "Count them carefully: a rectangle has 2 lines of symmetry, an equilateral triangle has 3, a square has 4, and a circle has infinitely many!",
-      "speakEn": "Count them carefully: a rectangle has 2 lines of symmetry, an equilateral triangle has 3, a square has 4, and a circle has infinitely many!"
+      "en": "What about a circle? ANY diameter passing straight through the centre folds the circle into two matching halves — so a circle has infinitely many lines of symmetry!",
+      "speakEn": "What about a circle? ANY diameter passing straight through the centre folds the circle into two matching halves — so a circle has infinitely many lines of symmetry!"
      },
      {
-      "en": "Let us verify this with the textbook example on our board: Capital letters A, M, T, U, V have 1 vertical line of symmetry.",
-      "speakEn": "Let us verify this with the textbook example on our board: Capital letters A, M, T, U, V have 1 vertical line of symmetry."
+      "en": "Look at capital English letters too: A, M, T, U, and V have 1 vertical mirror line, while H, I, O, and X have BOTH vertical and horizontal lines!",
+      "speakEn": "Look at capital English letters too: A, M, T, U, and V have 1 vertical mirror line, while H, I, O, and X have BOTH vertical and horizontal lines!"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
+      "b": 1,
+      "at": 0.2,
       "type": [
-       "sy1-1",
-       "Line of Symmetry = Mirror fold matching both halves",
+       "c9s1-1",
+       "Rectangle=2 · Eq. Triangle=3 · Square=4 · Circle=∞",
+       1200
+      ],
+      "color": "green"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c9s1-2",
+       "1 line: A, M, T, U, V  |  2 lines: H, I, O, X",
        1100
       ],
       "color": "yellow"
+     }
+    ]
+   },
+   {
+    "id": "l1-inkblot-punch",
+    "pill": "2. Inkblot & Punch Puzzles",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "NCERT pp. 221–224: Paper Folding & Punch-Hole Mirror Patterns",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 55,
+       "y": 36,
+       "width": 170,
+       "height": 120,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 140,
+       "y": 26,
+       "x2": 140,
+       "y2": 166,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 105,
+       "y": 80,
+       "r": 9,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 175,
+       "y": 80,
+       "r": 9,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 64,
+       "y": 184,
+       "text": "1 fold → 2 mirror holes",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 355,
+       "y": 36,
+       "width": 170,
+       "height": 120,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 440,
+       "y": 26,
+       "x2": 440,
+       "y2": 166,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 345,
+       "y": 96,
+       "x2": 535,
+       "y2": 96,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 405,
+       "y": 68,
+       "r": 8,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 475,
+       "y": 68,
+       "r": 8,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 405,
+       "y": 124,
+       "r": 8,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 475,
+       "y": 124,
+       "r": 8,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 342,
+       "y": 184,
+       "text": "2 folds → 4 symmetric holes!",
+       "beat": 3,
+       "color": "green"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 9 · Inkblot & Paper-Cut Punch Puzzles (pp. 221–224)",
+     "concept": "Every fold acts as a mirror! Punching 1 hole through 1 fold creates 2 symmetric holes; punching through 2 perpendicular folds creates 4 symmetric holes!",
+     "example": "Every reflected hole sits at the EXACT same distance from the crease on the opposite side!"
+    },
+    "beats": [
+     {
+      "en": "NCERT's Inkblot and Paper-Punch activities show symmetry in action! Fold a sheet cleanly once along the yellow centre crease.",
+      "speakEn": "NCERT's Inkblot and Paper-Punch activities show symmetry in action! Fold a sheet cleanly once along the yellow centre crease."
      },
      {
-      "b": 2,
+      "en": "Punch ONE pink hole to the left of the crease. When you unfold the paper, an identical second hole appears at the exact same distance on the right side!",
+      "speakEn": "Punch ONE pink hole to the left of the crease. When you unfold the paper, an identical second hole appears at the exact same distance on the right side!"
+     },
+     {
+      "en": "Now fold the paper TWICE — once vertically and once horizontally — creating four stacked layers meeting at the centre!",
+      "speakEn": "Now fold the paper TWICE — once vertically and once horizontally — creating four stacked layers meeting at the centre!"
+     },
+     {
+      "en": "Punch ONE hole in the folded corner and unfold: 4 matching holes appear symmetrically across all four quadrants!",
+      "speakEn": "Punch ONE hole in the folded corner and unfold: 4 matching holes appear symmetrically across all four quadrants!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 1,
       "at": 0.2,
       "type": [
-       "sy1-2",
-       "Rectangle = 2 · Eq. Triangle = 3 · Square = 4 · Circle = ∞",
-       1200
+       "c9s2-1",
+       "1 fold + 1 punch → 2 mirrored holes",
+       1000
+      ],
+      "color": "pink"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c9s2-2",
+       "2 perpendicular folds + 1 punch → 4 symmetric holes ✓",
+       1100
       ],
       "color": "green"
      }
     ]
    },
    {
-    "id": "l1-rot-sym",
-    "pill": "2. Rotational Symmetry",
+    "id": "l1-grid-reflection",
+    "pill": "3. Completing Grid Shapes",
     "kind": "chalkboard",
     "visual": {
      "kind": "board-scene",
-     "title": "Rotational Symmetry: Order & Angle of Rotation",
+     "title": "NCERT p. 225: Reflecting Corner-by-Corner Across a Mirror Line",
+     "marks": [
+      {
+       "shape": "line",
+       "x": 350,
+       "y": 24,
+       "x2": 350,
+       "y2": 186,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 312,
+       "y": 202,
+       "text": "Mirror Line",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         350,
+         44
+        ],
+        [
+         210,
+         86
+        ],
+        [
+         260,
+         152
+        ],
+        [
+         350,
+         152
+        ]
+       ],
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 210,
+       "y": 86,
+       "r": 6,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 82,
+       "text": "3 steps L",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 490,
+       "y": 86,
+       "r": 6,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 502,
+       "y": 82,
+       "text": "3 steps R!",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         350,
+         44
+        ],
+        [
+         490,
+         86
+        ],
+        [
+         440,
+         152
+        ],
+        [
+         350,
+         152
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 9 · Completing Symmetric Figures (pp. 225–227)",
+     "concept": "To reflect any figure across a mirror line on a grid: measure each corner's perpendicular distance to the mirror, step the EXACT same distance across to the other side, and connect the dots!",
+     "example": "Point 3 units LEFT of the mirror reflects to 3 units RIGHT at the same height."
+    },
+    "beats": [
+     {
+      "en": "How do you accurately complete a half-drawn symmetric figure on squared paper? Treat the yellow crease as a flat mirror!",
+      "speakEn": "How do you accurately complete a half-drawn symmetric figure on squared paper? Treat the yellow crease as a flat mirror!"
+     },
+     {
+      "en": "Pick one corner at a time on the left cyan half: notice the pink tip sits exactly 3 grid units to the LEFT of the mirror line.",
+      "speakEn": "Pick one corner at a time on the left cyan half: notice the pink tip sits exactly 3 grid units to the LEFT of the mirror line."
+     },
+     {
+      "en": "Count straight across at the same height: 3 grid units to the RIGHT of the mirror, and mark its twin pink dot!",
+      "speakEn": "Count straight across at the same height: 3 grid units to the RIGHT of the mirror, and mark its twin pink dot!"
+     },
+     {
+      "en": "Repeat for every corner and join the dots in order — your reflected green half matches the left half with 100% precision!",
+      "speakEn": "Repeat for every corner and join the dots in order — your reflected green half matches the left half with 100% precision!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 2,
+      "at": 0.2,
+      "type": [
+       "c9s3-1",
+       "Rule: Same perpendicular distance on opposite side of mirror!",
+       1200
+      ],
+      "color": "pink"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c9s3-2",
+       "Mark mirror corners first, then connect with ruler ✓",
+       1100
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-rotational",
+    "pill": "4. Rotational Symmetry",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "NCERT 9.2: Spinning Around Centre → Angle = 360° ÷ Order",
      "marks": [
       {
        "shape": "rect",
-       "x": 150,
-       "y": 50,
+       "x": 85,
+       "y": 46,
        "width": 100,
        "height": 100,
        "beat": 0,
@@ -82,78 +399,121 @@
       },
       {
        "shape": "circle",
-       "x": 200,
-       "y": 100,
+       "x": 135,
+       "y": 96,
        "r": 5,
        "beat": 0,
        "color": "yellow"
       },
       {
        "shape": "label",
-       "x": 120,
-       "y": 182,
-       "text": "Square: Order = 4 (90°)",
-       "beat": 1,
+       "x": 64,
+       "y": 176,
+       "text": "Square: Order 4",
+       "beat": 0,
        "color": "green"
       },
       {
+       "shape": "polygon",
+       "points": [
+        [
+         305,
+         42
+        ],
+        [
+         362,
+         146
+        ],
+        [
+         248,
+         146
+        ]
+       ],
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 305,
+       "y": 110,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
        "shape": "label",
-       "x": 355,
-       "y": 78,
-       "text": "Angle of Rotation = 360° ÷ Order",
+       "x": 240,
+       "y": 176,
+       "text": "Eq. △: Order 3",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 66,
+       "text": "Angle = 360° ÷ Order",
        "beat": 2,
        "color": "yellow"
       },
       {
        "shape": "label",
-       "x": 355,
-       "y": 125,
-       "text": "Hexagon (Order 6) → 360° ÷ 6 = 60°",
+       "x": 420,
+       "y": 112,
+       "text": "Square: 360° ÷ 4 = 90°",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 156,
+       "text": "Eq. △: 360° ÷ 3 = 120°",
        "beat": 3,
        "color": "cyan"
       }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 9 · Rotational Symmetry",
-     "concept": "If a shape looks identical after turning by less than 360°, it has rotational symmetry. Angle of Rotation = 360° ÷ Order.",
-     "example": "Square: Order 4, Angle 90° · Regular Hexagon: Order 6, Angle 60°."
+     "ref": "NCERT Ch. 9 · Section 9.2 Rotational Symmetry (pp. 228–235)",
+     "concept": "A figure has rotational symmetry if spinning it around its centre by LESS than 360° makes it look identical! Order = number of matches in one full 360° turn. Smallest Angle = 360° ÷ Order.",
+     "example": "Square: Order 4 (90°) · Eq. Triangle: Order 3 (120°) · Regular Hexagon: Order 6 (60°)."
     },
     "beats": [
      {
-      "en": "Spin a pinwheel or a square around its centre! A square matches itself 4 times in one full 360 degree turn — at 90, 180, 270, and 360 degrees.",
-      "speakEn": "Spin a pinwheel or a square around its centre! A square matches itself 4 times in one full 360 degree turn — at 90, 180, 270, and 360 degrees."
+      "en": "Not all symmetry uses folding! Spin a ceiling fan, pinwheel, or square around its centre dot. A square matches itself 4 times during one full 360 degree turn — Order 4!",
+      "speakEn": "Not all symmetry uses folding! Spin a ceiling fan, pinwheel, or square around its centre dot. A square matches itself 4 times during one full 360 degree turn — Order 4!"
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: If a shape looks identical after turning by less than 360°, it has rotational symmetry. Angle of Rotation = 360° ÷ Order.",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: If a shape looks identical after turning by less than 360 degrees, it has rotational symmetry. Angle of Rotation  equals  360 degrees  divided by  Order."
+      "en": "Spin an equilateral triangle around its centre: all three corners match cleanly 3 times per full spin — Order 3!",
+      "speakEn": "Spin an equilateral triangle around its centre: all three corners match cleanly 3 times per full spin — Order 3!"
      },
      {
-      "en": "Use the clean formula: Angle of rotation equals 360 degrees divided by the order. For a regular hexagon of order 6, 360 divided by 6 equals 60 degrees!",
-      "speakEn": "Use the clean formula: Angle of rotation equals 360 degrees divided by the order. For a regular hexagon of order 6, 360 divided by 6 equals 60 degrees!"
+      "en": "Use the clean formula on the board: Smallest Angle of Rotation equals 360 degrees divided by the Order. For a square, 360 divided by 4 equals 90 degrees!",
+      "speakEn": "Use the clean formula on the board: Smallest Angle of Rotation equals 360 degrees divided by the Order. For a square, 360 divided by 4 equals 90 degrees!"
      },
      {
-      "en": "Let us verify this with the textbook example on our board: Square: Order 4, Angle 90° · Regular Hexagon: Order 6, Angle 60°.",
-      "speakEn": "Let us verify this with the textbook example on our board: Square: Order 4, Angle 90 degrees · Regular Hexagon: Order 6, Angle 60 degrees."
+      "en": "For an equilateral triangle, 360 divided by 3 equals 120 degrees — and for a 6-sided regular hexagon, 360 divided by 6 equals 60 degrees!",
+      "speakEn": "For an equilateral triangle, 360 divided by 3 equals 120 degrees — and for a 6-sided regular hexagon, 360 divided by 6 equals 60 degrees!"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
+      "b": 2,
+      "at": 0.2,
       "type": [
-       "sy2-1",
-       "Formula: Angle of Rotation = 360° ÷ Order",
+       "c9s4-1",
+       "Smallest Angle of Rotation = 360° ÷ Order",
        1100
       ],
       "color": "yellow"
      },
      {
-      "b": 2,
+      "b": 3,
       "at": 0.2,
       "type": [
-       "sy2-2",
-       "Square: 360° ÷ 4 = 90°  |  Hexagon: 360° ÷ 6 = 60°",
+       "c9s4-2",
+       "Square 90° (4) · Triangle 120° (3) · Hexagon 60° (6)",
        1200
       ],
       "color": "green"
@@ -161,77 +521,165 @@
     ]
    },
    {
-    "id": "l1-extra-worked-example",
-    "pill": "3. Extra Worked Example",
+    "id": "l1-ex1-compare-sym",
+    "pill": "5. Worked Ex: Line vs Rotation",
     "kind": "chalkboard",
     "visual": {
      "kind": "board-scene",
-     "title": "Comparing Square, Rectangle & Equilateral Triangle",
+     "title": "Sorting Shapes: Both · Only Line · Only Rotational!",
      "marks": [
       {
-       "shape": "label",
-       "x": 36,
-       "y": 42,
-       "text": "Square:  4 lines of symmetry  |  Rotational order = 4 (90°)",
+       "shape": "rect",
+       "x": 35,
+       "y": 36,
+       "width": 205,
+       "height": 148,
        "beat": 0,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 36,
-       "y": 88,
-       "text": "Rectangle:  2 lines of symmetry  |  Rotational order = 2 (180°)",
-       "beat": 1,
-       "color": "cyan"
+       "x": 52,
+       "y": 66,
+       "text": "BOTH Symmetries:",
+       "beat": 0,
+       "color": "green"
       },
       {
        "shape": "label",
-       "x": 36,
-       "y": 134,
-       "text": "Equilateral Triangle:  3 lines  |  Rotational order = 3 (120°)",
-       "beat": 2,
+       "x": 52,
+       "y": 104,
+       "text": "Square (4L, 4R)",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 52,
+       "y": 136,
+       "text": "Rectangle (2L, 2R)",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 52,
+       "y": 168,
+       "text": "Letter H, I, O, X",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 258,
+       "y": 36,
+       "width": 205,
+       "height": 148,
+       "beat": 1,
        "color": "yellow"
       },
       {
        "shape": "label",
-       "x": 36,
-       "y": 178,
-       "text": "Rule: Smallest Angle of Rotation = 360° ÷ Order",
-       "beat": 3,
+       "x": 274,
+       "y": 66,
+       "text": "ONLY Line Sym:",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 274,
+       "y": 104,
+       "text": "Isosceles △ (1L)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 274,
+       "y": 136,
+       "text": "Kite (1L, 0 rot)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 274,
+       "y": 168,
+       "text": "Letters A, M, T, U",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 481,
+       "y": 36,
+       "width": 208,
+       "height": 148,
+       "beat": 2,
        "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 496,
+       "y": 66,
+       "text": "ONLY Rotation:",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 496,
+       "y": 104,
+       "text": "Parallelogram (2R)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 496,
+       "y": 136,
+       "text": "Pinwheel (4R)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 496,
+       "y": 168,
+       "text": "Letters S, N, Z (2R)",
+       "beat": 2,
+       "color": "white"
       }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 9 · Ganita Prakash Practice",
-     "concept": "Read the question calmly, identify the right rule, solve step by step, and always verify your final answer."
+     "ref": "NCERT Ch. 9 · Comparing Line & Rotational Symmetry (pp. 236–238)",
+     "concept": "Shapes can have BOTH line & rotational symmetry, ONLY line symmetry, ONLY rotational symmetry, or NEITHER!",
+     "example": "Parallelogram and letters S, N, Z have 0 mirror lines yet Order 2 rotational symmetry (180°)!"
     },
     "beats": [
      {
-      "en": "Let us compare three classic shapes side by side so you never mix them up in exams. First, look at a square: it has 4 lines of symmetry and rotational symmetry of order 4, matching itself every 90 degrees.",
-      "speakEn": "Let us compare three classic shapes side by side so you never mix them up in exams. First, look at a square: it has 4 lines of symmetry and rotational symmetry of order 4, matching itself every 90 degrees."
+      "en": "Let us sort famous textbook shapes into three crystal-clear buckets! Bucket 1 has BOTH symmetries: Square, Rectangle, Circle, and letters H, I, O, and X.",
+      "speakEn": "Let us sort famous textbook shapes into three crystal-clear buckets! Bucket 1 has BOTH symmetries: Square, Rectangle, Circle, and letters H, I, O, and X."
      },
      {
-      "en": "Second, look at a rectangle whose sides are unequal: it has only 2 lines of symmetry — vertical and horizontal, NOT the diagonals — and rotational symmetry of order 2, matching every 180 degrees.",
-      "speakEn": "Second, look at a rectangle whose sides are unequal: it has only 2 lines of symmetry — vertical and horizontal, NOT the diagonals — and rotational symmetry of order 2, matching every 180 degrees."
+      "en": "Bucket 2 has ONLY Line Symmetry (Order 1 — no rotational match under 360°): Isosceles triangle, a Kite, and letters A, M, T, and U!",
+      "speakEn": "Bucket 2 has ONLY Line Symmetry (Order 1 — no rotational match under 360 degrees): Isosceles triangle, a Kite, and letters A, M, T, and U!"
      },
      {
-      "en": "Third, look at an equilateral triangle with all three sides equal: it has 3 lines of symmetry and rotational symmetry of order 3, matching every 120 degrees.",
-      "speakEn": "Third, look at an equilateral triangle with all three sides equal: it has 3 lines of symmetry and rotational symmetry of order 3, matching every 120 degrees."
-     },
-     {
-      "en": "Notice the golden formula at the bottom: the smallest angle of rotation is always 360 degrees divided by the order of symmetry. Check it: 360 divided by 3 is 120, and 360 divided by 4 is 90!",
-      "speakEn": "Notice the golden formula at the bottom: the smallest angle of rotation is always 360 degrees divided by the order of symmetry. Check it: 360 divided by 3 is 120, and 360 divided by 4 is 90!"
+      "en": "Bucket 3 has ONLY Rotational Symmetry (zero mirror lines!): a Parallelogram, a spinning Pinwheel, and letters S, N, and Z all match when turned 180° upside down!",
+      "speakEn": "Bucket 3 has ONLY Rotational Symmetry (zero mirror lines!): a Parallelogram, a spinning Pinwheel, and letters S, N, and Z all match when turned 180 degrees upside down!"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
+      "b": 1,
+      "at": 0.2,
       "type": [
-       "ex-1",
-       "Step 1: Read & identify the rule",
-       1100
+       "c9e1-1",
+       "Only Line: Isosceles △, Kite, A, M, T",
+       1000
       ],
       "color": "yellow"
      },
@@ -239,38 +687,34 @@
       "b": 2,
       "at": 0.2,
       "type": [
-       "ex-2",
-       "Step 2: Calculate & verify the answer ✓",
-       1200
+       "c9e1-2",
+       "Only Rotational: Parallelogram, Pinwheel, S, N, Z ✓",
+       1100
       ],
-      "color": "green"
+      "color": "pink"
      }
     ]
    },
    {
     "id": "l1-lab",
-    "pill": "3. Interactive Lab",
+    "pill": "6. Interactive Lab",
     "kind": "interactive-lab",
     "autoStop": true,
-    "confirmPrompt": "Done exploring Level 1 Symmetry?",
+    "confirmPrompt": "Done exploring Level 1 Symmetry Angles?",
     "labType": "concept-explorer",
-    "labTitle": "Symmetry · Rotation Turns Explorer",
+    "labTitle": "Symmetry · Order × Angle = 360° Explorer",
     "labParams": {
      "defaultA": 4,
      "defaultB": 90
     },
     "beats": [
      {
-      "en": "Check that Order × Angle always equals 360 degrees in the lab, then click Done!",
-      "speakEn": "Check that Order  times  Angle always equals 360 degrees in the lab, then click Done!"
+      "en": "Verify the rotation equation in the lab! Check 4×90 = 360 (square), 3×120 = 360 (equilateral triangle), and 6×60 = 360 (hexagon).",
+      "speakEn": "Verify the rotation equation in the lab! Check 4 times 90 equals 360 (square), 3 times 120 equals 360 (equilateral triangle), and 6 times 60 equals 360 (hexagon)."
      },
      {
-      "en": "Take your time experimenting in this interactive Symmetry lab. Try changing the values slowly and notice how the result responds on the screen.",
-      "speakEn": "Take your time experimenting in this interactive Symmetry lab. Try changing the values slowly and notice how the result responds on the screen."
-     },
-     {
-      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
-      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
+      "en": "Click Done whenever you are ready for Level 2's Rectangle Diagonal Trap and Radial Rangoli angles!",
+      "speakEn": "Click Done whenever you are ready for Level 2's Rectangle Diagonal Trap and Radial Rangoli angles!"
      }
     ],
     "cues": [
@@ -278,8 +722,8 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "syl1-h",
-       "🧪 Interactive Lab: Order × Angle = 360°",
+       "c9l1-h",
+       "Interactive Lab: Order × Smallest Angle = 360°",
        900
       ],
       "color": "pink"
@@ -289,62 +733,281 @@
   ],
   "2": [
    {
-    "id": "l2-traps",
-    "pill": "1. Rectangle Diagonal Trap",
+    "id": "l2-rect-rhombus",
+    "pill": "1. Rectangle vs Rhombus Trap",
     "kind": "chalkboard",
     "visual": {
-     "kind": "compare-table",
-     "title": "Symmetry Traps vs True Rule",
-     "pairs": [
-      [
-       "Rectangle diagonal is a symmetry line",
-       "Fold a sheet diagonally — corners miss!"
-      ],
-      [
-       "Letter Z has line symmetry",
-       "Z has 0 lines, but Order 2 rotation (180°)"
-      ]
+     "kind": "board-scene",
+     "title": "Why Rectangle Diagonals Miss — While Rhombus Diagonals Match!",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 65,
+       "y": 42,
+       "width": 200,
+       "height": 112,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 65,
+       "y": 154,
+       "x2": 265,
+       "y2": 42,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 52,
+       "y": 184,
+       "text": "Rectangle: Diagonal FAILS!",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         515,
+         34
+        ],
+        [
+         615,
+         98
+        ],
+        [
+         515,
+         162
+        ],
+        [
+         415,
+         98
+        ]
+       ],
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 515,
+       "y": 34,
+       "x2": 515,
+       "y2": 162,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 415,
+       "y": 98,
+       "x2": 615,
+       "y2": 98,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 395,
+       "y": 184,
+       "text": "Rhombus: BOTH Diagonals Work ✓",
+       "beat": 3,
+       "color": "green"
+      }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 9 · Level 2 Classic Exam Trap",
-     "concept": "A non-square rectangle has ONLY 2 lines of symmetry (horizontal & vertical) — NOT its diagonals! Letters S and Z have rotational symmetry of order 2 but 0 lines of symmetry."
+     "ref": "NCERT Ch. 9 · Level 2 Classic Geometry Trap (pp. 220, 237)",
+     "concept": "A non-square Rectangle has ONLY 2 lines of symmetry (horizontal & vertical — NOT diagonals!). A Rhombus has 2 lines of symmetry, and they ARE its two diagonals!",
+     "example": "Square combines BOTH → 2 mid-lines + 2 diagonals = 4 lines of symmetry!"
     },
     "beats": [
      {
-      "en": "Watch out for the most famous Class 6 Symmetry trap: if you fold a rectangular notebook page along its diagonal, the corners do NOT match! So a rectangle has only 2 lines of symmetry, not 4.",
-      "speakEn": "Watch out for the most famous Class 6 Symmetry trap: if you fold a rectangular notebook page along its diagonal, the corners do NOT match! So a rectangle has only 2 lines of symmetry, not 4."
+      "en": "Welcome to Level 2! Let us solve the #1 exam question that fools half of Class 6: Is a rectangle's diagonal a line of symmetry?",
+      "speakEn": "Welcome to Level 2! Let us solve the #1 exam question that fools half of Class 6: Is a rectangle's diagonal a line of symmetry?"
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A non-square rectangle has ONLY 2 lines of symmetry (horizontal & vertical) — NOT its diagonals! Letters S and Z have rotational symmetry of order 2 but 0 lines of symmetry.",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A non-square rectangle has ONLY 2 lines of symmetry (horizontal & vertical) — NOT its diagonals! Letters S and Z have rotational symmetry of order 2 but 0 lines of symmetry."
+      "en": "Try folding a rectangular notebook sheet along its diagonal: the corners stick out and MISS each other! Because the sides are unequal, a non-square rectangle has ONLY 2 lines of symmetry!",
+      "speakEn": "Try folding a rectangular notebook sheet along its diagonal: the corners stick out and MISS each other! Because the sides are unequal, a non-square rectangle has ONLY 2 lines of symmetry!"
      },
      {
-      "en": "And letters like S and Z have zero lines of symmetry, yet turning them 180 degrees upside down gives the exact same letter — rotational order 2!",
-      "speakEn": "And letters like S and Z have zero lines of symmetry, yet turning them 180 degrees upside down gives the exact same letter — rotational order 2!"
+      "en": "Now compare a Rhombus on the right (all 4 sides equal, slanted): fold it along EITHER diagonal and the corners land right on top of each other!",
+      "speakEn": "Now compare a Rhombus on the right (all 4 sides equal, slanted): fold it along EITHER diagonal and the corners land right on top of each other!"
      },
      {
-      "en": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead.",
-      "speakEn": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead."
+      "en": "That is why a Square — which is BOTH a rectangle AND a rhombus — inherits all 4 lines: 2 middle lines plus 2 diagonals!",
+      "speakEn": "That is why a Square — which is BOTH a rectangle AND a rhombus — inherits all 4 lines: 2 middle lines plus 2 diagonals!"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
+      "b": 1,
+      "at": 0.2,
       "type": [
-       "syl2-1",
-       "Trap: Rectangle diagonal is NOT a line of symmetry!",
+       "c9l2-1",
+       "Rectangle (l ≠ b): 2 mid-lines ONLY (diagonals miss!)",
+       1200
+      ],
+      "color": "pink"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c9l2-2",
+       "Rhombus: 2 diagonals  |  Square: 2 mid + 2 diag = 4 ✓",
+       1200
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l2-radial-360",
+    "pill": "2. Rangoli & 360° Divisor Test",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Can a Shape Have 45° or 100° Rotational Symmetry? Check 360°!",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 40,
+       "text": "Test: Does the angle divide 360° evenly with ZERO remainder?",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 86,
+       "text": "5-petal Starfish / Rangoli:  360° ÷ 5 = 72°  ✓ (Valid!)",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 132,
+       "text": "8-petal Lotus / Kolam:       360° ÷ 8 = 45°  ✓ (Valid!)",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 178,
+       "text": "Can smallest angle be 100°?  360° ÷ 100° = 3.6  ✗ IMPOSSIBLE!",
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 9 · Radial Symmetry & Factors of 360° (pp. 233–236)",
+     "concept": "Every valid smallest angle of rotational symmetry MUST be an exact factor (divisor) of 360°! So 45°, 60°, 72°, 90°, 120°, 180° work — while 50° or 100° are impossible!",
+     "example": "360° ÷ 72° = 5 (valid, Order 5) · 360° ÷ 100° = 3.6 (impossible!)."
+    },
+    "beats": [
+     {
+      "en": "Here is a brilliant NCERT reasoning test connecting Chapter 5 (Factors) to Chapter 9 (Symmetry): which angles can be the smallest angle of rotational symmetry?",
+      "speakEn": "Here is a brilliant NCERT reasoning test connecting Chapter 5 (Factors) to Chapter 9 (Symmetry): which angles can be the smallest angle of rotational symmetry?"
+     },
+     {
+      "en": "In nature and Kolam/Rangoli designs, a 5-petal flower or starfish matches every 360 divided by 5 equals 72 degrees — valid because 5 divides 360 evenly!",
+      "speakEn": "In nature and Kolam/Rangoli designs, a 5-petal flower or starfish matches every 360 divided by 5 equals 72 degrees — valid because 5 divides 360 evenly!"
+     },
+     {
+      "en": "An 8-petal lotus matches every 360 divided by 8 equals 45 degrees — valid!",
+      "speakEn": "An 8-petal lotus matches every 360 divided by 8 equals 45 degrees — valid!"
+     },
+     {
+      "en": "What if an exam asks: 'Can a shape have 100 degrees as its smallest angle of rotation?' Test 360 ÷ 100 = 3.6 — NOT a whole number! So 100 degrees is mathematically IMPOSSIBLE!",
+      "speakEn": "What if an exam asks: 'Can a shape have 100 degrees as its smallest angle of rotation?' Test 360 divided by 100 equals 3.6 — NOT a whole number! So 100 degrees is mathematically IMPOSSIBLE!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 1,
+      "at": 0.2,
+      "type": [
+       "c9l2-r1",
+       "Valid Angles = Factors of 360° (45°, 60°, 72°, 90°, 120°, 180°)",
+       1200
+      ],
+      "color": "green"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c9l2-r2",
+       "100° does NOT divide 360° evenly → IMPOSSIBLE!",
        1100
       ],
-      "color": "red"
+      "color": "pink"
+     }
+    ]
+   },
+   {
+    "id": "l2-traps",
+    "pill": "3. Common Exam Traps",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "compare-table",
+     "title": "Symmetry Traps vs Right Rule",
+     "pairs": [
+      [
+       "Rectangle diagonal is a mirror",
+       "Fold a sheet — corners miss! (2L)"
+      ],
+      [
+       "Saying 100° is a rotation angle",
+       "Must divide 360° evenly (360÷100✗)"
+      ],
+      [
+       "Saying Order 1 means symmetric",
+       "Rotational symmetry needs Order ≥ 2"
+      ]
+     ]
+    },
+    "textbookBox": {
+     "ref": "Exam Trap Check · Ch. 9",
+     "concept": "Every shape matches at 360° (Order 1), so real rotational symmetry requires Order ≥ 2 and an exact divisor of 360°!"
+    },
+    "beats": [
+     {
+      "en": "Review three classic traps before your test! First, a rectangle's diagonal is NOT a symmetry line — only a square's and rhombus's diagonals are.",
+      "speakEn": "Review three classic traps before your test! First, a rectangle's diagonal is NOT a symmetry line — only a square's and rhombus's diagonals are."
+     },
+     {
+      "en": "Second, always check if a proposed rotation angle divides 360 evenly.",
+      "speakEn": "Second, always check if a proposed rotation angle divides 360 evenly."
+     },
+     {
+      "en": "Third, turning any random scribble a full 360 degrees brings it back to itself — so real rotational symmetry always requires matching at least TWICE (Order ≥ 2)!",
+      "speakEn": "Third, turning any random scribble a full 360 degrees brings it back to itself — so real rotational symmetry always requires matching at least TWICE (Order is greater than or equal to 2)!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 1,
+      "at": 0.2,
+      "type": [
+       "c9l2-t1",
+       "Check: 360° ÷ angle must be a whole number ≥ 2!",
+       1100
+      ],
+      "color": "yellow"
      },
      {
       "b": 2,
       "at": 0.2,
       "type": [
-       "syl2-2",
-       "Letters S, Z, Parallelogram → 0 lines, Order 2 rotation",
+       "c9l2-t2",
+       "Order 1 (360° only) = NO rotational symmetry ✓",
        1100
       ],
       "color": "green"
@@ -353,28 +1016,24 @@
    },
    {
     "id": "l2-lab",
-    "pill": "2. Level 2 Lab",
+    "pill": "4. Level 2 Lab",
     "kind": "interactive-lab",
     "autoStop": true,
-    "confirmPrompt": "Done with Level 2 Symmetry?",
+    "confirmPrompt": "Done with Level 2 Symmetry? Move to Summary!",
     "labType": "concept-explorer",
-    "labTitle": "Level 2 · Symmetry Angle Sandbox",
+    "labTitle": "Level 2 · Regular Polygon Rotation Sandbox",
     "labParams": {
-     "defaultA": 6,
-     "defaultB": 60
+     "defaultA": 5,
+     "defaultB": 72
     },
     "beats": [
      {
-      "en": "Test regular polygon rotation angles in the sandbox, then click Done!",
-      "speakEn": "Test regular polygon rotation angles in the sandbox, then click Done!"
+      "en": "Test 5×72 = 360 (5-petal Rangoli) and 8×45 = 360 (8-petal lotus) in the sandbox!",
+      "speakEn": "Test 5 times 72 equals 360 (5-petal Rangoli) and 8 times 45 equals 360 (8-petal lotus) in the sandbox!"
      },
      {
-      "en": "Take your time experimenting in this interactive Symmetry lab. Try changing the values slowly and notice how the result responds on the screen.",
-      "speakEn": "Take your time experimenting in this interactive Symmetry lab. Try changing the values slowly and notice how the result responds on the screen."
-     },
-     {
-      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
-      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
+      "en": "Click Done whenever you are ready for the Chapter 9 Summary!",
+      "speakEn": "Click Done whenever you are ready for the Chapter 9 Summary!"
      }
     ],
     "cues": [
@@ -382,8 +1041,8 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "syl2-l",
-       "🧪 Level 2 Sandbox: Symmetry",
+       "c9l2-l",
+       "Level 2 Lab: Factors of 360° Build Radial Symmetry!",
        900
       ],
       "color": "cyan"
@@ -391,39 +1050,35 @@
     ]
    },
    {
-    "id": "l2-teacher-summary",
-    "pill": "3. Chapter Summary",
+    "id": "l2-summary",
+    "pill": "5. Chapter Summary",
     "kind": "chalkboard",
     "visual": {
      "kind": "concept-map",
-     "title": "Chapter 9 Summary & Teacher Checkpoint",
+     "title": "Chapter 9 Complete Recap",
      "items": [
-      "Core Definitions",
-      "Visual Proofs",
-      "Worked Examples",
-      "Exam Traps"
+      "Line Mirror Folds",
+      "Inkblot & Grid Copy",
+      "Order & 360°÷Order",
+      "Rect vs Rhombus"
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Class 6 Ganita Prakash · Ch. 9 Symmetry",
-     "concept": "Review every key rule calmly before starting your practice questions."
+     "ref": "NCERT Ch. 9 · Final Recap",
+     "concept": "Symmetry blends geometry, art, nature, and factor rules of 360°!"
     },
     "beats": [
      {
-      "en": "Let us review the two kinds of symmetry we explored in Chapter 9.",
-      "speakEn": "Let us review the two kinds of symmetry we explored in Chapter 9."
+      "en": "Awesome job finishing Chapter 9! You mastered line symmetry, paper-punch puzzles, exact vertex-by-vertex grid reflections, and rotational symmetry.",
+      "speakEn": "Awesome job finishing Chapter 9! You mastered line symmetry, paper-punch puzzles, exact vertex-by-vertex grid reflections, and rotational symmetry."
      },
      {
-      "en": "Reflection symmetry happens when a fold line divides a figure into two exact mirror halves that overlap perfectly.",
-      "speakEn": "Reflection symmetry happens when a fold line divides a figure into two exact mirror halves that overlap perfectly."
+      "en": "You know why rectangle diagonals fail, why letters S and Z have only rotational symmetry, and how factors of 360° decide every possible radial design!",
+      "speakEn": "You know why rectangle diagonals fail, why letters S and Z have only rotational symmetry, and how factors of 360 degrees decide every possible radial design!"
      },
      {
-      "en": "Rotational symmetry happens when turning a figure around its centre makes it look identical more than once during a full 360 degree turn.",
-      "speakEn": "Rotational symmetry happens when turning a figure around its centre makes it look identical more than once during a full 360 degree turn."
-     },
-     {
-      "en": "Look around you at rangoli patterns, flowers, and ceiling fans — symmetry is everywhere in everyday life!",
-      "speakEn": "Look around you at rangoli patterns, flowers, and ceiling fans — symmetry is everywhere in everyday life!"
+      "en": "Try Practice, Printable Worksheet, and the Chapter 9 Test now!",
+      "speakEn": "Try Practice, Printable Worksheet, and the Chapter 9 Test now!"
      }
     ],
     "cues": [
@@ -431,19 +1086,19 @@
       "b": 0,
       "at": 0.15,
       "type": [
-       "sum-1",
-       "✓ Completed: Symmetry",
-       1100
+       "c9sum-1",
+       "Completed: Ch. 9 Symmetry (100% NCERT)",
+       1000
       ],
       "color": "green"
      },
      {
-      "b": 3,
+      "b": 2,
       "at": 0.2,
       "type": [
-       "sum-2",
-       "Ready for Practice & Chapter Test!",
-       1100
+       "c9sum-2",
+       "Ready for Practice, Worksheet & Test!",
+       1000
       ],
       "color": "yellow"
      }

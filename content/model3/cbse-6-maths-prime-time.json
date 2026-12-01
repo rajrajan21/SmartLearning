@@ -6,7 +6,7 @@
  "subject": "maths",
  "chapter": "prime-time",
  "title": "Prime Time",
- "textbookRef": "NCERT Class 6 Ganita Prakash · Ch. 5 Prime Time",
+ "textbookRef": "NCERT Class 6 Ganita Prakash · Ch. 5 Prime Time (pp. 107–128)",
  "levels": {
   "1": [
    {
@@ -15,118 +15,224 @@
     "kind": "chalkboard",
     "visual": {
      "kind": "board-scene",
-     "title": "Factor Pairs of 12",
+     "title": "All Rectangle Factor Pairs of 12 (Finite Factors vs Infinite Multiples)",
      "marks": [
       {
        "shape": "rect",
-       "x": 55,
-       "y": 55,
-       "width": 160,
-       "height": 32,
+       "x": 45,
+       "y": 52,
+       "width": 165,
+       "height": 30,
        "beat": 0,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 95,
-       "y": 112,
+       "x": 82,
+       "y": 108,
        "text": "1 × 12 = 12",
        "beat": 0,
        "color": "green"
       },
       {
        "shape": "rect",
-       "x": 270,
-       "y": 48,
-       "width": 130,
-       "height": 55,
+       "x": 255,
+       "y": 44,
+       "width": 135,
+       "height": 52,
        "beat": 1,
        "color": "yellow"
       },
       {
        "shape": "label",
-       "x": 295,
-       "y": 125,
+       "x": 280,
+       "y": 120,
        "text": "2 × 6 = 12",
        "beat": 1,
        "color": "yellow"
       },
       {
        "shape": "rect",
-       "x": 465,
-       "y": 40,
-       "width": 110,
-       "height": 80,
-       "beat": 2,
+       "x": 445,
+       "y": 36,
+       "width": 115,
+       "height": 76,
+       "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "label",
-       "x": 480,
-       "y": 145,
+       "x": 462,
+       "y": 136,
        "text": "3 × 4 = 12",
-       "beat": 2,
+       "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "label",
-       "x": 155,
-       "y": 185,
-       "text": "All factors of 12:  1,  2,  3,  4,  6,  12",
+       "x": 45,
+       "y": 168,
+       "text": "Factors of 12: 1, 2, 3, 4, 6, 12  (6 factors — finite!)",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 45,
+       "y": 196,
+       "text": "Multiples of 12: 12, 24, 36, 48, 60 ... (endless!)",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 5 · Section 5.1 Factors & Multiples (pp. 107–109)",
+     "concept": "A factor divides a number evenly with remainder 0. A multiple is obtained by multiplying the number by 1, 2, 3 … Every number has 1 and itself as factors.",
+     "example": "Factors of 12: 1, 2, 3, 4, 6, 12 · Multiples of 12: 12, 24, 36, 48 …"
+    },
+    "tip": "Factors are ≤ the number (finite); Multiples are ≥ the number (infinite)!",
+    "beats": [
+     {
+      "en": "Hello everyone, and welcome to Chapter 5: Prime Time! Suppose you have 12 square tiles and want to arrange them into neat rectangles with zero leftover tiles. First, you can lay 1 long row of 12.",
+      "speakEn": "Hello everyone, and welcome to Chapter 5: Prime Time! Suppose you have 12 square tiles and want to arrange them into neat rectangles with zero leftover tiles. First, you can lay 1 long row of 12."
+     },
+     {
+      "en": "You can also build 2 rows of 6, or 3 rows of 4! Once you check 4, you repeat 4 times 3 — so you have found EVERY factor pair of 12.",
+      "speakEn": "You can also build 2 rows of 6, or 3 rows of 4! Once you check 4, you repeat 4 times 3 — so you have found EVERY factor pair of 12."
+     },
+     {
+      "en": "Listing every side length in order gives all 6 factors of 12: 1, 2, 3, 4, 6, and 12. Notice every factor is smaller than or equal to 12!",
+      "speakEn": "Listing every side length in order gives all 6 factors of 12: 1, 2, 3, 4, 6, and 12. Notice every factor is smaller than or equal to 12!"
+     },
+     {
+      "en": "Multiples go the opposite way: skip-count by 12 to get 12, 24, 36, 48, 60 — multiples keep growing forever!",
+      "speakEn": "Multiples go the opposite way: skip-count by 12 to get 12, 24, 36, 48, 60 — multiples keep growing forever!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 2,
+      "at": 0.2,
+      "type": [
+       "c5s1-1",
+       "Factors of 12 = 1, 2, 3, 4, 6, 12 (finite)",
+       1100
+      ],
+      "color": "pink"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c5s1-2",
+       "Multiples of 12 = 12, 24, 36, 48 ... (infinite)",
+       1100
+      ],
+      "color": "yellow"
+     }
+    ]
+   },
+   {
+    "id": "l1-idli-vada",
+    "pill": "2. Idli-Vada Common Multiples",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "NCERT Idli-Vada Game: Multiples of 3 & 5 Meet at 15, 30, 45!",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 34,
+       "y": 40,
+       "text": "Idli (×3):  3,  6,  9, 12, [15], 18, 21, 24, 27, [30]",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 34,
+       "y": 84,
+       "text": "Vada (×5):  5, 10, [15], 20, 25, [30], 35, 40, [45]",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 42,
+       "y": 106,
+       "width": 635,
+       "height": 42,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 70,
+       "y": 134,
+       "text": "Idli-Vada! (Common Multiples): 15, 30, 45, 60 ...",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 34,
+       "y": 184,
+       "text": "Common Factors of 12 & 18:  1,  2,  3,  6  (Largest = 6!)",
        "beat": 3,
        "color": "pink"
       }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 5 · Factors & Multiples",
-     "concept": "A factor divides a number exactly with zero remainder. A multiple is obtained by multiplying a number by 1, 2, 3 …",
-     "example": "Factors of 12 = 1, 2, 3, 4, 6, 12 · Multiples of 12 = 12, 24, 36 …"
+     "ref": "NCERT Ch. 5 · Idli-Vada Game & Common Factors (pp. 107–111)",
+     "concept": "Common multiples belong to BOTH skip-counting tables (multiples of 3 & 5 meet at 15, 30, 45 …). Common factors divide BOTH numbers evenly.",
+     "example": "Common multiples of 3 & 5: 15, 30, 45 · Common factors of 12 & 18: 1, 2, 3, 6."
     },
     "beats": [
      {
-      "en": "Welcome to Prime Time! Factors of a number divide it evenly with no remainder. Look at the rectangle pairs for 12: 1 times 12, 2 times 6, and 3 times 4.",
-      "speakEn": "Welcome to Prime Time! Factors of a number divide it evenly with no remainder. Look at the rectangle pairs for 12: 1 times 12, 2 times 6, and 3 times 4."
+      "en": "Let us play NCERT's famous Idli-Vada game! Count 1, 2, 3, 4, 5… around the class: on every multiple of 3 (3, 6, 9, 12, 15…) you shout 'Idli!'",
+      "speakEn": "Let us play NCERT's famous Idli-Vada game! Count 1, 2, 3, 4, 5… around the class: on every multiple of 3 (3, 6, 9, 12, 15…) you shout 'Idli!'"
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A factor divides a number exactly with zero remainder. A multiple is obtained by multiplying a number by 1, 2, 3 …",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A factor divides a number exactly with zero remainder. A multiple is obtained by multiplying a number by 1, 2, 3 …"
+      "en": "On every multiple of 5 (5, 10, 15, 20, 25, 30…) you shout 'Vada!'",
+      "speakEn": "On every multiple of 5 (5, 10, 15, 20, 25, 30…) you shout 'Vada!'"
      },
      {
-      "en": "So 12 has 6 factors: 1, 2, 3, 4, 6, and 12. Multiples go the other way — skip-counting by 12 gives 12, 24, 36, 48 endlessly!",
-      "speakEn": "So 12 has 6 factors: 1, 2, 3, 4, 6, and 12. Multiples go the other way — skip-counting by 12 gives 12, 24, 36, 48 endlessly!"
+      "en": "What happens when you land on 15, 30, or 45? Those numbers belong to BOTH tables, so you shout 'Idli-Vada!' — they are the Common Multiples of 3 and 5!",
+      "speakEn": "What happens when you land on 15, 30, or 45? Those numbers belong to BOTH tables, so you shout 'Idli-Vada!' — they are the Common Multiples of 3 and 5!"
      },
      {
-      "en": "Let us verify this with the textbook example on our board: Factors of 12 = 1, 2, 3, 4, 6, 12 · Multiples of 12 = 12, 24, 36 …",
-      "speakEn": "Let us verify this with the textbook example on our board: Factors of 12  equals  1, 2, 3, 4, 6, 12 · Multiples of 12  equals  12, 24, 36 …"
+      "en": "Similarly, Common Factors divide two numbers together: factors of 12 are 1, 2, 3, 4, 6, 12 and factors of 18 are 1, 2, 3, 6, 9, 18 — their common factors are 1, 2, 3, and 6!",
+      "speakEn": "Similarly, Common Factors divide two numbers together: factors of 12 are 1, 2, 3, 4, 6, 12 and factors of 18 are 1, 2, 3, 6, 9, 18 — their common factors are 1, 2, 3, and 6!"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "pt1-1",
-       "Factors of 12: 1, 2, 3, 4, 6, 12 (finite)",
-       1100
-      ],
-      "color": "yellow"
-     },
-     {
       "b": 2,
       "at": 0.2,
       "type": [
-       "pt1-2",
-       "Multiples of 12: 12, 24, 36, 48 ... (infinite)",
+       "c5s2-1",
+       "Common Multiples of 3 & 5 = 15, 30, 45, 60 ...",
        1100
       ],
       "color": "green"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c5s2-2",
+       "Common Factors of 12 & 18 = 1, 2, 3, 6",
+       1100
+      ],
+      "color": "pink"
      }
     ]
    },
    {
     "id": "l1-primes",
-    "pill": "2. Prime vs Composite",
+    "pill": "3. Prime vs Composite",
     "kind": "chalkboard",
     "visual": {
      "kind": "board-scene",
@@ -134,150 +240,158 @@
      "marks": [
       {
        "shape": "circle",
-       "x": 100,
-       "y": 90,
-       "r": 30,
+       "x": 92,
+       "y": 78,
+       "r": 28,
        "beat": 0,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 92,
-       "y": 97,
+       "x": 85,
+       "y": 85,
        "text": "2",
        "beat": 0,
        "color": "green"
       },
       {
        "shape": "circle",
-       "x": 195,
-       "y": 90,
-       "r": 30,
+       "x": 185,
+       "y": 78,
+       "r": 28,
        "beat": 0,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 187,
-       "y": 97,
+       "x": 178,
+       "y": 85,
        "text": "3",
        "beat": 0,
        "color": "green"
       },
       {
        "shape": "circle",
-       "x": 290,
-       "y": 90,
-       "r": 30,
-       "beat": 1,
+       "x": 278,
+       "y": 78,
+       "r": 28,
+       "beat": 0,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 282,
-       "y": 97,
+       "x": 271,
+       "y": 85,
        "text": "5",
-       "beat": 1,
+       "beat": 0,
        "color": "green"
       },
       {
        "shape": "circle",
-       "x": 385,
-       "y": 90,
-       "r": 30,
+       "x": 371,
+       "y": 78,
+       "r": 28,
        "beat": 1,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 377,
-       "y": 97,
+       "x": 364,
+       "y": 85,
        "text": "7",
-       "beat": 2,
+       "beat": 1,
        "color": "green"
       },
       {
        "shape": "circle",
-       "x": 480,
-       "y": 90,
-       "r": 30,
-       "beat": 2,
+       "x": 464,
+       "y": 78,
+       "r": 28,
+       "beat": 1,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 468,
-       "y": 97,
+       "x": 452,
+       "y": 85,
        "text": "11",
-       "beat": 2,
+       "beat": 1,
        "color": "green"
       },
       {
        "shape": "circle",
-       "x": 575,
-       "y": 90,
-       "r": 30,
-       "beat": 3,
+       "x": 557,
+       "y": 78,
+       "r": 28,
+       "beat": 1,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 563,
-       "y": 97,
+       "x": 545,
+       "y": 85,
        "text": "13",
-       "beat": 3,
+       "beat": 1,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 145,
-       "y": 165,
-       "text": "2 is the ONLY even prime!  1 is neither.",
+       "x": 64,
+       "y": 146,
+       "text": "Composites (> 2 factors): 4, 6, 8, 9, 10, 12, 14, 15 ...",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 64,
+       "y": 184,
+       "text": "Golden Rules: 2 is ONLY even prime · 1 is NEITHER!",
        "beat": 3,
        "color": "yellow"
       }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 5 · Prime & Composite Numbers",
-     "concept": "A prime number has EXACTLY 2 factors: 1 and itself (2, 3, 5, 7, 11, 13 …). A composite number has more than 2 factors (4, 6, 8, 9 …).",
-     "example": "1 has only 1 factor, so 1 is NEITHER prime nor composite!"
+     "ref": "NCERT Ch. 5 · Section 5.2 Prime Numbers (pp. 112–115)",
+     "concept": "A Prime number has EXACTLY 2 factors (1 and itself). A Composite number has MORE than 2 factors. Number 1 has only 1 factor, so it is NEITHER prime nor composite!",
+     "example": "Primes: 2, 3, 5, 7, 11, 13 · Composites: 4, 6, 8, 9, 10, 12."
     },
     "beats": [
      {
-      "en": "A prime number has exactly two factors: 1 and itself — like 2, 3, 5, 7, 11, and 13. Composite numbers have three or more factors, like 4, 6, 8, and 9.",
-      "speakEn": "A prime number has exactly two factors: 1 and itself — like 2, 3, 5, 7, 11, and 13. Composite numbers have three or more factors, like 4, 6, 8, and 9."
+      "en": "Some numbers can ONLY form a single flat 1-by-n rectangle! Numbers with EXACTLY two factors — 1 and themselves — are called Prime Numbers: 2, 3, 5…",
+      "speakEn": "Some numbers can ONLY form a single flat 1-by-n rectangle! Numbers with EXACTLY two factors — 1 and themselves — are called Prime Numbers: 2, 3, 5…"
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A prime number has EXACTLY 2 factors: 1 and itself (2, 3, 5, 7, 11, 13 …). A composite number has more than 2 factors (4, 6, 8, 9 …).",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: A prime number has EXACTLY 2 factors: 1 and itself (2, 3, 5, 7, 11, 13 …). A composite number has more than 2 factors (4, 6, 8, 9 …)."
+      "en": "Continuing up gives 7, 11, 13, 17, 19, 23, and 29 — primes are the indestructible atoms of arithmetic!",
+      "speakEn": "Continuing up gives 7, 11, 13, 17, 19, 23, and 29 — primes are the indestructible atoms of arithmetic!"
      },
      {
-      "en": "Remember two golden facts: 2 is the ONLY even prime number, and 1 is NEITHER prime nor composite!",
-      "speakEn": "Remember two golden facts: 2 is the ONLY even prime number, and 1 is NEITHER prime nor composite!"
+      "en": "Numbers with three or more factors (like 4, 6, 8, 9, 10, and 12) can be broken into smaller factor pairs, so we call them Composite Numbers.",
+      "speakEn": "Numbers with three or more factors (like 4, 6, 8, 9, 10, and 12) can be broken into smaller factor pairs, so we call them Composite Numbers."
      },
      {
-      "en": "Let us verify this with the textbook example on our board: 1 has only 1 factor, so 1 is NEITHER prime nor composite!",
-      "speakEn": "Let us verify this with the textbook example on our board: 1 has only 1 factor, so 1 is NEITHER prime nor composite!"
+      "en": "Memorise two golden exam facts: 2 is the ONLY even prime number (every bigger even number divides by 2), and 1 is NEITHER prime nor composite!",
+      "speakEn": "Memorise two golden exam facts: 2 is the ONLY even prime number (every bigger even number divides by 2), and 1 is NEITHER prime nor composite!"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.15,
+      "at": 0.2,
       "type": [
-       "pt2-1",
-       "Primes: 2, 3, 5, 7, 11, 13, 17, 19, 23 ...",
-       1100
+       "c5s3-1",
+       "Prime = Exactly 2 factors (1 and itself)",
+       1000
       ],
       "color": "green"
      },
      {
-      "b": 2,
+      "b": 3,
       "at": 0.2,
       "type": [
-       "pt2-2",
-       "1 = neither prime nor composite · 2 = only even prime",
+       "c5s3-2",
+       "1 = Neither  |  2 = Smallest & ONLY even prime!",
        1100
       ],
       "color": "yellow"
@@ -285,189 +399,256 @@
     ]
    },
    {
+    "id": "l1-sieve",
+    "pill": "4. Sieve of Eratosthenes",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "flow-diagram",
+     "title": "Eratosthenes' Sieve (Finding All 25 Primes 1–100)",
+     "items": [
+      "Cross 1 · Keep 2 (×2)",
+      "Keep 3 (×3) · 5 (×5)",
+      "Keep 7 (×7) → 25 Primes!"
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 5 · Sieve of Eratosthenes (pp. 114–115)",
+     "concept": "To sift out all 25 primes from 1 to 100: cross out 1, circle 2 and cross its multiples, then repeat for 3, 5, and 7. Every uncrossed number left is PRIME!",
+     "example": "25 primes under 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97."
+    },
+    "beats": [
+     {
+      "en": "Over 2,200 years ago, Greek mathematician Eratosthenes invented a clever sieve to filter out EVERY prime number from 1 to 100 in just four quick passes!",
+      "speakEn": "Over 2,200 years ago, Greek mathematician Eratosthenes invented a clever sieve to filter out EVERY prime number from 1 to 100 in just four quick passes!"
+     },
+     {
+      "en": "Pass 1: Cross out 1 (neither prime nor composite), circle 2, and cross out every even number after 2 — instantly eliminating half the grid!",
+      "speakEn": "Pass 1: Cross out 1 (neither prime nor composite), circle 2, and cross out every even number after 2 — instantly eliminating half the grid!"
+     },
+     {
+      "en": "Pass 2 & 3: Circle 3 and cross out all remaining multiples of 3 (like 9, 15, 21…). Circle 5 and cross out numbers ending in 5 (like 25, 35, 55…).",
+      "speakEn": "Pass 2 & 3: Circle 3 and cross out all remaining multiples of 3 (like 9, 15, 21…). Circle 5 and cross out numbers ending in 5 (like 25, 35, 55…)."
+     },
+     {
+      "en": "Pass 4: Circle 7 and cross out its remaining multiples — 49, 77, and 91! Amazingly, you can STOP right there: all 25 remaining uncrossed numbers up to 97 are guaranteed prime!",
+      "speakEn": "Pass 4: Circle 7 and cross out its remaining multiples — 49, 77, and 91! Amazingly, you can STOP right there: all 25 remaining uncrossed numbers up to 97 are guaranteed prime!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 1,
+      "at": 0.2,
+      "type": [
+       "c5s4-1",
+       "Sieve: Cross 1, then cross multiples of 2, 3, 5, 7",
+       1100
+      ],
+      "color": "cyan"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c5s4-2",
+       "Result: Exactly 25 prime numbers from 1 to 100 (last is 97)!",
+       1200
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
     "id": "l1-factor-tree",
-    "pill": "3. Worked Example: Factor Tree",
+    "pill": "5. Worked Ex 1: Factor Tree",
     "kind": "chalkboard",
     "visual": {
      "kind": "board-scene",
-     "title": "Prime Factor Tree of 36",
+     "title": "Prime Factorisation Tree of 60 (Unique Prime DNA!)",
      "marks": [
       {
        "shape": "circle",
-       "x": 360,
-       "y": 36,
+       "x": 350,
+       "y": 34,
        "r": 22,
        "beat": 0,
        "color": "yellow"
       },
       {
        "shape": "label",
-       "x": 348,
-       "y": 42,
-       "text": "36",
+       "x": 338,
+       "y": 40,
+       "text": "60",
        "beat": 0,
        "color": "yellow"
       },
       {
        "shape": "line",
-       "x": 342,
-       "y": 54,
-       "x2": 260,
-       "y2": 92,
-       "beat": 0,
+       "x": 332,
+       "y": 50,
+       "x2": 248,
+       "y2": 88,
+       "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "line",
-       "x": 378,
-       "y": 54,
-       "x2": 460,
-       "y2": 92,
-       "beat": 0,
+       "x": 368,
+       "y": 50,
+       "x2": 452,
+       "y2": 88,
+       "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "circle",
-       "x": 250,
-       "y": 102,
+       "x": 240,
+       "y": 98,
        "r": 20,
        "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "label",
-       "x": 243,
-       "y": 108,
-       "text": "4",
+       "x": 233,
+       "y": 104,
+       "text": "6",
        "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "circle",
-       "x": 470,
-       "y": 102,
+       "x": 460,
+       "y": 98,
        "r": 20,
        "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "label",
-       "x": 463,
-       "y": 108,
-       "text": "9",
+       "x": 448,
+       "y": 104,
+       "text": "10",
        "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "line",
-       "x": 238,
-       "y": 120,
-       "x2": 195,
-       "y2": 158,
+       "x": 228,
+       "y": 116,
+       "x2": 184,
+       "y2": 152,
        "beat": 2,
        "color": "green"
       },
       {
        "shape": "line",
-       "x": 262,
-       "y": 120,
-       "x2": 305,
-       "y2": 158,
+       "x": 252,
+       "y": 116,
+       "x2": 296,
+       "y2": 152,
        "beat": 2,
        "color": "green"
       },
       {
        "shape": "line",
-       "x": 458,
-       "y": 120,
-       "x2": 415,
-       "y2": 158,
+       "x": 448,
+       "y": 116,
+       "x2": 404,
+       "y2": 152,
        "beat": 2,
        "color": "green"
       },
       {
        "shape": "line",
-       "x": 482,
-       "y": 120,
-       "x2": 525,
-       "y2": 158,
+       "x": 472,
+       "y": 116,
+       "x2": 516,
+       "y2": 152,
        "beat": 2,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 188,
-       "y": 180,
+       "x": 178,
+       "y": 174,
        "text": "2",
-       "beat": 3,
+       "beat": 2,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 298,
-       "y": 180,
+       "x": 290,
+       "y": 174,
+       "text": "3",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 398,
+       "y": 174,
        "text": "2",
-       "beat": 3,
+       "beat": 2,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 408,
-       "y": 180,
-       "text": "3",
-       "beat": 3,
+       "x": 510,
+       "y": 174,
+       "text": "5",
+       "beat": 2,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 518,
-       "y": 180,
-       "text": "3",
+       "x": 175,
+       "y": 202,
+       "text": "60 = 2 × 2 × 3 × 5   (Same even if 4 × 15!)",
        "beat": 3,
-       "color": "green"
+       "color": "pink"
       }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 5 · Prime Factorisation",
-     "concept": "Every composite number can be broken down into a unique product of prime numbers!",
-     "example": "36 = 4 × 9 = 2 × 2 × 3 × 3."
+     "ref": "NCERT Ch. 5 · Section 5.4 Prime Factorisation (pp. 119–122)",
+     "concept": "Every composite number breaks down into a UNIQUE product of prime numbers — regardless of which factor pair you start with!",
+     "example": "60 = 6 × 10 = 2 × 2 × 3 × 5 · 36 = 4 × 9 = 2 × 2 × 3 × 3."
     },
     "beats": [
      {
-      "en": "Let us build a prime factor tree for 36! Split 36 into any two factors, say 4 times 9.",
-      "speakEn": "Let us build a prime factor tree for 36! Split 36 into any two factors, say 4 times 9."
+      "en": "Let us build a prime factor tree for 60! Think of prime factorisation as discovering a number's unique Prime DNA.",
+      "speakEn": "Let us build a prime factor tree for 60! Think of prime factorisation as discovering a number's unique Prime DNA."
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Every composite number can be broken down into a unique product of prime numbers!",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Every composite number can be broken down into a unique product of prime numbers!"
+      "en": "Step 1: Split 60 into any two factors greater than 1 — let us pick 6 times 10.",
+      "speakEn": "Step 1: Split 60 into any two factors greater than 1 — let us pick 6 times 10."
      },
      {
-      "en": "Neither 4 nor 9 is prime yet, so split 4 into 2 times 2 and split 9 into 3 times 3. Every leaf is prime: 36 equals 2 times 2 times 3 times 3!",
-      "speakEn": "Neither 4 nor 9 is prime yet, so split 4 into 2 times 2 and split 9 into 3 times 3. Every leaf is prime: 36 equals 2 times 2 times 3 times 3!"
+      "en": "Step 2: Neither 6 nor 10 is prime yet, so split 6 into 2 times 3, and split 10 into 2 times 5. Now every bottom leaf (2, 3, 2, 5) is prime!",
+      "speakEn": "Step 2: Neither 6 nor 10 is prime yet, so split 6 into 2 times 3, and split 10 into 2 times 5. Now every bottom leaf (2, 3, 2, 5) is prime!"
      },
      {
-      "en": "Let us verify this with the textbook example on our board: 36 = 4 × 9 = 2 × 2 × 3 × 3.",
-      "speakEn": "Let us verify this with the textbook example on our board: 36  equals  4  times  9  equals  2  times  2  times  3  times  3."
+      "en": "Write the leaves in order: 60 equals 2 times 2 times 3 times 5! Even if your friend started with 4 times 15 or 3 times 20, they will ALWAYS end with the exact same prime factors!",
+      "speakEn": "Write the leaves in order: 60 equals 2 times 2 times 3 times 5! Even if your friend started with 4 times 15 or 3 times 20, they will ALWAYS end with the exact same prime factors!"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
+      "b": 1,
+      "at": 0.2,
       "type": [
-       "pt3-1",
-       "Step 1: 36 = 4 × 9",
-       1000
+       "c5e1-1",
+       "Step 1: 60 = 6 × 10",
+       900
       ],
-      "color": "yellow"
+      "color": "cyan"
      },
      {
       "b": 2,
       "at": 0.2,
       "type": [
-       "pt3-2",
-       "Step 2: 36 = 2 × 2 × 3 × 3 (all prime!)",
+       "c5e1-2",
+       "Step 2: 60 = 2 × 2 × 3 × 5  (Check: 4 × 15 = 60 ✓)",
        1200
       ],
       "color": "green"
@@ -476,143 +657,86 @@
    },
    {
     "id": "l1-divisibility",
-    "pill": "4. Extra Example: Divisibility",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "flow-diagram",
-     "title": "Fast Divisibility Tests",
-     "items": [
-      "By 2: Even end",
-      "By 5: Ends 0 or 5",
-      "By 3 or 9: Sum digits"
-     ]
-    },
-    "textbookBox": {
-     "ref": "NCERT Ch. 5 · Divisibility Rules",
-     "concept": "Test 4,725: ends in 5 (divisible by 5); digit sum 4+7+2+5 = 18 (divisible by both 3 and 9!)."
-    },
-    "beats": [
-     {
-      "en": "Let us test 4,725 without doing long division! It ends in 5, so it is divisible by 5, and not by 2 or 10.",
-      "speakEn": "Let us test 4,725 without doing long division! It ends in 5, so it is divisible by 5, and not by 2 or 10."
-     },
-     {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Test 4,725: ends in 5 (divisible by 5); digit sum 4+7+2+5 = 18 (divisible by both 3 and 9!).",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Test 4,725: ends in 5 (divisible by 5); digit sum 4+7+2+5  equals  18 (divisible by both 3 and 9!)."
-     },
-     {
-      "en": "Now add its digits: 4 plus 7 plus 2 plus 5 equals 18. Since 18 is divisible by 3 and by 9, 4,725 is divisible by 3, 5, and 9!",
-      "speakEn": "Now add its digits: 4 plus 7 plus 2 plus 5 equals 18. Since 18 is divisible by 3 and by 9, 4,725 is divisible by 3, 5, and 9!"
-     },
-     {
-      "en": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead.",
-      "speakEn": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "pt4-1",
-       "4,725 ends in 5 → Divisible by 5",
-       1000
-      ],
-      "color": "cyan"
-     },
-     {
-      "b": 2,
-      "at": 0.2,
-      "type": [
-       "pt4-2",
-       "4 + 7 + 2 + 5 = 18 → Divisible by 3 and 9!",
-       1200
-      ],
-      "color": "green"
-     }
-    ]
-   },
-   {
-    "id": "l1-extra-worked-example",
-    "pill": "5. Extra Worked Example",
+    "pill": "6. Worked Ex 2: Divisibility",
     "kind": "chalkboard",
     "visual": {
      "kind": "board-scene",
-     "title": "Factor Tree of 60 -> Unique Prime DNA",
+     "title": "NCERT 5.5: All Fast Divisibility Rules (2, 5, 10, 3, 9, 4, 8)",
      "marks": [
       {
        "shape": "label",
-       "x": 40,
-       "y": 40,
-       "text": "Split 60 = 6 × 10",
+       "x": 30,
+       "y": 36,
+       "text": "By 2: Even end  ·  By 5: Ends 0/5  ·  By 10: Ends 0",
        "beat": 0,
-       "color": "yellow"
-      },
-      {
-       "shape": "label",
-       "x": 40,
-       "y": 86,
-       "text": "Split 6 = 2 × 3  and  10 = 2 × 5",
-       "beat": 1,
        "color": "cyan"
       },
       {
        "shape": "label",
-       "x": 40,
-       "y": 132,
-       "text": "Prime Factorisation: 60 = 2 × 2 × 3 × 5",
+       "x": 30,
+       "y": 78,
+       "text": "By 4: Last 2 digits ÷ 4   |   By 8: Last 3 digits ÷ 8",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 30,
+       "y": 120,
+       "text": "Test 3,216 → Last 2 (16 ÷ 4 ✓) & Last 3 (216 ÷ 8 = 27 ✓)",
        "beat": 2,
        "color": "green"
       },
       {
        "shape": "label",
-       "x": 40,
-       "y": 176,
-       "text": "Check: 2 × 2 = 4,  4 × 3 = 12,  12 × 5 = 60 ✓",
+       "x": 30,
+       "y": 162,
+       "text": "By 3 or 9: Add digits!  4,725 → 4+7+2+5 = 18 (÷3 & ÷9 ✓)",
        "beat": 3,
        "color": "pink"
       }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 5 · Ganita Prakash Practice",
-     "concept": "Read the question calmly, identify the right rule, solve step by step, and always verify your final answer."
+     "ref": "NCERT Ch. 5 · Section 5.5 Divisibility Tests (pp. 124–127)",
+     "concept": "Check last digit for 2, 5, 10; last 2 digits for 4 (since 100 ÷ 4 = 25); last 3 digits for 8 (since 1,000 ÷ 8 = 125); digit sum for 3 and 9!",
+     "example": "3,216 divides by 2, 3, 4, and 8 · 4,725 divides by 3, 5, and 9."
     },
     "beats": [
      {
-      "en": "Let us build a factor tree together for the number 60, taking each split calmly one step at a time. We can split 60 into 6 times 10.",
-      "speakEn": "Let us build a factor tree together for the number 60, taking each split calmly one step at a time. We can split 60 into 6 times 10."
+      "en": "Section 5.5 gives us lightning-fast divisibility tests without long division! Look at the last digit: even means divisible by 2, ending in 0 or 5 means divisible by 5, and ending in 0 means divisible by 10.",
+      "speakEn": "Section 5.5 gives us lightning-fast divisibility tests without long division! Look at the last digit: even means divisible by 2, ending in 0 or 5 means divisible by 5, and ending in 0 means divisible by 10."
      },
      {
-      "en": "Are 6 and 10 prime numbers? Not yet! So we split both of them further: 6 splits into 2 times 3, and 10 splits into 2 times 5.",
-      "speakEn": "Are 6 and 10 prime numbers? Not yet! So we split both of them further: 6 splits into 2 times 3, and 10 splits into 2 times 5."
+      "en": "Now check NCERT's rules for 4 and 8! Since 100 divides evenly by 4, ONLY the last 2 digits matter for 4! And since 1,000 divides evenly by 8, ONLY the last 3 digits matter for 8!",
+      "speakEn": "Now check NCERT's rules for 4 and 8! Since 100 divides evenly by 4, ONLY the last 2 digits matter for 4! And since 1,000 divides evenly by 8, ONLY the last 3 digits matter for 8!"
      },
      {
-      "en": "Now check every leaf at the bottom: 2, 3, 2, and 5 are all prime numbers. Writing them in order gives 60 equals 2 times 2 times 3 times 5.",
-      "speakEn": "Now check every leaf at the bottom: 2, 3, 2, and 5 are all prime numbers. Writing them in order gives 60 equals 2 times 2 times 3 times 5."
+      "en": "Test 3,216: its last two digits 16 divide by 4, AND its last three digits 216 divide by 8 (216 divided by 8 equals 27) — so 3,216 is divisible by both 4 and 8!",
+      "speakEn": "Test 3,216: its last two digits 16 divide by 4, AND its last three digits 216 divide by 8 (216 divided by 8 equals 27) — so 3,216 is divisible by both 4 and 8!"
      },
      {
-      "en": "Always do a quick multiplication check at the end: 2 times 2 is 4, 4 times 3 is 12, and 12 times 5 is 60! Even if you started with 4 times 15, you would get the exact same prime factors.",
-      "speakEn": "Always do a quick multiplication check at the end: 2 times 2 is 4, 4 times 3 is 12, and 12 times 5 is 60! Even if you started with 4 times 15, you would get the exact same prime factors."
+      "en": "For 3 and 9, add all digits: in 4,725, 4 plus 7 plus 2 plus 5 equals 18. Since 18 divides by both 3 and 9, 4,725 is divisible by 3, 5, and 9!",
+      "speakEn": "For 3 and 9, add all digits: in 4,725, 4 plus 7 plus 2 plus 5 equals 18. Since 18 divides by both 3 and 9, 4,725 is divisible by 3, 5, and 9!"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
+      "b": 1,
+      "at": 0.2,
       "type": [
-       "ex-1",
-       "Step 1: Read & identify the rule",
-       1100
+       "c5e2-1",
+       "Divisible by 4 → check last 2 digits | by 8 → last 3 digits",
+       1200
       ],
       "color": "yellow"
      },
      {
-      "b": 2,
+      "b": 3,
       "at": 0.2,
       "type": [
-       "ex-2",
-       "Step 2: Calculate & verify the answer ✓",
+       "c5e2-2",
+       "4,725: ends 5 (÷5) & sum = 18 (÷3 & ÷9) ✓",
        1200
       ],
       "color": "green"
@@ -621,28 +745,24 @@
    },
    {
     "id": "l1-lab",
-    "pill": "5. Interactive Lab",
+    "pill": "7. Interactive Lab",
     "kind": "interactive-lab",
     "autoStop": true,
     "confirmPrompt": "Done exploring Level 1 Prime Time?",
     "labType": "concept-explorer",
-    "labTitle": "Prime Time · Factor Pair Builder",
+    "labTitle": "Prime Time · Factor Pair & Multiple Lab",
     "labParams": {
      "defaultA": 6,
-     "defaultB": 6
+     "defaultB": 10
     },
     "beats": [
      {
-      "en": "Build composite products from factor pairs in the lab, then click Done.",
-      "speakEn": "Build composite products from factor pairs in the lab, then click Done."
+      "en": "Experiment with factor pairs in the lab! Try 6×10 = 60, 4×15 = 60, and 5×12 = 60 to see different trees leading to the same number.",
+      "speakEn": "Experiment with factor pairs in the lab! Try 6 times 10 equals 60, 4 times 15 equals 60, and 5 times 12 equals 60 to see different trees leading to the same number."
      },
      {
-      "en": "Take your time experimenting in this interactive Prime Time lab. Try changing the values slowly and notice how the result responds on the screen.",
-      "speakEn": "Take your time experimenting in this interactive Prime Time lab. Try changing the values slowly and notice how the result responds on the screen."
-     },
-     {
-      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
-      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
+      "en": "Click Done whenever you are ready for Level 2 Co-Primes and Twin Primes!",
+      "speakEn": "Click Done whenever you are ready for Level 2 Co-Primes and Twin Primes!"
      }
     ],
     "cues": [
@@ -650,8 +770,8 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "ptl1-h",
-       "🧪 Interactive Lab: Factor Pair Explorer",
+       "c5l1-h",
+       "Interactive Lab: Factor Pairs of Composite Numbers",
        900
       ],
       "color": "pink"
@@ -661,50 +781,183 @@
   ],
   "2": [
    {
-    "id": "l2-coprime",
+    "id": "l2-coprime-primecheck",
     "pill": "1. Co-Primes & Prime Checks",
     "kind": "chalkboard",
     "visual": {
-     "kind": "concept-map",
-     "title": "Co-Prime Pair: 8 and 15",
-     "items": [
-      "8 = 2 × 2 × 2",
-      "15 = 3 × 5",
-      "No common prime!",
-      "Common factor = 1"
+     "kind": "board-scene",
+     "title": "Co-Prime Pairs (No Shared Prime!) & Checking Divisibility",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 45,
+       "y": 34,
+       "width": 280,
+       "height": 68,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 64,
+       "y": 64,
+       "text": "8 = 2 × 2 × 2",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 64,
+       "y": 92,
+       "text": "15 = 3 × 5  (No overlap!)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 355,
+       "y": 74,
+       "text": "→ 8 & 15 are Co-Prime!",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 45,
+       "y": 142,
+       "text": "Check: Does 15 divide 360?  15 = 3 × 5",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 45,
+       "y": 180,
+       "text": "360 = 2×2×2 × [3 × 5] × 3  → Contains 3×5 → YES! ✓",
+       "beat": 3,
+       "color": "green"
+      }
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Ch. 5 · Level 2 Co-Prime Numbers",
-     "concept": "Two numbers are co-prime if their ONLY common factor is 1 — even if neither number is prime itself!",
-     "example": "8 (composite) and 15 (composite) are co-prime!"
+     "ref": "NCERT Ch. 5 · Sections 5.3 & 5.4 Co-Primes & Divisibility (pp. 116–123)",
+     "concept": "Two numbers are Co-Prime if their ONLY common factor is 1 (zero shared prime factors). A number divides another iff ALL its prime factors appear inside the bigger number's prime factorisation!",
+     "example": "8 and 15 are co-prime · 360 contains 3×5, so 15 divides 360!"
     },
     "beats": [
      {
-      "en": "In Level 2, meet co-prime numbers! Look at 8 and 15. Neither 8 nor 15 is prime.",
-      "speakEn": "In Level 2, meet co-prime numbers! Look at 8 and 15. Neither 8 nor 15 is prime."
+      "en": "Welcome to Level 2! Look at 8 and 15: neither number is prime, yet 8 is 2×2×2 and 15 is 3×5 — they share ZERO prime factors!",
+      "speakEn": "Welcome to Level 2! Look at 8 and 15: neither number is prime, yet 8 is 2 times 2 times 2 and 15 is 3 times 5 — they share ZERO prime factors!"
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Two numbers are co-prime if their ONLY common factor is 1 — even if neither number is prime itself!",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Two numbers are co-prime if their ONLY common factor is 1 — even if neither number is prime itself!"
+      "en": "Because their only common factor is 1, we call 8 and 15 Co-Prime! Note that any two consecutive numbers (like 14 and 15) are ALWAYS co-prime!",
+      "speakEn": "Because their only common factor is 1, we call 8 and 15 Co-Prime! Note that any two consecutive numbers (like 14 and 15) are ALWAYS co-prime!"
      },
      {
-      "en": "Yet 8 equals 2 times 2 times 2, and 15 equals 3 times 5. They share zero prime factors, so their only common factor is 1 — making 8 and 15 co-prime!",
-      "speakEn": "Yet 8 equals 2 times 2 times 2, and 15 equals 3 times 5. They share zero prime factors, so their only common factor is 1 — making 8 and 15 co-prime!"
+      "en": "Now see NCERT's prime-factor superpower: Is 360 divisible by 15? Write 15 as 3 times 5.",
+      "speakEn": "Now see NCERT's prime-factor superpower: Is 360 divisible by 15? Write 15 as 3 times 5."
      },
      {
-      "en": "Let us verify this with the textbook example on our board: 8 (composite) and 15 (composite) are co-prime!",
-      "speakEn": "Let us verify this with the textbook example on our board: 8 (composite) and 15 (composite) are co-prime!"
+      "en": "Since 360 equals 2×2×2 × 3 × 3 × 5, both 3 and 5 sit right inside 360 — proving 15 divides 360 cleanly without doing division!",
+      "speakEn": "Since 360 equals 2 times 2 times 2 times 3 times 3 times 5, both 3 and 5 sit right inside 360 — proving 15 divides 360 cleanly without doing division!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 1,
+      "at": 0.2,
+      "type": [
+       "c5l2-1",
+       "Co-Prime = Only common factor is 1 (e.g. 8 & 15)",
+       1100
+      ],
+      "color": "green"
+     },
+     {
+      "b": 3,
+      "at": 0.2,
+      "type": [
+       "c5l2-2",
+       "360 contains (3 × 5) → 360 is divisible by 15 ✓",
+       1200
+      ],
+      "color": "yellow"
+     }
+    ]
+   },
+   {
+    "id": "l2-twin-goldbach",
+    "pill": "2. Twin Primes & Even Sums",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "NCERT Explorations: Twin Primes & Sums of Two Primes",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 42,
+       "text": "Twin Primes (gap = 2):  (3,5)  (5,7)  (11,13)  (17,19)  (29,31)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 92,
+       "text": "Even Numbers as Sum of Two Primes:",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 134,
+       "text": "10 = 3 + 7    |    16 = 5 + 11    |    24 = 11 + 13",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 178,
+       "text": "36 = 17 + 19 (or 7 + 29)  — Often multiple prime pairs!",
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Ch. 5 · Prime Explorations (pp. 115–116)",
+     "concept": "Twin primes are prime pairs separated by 2 (like 11 & 13, 17 & 19). Every even number greater than 4 can be written as the sum of two odd primes!",
+     "example": "24 = 11 + 13 = 7 + 17 = 5 + 19."
+    },
+    "beats": [
+     {
+      "en": "Your NCERT book highlights two fascinating prime puzzles! First, Twin Primes are pairs of primes with a gap of exactly 2: 3 and 5, 5 and 7, 11 and 13, 17 and 19, and 29 and 31!",
+      "speakEn": "Your NCERT book highlights two fascinating prime puzzles! First, Twin Primes are pairs of primes with a gap of exactly 2: 3 and 5, 5 and 7, 11 and 13, 17 and 19, and 29 and 31!"
+     },
+     {
+      "en": "Second, try writing any even number bigger than 4 as the sum of two prime numbers!",
+      "speakEn": "Second, try writing any even number bigger than 4 as the sum of two prime numbers!"
+     },
+     {
+      "en": "Check these: 10 equals 3 plus 7, 16 equals 5 plus 11, and 24 equals 11 plus 13!",
+      "speakEn": "Check these: 10 equals 3 plus 7, 16 equals 5 plus 11, and 24 equals 11 plus 13!"
+     },
+     {
+      "en": "For 36, you can write 17 plus 19, or 7 plus 29, or 5 plus 31 — big even numbers often have several prime pairs!",
+      "speakEn": "For 36, you can write 17 plus 19, or 7 plus 29, or 5 plus 31 — big even numbers often have several prime pairs!"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.15,
+      "at": 0.2,
       "type": [
-       "ptl2-1",
-       "8 = 2 × 2 × 2   |   15 = 3 × 5",
-       1100
+       "c5l2-g1",
+       "Twin Primes: (3,5), (5,7), (11,13), (17,19), (29,31)",
+       1200
       ],
       "color": "yellow"
      },
@@ -712,8 +965,8 @@
       "b": 2,
       "at": 0.2,
       "type": [
-       "ptl2-2",
-       "Only common factor = 1  →  8 and 15 are Co-Prime!",
+       "c5l2-g2",
+       "Even = Prime + Prime: 10=3+7 · 24=11+13 · 36=17+19",
        1200
       ],
       "color": "green"
@@ -722,7 +975,7 @@
    },
    {
     "id": "l2-traps",
-    "pill": "2. Common Prime Traps",
+    "pill": "3. Common Prime Traps",
     "kind": "chalkboard",
     "visual": {
      "kind": "compare-table",
@@ -733,41 +986,41 @@
        "1 has only 1 factor (needs 2!)"
       ],
       [
-       "Thinking all odd numbers are prime",
-       "9, 15, 21, 25, 27 are odd composites"
+       "Thinking 51, 87, 91 are prime",
+       "51=3×17 · 87=3×29 · 91=7×13!"
+      ],
+      [
+       "Mixing up factors & multiples",
+       "Factors ≤ n  |  Multiples ≥ n"
       ]
      ]
     },
     "textbookBox": {
      "ref": "Exam Trap Check · Ch. 5",
-     "concept": "Never list 1 as a prime, and always check odd numbers like 9, 15, 21, 27, 51 (= 3 × 17) before calling them prime!"
+     "concept": "Always test divisibility by 3 and 7 on tricky odd numbers like 51, 57, 87, and 91!"
     },
     "beats": [
      {
-      "en": "Watch out for sneaky composite odd numbers like 27, 51, and 91! 51 is 3 times 17, and 91 is 7 times 13.",
-      "speakEn": "Watch out for sneaky composite odd numbers like 27, 51, and 91! 51 is 3 times 17, and 91 is 7 times 13."
+      "en": "Watch out for three sneaky exam traps! First, never write 1 as a prime number — it only has one factor, not two.",
+      "speakEn": "Watch out for three sneaky exam traps! First, never write 1 as a prime number — it only has one factor, not two."
      },
      {
-      "en": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Never list 1 as a prime, and always check odd numbers like 9, 15, 21, 27, 51 (= 3 × 17) before calling them prime!",
-      "speakEn": "Let us read the NCERT textbook idea slowly so it sinks in clearly: Never list 1 as a prime, and always check odd numbers like 9, 15, 21, 27, 51 ( equals  3  times  17) before calling them prime!"
+      "en": "Second, watch out for famous 'fake primes' under 100: 51 is 3 times 17, 87 is 3 times 29, and 91 is 7 times 13!",
+      "speakEn": "Second, watch out for famous 'fake primes' under 100: 51 is 3 times 17, 87 is 3 times 29, and 91 is 7 times 13!"
      },
      {
-      "en": "Always test divisibility by 2, 3, 5, and 7 before declaring a number under 100 prime!",
-      "speakEn": "Always test divisibility by 2, 3, 5, and 7 before declaring a number under 100 prime!"
-     },
-     {
-      "en": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead.",
-      "speakEn": "Pause for a second, read the equation written on the board, and make sure every single step makes sense before we move ahead."
+      "en": "Third, never swap factors and multiples: factors of 10 are 1, 2, 5, 10; multiples of 10 are 10, 20, 30, 40…",
+      "speakEn": "Third, never swap factors and multiples: factors of 10 are 1, 2, 5, 10; multiples of 10 are 10, 20, 30, 40…"
      }
     ],
     "cues": [
      {
-      "b": 0,
-      "at": 0.15,
+      "b": 1,
+      "at": 0.2,
       "type": [
-       "ptl2-t1",
-       "Sneaky Composites: 51 = 3 × 17 · 91 = 7 × 13",
-       1100
+       "c5l2-t1",
+       "Tricky Composites: 51=3×17 · 87=3×29 · 91=7×13",
+       1200
       ],
       "color": "red"
      },
@@ -775,8 +1028,8 @@
       "b": 2,
       "at": 0.2,
       "type": [
-       "ptl2-t2",
-       "Test primes 2, 3, 5, 7 for any number < 100",
+       "c5l2-t2",
+       "Test primes 2, 3, 5, 7 for any number < 100 ✓",
        1100
       ],
       "color": "green"
@@ -785,28 +1038,24 @@
    },
    {
     "id": "l2-lab",
-    "pill": "3. Level 2 Lab",
+    "pill": "4. Level 2 Lab",
     "kind": "interactive-lab",
     "autoStop": true,
-    "confirmPrompt": "Done with Level 2 Prime Time?",
+    "confirmPrompt": "Done with Level 2 Prime Time? Move to Summary!",
     "labType": "concept-explorer",
-    "labTitle": "Level 2 · Prime Product Sandbox",
+    "labTitle": "Level 2 · Sneaky Semiprime Builder (Prime × Prime)",
     "labParams": {
      "defaultA": 7,
      "defaultB": 13
     },
     "beats": [
      {
-      "en": "Test products of primes like 7 times 13 in the sandbox, then click Done.",
-      "speakEn": "Test products of primes like 7 times 13 in the sandbox, then click Done."
+      "en": "Test products of two primes in the sandbox — like 7×13 = 91 or 3×17 = 51 — to see how sneaky odd composites are built!",
+      "speakEn": "Test products of two primes in the sandbox — like 7 times 13 equals 91 or 3 times 17 equals 51 — to see how sneaky odd composites are built!"
      },
      {
-      "en": "Take your time experimenting in this interactive Prime Time lab. Try changing the values slowly and notice how the result responds on the screen.",
-      "speakEn": "Take your time experimenting in this interactive Prime Time lab. Try changing the values slowly and notice how the result responds on the screen."
-     },
-     {
-      "en": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson.",
-      "speakEn": "Whenever you feel comfortable with what you observed, click the Done button below to continue to the next part of our lesson."
+      "en": "Click Done whenever you are ready for the Chapter 5 Summary!",
+      "speakEn": "Click Done whenever you are ready for the Chapter 5 Summary!"
      }
     ],
     "cues": [
@@ -814,8 +1063,8 @@
       "b": 0,
       "at": 0.1,
       "type": [
-       "ptl2-l",
-       "🧪 Level 2 Sandbox: Prime Time",
+       "c5l2-l",
+       "Level 2 Lab: Prime × Prime = Sneaky Composite!",
        900
       ],
       "color": "cyan"
@@ -823,39 +1072,35 @@
     ]
    },
    {
-    "id": "l2-teacher-summary",
-    "pill": "4. Chapter Summary",
+    "id": "l2-summary",
+    "pill": "5. Chapter Summary",
     "kind": "chalkboard",
     "visual": {
      "kind": "concept-map",
-     "title": "Chapter 5 Summary & Teacher Checkpoint",
+     "title": "Chapter 5 Complete Recap",
      "items": [
-      "Core Definitions",
-      "Visual Proofs",
-      "Worked Examples",
-      "Exam Traps"
+      "Factors vs Multiples",
+      "Sieve: 25 Primes",
+      "Unique Factor Tree",
+      "Divisibility & Co-Prime"
      ]
     },
     "textbookBox": {
-     "ref": "NCERT Class 6 Ganita Prakash · Ch. 5 Prime Time",
-     "concept": "Review every key rule calmly before starting your practice questions."
+     "ref": "NCERT Ch. 5 · Final Recap",
+     "concept": "Prime numbers are the building blocks of all whole numbers!"
     },
     "beats": [
      {
-      "en": "Let us pause and revise the key ideas of Prime Time.",
-      "speakEn": "Let us pause and revise the key ideas of Prime Time."
+      "en": "Super job completing Prime Time! You mastered factors, multiples, the Idli-Vada common-multiples game, and the Sieve of Eratosthenes for all 25 primes under 100.",
+      "speakEn": "Super job completing Prime Time! You mastered factors, multiples, the Idli-Vada common-multiples game, and the Sieve of Eratosthenes for all 25 primes under 100."
      },
      {
-      "en": "Factors divide a number exactly with zero remainder, while multiples are made by multiplying the number by 1, 2, 3, and so on.",
-      "speakEn": "Factors divide a number exactly with zero remainder, while multiples are made by multiplying the number by 1, 2, 3, and so on."
+      "en": "You can build unique prime factor trees, apply fast divisibility tests for 2, 3, 4, 5, 8, 9, and 10, and spot co-prime pairs effortlessly!",
+      "speakEn": "You can build unique prime factor trees, apply fast divisibility tests for 2, 3, 4, 5, 8, 9, and 10, and spot co-prime pairs effortlessly!"
      },
      {
-      "en": "A prime number has exactly two factors: 1 and itself. Remember that 1 is neither prime nor composite, and 2 is the only even prime number!",
-      "speakEn": "A prime number has exactly two factors: 1 and itself. Remember that 1 is neither prime nor composite, and 2 is the only even prime number!"
-     },
-     {
-      "en": "Every composite number has a unique prime factorisation, and two numbers are co-prime when their only common factor is 1.",
-      "speakEn": "Every composite number has a unique prime factorisation, and two numbers are co-prime when their only common factor is 1."
+      "en": "Jump into Practice, Worksheet, and the Chapter 5 Test next!",
+      "speakEn": "Jump into Practice, Worksheet, and the Chapter 5 Test next!"
      }
     ],
     "cues": [
@@ -863,19 +1108,19 @@
       "b": 0,
       "at": 0.15,
       "type": [
-       "sum-1",
-       "✓ Completed: Prime Time",
-       1100
+       "c5sum-1",
+       "Completed: Ch. 5 Prime Time",
+       1000
       ],
       "color": "green"
      },
      {
-      "b": 3,
+      "b": 2,
       "at": 0.2,
       "type": [
-       "sum-2",
-       "Ready for Practice & Chapter Test!",
-       1100
+       "c5sum-2",
+       "Ready for Practice, Worksheet & Test!",
+       1000
       ],
       "color": "yellow"
      }
