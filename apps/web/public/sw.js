@@ -1,5 +1,5 @@
 // Cache public data and static responses for offline reading.
-const VERSION = "v6";
+const VERSION = "v7";
 const SHELL = `ss-shell-${VERSION}`;
 const DATA = `ss-data-${VERSION}`;
 
