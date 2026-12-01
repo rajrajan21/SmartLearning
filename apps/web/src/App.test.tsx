@@ -35,8 +35,8 @@ describe("web app", () => {
   });
   it("lists chapters of a subject", async () => {
     mount("/cbse/3/maths");
-    await waitFor(() => expect(screen.getAllByText("Toy Joy")[0]).toBeTruthy());
-    expect(screen.getByText(/Maths Mela/)).toBeTruthy();
+    await screen.findByText(/Maths Mela/);
+    expect(screen.getAllByText("Toy Joy")[0]).toBeTruthy();
   });
   it("closed class gives not-found", async () => {
     mount("/cbse/5");
