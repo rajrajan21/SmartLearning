@@ -344,10 +344,12 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
       insertPicture();
     } else if (b.type === "worked_example") {
       const probTa = b.problem.ta?.trim();
+      const probHi = b.problem.hi?.trim();
       emit("Example", "Worked example", {
         en: `Let us work through an example. ${b.problem.en}`,
         ...(probTa ? { ta: `இப்போது ஒரு எடுத்துக்காட்டைப் பார்ப்போம். ${probTa}` } : {}),
-      }, [], scene(b.problem.en, "Example", [], `Let us work through an example. ${b.problem.en}`, probTa), { fresh: true });
+        ...(probHi ? { hi: `आइए एक उदाहरण हल करें। ${probHi}` } : {}),
+      }, [], scene(b.problem.en, "Example", [], `Let us work through an example. ${b.problem.en}`, probTa ?? probHi), { fresh: true });
       b.steps.forEach((st, i) => {
         const text = st.text.en.trim();
         const explanation = st.why?.en?.trim();
@@ -365,12 +367,16 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
         const taText = st.text.ta?.trim();
         const taWhy = st.why?.ta?.trim();
         const taBody = taText ? [taText, taWhy].filter(Boolean).join(" ") : undefined;
-        if (taBody) {
+        const hiText = st.text.hi?.trim();
+        const hiWhy = st.why?.hi?.trim();
+        const hiBody = hiText ? [hiText, hiWhy].filter(Boolean).join(" ") : undefined;
+        if (taBody || hiBody) {
           const bodyStr = [text, explanation && !labelOnly.test(explanation) ? explanation : undefined].filter(Boolean).join(" ");
-          const pairs = bilingualChunks(bodyStr, taBody);
+          const pairs = bilingualChunks(bodyStr, taBody, hiBody);
           if (pairs.length > 0) {
             if (!hasLabel) pairs[0]!.en = `${label} ${pairs[0]!.en}`;
             if (pairs[0]!.ta) pairs[0]!.ta = `படி ${i + 1}. ${pairs[0]!.ta}`;
+            if (pairs[0]!.hi) pairs[0]!.hi = `चरण ${i + 1}. ${pairs[0]!.hi}`;
           }
           pairs.forEach((pair, k) => {
             const expr = isTamilSubject ? null : expressionIn(pair.en);
@@ -379,7 +385,7 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
                 ? [{ text: `படி ${i + 1}`, color: "accent", size: 40 }, { text: topicOf(tamilBoardText(taText)), color: "ink", size: 28 }]
                 : [{ text: `Step ${i + 1}`, color: "accent", size: 44 }, { text: topicOf(st.text.en), color: "ink", size: 32 }])
               : [];
-            emit("Example", "Worked example", pair, lineData, expr ? scene(pair.en, "Example", [], pair.en, pair.ta) : undefined, k === 0 ? { fresh: true } : {});
+            emit("Example", "Worked example", pair, lineData, expr ? scene(pair.en, "Example", [], pair.en, pair.ta ?? pair.hi) : undefined, k === 0 ? { fresh: true } : {});
           });
         } else {
           parts.forEach((c, k) => {

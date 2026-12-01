@@ -148,10 +148,10 @@ export function createAudioStore(opts: { manifestPath: string; voicesPath: strin
         : [fallbackTeacher, defHi, "swara", "madhur"];
       return [...new Set(list)];
     }
-    const def = perf().defaultAudioVoice || "kani";
+    const def = perf().defaultAudioVoice || "maya";
     const list = fallbackTeacher === "malar"
-      ? [def, "kani", "priya2", "malar", "ravi2"]
-      : [fallbackTeacher, def, "kani", "malar"];
+      ? [def, "maya", "kani", "priya2", "malar", "ravi2"]
+      : [fallbackTeacher, def, "maya", "kani", "malar"];
     return [...new Set(list)];
   };
   const refsPreferred = (fallbackTeacher: string, text: { en?: string; ta?: string; hi?: string } | undefined): LangAudio | undefined => {

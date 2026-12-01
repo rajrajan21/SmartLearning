@@ -62,13 +62,25 @@
     .small { color: var(--subtle); font-size: .9rem; }
     @media (max-width: 760px) { .layout, .results { grid-template-columns: 1fr; } h1 {font-size: 2.4rem;} }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+:root:not([data-mode="dark"]) { --paper: #f8faff; --border: #ded8ef; --pale: #f0e9ff; --accent: #5826bc; }
+:root:not([data-mode="dark"]) #scene { filter: invert(1) hue-rotate(180deg) brightness(1.14); }
+.lab-catalogue-button { display: none; }
+:root[data-lab-focus] #choose { display: none; }
+:root[data-lab-focus]:not([data-lab-embedded]) .lab-catalogue-button { display: inline-block; }
   </style>
+<script>
+  const labAddress = new URLSearchParams(location.search);
+  if (labAddress.has("lab")) document.documentElement.dataset.labFocus = "";
+  if (labAddress.get("embedded") === "1" && parent !== window) document.documentElement.dataset.labEmbedded = "";
+</script>
 </head>
 <body>
   <main>
     <header class="toolbar">
       <span class="brand">SharpStudy Discovery Labs</span>
       <div class="tools">
+        <button type="button" class="btn lab-catalogue-button" onclick="document.documentElement.removeAttribute('data-lab-focus')">All labs</button>
         <select id="choose" aria-label="Choose a Discovery Lab"></select>
         <button class="icon" id="theme" type="button" aria-label="Switch theme">◐</button>
         <button class="icon" id="helpButton" type="button" aria-label="Open experiment help" aria-expanded="false" aria-controls="help">?</button>

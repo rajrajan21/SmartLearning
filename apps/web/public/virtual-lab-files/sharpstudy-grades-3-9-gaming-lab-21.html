@@ -768,7 +768,53 @@
       .deep-drawer { grid-template-columns: 1fr; }
     }
     html[data-embedded] .modal-backdrop { align-items: flex-start; padding-top: clamp(16px, 7vw, 92px); }
-  </style>
+  
+.lab-catalogue-button { display: none; }
+html[data-lab-focus] :is(.filter-row, .subject-filters, .lab-strip) { display: none; }
+html[data-lab-focus]:not([data-lab-embedded]) .lab-catalogue-button { display: inline-flex; }
+html[data-lab-focus] .topbar { gap: 0; }
+html[data-lab-focus] .topbar-row1 { gap: .7rem 1rem; }
+html[data-lab-focus] .brand { flex: 1 1 15rem; min-width: 0; }
+html[data-lab-focus] .brand p { display: none; }
+html[data-lab-focus] .top-actions { justify-content: flex-end; }
+html[data-lab-focus] .workspace { padding-top: .75rem; }
+@media (max-width: 760px) {
+  html[data-lab-focus] .top-actions { justify-content: flex-start; }
+}
+html[data-lab-theme="light"] {
+  --bg: #f8faff; --bg-soft: #f8faff; --surface: #fff; --surface-soft: #f6f3ff;
+  --surface-2: #fff; --text: #20183c; --muted: #4b4365; --border: #ded8ef;
+  --lab-tag-bg: #f0e9ff; --lab-tag-text: #522785;
+  --shadow: 0 4px 18px #3214630b;
+}
+html[data-lab-theme="dark"] {
+  --lab-tag-bg: #352655; --lab-tag-text: #f1e6ff;
+}
+html[data-lab-theme="light"] body { background: #f8faff; }
+html[data-lab-theme="light"] :is(.topbar, .lab-card, .lab-header, .control-box, .coach-bar, .live-coach, .mode-switch, .controls, .control-panel, .deep-drawer, .deep-box) {
+  background: #fff; color: #20183c; border-color: #ded8ef;
+}
+html[data-lab-theme="light"] :is(.mission-bar, .missions-bar, .mission-banner, .mission-box, #missionBar, #missionsBar) {
+  background: #eef9f4; color: #15543c; border-color: #c9e9da;
+}
+html[data-lab-theme="light"] :is(.mission-pill, .mission-pill.done, .mission-tag, .mission-pill.done .mission-tag, .mission-text, .mission-label, .missions-label, .mission-chip, .mission-chip.active, .mission-chip.done, .mission-status) { color: #15543c; }
+html[data-lab-theme] :is(.class-subj-badge, .subj-mini, .mini-badge, #labClassSubj, .lab-meta, .lab-grade, .lab-grade-badge, .grade-badge, .lab-class, .lab-subject, .lab-subject-tag, .cls-tag, .subj-tag, .subject-tag, .class-tag, .board-badge, #labMeta, #labGrade, #labClass) {
+  background: var(--lab-tag-bg); color: var(--lab-tag-text);
+}
+html[data-lab-theme="light"] :is(.btn-primary, .mode-btn.active, .choice-card.active, .lab-tab.active, .lab-pill.active, .lab-tool:hover) {
+  background: #5826bc; color: #fff; border-color: #5826bc;
+}
+html[data-lab-theme="light"] :is(.stage-wrap, canvas.lab-canvas, canvas.arena-canvas) { background: #fff; border-color: #ded8ef; }
+html[data-lab-theme="light"][data-lab-base="dark"] .stage-wrap { filter: none; }
+html[data-lab-theme="light"][data-lab-base="dark"] :is(canvas.lab-canvas, canvas.arena-canvas, canvas.mini-visual) {
+  background: #141522;
+  filter: invert(1) hue-rotate(180deg) brightness(1.14);
+}
+html[data-lab-theme="light"][data-lab-base] .stage-wrap .formula-pill {
+  filter: none; background: #fff6e3; color: #653b07; border-color: #e0b86a;
+  box-shadow: 0 3px 14px #4a260d17;
+}
+</style>
 <style>
 .lab-audio-speed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-weight: 650; }
 .lab-audio-speed select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .55rem; min-height: 37px; padding: .25rem .35rem; }
@@ -846,6 +892,11 @@ html[data-lab-theme="dark"][data-lab-base="light"] :is(.brand h1, .lab-title-gro
 html[data-lab-theme="dark"][data-lab-base="light"] :is(.btn-primary, .lab-pill.active, .choice-card.active, .filter-pill.active) { background: #29479e; color: #fff; }
 html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { color: #dbeafe; }
 </style>
+<script>
+  const labAddress = new URLSearchParams(location.search);
+  if (labAddress.has("lab")) document.documentElement.dataset.labFocus = "";
+  if (labAddress.get("embedded") === "1" && parent !== window) document.documentElement.dataset.labEmbedded = "";
+</script>
 </head>
 <body>
 
@@ -864,6 +915,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       </div>
 
       <div class="top-actions">
+        <button type="button" class="btn lab-catalogue-button" onclick="document.documentElement.removeAttribute('data-lab-focus')">All labs</button>
         <button class="lab-tool" id="labTutorToggle" type="button" aria-label="Open Lab Tutor" title="Open Lab Tutor" aria-controls="labTutor" aria-expanded="false">?</button>
         <button class="lab-tool" id="labThemeToggle" type="button" aria-label="Switch lab theme" title="Switch lab theme">◐</button>
         <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
