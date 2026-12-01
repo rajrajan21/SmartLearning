@@ -196,11 +196,14 @@ export function Reader({ book, open, onFail }: Props) {
   const [ttsMsg, setTtsMsg] = useState<UiKey | null>(null);
   const [testMsg, setTestMsg] = useState<UiKey | null>(null);
   const [list, setList] = useState<{ key: string; items: Spoken[] } | null>(null);
+  const MALAR_VOICE = "__malar__";
   const want = preferredLang(readLang, voiceSetting);
   const usable = useMemo(() => voicesFor(voices, want), [voices, want]);
+  const useMalar = readLang === "en" && (!voiceNames.en || voiceNames.en === MALAR_VOICE);
   const voice = useMemo(() => pickVoice(voices, want, voiceNames[readLang]), [voices, want, voiceNames, readLang]);
-  const T = useRef({ state: "idle" as TtsState, i: 0, token: 0, empties: 0, list: [] as Spoken[], listKey: "", utter: null as SpeechSynthesisUtterance | null, voice, want, rate, autoTurn });
-  T.current.voice = voice; T.current.want = want; T.current.rate = rate; T.current.autoTurn = autoTurn;
+  const canSpeak = Boolean(synth) || useMalar;
+  const T = useRef({ state: "idle" as TtsState, i: 0, token: 0, empties: 0, list: [] as Spoken[], listKey: "", utter: null as SpeechSynthesisUtterance | null, audio: null as HTMLAudioElement | null, voice, useMalar, want, rate, autoTurn });
+  T.current.voice = voice; T.current.useMalar = useMalar; T.current.want = want; T.current.rate = rate; T.current.autoTurn = autoTurn;
   const syncTts = () => { setTtsState(T.current.state); setTtsI(T.current.i); };
 
   const loadVoices = useCallback(() => { try { setVoices(synth?.getVoices() ?? []); } catch { setVoices([]); } }, [synth]);
@@ -242,9 +245,20 @@ export function Reader({ book, open, onFail }: Props) {
     tn.done?.();
   }, []);
 
+  const stopAudio = (x: typeof T.current) => {
+    if (x.audio) {
+      x.audio.onended = null;
+      x.audio.onerror = null;
+      x.audio.pause();
+      x.audio.src = "";
+      x.audio = null;
+    }
+  };
+
   const ttsStop = useCallback((msg: UiKey | null = null) => {
     const x = T.current;
     x.token++; x.state = "idle"; x.i = 0; x.empties = 0;
+    stopAudio(x);
     try { synth?.cancel(); } catch { /* nothing to stop */ }
     setTtsMsg(msg); syncTts();
   }, [synth]);
@@ -254,9 +268,44 @@ export function Reader({ book, open, onFail }: Props) {
   flow.current = {
     speakAt(i) {
       const x = T.current;
-      if (!synth) return;
+      if (!synth && !x.useMalar) return;
       const token = ++x.token, sentence = x.list[i];
       if (!sentence) return flow.current.spreadDone();
+      stopAudio(x);
+      try { synth?.cancel(); } catch { /* ignore */ }
+      x.state = "playing"; x.i = i; setTtsMsg(null); syncTts();
+
+      if (x.useMalar && typeof Audio !== "undefined") {
+        const url = `/api/v1/audio/speak-malar?text=${encodeURIComponent(sentence.t.slice(0, 600))}`;
+        const nextSent = x.list[i + 1];
+        if (nextSent?.t) void fetch(`/api/v1/audio/speak-malar?text=${encodeURIComponent(nextSent.t.slice(0, 600))}`).catch(() => undefined);
+        const a = new Audio(url);
+        a.playbackRate = x.rate;
+        x.audio = a;
+        a.onended = () => {
+          if (token !== x.token || x.state !== "playing") return;
+          x.i++; x.empties = 0;
+          if (x.i >= x.list.length) flow.current.spreadDone(); else flow.current.speakAt(x.i);
+        };
+        a.onerror = () => {
+          if (token !== x.token || x.state !== "playing") return;
+          // Graceful fallback to browser speech only if Malar endpoint is temporarily unreachable
+          if (synth) {
+            const u = new SpeechSynthesisUtterance(sentence.t);
+            if (x.voice) { u.voice = x.voice; u.lang = x.voice.lang; } else u.lang = x.want;
+            u.rate = x.rate;
+            u.onend = () => { if (token !== x.token || x.state !== "playing") return; x.i++; x.empties = 0; if (x.i >= x.list.length) flow.current.spreadDone(); else flow.current.speakAt(x.i); };
+            x.utter = u;
+            synth.speak(u);
+          } else {
+            ttsStop("rdVoiceFail");
+          }
+        };
+        void a.play().catch(() => { if (token === x.token && x.state === "playing") ttsStop("rdVoiceFail"); });
+        return;
+      }
+
+      if (!synth) return;
       const u = new SpeechSynthesisUtterance(sentence.t);
       if (x.voice) { u.voice = x.voice; u.lang = x.voice.lang; } else u.lang = x.want;
       u.rate = x.rate;
@@ -271,9 +320,7 @@ export function Reader({ book, open, onFail }: Props) {
         ttsStop("rdVoiceFail");
       };
       x.utter = u; // keep it alive until it has finished speaking
-      x.state = "playing"; x.i = i; setTtsMsg(null); syncTts();
       const busy = synth.speaking || synth.pending;
-      synth.cancel();
       // straight after a cancel some browsers drop the next sentence, so give them a moment
       if (busy) setTimeout(() => { if (token === x.token && x.state === "playing") synth.speak(u); }, 60);
       else synth.speak(u);
@@ -503,23 +550,34 @@ export function Reader({ book, open, onFail }: Props) {
   const active = ttsState !== "idle" && T.current.listKey === listKeyOf(page, single) ? T.current.list[ttsI] ?? null : null;
   const ttsToggle = () => {
     const x = T.current;
-    if (!synth || !doc) return;
+    if (!canSpeak || !doc) return;
     setTestMsg(null);
-    if (x.state === "playing") { x.token++; synth.cancel(); x.state = "paused"; syncTts(); return; }
+    if (x.state === "playing") { x.token++; stopAudio(x); synth?.cancel(); x.state = "paused"; syncTts(); return; }
     const from = x.state === "idle" ? 0 : x.i;
     x.empties = 0; x.state = "playing";
     const key = listKeyOf(live.current.page, live.current.single);
     if (x.listKey === key && x.list.length > 0) flow.current.speakAt(Math.min(from, x.list.length - 1)); // straight from the tap: phones need that
     else { const token = ++x.token; syncTts(); void flow.current.startSpread(live.current.page, token, from); }
   };
-  const speakFrom = (i: number) => { if (!synth) return; setTestMsg(null); T.current.empties = 0; flow.current.speakAt(i); };
+  const speakFrom = (i: number) => { if (!canSpeak) return; setTestMsg(null); T.current.empties = 0; flow.current.speakAt(i); };
   const chooseVoice = (name: string) => { setVoiceNames((v) => ({ ...v, [readLang]: name })); readerStore.setVoice(readLang, name); };
-  useEffect(() => { if (T.current.state === "playing") flow.current.speakAt(T.current.i); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [voice?.name, readLang]);
+  useEffect(() => { if (T.current.state === "playing") flow.current.speakAt(T.current.i); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [voice?.name, useMalar, readLang]);
   const chooseLang = (l: ReadLang) => { setReadLang(l); readerStore.setLang(book.id, l); setTestMsg(null); setTtsMsg(null); };
-  const commitRate = () => { readerStore.setRate(rate); if (T.current.state === "playing") flow.current.speakAt(T.current.i); };
+  const commitRate = () => { readerStore.setRate(rate); if (T.current.audio) T.current.audio.playbackRate = rate; else if (T.current.state === "playing") flow.current.speakAt(T.current.i); };
   const testVoice = () => {
-    if (!synth) return;
+    if (!canSpeak) return;
     ttsStop();
+    if (useMalar && typeof Audio !== "undefined") {
+      setTestMsg("rdTesting");
+      const a = new Audio(`/api/v1/audio/speak-malar?text=${encodeURIComponent(UI.rdTestEn.en)}`);
+      a.playbackRate = rate;
+      T.current.audio = a;
+      a.onended = () => setTestMsg((m) => (m === "rdTesting" ? null : m));
+      a.onerror = () => setTestMsg("rdVoiceFail");
+      void a.play().catch(() => setTestMsg("rdVoiceFail"));
+      return;
+    }
+    if (!synth) return;
     const u = new SpeechSynthesisUtterance(readLang === "ta" ? UI.rdTestTa.en : UI.rdTestEn.en);
     if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = want;
     u.rate = rate;
@@ -663,8 +721,8 @@ export function Reader({ book, open, onFail }: Props) {
   const aloudBody = (
     <div className="rd-in">
       <div className="rd-row">
-        <button className={cls.primary} type="button" data-act="play" aria-label={playLabel} disabled={!synth || !doc} onClick={ttsToggle}><Ic id="play" className="rd-ico-play" /><Ic id="pause" className="rd-ico-pause" /><span className="rd-lbl">{playLabel}</span></button>
-        <button className={cls.btn} type="button" data-act="stop" disabled={!synth || ttsState === "idle"} onClick={() => ttsStop()}><Ic id="stop" /><span className="rd-lbl">{t("rdStop")}</span></button>
+        <button className={cls.primary} type="button" data-act="play" aria-label={playLabel} disabled={!canSpeak || !doc} onClick={ttsToggle}><Ic id="play" className="rd-ico-play" /><Ic id="pause" className="rd-ico-pause" /><span className="rd-lbl">{playLabel}</span></button>
+        <button className={cls.btn} type="button" data-act="stop" disabled={!canSpeak || ttsState === "idle"} onClick={() => ttsStop()}><Ic id="stop" /><span className="rd-lbl">{t("rdStop")}</span></button>
       </div>
       <p className="rd-status" data-r="ttsStatus" role="status">{statusText}</p>
       <div className="rd-row rd-langrow">
@@ -673,11 +731,12 @@ export function Reader({ book, open, onFail }: Props) {
             <option value="en">{t("rdLangEn")}</option><option value="ta">{t("rdLangTa")}</option>
           </select>
         </label>
-        <button className={`${cls.btn} rd-test`} type="button" data-act="testvoice" disabled={!synth} onClick={testVoice}><Ic id="voice" /><span className="rd-lbl">{t("rdTest")}</span></button>
+        <button className={`${cls.btn} rd-test`} type="button" data-act="testvoice" disabled={!canSpeak} onClick={testVoice}><Ic id="voice" /><span className="rd-lbl">{t("rdTest")}</span></button>
       </div>
       <label>{t("rdVoice")}
-        <select data-r="voice" value={voice?.name ?? ""} disabled={usable.length === 0} onChange={(e) => chooseVoice(e.target.value)}>
-          {usable.length === 0 ? <option value="">{readLang === "ta" ? t("rdNoTaVoice") : t("rdDeviceVoice")}</option> : usable.map((v) => <option key={`${v.name}|${v.lang}`} value={v.name}>{voiceLabel(v)}</option>)}
+        <select data-r="voice" value={useMalar ? MALAR_VOICE : (voice?.name ?? "")} disabled={!useMalar && usable.length === 0} onChange={(e) => chooseVoice(e.target.value)}>
+          {readLang === "en" && <option value={MALAR_VOICE}>Malar (Default Teacher Voice)</option>}
+          {usable.length === 0 && readLang !== "en" ? <option value="">{t("rdNoTaVoice")}</option> : usable.map((v) => <option key={`${v.name}|${v.lang}`} value={v.name}>{voiceLabel(v)}</option>)}
         </select>
       </label>
       {synth && readLang === "ta" && usable.length === 0 && s.get("reader.tamilVoiceHelp") !== false && (
