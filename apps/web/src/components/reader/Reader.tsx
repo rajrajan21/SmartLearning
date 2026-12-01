@@ -232,6 +232,12 @@ export function Reader({ book, open, onFail }: Props) {
       if (!alive) return;
       if (T.current.listKey !== key || T.current.state === "idle") { T.current.list = items; T.current.listKey = key; }
       setList({ key, items });
+      // Proactively warm Malar audio for the first 2 sentences on the open spread so Read Aloud starts instantly
+      if (T.current.useMalar) {
+        for (const sItem of items.slice(0, 2)) {
+          if (sItem?.t) void fetch(`/api/v1/audio/speak-malar?text=${encodeURIComponent(sItem.t.slice(0, 600))}`).catch(() => undefined);
+        }
+      }
     });
     for (const n of visiblePages(stepTarget(page, 1, doc.numPages, single), doc.numPages, single)) void doc.text(n).catch(() => []);
     return () => { alive = false; };
