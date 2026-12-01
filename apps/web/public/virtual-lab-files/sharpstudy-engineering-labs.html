@@ -142,6 +142,7 @@
     </div>
     <div class="top-actions">
       <button type="button" class="btn" id="allLabsBtn" onclick="document.documentElement.removeAttribute('data-lab-focus')">All 5 Engineering Labs</button>
+      <button type="button" class="btn" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
       <button type="button" class="btn" onclick="toggleDeep()">📘 Engineering Concept & Trap</button>
       <button type="button" class="btn" onclick="resetLab()">↺ Reset</button>
     </div>
@@ -183,6 +184,12 @@
           </div>
         </div>
         <div class="coach-actions">
+          <label>Audio speed
+            <select id="labAudioSpeed" onchange="setAudioSpeed(this.value)">
+              <option value="0.75">0.75×</option><option value="0.85" selected>0.85×</option>
+              <option value="1">1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option>
+            </select>
+          </label>
           <label>Lab appearance
             <select id="labAppearance" onchange="setAppearance(this.value)">
               <option value="light">Light</option><option value="dark">Dark</option>
@@ -193,7 +200,7 @@
               <option value="auto">Match lab</option><option value="light">Light board</option><option value="dark">Dark board</option>
             </select>
           </label>
-          <button type="button" class="btn" onclick="speakCoach()">🔊 Replay</button>
+          <button type="button" class="btn" onclick="speakCoach(true)">🔊 Replay</button>
         </div>
       </div>
 
@@ -292,7 +299,10 @@ if (params.get("theme") === "dark") {
 }
 function setAppearance(v) { document.documentElement.setAttribute("data-lab-theme", v); }
 function setBoard(v) { document.documentElement.setAttribute("data-lab-board", v); }
-function toggleDeep() { document.getElementById("deepDrawer").classList.toggle("open"); }
+function toggleDeep() {
+  const open = document.getElementById("deepDrawer").classList.toggle("open");
+  if (open) speakText("Engineering principle: " + LABS[currentId].concept + " Watch out for this trap: " + LABS[currentId].trap);
+}
 function isDarkBoard() {
   const b = document.documentElement.getAttribute("data-lab-board");
   const t = document.documentElement.getAttribute("data-lab-theme");
@@ -365,11 +375,13 @@ function startChallenge() {
   challengeActive = true;
   document.getElementById("coachTitle").textContent = "🎮 Engineering Challenge Active!";
   document.getElementById("coachText").textContent = LABS[currentId].mission;
+  speakText("Engineering challenge started! " + LABS[currentId].mission);
 }
 
 function runAutoSolve() {
   clearInterval(solveTimer);
   const target = LABS[currentId].solveTarget;
+  speakText("Watch closely as we tune the engineering parameters to solve the mission. " + LABS[currentId].concept);
   let step = 0;
   const start = { ...state };
   solveTimer = setInterval(() => {
@@ -391,9 +403,73 @@ function runAutoSolve() {
   }, 55);
 }
 
-function speakCoach() {
-  const txt = document.getElementById("coachTitle").textContent + ". " + document.getElementById("coachText").textContent;
-  document.getElementById("coachText").textContent = txt.split(". ").slice(1).join(". ") || txt;
+let voiceEnabled = true;
+let audioSpeed = 0.85;
+let malarAudio = null;
+let lastSpokenPass = new Set();
+
+function cleanForSpeech(s) {
+  return String(s || "")
+    .replace(/[🌉🤖✈️⚡🎛️⚙️🎯🎮✨📘⚠️🏆🔊🔇✓]/g, "")
+    .replace(/θ₁/g, "theta 1").replace(/θ₂/g, "theta 2")
+    .replace(/₹\s*(\d[\d,]*)\s*Cr/gi, "$1 crore rupees")
+    .replace(/₹\s*(\d[\d,]*)/g, "$1 rupees")
+    .replace(/≥/g, " at least ").replace(/≤/g, " at most ")
+    .replace(/÷/g, " divided by ").replace(/×/g, " times ")
+    .replace(/→/g, " gives ")
+    .replace(/\b(\d+(?:\.\d+)?)\s*mm\b/gi, "$1 millimetres")
+    .replace(/\b(\d+(?:\.\d+)?)\s*kN\b/g, "$1 kilonewtons")
+    .replace(/\b(\d+(?:\.\d+)?)\s*MPa\b/g, "$1 megapascals")
+    .replace(/\b(\d+(?:\.\d+)?)\s*MW\b/g, "$1 megawatts")
+    .replace(/\b(\d+(?:\.\d+)?)\s*Hz\b/g, "$1 hertz")
+    .replace(/\s+/g, " ").trim();
+}
+
+function stopSpeech() {
+  if (malarAudio) { try { malarAudio.pause(); malarAudio.src = ""; } catch {} malarAudio = null; }
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
+}
+
+function speakText(raw, force) {
+  if (!voiceEnabled && !force) return;
+  const text = cleanForSpeech(raw).slice(0, 480);
+  if (!text) return;
+  stopSpeech();
+  const url = "/api/v1/audio/speak-malar?text=" + encodeURIComponent(text);
+  const a = new Audio(url);
+  a.playbackRate = audioSpeed;
+  malarAudio = a;
+  a.play().catch(() => {
+    if (malarAudio !== a) return;
+    if ("speechSynthesis" in window) {
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-IN";
+        u.rate = audioSpeed;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+  });
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+  const btn = document.getElementById("voiceToggleBtn");
+  if (btn) btn.textContent = voiceEnabled ? "🔊 Voice On" : "🔇 Voice Off";
+  if (!voiceEnabled) stopSpeech();
+  else speakCoach(true);
+}
+
+function setAudioSpeed(v) {
+  audioSpeed = Number(v) || 0.85;
+  if (malarAudio) malarAudio.playbackRate = audioSpeed;
+}
+
+function speakCoach(force) {
+  const lab = LABS[currentId];
+  const title = document.getElementById("coachTitle").textContent;
+  const text = document.getElementById("coachText").textContent;
+  speakText(`${lab.title}. ${title}. ${text} Mission: ${lab.mission}`, !!force);
 }
 
 function computeMetrics() {
@@ -487,7 +563,13 @@ function computeMetrics() {
 
 function updateStatus() {
   const m = computeMetrics();
-  if (m.pass) mastered.add(currentId);
+  if (m.pass) {
+    mastered.add(currentId);
+    if (!lastSpokenPass.has(currentId)) {
+      lastSpokenPass.add(currentId);
+      speakText(m.title + ". " + m.text);
+    }
+  }
   document.getElementById("xpPill").textContent = `🏆 ${mastered.size} / 5 Mastered • ${mastered.size * 50} XP`;
   const st = document.getElementById("labStatus");
   st.textContent = m.status[0];
