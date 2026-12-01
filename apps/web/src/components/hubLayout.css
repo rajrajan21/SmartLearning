@@ -12,9 +12,24 @@
   font-size: clamp(1.28rem, 2.2vw, 1.65rem); line-height: 1.2; margin: 0; font-weight: 800;
   display: inline-flex; align-items: center; gap: .5rem;
 }
-.hub-topbar-search { flex: 1 1 250px; max-width: 420px; }
-.hub-topbar-search .voice-wrap,
-.hub-topbar-search input { width: 100%; }
+.hub-topbar-search { flex: 1 1 250px; max-width: 440px; }
+.hub-topbar-search .voice-wrap {
+  display: flex; align-items: center; gap: .45rem; width: 100%;
+}
+.hub-topbar-search input {
+  width: 100%; flex: 1 1 auto; height: 42px; min-height: 42px;
+  padding: 0 .85rem; border: 1px solid var(--rule); border-radius: .65rem;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem;
+  box-sizing: border-box;
+}
+.hub-topbar-search input:focus {
+  outline: 2px solid color-mix(in srgb, var(--brand) 40%, transparent);
+  border-color: var(--brand);
+}
+.hub-topbar-search button {
+  height: 42px; min-height: 42px; width: 42px; min-width: 42px; padding: 0;
+  border-radius: .65rem; flex: 0 0 42px; display: inline-grid; place-items: center;
+}
 .hub-topbar-sub { margin: 0; color: var(--muted); font-size: .88rem; flex-basis: 100%; }
 .hub-topbar-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 
