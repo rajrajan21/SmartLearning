@@ -63,7 +63,18 @@ export function createTutorService(db: Db, lessons: LessonService, ai: ModelCall
       const lesson = topicId ? await lessons.getPublishedById(topicId) : null;
       if (!lesson) return { answer: NO_LESSON[lang], source: "lesson", remaining: null };
 
-      const passages = passagesOf(lesson, lang);
+      // Load published questions for this topic (excluding any currently unanswered practice question) to power rich, varied examples.
+      let extraQuestions: Question[] = [];
+      if (topicId) {
+        const qRows = await db.select().from(s.questions).where(and(eq(s.questions.topicId, topicId), eq(s.questions.status, "published"))).limit(12);
+        extraQuestions = qRows
+          .filter((r) => !(req.questionId && r.id === req.questionId && !answered))
+          .flatMap((r) => {
+            try { return [Question.parse(JSON.parse(r.bodyJson))]; } catch { return []; }
+          });
+      }
+
+      const passages = passagesOf(lesson, lang, extraQuestions);
       const key = who.studentId ?? `ip:${who.ip}`;
       const left = lim.dailyLimit - (await used(key));
 
@@ -105,15 +116,79 @@ function buildChat(req: AskRequest, passages: Passage[], q: Q, answered: boolean
   return chat;
 }
 
-/** No AI (or limit reached, or the model failed): answer straight from the stored lesson. */
+function trimClean(text: string, maxLen = 820): string {
+  const t = text.trim();
+  if (t.length <= maxLen) return t;
+  const sub = t.slice(0, maxLen);
+  const lastEnd = Math.max(sub.lastIndexOf(". "), sub.lastIndexOf("! "), sub.lastIndexOf("? "), sub.lastIndexOf(".\n"), sub.lastIndexOf("\n"));
+  if (lastEnd >= Math.floor(maxLen * 0.45)) return sub.slice(0, lastEnd + 1).trim();
+  const lastSpace = sub.lastIndexOf(" ");
+  return (lastSpace > 0 ? sub.slice(0, lastSpace) : sub).trim() + "…";
+}
+
+function alreadyShown(p: Passage, teacherHistory: string[]): boolean {
+  const sig = p.text.replace(/\s+/g, " ").trim().slice(0, 65).toLowerCase();
+  if (sig.length < 15) return false;
+  return teacherHistory.some((h) => h.includes(sig));
+}
+
+/** No AI (or limit reached, or the model failed): smart, non-repeating answer straight from the stored lesson & topic examples. */
 function fromLesson(req: AskRequest, passages: Passage[], q: Q, answered: boolean): string {
   const lang = req.lang;
   if (q && !answered && q.hints.length > 0) {
-    const asked = req.history.filter((h) => h.role === "teacher").length; // each ask reveals the next authored hint
+    const asked = req.history.filter((h) => h.role === "teacher").length;
     return pickL(q.hints[Math.min(asked, q.hints.length - 1)]!, lang);
   }
-  if (q && answered) return pickL(q.explanation, lang);
-  const hits = retrieve(passages, req.question, 2);
+  if (q && answered && req.mode !== "example") return pickL(q.explanation, lang);
+  if (passages.length === 0) return NOT_SURE[lang];
+
+  const teacherHist = req.history
+    .filter((h) => h.role === "teacher")
+    .map((h) => h.text.replace(/\s+/g, " ").toLowerCase());
+
+  if (req.mode === "example") {
+    const examples = passages.filter((p) => p.kind === "example");
+    const fallbackEx = passages.filter((p) => p.kind !== "example" && /\b(?:example|suppose|imagine|\d+)\b/i.test(p.text));
+    const pool = examples.length > 0 ? [...examples, ...fallbackEx] : [...fallbackEx, ...passages];
+    const unseen = pool.filter((p) => !alreadyShown(p, teacherHist));
+    const list = unseen.length > 0 ? unseen : pool;
+    const matched = retrieve(list, req.question, 1)[0]?.passage;
+    const chosen = matched ?? list[teacherHist.length % list.length]!;
+    const exNum = teacherHist.length + 1;
+    const prefix = unseen.length === 0 && teacherHist.length > 0
+      ? (lang === "ta" ? "இந்தப் பாடத்தின் அனைத்து எடுத்துக்காட்டுகளையும் பார்த்தாய்! மீண்டும் ஒரு எடுத்துக்காட்டு:" : `You've seen all ${pool.length} examples in this lesson! Here is one again (or type any specific question below):`)
+      : (lang === "ta" ? `எடுத்துக்காட்டு ${exNum}:` : exNum === 1 ? "Here is a worked example:" : `Here is another example (#${exNum}):`);
+    return trimClean(`${prefix}\n${chosen.text}`);
+  }
+
+  if (req.mode === "explain") {
+    const explainPool = [
+      ...passages.filter((p) => p.kind === "explanation"),
+      ...passages.filter((p) => p.kind === "narration"),
+      ...passages.filter((p) => p.kind === "summary"),
+      ...passages.filter((p) => p.kind === "story"),
+      ...passages.filter((p) => p.kind === "teach_back"),
+      ...passages.filter((p) => p.kind === "example"),
+    ];
+    const unseen = explainPool.filter((p) => !alreadyShown(p, teacherHist));
+    const list = unseen.length > 0 ? unseen : explainPool;
+    const chosen = list[0] ?? passages[0]!;
+    const header = chosen.kind === "summary"
+      ? (lang === "ta" ? "முக்கிய குறிப்புகள்:" : "Let's review the key points clearly:")
+      : chosen.kind === "example"
+        ? (lang === "ta" ? "எடுத்துக்காட்டு மூலம் புரிந்துகொள்வோம்:" : "Let's understand this through an example:")
+        : teacherHist.length === 0
+          ? FROM[lang]
+          : unseen.length === 0
+            ? (lang === "ta" ? "மீண்டும் சுருக்கமாகப் பார்ப்போம்:" : "Let's recap from the beginning (or ask a specific question below):")
+            : (lang === "ta" ? "இன்னொரு விதத்தில் பார்ப்போம்:" : "Let's look at another part of this concept:");
+    return trimClean(`${header}\n${chosen.text}`);
+  }
+
+  // Free typed question: match across ALL passages (explanations, examples, summary, narration) and avoid exact repeats
+  const hits = retrieve(passages, req.question, 6).map((h) => h.passage);
   if (hits.length === 0) return NOT_SURE[lang];
-  return `${FROM[lang]}\n${hits.map((h) => h.passage.text).join("\n\n")}`.slice(0, 900);
+  const unseenHits = hits.filter((p) => !alreadyShown(p, teacherHist));
+  const best = (unseenHits.length > 0 ? unseenHits : hits).slice(0, 2);
+  return trimClean(`${FROM[lang]}\n${best.map((p) => p.text).join("\n\n")}`);
 }

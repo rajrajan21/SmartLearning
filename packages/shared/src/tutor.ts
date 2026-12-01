@@ -8,7 +8,7 @@ export const AskRequest = z.object({
   question: z.string().trim().min(1).max(500),
   mode: z.enum(TUTOR_MODES).default("free"),
   lang: z.enum(["en", "ta"]).default("en"),
-  history: z.array(z.object({ role: z.enum(["child", "teacher"]), text: z.string().max(800) })).max(4).default([]),
+  history: z.array(z.object({ role: z.enum(["child", "teacher"]), text: z.string().max(900) })).max(20).default([]),
 }).refine((d) => d.topicId || d.questionId, { message: "say which topic or question this is about" });
 export type AskRequest = z.infer<typeof AskRequest>;
 

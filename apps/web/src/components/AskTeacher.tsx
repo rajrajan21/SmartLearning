@@ -21,11 +21,11 @@ export function AskTeacher({ topicId, questionId, about, afterAnswer, initialOpe
   const max = s.get<number>("tutor.maxQuestionChars");
   const voice = s.get("narration.browserVoice") === true && typeof window !== "undefined" && "speechSynthesis" in window;
 
-  const send = async (question: string, mode: Mode) => {
+  const send = async (question: string, mode: Mode, displayLabel?: string) => {
     const q = question.trim();
     if (!q || busy) return;
     setBusy(true); setErr("");
-    const history = turns.slice(-4).map((t) => ({ role: t.role, text: t.text.slice(0, 800) }));
+    const history = turns.slice(-16).map((t) => ({ role: t.role, text: t.text.slice(0, 880) }));
     try {
       const r = await fetch("/api/v1/tutor/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ topicId, questionId, anonId: anonId(), question: q, mode, lang, history }) });
       if (!r.ok) {
@@ -34,7 +34,7 @@ export function AskTeacher({ topicId, questionId, about, afterAnswer, initialOpe
         return;
       }
       const a = AskResponse.parse(await r.json());
-      setTurns((t) => [...t, { role: "child", text: q }, { role: "teacher", text: a.answer, source: a.source }]);
+      setTurns((t) => [...t, { role: "child", text: displayLabel ?? q }, { role: "teacher", text: a.answer, source: a.source }]);
       setLeft(a.remaining); setText("");
     } catch { setErr(ui("askError", lang)); } finally { setBusy(false); }
   };
@@ -62,8 +62,8 @@ export function AskTeacher({ topicId, questionId, about, afterAnswer, initialOpe
         {busy && <li className="teacher" role="status"><p>…</p></li>}
       </ul>
       <div className="chips-row">
-        <button type="button" className="btn ghost sm" disabled={busy} onClick={() => void send(text || about, "explain")}>{ui("explainAgain", lang)}</button>
-        <button type="button" className="btn ghost sm" disabled={busy} onClick={() => void send(text || about, "example")}>{ui("giveExample", lang)}</button>
+        <button type="button" className="btn ghost sm" disabled={busy} onClick={() => void send(text || about, "explain", text || ui("explainAgain", lang))}>{ui("explainAgain", lang)}</button>
+        <button type="button" className="btn ghost sm" disabled={busy} onClick={() => void send(text || about, "example", text || ui("giveExample", lang))}>{ui("giveExample", lang)}</button>
       </div>
       <form className="ask-form" onSubmit={submit}>
         <label htmlFor={fieldId} className="sr">{ui("askPlaceholder", lang)}</label>
