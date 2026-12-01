@@ -15,7 +15,9 @@ export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; 
   const board = useActiveBoard().toLowerCase();
   const [cls] = usePublishedClassLinks(board);
   const mastery = s.get("feature.mastery") === true;
-  const items: { href: string; label: string; on: boolean }[] = [{ href: "/", label: ui("home", s.lang), on: loc === "/" }, { href: cls ? `/${board}/${cls}` : "/", label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) }];
+  const items: { href: string; label: string; on: boolean }[] = [{ href: "/", label: ui("home", s.lang), on: loc === "/" }];
+  const subjectsHref = cls ? `/${board}/${cls}` : undefined;
+  if (subjectsHref) items.push({ href: subjectsHref, label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) });
   if (s.get("browse.explore.enabled") === true) items.push({ href: "/explore", label: ui("navExplore", s.lang), on: loc.startsWith("/explore") });
   if (mastery && s.get("mastery.revision.enabled") === true) items.push({ href: "/revise", label: ui("navRevise", s.lang), on: loc.startsWith("/revise") });
   if (mastery && s.get("mastery.progressPage") === true) items.push({ href: "/progress", label: ui("myProgress", s.lang), on: loc.startsWith("/progress") });
@@ -27,8 +29,8 @@ export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; 
   if (s.get("feature.virtualLab") === true) items.push({ href: "/virtual-lab", label: ui("virtualLab", s.lang), on: loc.startsWith("/virtual-lab") });
   if (s.get("feature.gk") === true && s.get("gk.nav.show") !== false) items.push({ href: "/gk", label: s.text("gk.tab.label") || gt("title", s.lang), on: loc.startsWith("/gk") });
   const priorities: string[] = {
-    classic: [], classroom: ["/classroom"], path: ["/", "/revise", "/progress"], explorer: [items[1]!.href, "/explore"],
-    dashboard: ["/", "/progress", "/revise"], activity: ["/", "/classroom", items[1]!.href, "/revise", "/progress", "/notebook", "/books", "/papers", "/virtual-lab", "/gk", "/tour", "/explore", "/library"], reading: ["/library", "/notebook"],
+    classic: [], classroom: ["/classroom"], path: ["/", "/revise", "/progress"], explorer: [subjectsHref ?? "/", "/explore"],
+    dashboard: ["/", "/progress", "/revise"], activity: ["/", "/classroom", subjectsHref ?? "/", "/revise", "/progress", "/notebook", "/books", "/papers", "/virtual-lab", "/gk", "/tour", "/explore", "/library"], reading: ["/library", "/notebook"],
   }[preset];
   if ((bare || preset === "classroom") && s.get("feature.classroom") === true) items.push({
     href: "/classroom", label: ui("classroomTitle", s.lang), on: loc.startsWith("/classroom"),
@@ -36,7 +38,7 @@ export function MainNav({ bare = false, extrasOnly = false }: { bare?: boolean; 
   const rank = (href: string) => priorities.includes(href) ? priorities.indexOf(href) : priorities.length;
   const nav = (
     <nav className={bare ? "main-nav preset-nav bare-nav" : preset === "classic" ? "main-nav hide-sm" : "main-nav preset-nav"} aria-label={ui("navTop", s.lang)}>
-      {items.filter((item) => item.href !== items[1]!.href || !catalogIsHidden(hidden, catalogKey(board, cls))).filter((item) => !extrasOnly || !["/", items[1]!.href, "/revise", "/progress"].includes(item.href)).sort((a, b) => rank(a.href) - rank(b.href)).map((i) => <Link key={i.href} href={i.href} className={i.on ? "on" : ""} aria-current={i.on ? "page" : undefined}
+      {items.filter((item) => !extrasOnly || !["/", subjectsHref ?? "/", "/revise", "/progress"].includes(item.href)).sort((a, b) => rank(a.href) - rank(b.href)).map((i) => <Link key={i.href} href={i.href} className={i.on ? "on" : ""} aria-current={i.on ? "page" : undefined}
         onClick={(event) => {
           if (typeof matchMedia === "function" && matchMedia("(max-width: 849px)").matches) event.currentTarget.closest("details")?.removeAttribute("open");
         }}>{i.label}</Link>)}

@@ -51,7 +51,6 @@ export function useBoard(board: string, attempt = 0, enabled = true): Load<Board
   const [response, setResponse] = useState<{ key: string; state: Load<BoardCurriculum> }>();
   useEffect(() => {
     if (!enabled) return;
-    if (!enabled) return;
     let alive = true;
     readBoard(board, attempt > 0)
       .then((data) => { if (alive) setResponse({ key, state: { status: "ready", data } }); })

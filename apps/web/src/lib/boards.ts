@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useSettings } from "./settings";
 import { store } from "./storage";
 import { isTextbookPilotClass } from "./textbookPilot";
-import { isTextbookPilotClass } from "./textbookPilot";
 import { catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys } from "@studysmart/shared";
 
 export interface BoardInfo { code: string; name: string; lessons: number; topics: number; classes: { classLevel: number; lessons: number }[] }
@@ -15,7 +14,6 @@ export const boardLabelFor = (code: string) => ENGLISH[code.toUpperCase()] ?? co
 
 let cache: BoardInfo[] | null = null;
 let inflight: Promise<void> | null = null;
-let refreshedAt = 0;
 let refreshedAt = 0;
 const listeners = new Set<() => void>();
 const SAVED = "ss_board_summary";
@@ -40,21 +38,6 @@ export function useBoardInfo(): BoardInfo[] | null {
     return () => { listeners.delete(l); };
   }, []);
   return cache;
-}
-
-/** Available class links use the published board summary and the board's own open classes. */
-export function usePublishedClassLinks(board: string) {
-  const settings = useSettings();
-  const info = useBoardInfo();
-  const code = board.toUpperCase();
-  const summary = info?.find(item => item.code.toUpperCase() === code);
-  const available = summary ? summary.classes.filter(item => item.lessons > 0).map(item => item.classLevel)
-    : code === "TNMATRIC" ? [9, 10] : code === "CBSE" ? settings.openClasses(code) : [];
-  const hidden = hiddenCatalogKeys(settings.get(catalogVisibilityKey));
-  return settings.openClasses(code).filter(level =>
-    !catalogIsHidden(hidden, catalogKey(code, level)) &&
-    (available.includes(level) || isTextbookPilotClass(code, level, settings))
-  ).sort((a, b) => a - b);
 }
 
 /** Available class links use the published board summary and the board's own open classes. */

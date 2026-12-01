@@ -24,7 +24,6 @@ export function BoardRail() {
   const inBoard = parts[0] === board && /^\d+$/.test(parts[1] ?? "");
   const curCls = inBoard ? Number(parts[1]) : 0, curSub = inBoard ? parts[2] : undefined;
   const state = useBoard(board, 0, inBoard);
-  const state = useBoard(board, 0, inBoard);
   const data = state.status === "ready" ? state.data : null;
   const cls = data?.classes.find((c) => c.classLevel === curCls);
   return (
