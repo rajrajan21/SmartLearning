@@ -25,7 +25,8 @@ export function BottomNav() {
     { href: "/", icon: "🏠", label: ui("home", s.lang), on: loc === "/" },
     { href: subjects, icon: "📚", label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) },
   ];
-  if (mastery && s.get("mastery.revision.enabled") === true) items.push({ href: "/revise", icon: "🔁", label: ui("navRevise", s.lang), on: loc.startsWith("/revise") });
+  const reviseInNotebook = s.get("notebook.enabled") === true && s.get("notebook.embedRevise") === true;
+  if (mastery && s.get("mastery.revision.enabled") === true && !reviseInNotebook) items.push({ href: "/revise", icon: "🔁", label: ui("navRevise", s.lang), on: loc.startsWith("/revise") });
   if (mastery && s.get("mastery.progressPage") === true) items.push({ href: "/progress", icon: "⭐", label: ui("myProgress", s.lang), on: loc.startsWith("/progress") });
   if (s.get("feature.virtualLab") === true) items.push({ href: "/virtual-lab", icon: "⚗️", label: ui("virtualLab", s.lang), on: loc.startsWith("/virtual-lab") });
   if (s.get("feature.gk") === true && s.get("gk.nav.show") !== false) items.push({ href: "/gk", icon: "💡", label: s.text("gk.tab.label") || gt("title", s.lang), on: loc.startsWith("/gk") });

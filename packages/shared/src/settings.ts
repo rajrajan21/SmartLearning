@@ -652,6 +652,7 @@ export const SETTINGS: SettingDef[] = [
   bool("notebook.scratchpad.enabled", "layout", "My notebook", "Rough Work Scratchpad (Maths Grid / Ruled Drawing Board)", true, { dependsOn: "notebook.enabled", help: "Built-in drawing and rough-work canvas with grid/ruled paper, colours, eraser, and PNG download." }),
   bool("notebook.checklist.enabled", "layout", "My notebook", "Today's Study Checklist & Focus Timer", true, { dependsOn: "notebook.enabled", help: "Daily homework/revision checklist paired with a calm 15/25-minute Pomodoro focus timer." }),
   bool("notebook.scoresheet.enabled", "layout", "My notebook", "Test Scoresheet History (with parent Answer Key audit)", true, { dependsOn: "notebook.enabled", help: "Shows recent Term Paper scores and whether the Answer Key was viewed before submitting." }),
+  bool("notebook.embedRevise", "layout", "My notebook", "Move Revise inside My notebook (hide separate Revise tab)", false, { dependsOn: "notebook.enabled", help: "Off (default): Revise and My notebook stay as separate tabs. On: removes the separate Revise tab from navigation and puts Revise directly inside My notebook." }),
   bool("browse.syllabus.show", "layout", "Subjects and chapters", "Syllabus preview on each chapter (topics and rough minutes)", true),
   bool("browse.missionWording.show", "layout", "Subjects and chapters", "Call chapters 'Missions' on the chapter page", true),
   bool("browse.path.show", "layout", "Subjects and chapters", "Visual learning path on each subject page", true, { dependsOn: "feature.lessons" }),

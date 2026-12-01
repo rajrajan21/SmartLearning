@@ -13,6 +13,7 @@ import { flatTopics } from "../lib/round2";
 import { levelOf, toggleNote, useNotebook } from "../lib/tier2";
 import { useAccountOptional } from "../lib/account";
 import { NotFound, Title } from "../components/bits";
+import { RevisePage } from "./Revise";
 import "../components/hubLayout.css";
 import "./notebook.css";
 
@@ -60,9 +61,10 @@ export function NotebookPage() {
   const padOn = s.get("notebook.scratchpad.enabled") !== false;
   const checkOn = s.get("notebook.checklist.enabled") !== false;
   const scoresOn = s.get("notebook.scoresheet.enabled") !== false;
+  const reviseEmbedded = s.get("notebook.embedRevise") === true && s.get("feature.mastery") === true && s.get("mastery.revision.enabled") === true;
 
   const profileKey = acct?.active?.id || "guest";
-  const [tab, setTab] = useState<"notes" | "flashcards" | "scratchpad" | "checklist" | "saved" | "scores">("notes");
+  const [tab, setTab] = useState<"notes" | "flashcards" | "scratchpad" | "checklist" | "saved" | "scores" | "revise">("notes");
   const [search, setSearch] = useState("");
   const [subjFilter, setSubjFilter] = useState("All");
 
@@ -291,6 +293,11 @@ export function NotebookPage() {
               {scoresOn && (
                 <button type="button" role="tab" aria-selected={tab === "scores"} className="hub-pill" onClick={() => setTab("scores")}>
                   <span>📊 Test Scoresheets</span><span>{scoresheets.length}</span>
+                </button>
+              )}
+              {reviseEmbedded && (
+                <button type="button" role="tab" aria-selected={tab === "revise"} className="hub-pill" onClick={() => setTab("revise")}>
+                  <span>🔁 {ui("navRevise", s.lang)}</span><span>Due</span>
                 </button>
               )}
             </div>
@@ -523,6 +530,12 @@ export function NotebookPage() {
                   })}
                 </div>
               )}
+            </section>
+          )}
+
+          {tab === "revise" && reviseEmbedded && (
+            <section className="nb-card">
+              <RevisePage />
             </section>
           )}
         </div>
