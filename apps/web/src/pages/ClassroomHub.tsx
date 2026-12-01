@@ -53,6 +53,16 @@ export function ClassroomHub() {
   const boards = [...new Set(items.map((item) => item.board))].sort();
   const grades = [...new Set(items.map((item) => item.classLevel))].sort((a, b) => a - b);
   const subjects = [...new Set(items.map((item) => item.subject))].sort();
+  const boardLabel = (code: string) => {
+    const u = code.toUpperCase();
+    if (u === "CBSE") return "CBSE";
+    if (u === "TNMATRIC" || u === "MATRIC") return "TN Matriculation / State Board";
+    if (u === "TNSTATE" || u === "STATE-TAMIL") return "State Board Tamil Medium";
+    return code;
+  };
+  const allGrades = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const gradeSet = new Set(grades);
+  const hasTamilMedium = boards.some((b) => /state-tamil|tnstate/i.test(b));
   const hasFilters = Boolean(query.trim() || board || grade || subject);
   const clearFilters = () => { setQuery(""); setBoard(""); setGrade(""); setSubject(""); };
   return (
@@ -69,29 +79,50 @@ export function ClassroomHub() {
             <VoiceSearchInput id="ch-search" onVoice={setQuery} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ta ? "பாடம் அல்லது தலைப்பு" : "Try magnets, fractions, or English"} />
           </div>
 
-          {boards.length > 0 && (
-            <div className="ch-side-group">
+          <div className="ch-side-group">
+            <div className="ch-side-headrow">
               <div className="ch-side-heading">{ta ? "பாடத்திட்டம்" : "Board"}</div>
-              <div className="ch-pills" role="group" aria-label={ta ? "பாடத்திட்டம்" : "Board"}>
-                <button type="button" className="ch-pill" aria-pressed={board === ""} onClick={() => setBoard("")}>{ta ? "அனைத்தும்" : "All"}</button>
-                {boards.map((value) => (
-                  <button type="button" key={value} className="ch-pill" aria-pressed={board === value} onClick={() => setBoard(board === value ? "" : value)}>{value}</button>
-                ))}
-              </div>
+              <button type="button" className="ch-all-link" aria-pressed={board === ""} onClick={() => setBoard("")}>{ta ? "அனைத்தும்" : "All boards"}</button>
             </div>
-          )}
+            <div className="ch-board-list" role="group" aria-label={ta ? "பாடத்திட்டம்" : "Board"}>
+              {boards.map((value) => (
+                <button type="button" key={value} className="ch-board-pill" aria-pressed={board === value} onClick={() => setBoard(board === value ? "" : value)}>
+                  <span>{boardLabel(value)}</span>
+                </button>
+              ))}
+              {!hasTamilMedium && (
+                <button type="button" className="ch-board-pill soon" disabled>
+                  <span>State Board Tamil Medium</span>
+                  <span className="ch-soon-tag">soon</span>
+                </button>
+              )}
+            </div>
+          </div>
 
-          {grades.length > 0 && (
-            <div className="ch-side-group">
+          <div className="ch-side-group">
+            <div className="ch-side-headrow">
               <div className="ch-side-heading">{ta ? "வகுப்பு" : "Class"}</div>
-              <div className="ch-class-grid" role="group" aria-label={ta ? "வகுப்பு" : "Class"}>
-                <button type="button" className="ch-pill" aria-pressed={grade === ""} onClick={() => setGrade("")}>{ta ? "அனைத்தும்" : "All"}</button>
-                {grades.map((value) => (
-                  <button type="button" key={value} className="ch-pill" aria-pressed={grade === String(value)} onClick={() => setGrade(grade === String(value) ? "" : String(value))}>{value}</button>
-                ))}
-              </div>
+              <button type="button" className="ch-all-link" aria-pressed={grade === ""} onClick={() => setGrade("")}>{ta ? "அனைத்தும்" : "All classes"}</button>
             </div>
-          )}
+            <div className="ch-class-grid" role="group" aria-label={ta ? "வகுப்பு" : "Class"}>
+              {allGrades.map((value) => {
+                const avail = gradeSet.has(value);
+                if (!avail) {
+                  return (
+                    <button type="button" key={value} className="ch-class-tile soon" disabled>
+                      <span>{value}</span>
+                      <span className="ch-soon-sub">soon</span>
+                    </button>
+                  );
+                }
+                return (
+                  <button type="button" key={value} className="ch-class-tile" aria-pressed={grade === String(value)} onClick={() => setGrade(grade === String(value) ? "" : String(value))}>
+                    <span>{value}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           {subjects.length > 0 && (
             <div className="ch-side-group">
