@@ -60,6 +60,7 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
   const labWorkbench = /^\/virtual-lab\/[^/]+\/?$/.test(loc);
   const libraryReader = /^\/library\/(?!contribute(?:\/|$)|my-contributions(?:\/|$))[^/]+\/?$/.test(loc);
   const onLesson = labWorkbench || libraryReader || classroomLesson || loc.endsWith("/learn") || loc.startsWith("/books/") || loc.startsWith("/play/");
+  const showBoardRail = loc === "/" || /^\/(?:subjects|cbse|matric|state-tamil|tn|tn-matric)(?:\/|$)/i.test(loc);
   const banner = s.get("home.announcement.show") && s.text("home.announcement.text");
   const prepareLink = (event: { target: EventTarget | null }) => {
     if (maintenance || !(event.target instanceof Element)) return;
@@ -106,7 +107,7 @@ export function Layout({ children, onPageIntent }: { children: ReactNode; onPage
       {banner && <div className={`banner tone-${s.get<string>("home.announcement.tone")}`} role="status">{s.text("home.announcement.text")}</div>}
       <div className="body-row" data-picker={picker}>
         {preset === "dashboard" && <MainNav />}
-        {(picker === "left" || picker === "right") && !maintenance && !onLesson && loc !== "/virtual-lab" && <BoardRail />}
+        {(picker === "left" || picker === "right") && !maintenance && !onLesson && showBoardRail && <BoardRail />}
         <main id="main" className="page" tabIndex={-1}>
           {maintenance ? (
             <section className="notice">
