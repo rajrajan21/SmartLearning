@@ -34,13 +34,18 @@ export function validate(p) {
   }
   return e;
 }
-/** "hi" when most of the letters in the paper are Devanagari (Hindi), otherwise "en". Used for the Hindi question papers tab. */
+/** Detects paper language: "ta" (Tamil), "hi" (Hindi), "sa" (Sanskrit), or "en". Used for dedicated collection tabs. */
 export function detectLang(p) {
+  if (/\btamil\b|தமிழ்/i.test(`${p.subject ?? ""} ${p.title ?? ""}`)) return "ta";
   if (/\bhindi\b|हिन्दी|हिंदी/i.test(p.subject ?? "")) return "hi";
   if (/\bsanskrit\b|संस्कृत/i.test(p.subject ?? "")) return "sa";
   const text = p.sections.flatMap((s) => s.questions.flatMap((q) => [q.text, ...(q.options ?? [])])).join(" ");
-  const dev = (text.match(/[\u0900-\u097F]/g) ?? []).length, lat = (text.match(/[A-Za-z]/g) ?? []).length;
-  return dev > 20 && dev > lat * 0.4 ? "hi" : "en";
+  const tam = (text.match(/[\u0B80-\u0BFF]/g) ?? []).length;
+  const dev = (text.match(/[\u0900-\u097F]/g) ?? []).length;
+  const lat = (text.match(/[A-Za-z]/g) ?? []).length;
+  if (tam > 20 && tam > lat * 0.35) return "ta";
+  if (dev > 20 && dev > lat * 0.4) return "hi";
+  return "en";
 }
 export function indexEntry(p, added = new Date().toISOString().slice(0, 10)) {
   const qs = p.sections.flatMap((s) => s.questions);

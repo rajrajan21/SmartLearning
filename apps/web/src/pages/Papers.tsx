@@ -41,14 +41,22 @@ export function PapersListPage() {
   const { st, retry } = useFetch(paperListUrl, paperIndex);
   const [f, setF] = useState({ board: "", cls: "", subject: "", kind: "", q: "" });
   const [page, setPage] = useState(0);
-  const [tab, setTab] = useState<"main" | "hi">("main");
+  const [tab, setTab] = useState<"main" | "ta" | "hi">("main");
   const per = Number(s.get("papers.perPage") ?? 24);
   const hist = store.getJson<Hist>(HISTORY) ?? {};
   const all: PaperIndexEntry[] = st.status === "ready" ? st.data.papers : [];
   const isHi = (p: PaperIndexEntry) => p.lang === "hi";
-  const hiCount = all.filter(isHi).length;
+  const isTa = (p: PaperIndexEntry) => p.lang === "ta" || /\btamil\b|தமிழ்/i.test(`${p.subject} ${p.title}`);
+  const taCount = all.filter(isTa).length;
+  const hiCount = all.filter((p) => isHi(p) && !isTa(p)).length;
+  const showTaTab = s.get("papers.show.lang.ta") !== false && taCount > 0;
   const showHiTab = s.get("papers.show.lang.hi") !== false && hiCount > 0;
-  const inTab = useMemo(() => (showHiTab && tab === "hi" ? all.filter(isHi) : all.filter((p) => !isHi(p))), [all, tab, showHiTab]);
+  const mainCount = all.filter((p) => (!showHiTab || !isHi(p)) && (!showTaTab || !isTa(p))).length;
+  const inTab = useMemo(() => {
+    if (showTaTab && tab === "ta") return all.filter(isTa);
+    if (showHiTab && tab === "hi") return all.filter((p) => isHi(p) && !isTa(p));
+    return all.filter((p) => (!showHiTab || !isHi(p)) && (!showTaTab || !isTa(p)));
+  }, [all, tab, showTaTab, showHiTab]);
   const subjects = useMemo(() => [...new Set(inTab.map((p) => p.subject))].sort(), [inTab]);
   const rows = useMemo(() => inTab.filter((p) => (!f.board || p.board === f.board) && (!f.cls || p.cls === Number(f.cls)) && (!f.subject || p.subject === f.subject) && (!f.kind || p.kind === f.kind)
     && (!f.q || `${p.title} ${p.chapters.join(" ")}`.toLowerCase().includes(f.q.toLowerCase()))).sort(sorter(String(s.get("papers.list.defaultSort") ?? "newest"))), [inTab, f, s]);
@@ -76,16 +84,23 @@ export function PapersListPage() {
 
       <div className="hub-layout">
         <aside className="hub-sidebar" aria-label={T(lang, "Question paper filters", "வினாத்தாள் வடிகட்டிகள்")}>
-          {showHiTab && (
+          {(showTaTab || showHiTab) && (
             <div className="hub-side-group">
               <div className="hub-side-heading">{T(lang, "Collection", "தொகுப்பு")}</div>
               <div className="hub-pill-list" role="tablist">
                 <button type="button" role="tab" aria-selected={tab === "main"} className="hub-pill" onClick={() => setTab("main")}>
-                  <span>{T(lang, "Question papers", "வினாத்தாள்கள்")}</span><span>{all.length - hiCount}</span>
+                  <span>{T(lang, "Question papers", "வினாத்தாள்கள்")}</span><span>{mainCount}</span>
                 </button>
-                <button type="button" role="tab" aria-selected={tab === "hi"} className="hub-pill" onClick={() => setTab("hi")}>
-                  <span>{T(lang, "Hindi question papers", "இந்தி வினாத்தாள்கள்")}</span><span>{hiCount}</span>
-                </button>
+                {showTaTab && (
+                  <button type="button" role="tab" aria-selected={tab === "ta"} className="hub-pill" onClick={() => setTab("ta")}>
+                    <span>{T(lang, "Tamil question papers", "தமிழ் வினாத்தாள்கள்")}</span><span>{taCount}</span>
+                  </button>
+                )}
+                {showHiTab && (
+                  <button type="button" role="tab" aria-selected={tab === "hi"} className="hub-pill" onClick={() => setTab("hi")}>
+                    <span>{T(lang, "Hindi question papers", "இந்தி வினாத்தாள்கள்")}</span><span>{hiCount}</span>
+                  </button>
+                )}
               </div>
             </div>
           )}
