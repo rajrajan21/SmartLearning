@@ -658,7 +658,16 @@ html[data-lab-theme="dark"] { color-scheme: dark; }
 .tutor-close { position: absolute; top: 8px; right: 9px; color: #fff; background: #172554; border-color: #bfdbfe; }
 html[data-lab-theme="dark"] { --lab-tool-color: #a7f3d0; }
 
-/* The simulation canvases keep their authored drawing palettes. */
+/* Match the animation surface and briefing diagrams to the selected appearance. */
+html[data-lab-theme="light"][data-lab-base="dark"] :is(.stage-wrap, canvas.mini-visual),
+html[data-lab-theme="dark"][data-lab-base="light"] :is(.stage-wrap, canvas.mini-visual) {
+  filter: invert(1) hue-rotate(180deg);
+}
+/* Formula labels are HTML overlays with their own foreground and background colors. */
+html[data-lab-theme="light"][data-lab-base="dark"] .stage-wrap .formula-pill,
+html[data-lab-theme="dark"][data-lab-base="light"] .stage-wrap .formula-pill {
+  filter: invert(1) hue-rotate(180deg);
+}
 html[data-lab-theme="dark"][data-lab-base="light"] {
   --bg: #101525; --surface: #192133; --surface-soft: #131b2b;
   --border: #3b4964; --text: #eef3fd; --muted: #b6c4da;
