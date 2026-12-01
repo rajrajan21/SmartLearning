@@ -74,6 +74,15 @@
   if (labAddress.has("lab")) document.documentElement.dataset.labFocus = "";
   if (labAddress.get("embedded") === "1" && parent !== window) document.documentElement.dataset.labEmbedded = "";
 </script>
+<style id="ss-cockpit-layout">
+main { max-width: 1460px !important; padding: 8px 14px 14px !important; }
+.toolbar { padding: 6px 10px !important; margin-bottom: 6px !important; }
+.intro { margin-bottom: 8px !important; }
+.intro h1 { font-size: 1.25rem !important; margin: 0 0 2px !important; }
+.intro p { margin: 0 !important; font-size: .92rem !important; }
+.layout { gap: 10px !important; }
+.stage canvas { max-height: min(48vh, 380px) !important; object-fit: contain !important; }
+</style>
 </head>
 <body>
   <main>

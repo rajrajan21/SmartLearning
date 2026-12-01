@@ -234,7 +234,7 @@ export function VirtualLabWorkbench({ entry, back }: { entry: Entry; back: strin
     </div>
     <h1 className="sr">{entry.title}</h1>
     <iframe ref={frame} title={entry.title + " workbench"} className="vl-workbench-frame" style={{ height }}
-      src={url + "&embedded=1&v=20261201"} referrerPolicy="no-referrer" />
+      src={url + "&embedded=1&v=20261201b"} referrerPolicy="no-referrer" />
     {(entry.id === "transformer" || entry.id === "indicator") &&
       <Link className="vl-compact-link" href={"/virtual-lab/" + entry.id + "?view=compact"}>Open compact lab view</Link>}
   </section>;
