@@ -64,63 +64,99 @@ export function VirtualLabHub() {
       ))}
     </div>;
   }
+  const hasFilters = filter !== "all" || topic !== "all" || grade !== "all" || pack !== "all" || query.trim() !== "";
+  const clearFilters = () => { setFilter("all"); setTopic("all"); setGrade("all"); setPack("all"); setQuery(""); };
   return <div className="vl vl-catalog">
-    <header className="vl-hero">
-      <div><h1>{label(s.lang === "ta")}</h1><p>Try an experiment or play a maths challenge.</p></div>
-      <button className="btn ghost" type="button" aria-pressed={pack === "discovery"} onClick={() => { setFilter("all"); setTopic("all"); setGrade("all"); setQuery(""); setPack(pack === "discovery" ? "all" : "discovery"); }}>Discovery Labs</button>
-      <label className="vl-search">Find a lab
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try fractions or light" />
-      </label>
-    </header>
-    <div className="vl-subjects" role="group" aria-label="Choose a lab subject">
-      {labSubjects.map(group => (
-        <button className="vl-subject" key={group.id} type="button" aria-pressed={active?.id === group.id} onClick={() => chooseSubject(group.id)}>
-          <span aria-hidden="true" className="vl-subject-icon">{group.icon}</span>
-          <strong>{group.name}</strong>
-          <span>{group.description}</span>
-          <span className="vl-count">{workbenches.filter(entry => entry.subject === group.id).length} labs</span>
-        </button>
-      ))}
-    </div>
-    <div className="vl-toolbar">
-      <button className="btn ghost" type="button" aria-pressed={!active} onClick={() => chooseSubject("all")}>All subjects</button>
-      <button className="btn ghost" type="button" aria-pressed={pack === "arena"} onClick={() => { chooseSubject("all"); setGrade("all"); setPack(pack === "arena" ? "all" : "arena"); }}>2-Player Arena</button>
-      {active?.id === "maths" && pack !== "arena" ? <label>Topic <select value={topic} onChange={event => setTopic(event.target.value)}>
-        <option value="all">All maths topics</option>
-        {mathsTopics.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}
-      </select></label> : null}
-      <label>Pack <select value={pack} onChange={event => setPack(event.target.value)}>
-        <option value="all">All packs</option>
-        {allPacks.map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
-      </select></label>
-      <label>Class <select value={grade} onChange={event => {
-        setGrade(event.target.value);
-      }}>
-        <option value="all">All classes</option>
-        {Array.from({ length: 10 }, (_, index) => index + 3).map(value => <option key={value} value={value}>Class {value}</option>)}
-      </select></label>
-      <span className="vl-result" role="status">{matching.length} {matching.length === 1 ? "lab" : "labs"}</span>
-    </div>
-    {pack === "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">2-Player Arena</h2><p>Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
-    {labSubjects.filter(group => regular.some(entry => entry.subject === group.id)).map(group => (
-      <section key={group.id} className="vl-catalog-group" aria-labelledby={"vl-" + group.id}>
-        <h2 id={"vl-" + group.id}>{group.name}</h2>
-        {group.id === "maths" ? mathsTopics.map(category => {
-          const entries = regular.filter(entry => entry.topic === category.id);
-          return entries.length > 0 && <section className="vl-topic-group" key={category.id} aria-label={category.name}>
-            <h3>{category.name}</h3>{cards(entries)}
-          </section>;
-        }) : cards(regular.filter(entry => entry.subject === group.id))}
-      </section>
-    ))}
-    {pack !== "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">2-Player Arena</h2><p>Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
-    {matching.length === 0 && <p>No labs match. Try a different search or clear the filters.</p>}
-    {s.get("virtualLab.showPackDownloads") === true && <details className="vl-downloads">
-      <summary>Download a pack for offline use</summary>
-      <div className="vl-catalog-downloads">
-        {allPacks.map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
+    <header className="vl-topbar">
+      <div className="vl-topbar-title">
+        <h1>{label(s.lang === "ta")}</h1>
+        <p>Pick a subject or filter on the left, then open any experiment.</p>
       </div>
-    </details>}
+      <div className="vl-topbar-actions">
+        <button className="btn ghost" type="button" aria-pressed={pack === "discovery"} onClick={() => { setFilter("all"); setTopic("all"); setGrade("all"); setQuery(""); setPack(pack === "discovery" ? "all" : "discovery"); }}>✦ Discovery Labs</button>
+        <label className="vl-search">
+          <span className="sr">Find a lab</span>
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search labs (e.g. fractions, light, indicators)..." />
+        </label>
+      </div>
+    </header>
+
+    <div className="vl-hub-layout">
+      <aside className="vl-sidebar" aria-label="Lab filters">
+        <div className="vl-side-group">
+          <div className="vl-side-heading">Subjects</div>
+          <div className="vl-side-list" role="group" aria-label="Choose a lab subject">
+            <button className="vl-side-item" type="button" aria-pressed={!active && pack !== "arena" && pack !== "discovery"} onClick={() => { chooseSubject("all"); setPack("all"); }}>
+              <span className="vl-side-icon" aria-hidden="true">🧪</span>
+              <span className="vl-side-name">All Subjects</span>
+              <span className="vl-side-count">{workbenches.length}</span>
+            </button>
+            {labSubjects.map(group => (
+              <button className="vl-side-item" key={group.id} type="button" aria-pressed={active?.id === group.id} onClick={() => chooseSubject(group.id)}>
+                <span className="vl-side-icon" aria-hidden="true">{group.icon}</span>
+                <span className="vl-side-name">{group.name}</span>
+                <span className="vl-side-count">{workbenches.filter(entry => entry.subject === group.id).length}</span>
+              </button>
+            ))}
+            <button className="vl-side-item" type="button" aria-pressed={pack === "arena"} onClick={() => { chooseSubject("all"); setGrade("all"); setPack(pack === "arena" ? "all" : "arena"); }}>
+              <span className="vl-side-icon" aria-hidden="true">🎮</span>
+              <span className="vl-side-name">2-Player Arena</span>
+              <span className="vl-side-count">{workbenches.filter(entry => entry.pack === "arena").length}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="vl-side-group vl-side-selects">
+          <div className="vl-side-heading">Refine</div>
+          <label>Pack
+            <select value={pack} onChange={event => setPack(event.target.value)}>
+              <option value="all">All packs</option>
+              {allPacks.map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
+            </select>
+          </label>
+          <label>Class
+            <select value={grade} onChange={event => setGrade(event.target.value)}>
+              <option value="all">All classes</option>
+              {Array.from({ length: 10 }, (_, index) => index + 3).map(value => <option key={value} value={value}>Class {value}</option>)}
+            </select>
+          </label>
+          {active?.id === "maths" && pack !== "arena" ? <label>Topic
+            <select value={topic} onChange={event => setTopic(event.target.value)}>
+              <option value="all">All maths topics</option>
+              {mathsTopics.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}
+            </select>
+          </label> : null}
+        </div>
+
+        <div className="vl-side-footer">
+          <span className="vl-result" role="status">{matching.length} {matching.length === 1 ? "lab" : "labs"} shown</span>
+          {hasFilters && <button type="button" className="btn ghost vl-clear-btn" onClick={clearFilters}>Clear filters</button>}
+        </div>
+      </aside>
+
+      <div className="vl-hub-main">
+        {pack === "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">2-Player Arena</h2><p className="vl-group-sub">Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
+        {labSubjects.filter(group => regular.some(entry => entry.subject === group.id)).map(group => (
+          <section key={group.id} className="vl-catalog-group" aria-labelledby={"vl-" + group.id}>
+            <h2 id={"vl-" + group.id}>{group.icon} {group.name}</h2>
+            {group.id === "maths" ? mathsTopics.map(category => {
+              const entries = regular.filter(entry => entry.topic === category.id);
+              return entries.length > 0 && <section className="vl-topic-group" key={category.id} aria-label={category.name}>
+                <h3>{category.name}</h3>{cards(entries)}
+              </section>;
+            }) : cards(regular.filter(entry => entry.subject === group.id))}
+          </section>
+        ))}
+        {pack !== "arena" && arenas.length > 0 && <section className="vl-catalog-group" aria-labelledby="vl-arena"><h2 id="vl-arena">🎮 2-Player Arena</h2><p className="vl-group-sub">Play with a friend on this device or challenge the bot.</p>{cards(arenas)}</section>}
+        {matching.length === 0 && <p className="vl-empty">No labs match your current filter. Try clearing filters or searching another keyword.</p>}
+        {s.get("virtualLab.showPackDownloads") === true && <details className="vl-downloads">
+          <summary>Download a pack for offline use</summary>
+          <div className="vl-catalog-downloads">
+            {allPacks.map(id => <a className="btn ghost" key={id} href={packs[id]} download>{packLabel(id)} HTML</a>)}
+          </div>
+        </details>}
+      </div>
+    </div>
   </div>;
 }
 
