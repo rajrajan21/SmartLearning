@@ -66,6 +66,7 @@ export function VirtualLabHub() {
   return <div className="vl vl-catalog">
     <header className="vl-hero">
       <div><h1>{label(s.lang === "ta")}</h1><p>Try an experiment or play a maths challenge.</p></div>
+      <button className="btn ghost" type="button" aria-pressed={pack === "discovery"} onClick={() => { setFilter("all"); setTopic("all"); setGrade("all"); setQuery(""); setPack(pack === "discovery" ? "all" : "discovery"); }}>Discovery Labs</button>
       <label className="vl-search">Find a lab
         <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try fractions or light" />
       </label>

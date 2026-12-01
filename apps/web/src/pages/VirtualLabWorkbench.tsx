@@ -11,6 +11,7 @@ export const packs = {
   senior: "/virtual-lab-files/sharpstudy-senior-lab-10-12.html",
   senior2: "/virtual-lab-files/sharpstudy-senior-lab-pack2.html",
   arena: "/virtual-lab-files/sharpstudy-2player-arena-12.html",
+  discovery: "/virtual-lab-files/sharpstudy-discovery-labs.html",
   juniorGaming: "/virtual-lab-files/sharpstudy-grades-3-9-gaming-lab-21.html",
   seniorGaming: "/virtual-lab-files/sharpstudy-senior-gaming-lab-20.html",
 };
@@ -25,16 +26,17 @@ export const mathsTopics = [
   { id: "numbers", name: "Numbers and fractions" },
   { id: "geometry", name: "Geometry and angles" },
   { id: "algebra", name: "Algebra and graphs" },
+  { id: "data", name: "Data and statistics" },
   { id: "trig3d", name: "Trigonometry, probability and 3D" },
 ] as const;
 type Subject = typeof labSubjects[number]["id"];
 type MathsTopic = typeof mathsTopics[number]["id"];
 type SeniorPack = "senior" | "senior2";
-type GamingPack = "juniorGaming" | "seniorGaming";
+type ModernPack = "juniorGaming" | "seniorGaming" | "discovery";
 export const allPacks = Object.keys(packs) as Array<keyof typeof packs>;
 type Entry = { id: string; simulation: string; title: string; icon?: string } & (
-  { subject: "maths"; pack: GamingPack; topic: MathsTopic; grades: readonly number[] } |
-  { subject: Exclude<Subject, "maths">; pack: GamingPack; topic?: never; grades: readonly number[] } |
+  { subject: "maths"; pack: ModernPack; topic: MathsTopic; grades: readonly number[] } |
+  { subject: Exclude<Subject, "maths">; pack: ModernPack; topic?: never; grades: readonly number[] } |
   { subject: "maths"; pack: "maths"; topic: MathsTopic; grades?: never } |
   { subject: "maths"; pack: "arena"; topic: MathsTopic; grades?: never } |
   { subject: Exclude<Subject, "maths">; pack: "arena"; topic?: never; grades?: never } |
@@ -42,6 +44,7 @@ type Entry = { id: string; simulation: string; title: string; icon?: string } & 
   { subject: Exclude<Subject, "maths">; pack: SeniorPack; topic?: never; grades: readonly number[] }
 );
 export function packLabel(pack: keyof typeof packs) {
+  if (pack === "discovery") return "Discovery Labs";
   if (pack === "maths") return "Maths Playground";
   if (pack === "arena") return "2-Player Arena";
   if (pack === "juniorGaming") return "Junior and Middle Gaming Labs";
@@ -50,6 +53,12 @@ export function packLabel(pack: keyof typeof packs) {
   return `Science Pack ${pack}`;
 }
 export const workbenches: Entry[] = [
+  {"id":"discovery-transit","simulation":"transit","title":"Find an Exoplanet","icon":"✦","subject":"physics","pack":"discovery","grades":[8,9,10]},
+  {"id":"discovery-seismograph","simulation":"seismograph","title":"Read a Seismogram","icon":"≋","subject":"physics","pack":"discovery","grades":[7,8,9]},
+  {"id":"discovery-bridge-load","simulation":"bridge-load","title":"Balance a Bridge Load","icon":"⌁","subject":"physics","pack":"discovery","grades":[7,8,9]},
+  {"id":"discovery-solar-tilt","simulation":"solar-tilt","title":"Aim a Solar Panel","icon":"☀","subject":"physics","pack":"discovery","grades":[6,7,8]},
+  {"id":"discovery-storm-runoff","simulation":"storm-runoff","title":"Design for Stormwater","icon":"◈","subject":"physics","pack":"discovery","grades":[5,6,7]},
+  {"id":"discovery-survey-bias","simulation":"survey-bias","title":"Catch a Biased Survey","icon":"▦","subject":"maths","pack":"discovery","grades":[7,8,9],"topic":"data"},
   {"id": "junior-gaming-seed", "simulation": "seed", "title": "Seed Germination & Plant Needs", "subject": "biology", "pack": "juniorGaming", "grades": [3], "icon": "🌱"},
   {"id": "junior-gaming-clock", "simulation": "clock", "title": "Clock Master & Time Travel", "subject": "maths", "pack": "juniorGaming", "grades": [3], "icon": "⏰", "topic": "numbers"},
   {"id": "junior-gaming-thali", "simulation": "thali", "title": "Balanced Thali & Food Groups", "subject": "biology", "pack": "juniorGaming", "grades": [3], "icon": "🍎"},

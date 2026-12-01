@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>SharpStudy Discovery Labs</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f5ed; --card: #fff; --ink: #152d29; --subtle: #465e55; --border: #cad8d0;
+      --accent: #176254; --on-accent: #fff; --plot: #101f29; --pale: #e8f3e9;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    :root[data-mode="dark"] {
+      color-scheme: dark;
+      --paper: #10221f; --card: #182e2a; --ink: #f2f7ee; --subtle: #b8cec1; --border: #39574d;
+      --accent: #a5e8cf; --on-accent: #112d25; --pale: #263e35;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    main { max-width: 1370px; margin: auto; padding: clamp(.8rem, 3vw, 2.4rem); }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 4.8vw, 4rem); letter-spacing: -.055em; line-height: 1.02; }
+    h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+    p { max-width: 66ch; }
+    button, select, summary { cursor: pointer; }
+    button, select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border); border-radius: .7rem; padding: .45rem .75rem; min-height: 42px; }
+    button:hover, select:hover { border-color: var(--accent); }
+    button:disabled { opacity: .56; cursor: default; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+    .toolbar, .tools, .stage-header, .measurement { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+    .toolbar { justify-content: space-between; padding-bottom: .9rem; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 750; color: var(--accent); }
+    .toolbar .tools { justify-content: end; }
+    .icon { border-radius: 50%; width: 42px; padding: 0; font-weight: 750; }
+    .intro { padding: 1.55rem 0 1.25rem; }
+    .intro p { color: var(--subtle); margin-top: .55rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(250px, 1fr); gap: .85rem; align-items: start; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: .9rem; padding: 1rem; min-width: 0; }
+    .stage { padding: .6rem; }
+    .stage-header { justify-content: space-between; padding: .3rem .3rem .6rem; }
+    canvas { display: block; width: 100%; aspect-ratio: 16/9; background: var(--plot); border-radius: .6rem; }
+    .measurement { align-items: baseline; margin: .65rem .3rem .2rem; }
+    .measurement strong { color: var(--accent); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+    .rail, .results { display: grid; gap: .75rem; }
+    .rail .panel > *, .results .panel > * { margin-bottom: .45rem; }
+    .rail .panel > :last-child, .results .panel > :last-child { margin-bottom: 0; }
+    .results { margin-top: .85rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    label, legend { font-weight: 650; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 35px; }
+    fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+    .choices label { display: flex; align-items: start; gap: .45rem; font-weight: 450; margin: .45rem 0; }
+    [role="status"]:empty { display: none; }
+    [role="status"] { color: var(--accent); font-weight: 600; }
+    details > summary { color: var(--accent); font-weight: 700; }
+    details p { margin-top: .5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th, td { text-align: left; border-bottom: 1px solid var(--border); padding: .35rem; }
+    td { font-variant-numeric: tabular-nums; }
+    .small { color: var(--subtle); font-size: .9rem; }
+    @media (max-width: 760px) { .layout, .results { grid-template-columns: 1fr; } h1 {font-size: 2.4rem;} }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="toolbar">
+      <span class="brand">SharpStudy Discovery Labs</span>
+      <div class="tools">
+        <select id="choose" aria-label="Choose a Discovery Lab"></select>
+        <button class="icon" id="theme" type="button" aria-label="Switch theme">◐</button>
+        <button class="icon" id="helpButton" type="button" aria-label="Open experiment help" aria-expanded="false" aria-controls="help">?</button>
+      </div>
+    </header>
+    <section class="intro">
+      <h1 id="title"></h1>
+      <p id="question"></p>
+    </section>
+    <section class="panel" id="help" hidden>
+      <h2 tabindex="-1">How to investigate</h2>
+      <p>Make a prediction, change one variable, then record a trial. Compare the readings before opening the model explanation.</p>
+    </section>
+    <div class="layout">
+      <section class="panel stage" aria-label="Simulation">
+        <div class="stage-header">
+          <h2>Simulation</h2>
+          <div class="tools">
+            <button id="motion" type="button"></button>
+            <button id="voice" type="button">Listen to Malar</button>
+          </div>
+        </div>
+        <canvas id="scene" width="800" height="450" role="img"></canvas>
+        <p class="measurement"><span id="metric"></span><strong id="value"></strong></p>
+        <p id="voiceStatus" class="small" role="status"></p>
+      </section>
+      <div class="rail">
+        <section class="panel">
+          <h2>1. Predict</h2>
+          <p id="challenge"></p>
+          <label for="prediction">Enter your predicted setting</label>
+          <input id="prediction" type="number" style="width:100%; font:inherit; padding:.4rem; border:1px solid var(--border); border-radius:.45rem; background:var(--card); color:var(--ink)">
+        </section>
+        <section class="panel">
+          <h2>2. Run a trial</h2>
+          <label id="controlLabel" for="control"></label>
+          <input id="control" type="range">
+          <output id="setting" for="control"></output>
+          <div class="tools">
+            <button class="primary" id="record" type="button">Record trial</button>
+            <button id="reset" type="button">Reset</button>
+          </div>
+          <p id="trialStatus" role="status"></p>
+        </section>
+        <section class="panel">
+          <h2>Compare trials</h2>
+          <p class="small" id="empty">Record up to five distinct settings.</p>
+          <table id="table" hidden>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Result</th></tr></thead>
+            <tbody id="trials"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+    <div class="results">
+      <section class="panel">
+        <h2>3. Explain</h2>
+        <p id="transcript"></p>
+        <details><summary>Inspect the model</summary><p id="why"></p></details>
+      </section>
+      <section class="panel">
+        <fieldset class="choices">
+          <legend id="check"></legend>
+          <div id="answers"></div>
+        </fieldset>
+        <button class="primary" id="checkAnswer" type="button">Check explanation</button>
+        <p id="feedback" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script id="curriculum" type="application/json">[
+  {
+    "id": "transit",
+    "icon": "✦",
+    "title": "Find an Exoplanet",
+    "subject": "physics",
+    "grades": [
+      8,
+      9,
+      10
+    ],
+    "question": "How can a tiny dip in starlight reveal the size of a planet?",
+    "narration": "When a planet crosses in front of a star, it blocks a small fraction of the starlight. If the planet covers twice the star's area, the dip is twice as deep. Try doubling the planet's radius. The area, and therefore the deepest part of this idealized transit, becomes four times as large.",
+    "control": "Planet radius (% of star radius)",
+    "min": 5,
+    "max": 25,
+    "start": 10,
+    "step": 1,
+    "metric": "Deepest light dip",
+    "unit": "%",
+    "precision": 2,
+    "target": 4,
+    "challenge": "Find a radius that produces a 4% maximum dip.",
+    "why": "The model uses a uniformly bright star and a central transit. At maximum overlap, the blocked fraction is the ratio of the two disc areas, so depth (%) = 100 × (planet radius ÷ star radius)².",
+    "check": "If the radius doubles, how does the maximum dip change?",
+    "choices": [
+      "It doubles",
+      "It stays the same",
+      "It becomes four times as deep"
+    ],
+    "answer": 2,
+    "clip": "3c9052d2048f5fd9"
+  },
+  {
+    "id": "seismograph",
+    "icon": "≋",
+    "title": "Read a Seismogram",
+    "subject": "physics",
+    "grades": [
+      7,
+      8,
+      9
+    ],
+    "question": "Why do distant earthquake stations wait longer between two wave arrivals?",
+    "narration": "An earthquake sends out faster P waves and slower S waves. They leave together, but they arrive at different times. Both arrivals move later as the station gets farther away, and their separation grows too. Use the gap, rather than either clock reading alone, to estimate distance in this model.",
+    "control": "Distance from earthquake (km)",
+    "min": 30,
+    "max": 240,
+    "start": 60,
+    "step": 15,
+    "metric": "Gap between P and S",
+    "unit": "s",
+    "precision": 1,
+    "target": 10,
+    "challenge": "Find a station distance with a 10-second gap.",
+    "why": "In this simplified model, P waves travel at 6 km/s and S waves at 3 km/s. At 60 km they arrive at 10 s and 20 s. Real wave speeds vary with the material they travel through.",
+    "check": "What changes when you move the station farther away?",
+    "choices": [
+      "Both arrive later and the gap grows",
+      "Only the S wave arrives later",
+      "Both arrive later and the gap shrinks"
+    ],
+    "answer": 0,
+    "clip": "49165d494223a8ea"
+  },
+  {
+    "id": "bridge-load",
+    "icon": "⌁",
+    "title": "Balance a Bridge Load",
+    "subject": "physics",
+    "grades": [
+      7,
+      8,
+      9
+    ],
+    "question": "Which bridge support carries more of a moving load?",
+    "narration": "The two supports together carry the full load. When the load moves toward one support, that support carries more. A useful way to predict the split is to take moments about the opposite support. On this ideal bridge, a load halfway across gives equal reactions.",
+    "control": "Load distance from left support (m)",
+    "min": 0,
+    "max": 10,
+    "start": 3,
+    "step": 0.5,
+    "metric": "Right support reaction",
+    "unit": "N",
+    "precision": 0,
+    "target": 70,
+    "challenge": "Move the load until the right support carries 70 N.",
+    "why": "The span is 10 m and the load is 100 N. Taking moments about the left support gives right reaction × 10 m = 100 N × load distance. The reactions always add to 100 N. The model omits the weight of the bridge.",
+    "check": "What happens to the left reaction as the load moves right?",
+    "choices": [
+      "It increases",
+      "It decreases",
+      "It stays fixed"
+    ],
+    "answer": 1,
+    "clip": "5ea0595ed1a53ca6"
+  },
+  {
+    "id": "solar-tilt",
+    "icon": "☀",
+    "title": "Aim a Solar Panel",
+    "subject": "physics",
+    "grades": [
+      6,
+      7,
+      8
+    ],
+    "question": "How does tilting a solar panel change the sunlight it intercepts?",
+    "narration": "The panel collects the most direct light when its face points straight at the sun. As it turns away, the same rays spread across a wider surface and the panel intercepts fewer of them. The angle in this experiment is measured from the line perpendicular to the panel.",
+    "control": "Angle from panel normal (°)",
+    "min": 0,
+    "max": 90,
+    "start": 30,
+    "step": 5,
+    "metric": "Relative direct light",
+    "unit": "%",
+    "precision": 0,
+    "target": 50,
+    "challenge": "Tilt the setup until the panel collects half its maximum direct light.",
+    "why": "The direct-light model is 100 × cos(angle). At 60° the cosine is 0.5. This models light reaching the panel. Actual electrical output also depends on temperature, clouds and the panel itself.",
+    "check": "At which angle from the normal does the panel collect the most direct light?",
+    "choices": [
+      "90°",
+      "45°",
+      "0°"
+    ],
+    "answer": 2,
+    "clip": "91e3d3e7f5471a29"
+  },
+  {
+    "id": "storm-runoff",
+    "icon": "◈",
+    "title": "Design for Stormwater",
+    "subject": "physics",
+    "grades": [
+      5,
+      6,
+      7
+    ],
+    "question": "How much runoff can a neighbourhood prevent by adding permeable ground?",
+    "narration": "Rain on this model neighbourhood can soak into the ground or run into the drain. Paved areas let less rain through than permeable areas. Swap paving for rain gardens and compare the runoff after the same storm. Keeping rainfall fixed makes the comparison fair.",
+    "control": "Paved area (%)",
+    "min": 0,
+    "max": 100,
+    "start": 60,
+    "step": 10,
+    "metric": "Storm runoff",
+    "unit": "L",
+    "precision": 0,
+    "target": 360,
+    "challenge": "Keep runoff at 360 L during the same 1,000 L storm.",
+    "why": "The model assumes 85% of rain on paving and 15% on permeable ground becomes runoff. Total runoff is a weighted average. Real rates depend on soil, slope and storm conditions.",
+    "check": "Which measurement should stay fixed to compare two layouts fairly?",
+    "choices": [
+      "Total rain",
+      "Paved area",
+      "Runoff"
+    ],
+    "answer": 0,
+    "clip": "b5d092d543cdd6a2"
+  },
+  {
+    "id": "survey-bias",
+    "icon": "▦",
+    "title": "Catch a Biased Survey",
+    "subject": "maths",
+    "topic": "data",
+    "grades": [
+      7,
+      8,
+      9
+    ],
+    "question": "Can a large survey still give a misleading answer?",
+    "narration": "This town has two equally large neighbourhoods, but they have different preferences. If you survey mostly one neighbourhood, the combined result can lean toward that group. Change the balance of respondents while keeping the total fixed. A sample can be large and still be unrepresentative.",
+    "control": "Respondents from North (%)",
+    "min": 0,
+    "max": 100,
+    "start": 80,
+    "step": 5,
+    "metric": "Expected support in survey",
+    "unit": "%",
+    "precision": 0,
+    "target": 50,
+    "challenge": "Choose a respondent mix that matches the town-wide support of 50%.",
+    "why": "Support is 80% in North and 20% in South. The neighbourhoods are equal in size, so overall support is 50%. The graph shows expected survey support, with random sampling variation left out.",
+    "check": "Would doubling a survey that still samples mostly North fix this bias?",
+    "choices": [
+      "Yes, because every larger sample is fair",
+      "No, because the respondent mix is still skewed",
+      "Yes, because North and South have different opinions"
+    ],
+    "answer": 1,
+    "clip": "38dc60649500f4f3"
+  }
+]</script>
+  <script>
+const labs = JSON.parse(document.getElementById("curriculum").textContent);
+const byId = id => document.getElementById(id);
+const route = new URLSearchParams(location.search);
+const embedded = route.get("embedded") === "1" && parent !== window;
+const control = byId("control");
+const canvas = byId("scene");
+const ctx = canvas.getContext("2d");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const teal = "#85e5cb";
+const gold = "#ffd087";
+const blue = "#83b7ff";
+const pink = "#f1a9b9";
+const white = "#e8f7fc";
+const grid = "#34515b";
+const audio = new Audio();
+let lab;
+let frame = 0;
+let playing = !reducedMotion.matches;
+let trials = [];
+
+const models = {
+  transit: radius => radius ** 2 / 100,
+  seismograph: distance => distance / 6,
+  "bridge-load": distance => 10 * distance,
+  "solar-tilt": angle => 100 * Math.cos(angle * Math.PI / 180),
+  "storm-runoff": paved => 150 + 7 * paved,
+  "survey-bias": north => 20 + 0.6 * north,
+};
+const display = result => result.toFixed(lab.precision) + (lab.unit === "%" ? "%" : " " + lab.unit);
+const value = () => Number(control.value);
+const measure = setting => models[lab.id](setting);
+
+function text(value, x, y, fill = white, size = 21) {
+  ctx.fillStyle = fill;
+  ctx.font = "600 " + size + "px system-ui";
+  ctx.fillText(value, x, y);
+}
+function rect(x, y, width, height, fill) {
+  ctx.fillStyle = fill;
+  ctx.fillRect(x, y, width, height);
+}
+function line(points, color, width = 2) {
+  ctx.beginPath();
+  points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+function disc(x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function arrow(x, y, endX, endY, color, width = 4) {
+  if (x === endX && y === endY) return;
+  const angle = Math.atan2(endY - y, endX - x);
+  line([[x,y], [endX,endY]], color, width);
+  line([[endX-13*Math.cos(angle-.5), endY-13*Math.sin(angle-.5)], [endX,endY],
+    [endX-13*Math.cos(angle+.5), endY-13*Math.sin(angle+.5)]], color, width);
+}
+function graph(x, y, width, height) {
+  for (let row = 0; row <= 4; row++) line([[x,y + height * row / 4],[x + width,y + height * row / 4]], grid);
+  line([[x,y],[x,y+height],[x+width,y+height]], white);
+}
+
+const scenes = {
+  transit(radius, phase) {
+    const star = ctx.createRadialGradient(165, 166, 5, 173, 205, 100);
+    star.addColorStop(0, "#fff6bf");
+    star.addColorStop(.7, "#ffd282");
+    star.addColorStop(1, "#f3a258");
+    disc(173, 205, 100, star);
+    const x = 44 + 258 * phase;
+    line([[33,205],[317,205]], "#a96e4766");
+    disc(x, 205, radius, "#0a171e");
+    text("Planet crossing the star", 43, 380, gold);
+    graph(380, 108, 375, 230);
+    text("Relative brightness", 380, 72);
+    text("100%", 317, 122, white, 18);
+    text("92%", 327, 344, white, 18);
+    text("Time →", 660, 385);
+    function dip(t) {
+      const d = Math.abs(258 * (t - .5));
+      const r = radius;
+      const R = 100;
+      if (d >= R + r) return 0;
+      if (d <= R - r) return measure(r);
+      const overlap = R ** 2 * Math.acos((d*d + R*R - r*r) / (2*d*R))
+        + r ** 2 * Math.acos((d*d + r*r - R*R) / (2*d*r))
+        - .5 * Math.sqrt((-d+R+r)*(d+R-r)*(d-R+r)*(d+R+r));
+      return 100 * overlap / (Math.PI * R * R);
+    }
+    const points = Array.from({ length: 101 }, (_, n) => [380 + 3.75*n, 108 + 230*dip(n/100)/8]);
+    line(points, teal, 4);
+    disc(380 + 375*phase, 108 + 230*dip(phase)/8, 7, white);
+  },
+  seismograph(distance, phase) {
+    const elapsed = 85 * phase;
+    const x = seconds => 95 + 630 * seconds / 85;
+    const p = distance / 6;
+    const s = distance / 3;
+    text("Ideal station trace", 95, 52);
+    graph(95, 115, 630, 230);
+    const signal = (t, arrival, scale) => t < arrival ? 0 : scale * Math.sin((t-arrival)*3.2) * Math.exp(-(t-arrival)/5);
+    const points = Array.from({length: 241}, (_, n) => {
+      const t = 85*n/240;
+      return [x(t), 230 - signal(t,p, 28) - signal(t,s, 61)];
+    });
+    line(points, teal, 3);
+    line([[x(p),100],[x(p),345]], blue, 2);
+    line([[x(s),100],[x(s),345]], gold, 2);
+    text("P", x(p)-7, 91, blue);
+    text("S", x(s)-7, 91, gold);
+    line([[x(elapsed),115],[x(elapsed),345]], white, 1);
+    text("0 s", 91, 382);
+    text("85 s", 676, 382);
+  },
+  "bridge-load"(distance, phase) {
+    const x = 125 + 55 * distance;
+    const left = 100 - measure(distance);
+    const right = measure(distance);
+    text("10 m span", 341, 57);
+    rect(125, 229, 550, 21, "#7dabb3");
+    for (const support of [125,675]) {
+      line([[support-30,280],[support,250],[support+30,280],[support-30,280]], white, 4);
+    }
+    rect(x-30, 196, 60, 31, gold);
+    arrow(x, 96 + Math.sin(phase*2*Math.PI)*8, x, 186, gold);
+    text("100 N", Math.min(691, x-30), 81, gold);
+    arrow(125, 406, 125, 406-left, teal);
+    arrow(675, 406, 675, 406-right, teal);
+    text(left + " N", 147, 400, teal);
+    text(right + " N", 570, 400, teal);
+  },
+  "solar-tilt"(angle, phase) {
+    const rad = angle * Math.PI / 180;
+    text("Parallel rays", 45, 58, gold);
+    text("Panel", 640, 58, teal);
+    const cx = 470;
+    const cy = 222;
+    const dx = Math.sin(rad) * 132;
+    const dy = Math.cos(rad) * 132;
+    for (let n = -4; n <= 4; n++) {
+      const y = cy + n * 31;
+      const hits = Math.abs(y-cy) <= dy + .01;
+      const end = hits ? (dy > .01 ? cx + (y-cy) * dx / dy : cx) : 745;
+      line([[55,y],[end,y]], hits ? "#9c7c52" : grid, 2);
+      const dotX = 55 + (end-55) * ((phase*2 + n*.125 + 1) % 1);
+      disc(dotX,y,4,hits ? gold : blue);
+    }
+    line([[cx-dx,cy-dy],[cx+dx,cy+dy]], teal, 13);
+    line([[cx,cy],[cx - 106*Math.cos(rad),cy+106*Math.sin(rad)]], white, 2);
+    text("Normal", cx-132*Math.cos(rad)-40, cy+127*Math.sin(rad), white);
+    text("The panel catches fewer rays as it turns edge-on.", 47, 410);
+  },
+  "storm-runoff"(paved, phase) {
+    const x = 78 + 560*paved/100;
+    text("Rainfall held constant", 74, 58);
+    rect(78,238,x-78,75,"#697481");
+    rect(x,238,638-x,75,"#386b56");
+    for (let slot = 0; slot < 20; slot++) {
+      const dropX = 90 + 28*slot;
+      const dropY = 74 + ((phase*2 + (slot * .31) % 1) % 1)*153;
+      line([[dropX, dropY], [dropX-4, dropY+12]], blue, 3);
+    }
+    text("Paving", 79, 354);
+    text("Permeable ground", 446, 354);
+    const runoff = measure(paved);
+    rect(670, 92, 65, 221, grid);
+    rect(670, 313 - 221*runoff/1000, 65, 221*runoff/1000, teal);
+    text("Drain", 665, 354, teal);
+    text("1,000 L", 659, 74, blue, 17);
+  },
+  "survey-bias"(north, phase) {
+    text("Who answers the survey?", 65, 63);
+    for (let i = 0; i < 100; i++) {
+      const x = 80 + (i%10)*25;
+      const y = 126 + Math.floor(i/10)*24;
+      disc(x,y, i === Math.floor(phase*100) ? 10 : 7, i < north ? blue : pink);
+    }
+    text("North", 74, 396, blue);
+    text("South", 195, 396, pink);
+    graph(410, 115, 308, 224);
+    line([[410,227],[718,227]], gold);
+    text("Town 50%", 592, 218, gold, 17);
+    const h = 2.24 * measure(north);
+    rect(495, 339-h, 82, h, teal);
+    text("Expected survey support", 409, 65);
+    text("0%", 377, 344, white, 15);
+    text("100%", 359, 121, white, 15);
+  },
+};
+
+function paint(time = 0) {
+  rect(0,0,800,450,"#101f29");
+  scenes[lab.id](value(), playing ? (time % 8500) / 8500 : .5);
+}
+function repaint(time) {
+  paint(time);
+  frame = requestAnimationFrame(repaint);
+}
+function setMotion(next) {
+  playing = next;
+  cancelAnimationFrame(frame);
+  byId("motion").textContent = playing ? "Pause animation" : "Play animation";
+  if (playing) frame = requestAnimationFrame(repaint);
+  else paint();
+}
+function changeSetting() {
+  byId("setting").textContent = control.value;
+  byId("value").textContent = display(measure(value()));
+  canvas.setAttribute("aria-label", lab.control + ": " + control.value + ". " + lab.metric + ": " + byId("value").textContent + ".");
+  if (!playing) paint();
+}
+function stopVoice() {
+  audio.pause();
+  byId("voice").textContent = "Listen to Malar";
+}
+function resetTrials() {
+  trials = [];
+  byId("trials").replaceChildren();
+  byId("table").hidden = true;
+  byId("empty").hidden = false;
+  byId("trialStatus").textContent = "";
+  byId("feedback").textContent = "";
+  byId("prediction").value = "";
+}
+function openLab(next) {
+  stopVoice();
+  resetTrials();
+  lab = next;
+  byId("choose").value = lab.id;
+  for (const key of ["title", "question", "challenge", "metric", "why", "check"]) byId(key).textContent = lab[key];
+  byId("transcript").textContent = lab.narration;
+  byId("controlLabel").textContent = lab.control;
+  byId("voiceStatus").textContent = "";
+  byId("voice").disabled = location.protocol === "file:";
+  if (location.protocol === "file:") byId("voiceStatus").textContent = "The full explanation is available below. Malar audio plays on SharpStudy.";
+  for (const input of [control, byId("prediction")]) {
+    input.min = lab.min;
+    input.max = lab.max;
+    input.step = lab.step;
+  }
+  control.value = lab.start;
+  byId("answers").replaceChildren(...lab.choices.map((choice, index) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "answer";
+    input.value = index;
+    label.append(input, choice);
+    return label;
+  }));
+  changeSetting();
+  setMotion(playing);
+}
+
+const siteMode = route.get("theme");
+function theme(dark) {
+  document.documentElement.dataset.mode = dark ? "dark" : "light";
+  const name = "Switch to " + (dark ? "light" : "dark") + " mode";
+  byId("theme").textContent = dark ? "☀" : "☾";
+  byId("theme").setAttribute("aria-label", name);
+  byId("theme").title = name;
+}
+theme(siteMode ? siteMode === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+byId("theme").addEventListener("click", () => theme(document.documentElement.dataset.mode !== "dark"));
+byId("helpButton").addEventListener("click", () => {
+  const help = byId("help");
+  help.hidden = !help.hidden;
+  byId("helpButton").setAttribute("aria-expanded", String(!help.hidden));
+  byId("helpButton").setAttribute("aria-label", help.hidden ? "Open experiment help" : "Close experiment help");
+  if (!help.hidden) help.querySelector("h2").focus();
+});
+byId("choose").replaceChildren(...labs.map(item => new Option(item.title, item.id)));
+byId("choose").addEventListener("change", event => {
+  const next = labs.find(item => item.id === event.currentTarget.value);
+  if (!next) return;
+  if (embedded) parent.postMessage({ source: "sharpstudy-lab", lab: next.id }, location.origin);
+  else openLab(next);
+});
+byId("record").addEventListener("click", () => {
+  const setting = value();
+  const result = measure(setting);
+  const status = byId("trialStatus");
+  if (trials.includes(setting)) { status.textContent = "Try another setting to compare results."; return; }
+  if (trials.length >= 5) { status.textContent = "Five trials are recorded. Reset to start a new comparison."; return; }
+  trials.push(setting);
+  const row = byId("trials").insertRow();
+  row.insertCell().textContent = setting;
+  row.insertCell().textContent = display(result);
+  byId("table").hidden = false;
+  byId("empty").hidden = true;
+  const prediction = byId("prediction");
+  const targetReached = Math.abs(result - lab.target) < 0.001;
+  status.textContent = targetReached
+    ? "Target reached." + (prediction.value ? (Number(prediction.value) === setting ? " Your prediction matched." : " Compare it with your prediction.") : "")
+    : "Trial recorded. The result is " + (result < lab.target ? "below" : "above") + " the target.";
+});
+byId("reset").addEventListener("click", () => {
+  resetTrials();
+  control.value = lab.start;
+  for (const radio of byId("answers").querySelectorAll("input")) radio.checked = false;
+  changeSetting();
+});
+control.addEventListener("input", changeSetting);
+byId("motion").addEventListener("click", () => setMotion(!playing));
+reducedMotion.addEventListener("change", () => setMotion(!reducedMotion.matches));
+byId("checkAnswer").addEventListener("click", () => {
+  const choice = document.querySelector('input[name="answer"]:checked');
+  byId("feedback").textContent = !choice ? "Choose an explanation."
+    : Number(choice.value) === lab.answer ? "Correct. " + lab.why : "Try again. Compare two trials, then check your explanation.";
+});
+byId("voice").addEventListener("click", async () => {
+  if (!audio.paused) { stopVoice(); return; }
+  byId("voiceStatus").textContent = "";
+  const next = new URL("../lab-audio/malar/" + lab.clip + ".mp3", location.href).href;
+  if (audio.src !== next) audio.src = next;
+  audio.currentTime = 0;
+  try { await audio.play(); byId("voice").textContent = "Stop narration"; }
+  catch { byId("voiceStatus").textContent = "Malar audio could not play. You can read the explanation below."; }
+});
+audio.addEventListener("ended", stopVoice);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoice(); });
+openLab(labs.find(item => item.id === route.get("lab")) ?? labs[0]);
+if (embedded) {
+  const report = () => parent.postMessage({ source: "sharpstudy-lab", height: Math.ceil(document.querySelector("main").getBoundingClientRect().height) }, location.origin);
+  new ResizeObserver(report).observe(document.querySelector("main"));
+  report();
+}
+
+  </script>
+</body>
+</html>
