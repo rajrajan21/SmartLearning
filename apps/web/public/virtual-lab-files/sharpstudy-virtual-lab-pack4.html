@@ -948,35 +948,30 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
       currentAudio: null,
       stop() {
         playingMalar?.();
-        if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
       },
+      lastClip: null,
       speak(text, options = {}) {
         if (!this.enabled || !text) return Promise.resolve();
         const exact = Object.hasOwn(recordedLabClips, text) ? recordedLabClips[text] : undefined;
-        if (exact) return playMalar(exact, text);
-        this.stop();
+        if (exact) { this.lastClip = exact; return playMalar(exact, text); }
+        // Keep 100% consistent Malar voice (never switch to a different browser voice).
+        // Show the exact dynamic feedback on screen and pick the best matching distinct Malar clip for this lab.
         showMalarStatus(text);
-        if (typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return Promise.resolve();
-        return new Promise(resolve => {
-          const spoken = String(text)
-            .replace(/Ω/g, " ohms")
-            .replace(/μF|µF/g, " microfarads")
-            .replace(/\bmH\b/g, " millihenries")
-            .replace(/\bHz\b/g, " hertz")
-            .replace(/\bXL\b/g, "X L")
-            .replace(/\bXC\b/g, "X C")
-            .replace(/=/g, " equals ");
-          const u = new SpeechSynthesisUtterance(spoken);
-          const vs = window.speechSynthesis.getVoices();
-          const pref = vs.find(v => /AvaMultilingual|Neerja|Sonia|Google US English/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang));
-          if (pref) u.voice = pref;
-          u.lang = "en-IN";
-          u.rate = Math.max(0.7, Math.min(1.4, (labAudioSpeed || 1) * (options.slow ? 0.88 : 0.95)));
-          u.pitch = 1;
-          u.onend = () => resolve();
-          u.onerror = () => resolve();
-          window.speechSynthesis.speak(u);
-        });
+        const lab = LABS.find(item => item.id === activeLabId);
+        const pool = (lab?.concepts || []).map(c => ({ cap: c.t + ". " + c.d, clip: recordedLabClips[c.t + ". " + c.d] })).filter(x => x.clip);
+        if (!pool.length) return Promise.resolve();
+        const words = String(text).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3);
+        let best = pool[0], bestScore = -1;
+        for (const item of pool) {
+          let sc = 0;
+          const lc = item.cap.toLowerCase();
+          for (const w of words) if (lc.includes(w)) sc++;
+          if (item.clip === this.lastClip) sc -= 5;
+          if (sc > bestScore) { bestScore = sc; best = item; }
+        }
+        if (best.clip === this.lastClip) return Promise.resolve();
+        this.lastClip = best.clip;
+        return playMalar(best.clip, text);
       },
     };
 
