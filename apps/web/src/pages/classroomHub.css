@@ -29,7 +29,7 @@
   font-size: var(--hub-title-size, clamp(1.3rem, 2.2vw, 1.65rem)); line-height: 1.2; margin: 0; font-weight: 800;
 }
 .ch-topbar p { margin: 0; color: var(--muted); font-size: .9rem; }
-.ch-layout { display: grid; grid-template-columns: var(--hub-sidebar-w, 270px) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.ch-layout { display: grid; grid-template-columns: max(var(--hub-sidebar-w, 270px), 316px) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 .ch-sidebar {
   position: sticky; top: .75rem;
   display: grid; gap: 1rem; padding: 1.1rem 1rem;
@@ -53,10 +53,10 @@
 .ch-board-list { display: grid; gap: .5rem; }
 .ch-board-pill {
   display: flex; align-items: center; justify-content: space-between; gap: .5rem;
-  width: 100%; text-align: left;
-  padding: .68rem 1rem; border-radius: 999px;
+  width: 100%; text-align: left; white-space: nowrap;
+  padding: .65rem .9rem; border-radius: 999px;
   border: 1.5px solid transparent; background: transparent;
-  color: var(--brand); font: inherit; font-size: .92rem; font-weight: 750;
+  color: var(--brand); font: inherit; font-size: .88rem; font-weight: 750;
   cursor: pointer; transition: background .15s, box-shadow .15s, color .15s;
 }
 .ch-board-pill:hover { background: color-mix(in srgb, var(--brand) 8%, transparent); }
@@ -70,7 +70,7 @@
   color: var(--muted); cursor: default; font-weight: 650;
 }
 .ch-board-pill.soon:hover { background: transparent; }
-.ch-soon-tag { font-size: .72rem; font-weight: 700; color: var(--muted); }
+.ch-soon-tag { font-size: .72rem; font-weight: 700; color: var(--muted); flex: none; white-space: nowrap; }
 
 /* Class 4-column tile grid matching BoardRail */
 .ch-class-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
