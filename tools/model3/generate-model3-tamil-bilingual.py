@@ -29,9 +29,10 @@ import sys
 import tempfile
 import time
 import unicodedata
+import urllib.request
 from pathlib import Path
 
-import edge_tts
+EDGE_TTS_URL = os.environ.get("EDGE_TTS_URL", "http://127.0.0.1:18181/speak")
 
 AUDIO_DIR = Path(os.environ.get("AUDIO_DIR", "/srv/studysmart/audio"))
 FILES_DIR = AUDIO_DIR / "files"
@@ -155,15 +156,22 @@ def split_bilingual_segments(text: str) -> list[tuple[str, str]]:
     return segments
 
 
-async def synth_segment_mp3(text: str, voice: str) -> bytes:
-    com = edge_tts.Communicate(text, voice, rate=RATE_STR)
-    buf = bytearray()
-    async for ch in com.stream():
-        if ch["type"] == "audio":
-            buf += ch["data"]
-    if len(buf) < 200:
+def _fetch_segment_mp3(text: str, voice: str) -> bytes:
+    payload = json.dumps({"text": text, "voice": voice, "speed": SPEED}).encode("utf-8")
+    req = urllib.request.Request(
+        EDGE_TTS_URL,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=35) as resp:
+        data = resp.read()
+    if len(data) < 200:
         raise RuntimeError(f"Empty audio from {voice} for: {text[:40]}")
-    return bytes(buf)
+    return data
+
+
+async def synth_segment_mp3(text: str, voice: str) -> bytes:
+    return await asyncio.to_thread(_fetch_segment_mp3, text, voice)
 
 
 def stitch_segments_to_mp3(seg_mp3s: list[bytes]) -> tuple[bytes, int]:
