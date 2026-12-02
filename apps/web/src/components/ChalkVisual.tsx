@@ -314,12 +314,12 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
               const col = colMap[m.color];
               const isPast = m.beat < beatIdx || (!playing && (beatProg >= 1 || (beatProg <= 0.01 && m.beat === beatIdx)));
               if (m.beat > beatIdx && !isPast) return null;
-              // Draw each mark briskly in lockstep with the narration so the chalk completes while the teacher explains it
+              // Draw each mark smoothly across the full spoken beat so chalk stays in lockstep with the voice
               const sameBeat = visual.marks!.filter((x) => x.beat === m.beat);
               const posInBeat = Math.max(0, sameBeat.indexOf(m));
               const totalInBeat = Math.max(1, sameBeat.length);
-              const sliceStart = (posInBeat / totalInBeat) * 0.36;
-              const sliceSpan = Math.max(0.22, 0.42 / Math.sqrt(totalInBeat));
+              const sliceStart = totalInBeat === 1 ? 0.04 : (posInBeat / totalInBeat) * 0.62;
+              const sliceSpan = Math.max(0.24, 0.36 / Math.sqrt(totalInBeat));
               const prog = isPast ? 1 : Math.max(0, Math.min(1, (beatProg - sliceStart) / sliceSpan));
               if (!isPast && prog <= 0.01) return null;
               if (m.shape === "rect") {
@@ -335,8 +335,22 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
               if (m.shape === "polygon") {
                 return <polygon key={idx} points={m.points.map((pt) => pt.join(",")).join(" ")} fill={col} fillOpacity={0.15 * prog} stroke={col} strokeWidth="3.5" strokeLinejoin="round" {...dash(prog, 900)} />;
               }
+              // Auto-center labels placed at a rect's horizontal midpoint or canvas title center, and prevent right-edge clipping
+              const rects = visual.marks!.filter((r): r is Extract<NonNullable<Model3Visual["marks"]>[number], { shape: "rect" }> => r.shape === "rect");
+              const insideRect = rects.find((r) => m.x >= r.x - 4 && m.x <= r.x + r.width + 4 && m.y >= r.y - 4 && m.y <= r.y + r.height + 10);
+              const isCenteredInRect = Boolean(insideRect && Math.abs(m.x - (insideRect.x + insideRect.width / 2)) <= 36);
+              const isCanvasCenter = Math.abs(m.x - 360) <= 14 && (m.y <= 38 || m.y >= 165);
+              const fontSize = m.text.length > 38 ? 12.5 : m.text.length > 26 ? 13.5 : 15;
+              const estW = m.text.length * (fontSize * 0.54);
+              let anchor: "start" | "middle" | "end" = isCenteredInRect || isCanvasCenter ? "middle" : "start";
+              let tx = m.x;
+              if (anchor === "middle") {
+                tx = Math.max(estW / 2 + 8, Math.min(712 - estW / 2, tx));
+              } else if (tx + estW > 712) {
+                tx = Math.max(8, 712 - estW);
+              }
               return (
-                <text key={idx} x={m.x} y={m.y} fill={col} fontSize="15" fontWeight="700" className="m3-svg-chalk" opacity={prog}>
+                <text key={idx} x={tx} y={Math.max(16, Math.min(204, m.y))} textAnchor={anchor} fill={col} fontSize={fontSize} fontWeight="700" className="m3-svg-chalk" opacity={prog}>
                   {m.text}
                 </text>
               );
@@ -417,7 +431,7 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
             <rect x="373" y="20" width="305" height="172" rx="12" fill="rgba(74,222,128,0.12)" stroke={cGreen} strokeWidth="2.5" opacity={p1} />
             <text x="525" y="48" textAnchor="middle" fill={cGreen} fontSize="15" fontWeight="800" className="m3-svg-chalk">✅ Correct Rule</text>
             {(visual.pairs?.length ? visual.pairs : [[items[0] || "Watch units", items[1] || "Verify every step"]]).slice(0, 3).map(([left, right], i) => (
-              <g key={i} opacity={i === 0 ? p0 : p1}>
+              <g key={i} opacity={i === 0 ? p0 : i === 1 ? p1 : p2}>
                 <text x="60" y={84 + i * 36} fill={cInk} fontSize="13" fontWeight="600">{`• ${(left ?? "").slice(0, 34)}`}</text>
                 <text x="392" y={84 + i * 36} fill={cGreen} fontSize="13" fontWeight="700">{`✓ ${(right ?? "").slice(0, 34)}`}</text>
               </g>
