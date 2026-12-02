@@ -38,22 +38,25 @@ export function BottomNav() {
   const labels = app || s.get("ui.bottomNav.showLabels") !== false;
   const reviseInNotebook = s.get("notebook.enabled") === true && s.get("notebook.embedRevise") === true;
 
-  // Primary 1-tap bottom bar tabs: Home, Subjects, E-Library, GK (+ More sheet for everything else)
-  const primary: NavItem[] = [
+  // Primary 5 thumb-friendly tabs: Home, Subjects, Sharp Classroom (center spotlight), E-Library, More
+  const primary: (NavItem & { centre?: boolean })[] = [
     { href: "/", icon: "🏠", label: ui("home", s.lang), on: loc === "/" },
     { href: subjects, icon: "📚", label: ui("navSubjects", s.lang), on: loc.startsWith(`/${board}/`) },
   ];
+  if (s.get("feature.classroom") === true) {
+    primary.push({ href: "/classroom", icon: "🎓", label: s.lang === "ta" ? "வகுப்பறை" : "Classroom", on: loc.startsWith("/classroom"), centre: true });
+  }
   if (s.get("feature.library") === true && s.get("library.nav.show") !== false) {
     primary.push({ href: "/library", icon: "📖", label: lt("title", s.lang), on: loc.startsWith("/library") });
-  }
-  if (s.get("feature.gk") === true && s.get("gk.nav.show") !== false) {
-    primary.push({ href: "/gk", icon: "💡", label: s.text("gk.tab.label") || gt("title", s.lang), on: loc.startsWith("/gk") });
   }
 
   // All remaining enabled desktop sections inside the slide-up More sheet (zero missing items on mobile)
   const moreItems: NavItem[] = [];
-  if (s.get("feature.classroom") === true) {
-    moreItems.push({ href: "/classroom", icon: "🎓", label: ui("classroomTitle", s.lang), on: loc.startsWith("/classroom") });
+  if (s.get("feature.gk") === true && s.get("gk.nav.show") !== false) {
+    moreItems.push({ href: "/gk", icon: "💡", label: s.text("gk.tab.label") || gt("title", s.lang), on: loc.startsWith("/gk") });
+  }
+  if (mastery && s.get("mastery.revision.enabled") === true && !reviseInNotebook) {
+    moreItems.push({ href: "/revise", icon: "✏️", label: s.lang === "ta" ? "பயிற்சி" : "Practice & Revise", on: loc.startsWith("/revise") });
   }
   if (s.get("feature.virtualLab") === true) {
     moreItems.push({ href: "/virtual-lab", icon: "⚗️", label: ui("virtualLab", s.lang), on: loc.startsWith("/virtual-lab") });
@@ -63,9 +66,6 @@ export function BottomNav() {
   }
   if (s.get("notebook.enabled") === true && s.get("feature.lessons") === true) {
     moreItems.push({ href: "/notebook", icon: "📓", label: ui("navNotebook", s.lang), on: loc.startsWith("/notebook") });
-  }
-  if (mastery && s.get("mastery.revision.enabled") === true && !reviseInNotebook) {
-    moreItems.push({ href: "/revise", icon: "🔁", label: ui("navRevise", s.lang), on: loc.startsWith("/revise") });
   }
   if (mastery && s.get("mastery.progressPage") === true) {
     moreItems.push({ href: "/progress", icon: "⭐", label: ui("myProgress", s.lang), on: loc.startsWith("/progress") });
@@ -108,7 +108,7 @@ export function BottomNav() {
       <nav className={`tabbar${app ? " app-tabs" : ""} noprint`} aria-label={ui("navMain", s.lang)}>
         <ul>
           {primary.map((i) => (
-            <li key={i.href}>
+            <li key={i.href} className={i.centre ? "centre" : undefined}>
               <Link href={i.href} aria-current={i.on ? "page" : undefined} aria-label={labels ? undefined : i.label} className={i.on ? "on" : ""}>
                 <span className="tb-icon" aria-hidden="true">{i.icon}</span>
                 {labels && <span className="tb-label">{i.label}</span>}
