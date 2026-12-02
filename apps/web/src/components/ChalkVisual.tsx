@@ -21,10 +21,12 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
   const cInk = lightBoard ? "#0f172a" : "#f1f5f9";
   const cMuted = lightBoard ? "#64748b" : "#94a3b8";
 
-  // Overall reveal progress (instant if paused/scrubbed; draws briskly in sync with start of each beat so visuals never lag audio)
-  const p0 = !playing && beatProg >= 1 ? 1 : beatIdx > 0 ? 1 : Math.min(1, beatProg * 1.9);
-  const p1 = !playing && beatProg >= 1 ? 1 : beatIdx > 1 ? 1 : beatIdx === 1 ? Math.min(1, beatProg * 1.9) : 0.22;
-  const p2 = !playing && beatProg >= 1 ? 1 : beatIdx >= 2 ? Math.min(1, beatProg * 1.9) : beatIdx === 1 ? 0.25 : 0.14;
+  // Overall reveal progress (show current beat cleanly when paused at start/end; animate briskly while playing)
+  const pausedAtStart = !playing && beatProg <= 0.01;
+  const p0 = !playing && (beatProg >= 1 || pausedAtStart) ? 1 : beatIdx > 0 ? 1 : Math.min(1, beatProg * 1.9);
+  const p1 = !playing && beatProg >= 1 ? 1 : beatIdx > 1 ? 1 : beatIdx === 1 ? (pausedAtStart ? 1 : Math.min(1, beatProg * 1.9)) : 0.22;
+  const p2 = !playing && beatProg >= 1 ? 1 : beatIdx >= 2 ? (pausedAtStart ? 1 : Math.min(1, beatProg * 1.9)) : beatIdx === 1 ? 0.25 : 0.14;
+  const p3 = !playing && beatProg >= 1 ? 1 : beatIdx >= 3 ? (pausedAtStart ? 1 : Math.min(1, beatProg * 1.9)) : beatIdx === 2 ? 0.35 : 0.14;
 
   const items = visual.items?.length ? visual.items : ["Concept", "Rule", "Example"];
   const title = visual.title || "";
@@ -282,7 +284,7 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
             {visual.marks.map((m, idx) => {
               const colMap = { green: cGreen, yellow: cYellow, cyan: cCyan, pink: cPink, white: cInk } as const;
               const col = colMap[m.color];
-              const isPast = m.beat < beatIdx || (!playing && beatProg >= 1);
+              const isPast = m.beat < beatIdx || (!playing && (beatProg >= 1 || (beatProg <= 0.01 && m.beat === beatIdx)));
               if (m.beat > beatIdx && !isPast) return null;
               // Draw each mark briskly in lockstep with the narration so the chalk completes while the teacher explains it
               const sameBeat = visual.marks!.filter((x) => x.beat === m.beat);
@@ -316,23 +318,46 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
 
         {visual.kind === "geometry-angles" && (
           <g>
+            {/* 1. Acute (< 90°) */}
             <g opacity={p0 > 0.05 ? 1 : 0.25}>
-              <line x1="60" y1="150" x2="180" y2="150" stroke={cGreen} strokeWidth="3.5" {...dash(p0, 140)} />
-              <line x1="60" y1="150" x2="145" y2="70" stroke={cGreen} strokeWidth="3.5" {...dash(p0, 140)} />
-              <path d="M 105 150 A 45 45 0 0 0 92 118" fill="none" stroke={cYellow} strokeWidth="2.5" />
-              <text x="120" y="182" textAnchor="middle" fill={cGreen} fontSize="14" fontWeight="700" className="m3-svg-chalk">Acute (&lt; 90°)</text>
+              <line x1="26" y1="142" x2="116" y2="142" stroke={cGreen} strokeWidth="3.2" {...dash(p0, 110)} />
+              <line x1="26" y1="142" x2="92" y2="74" stroke={cGreen} strokeWidth="3.2" {...dash(p0, 110)} />
+              <path d="M 60 142 A 34 34 0 0 0 50 117" fill="none" stroke={cYellow} strokeWidth="2.4" />
+              <text x="70" y="174" textAnchor="middle" fill={cGreen} fontSize="13" fontWeight="700" className="m3-svg-chalk">Acute</text>
+              <text x="70" y="192" textAnchor="middle" fill={cInk} fontSize="11.5">&lt; 90°</text>
             </g>
+            {/* 2. Right (= 90°) */}
             <g opacity={p1 > 0.1 ? 1 : 0.25}>
-              <line x1="290" y1="150" x2="410" y2="150" stroke={cCyan} strokeWidth="3.5" {...dash(p1, 140)} />
-              <line x1="290" y1="150" x2="290" y2="45" stroke={cCyan} strokeWidth="3.5" {...dash(p1, 140)} />
-              <rect x="290" y="128" width="22" height="22" fill="none" stroke={cYellow} strokeWidth="2.5" />
-              <text x="350" y="182" textAnchor="middle" fill={cCyan} fontSize="14" fontWeight="700" className="m3-svg-chalk">Right (= 90°)</text>
+              <line x1="176" y1="142" x2="258" y2="142" stroke={cCyan} strokeWidth="3.2" {...dash(p1, 100)} />
+              <line x1="176" y1="142" x2="176" y2="58" stroke={cCyan} strokeWidth="3.2" {...dash(p1, 100)} />
+              <rect x="176" y="122" width="20" height="20" fill="none" stroke={cYellow} strokeWidth="2.4" />
+              <text x="212" y="174" textAnchor="middle" fill={cCyan} fontSize="13" fontWeight="700" className="m3-svg-chalk">Right</text>
+              <text x="212" y="192" textAnchor="middle" fill={cInk} fontSize="11.5">= 90°</text>
             </g>
+            {/* 3. Obtuse (90°–180°) */}
             <g opacity={p2 > 0.1 ? 1 : 0.25}>
-              <line x1="560" y1="150" x2="670" y2="150" stroke={cPink} strokeWidth="3.5" {...dash(p2, 140)} />
-              <line x1="560" y1="150" x2="495" y2="68" stroke={cPink} strokeWidth="3.5" {...dash(p2, 140)} />
-              <path d="M 602 150 A 42 42 0 0 0 534 117" fill="none" stroke={cYellow} strokeWidth="2.5" />
-              <text x="580" y="182" textAnchor="middle" fill={cPink} fontSize="14" fontWeight="700" className="m3-svg-chalk">Obtuse (&gt; 90°)</text>
+              <line x1="342" y1="142" x2="416" y2="142" stroke={cPink} strokeWidth="3.2" {...dash(p2, 90)} />
+              <line x1="342" y1="142" x2="294" y2="76" stroke={cPink} strokeWidth="3.2" {...dash(p2, 95)} />
+              <path d="M 374 142 A 32 32 0 0 0 323 116" fill="none" stroke={cYellow} strokeWidth="2.4" />
+              <text x="355" y="174" textAnchor="middle" fill={cPink} fontSize="13" fontWeight="700" className="m3-svg-chalk">Obtuse</text>
+              <text x="355" y="192" textAnchor="middle" fill={cInk} fontSize="11.5">90°–180°</text>
+            </g>
+            {/* 4. Straight (= 180°) */}
+            <g opacity={p2 > 0.1 ? 1 : 0.25}>
+              <line x1="444" y1="142" x2="556" y2="142" stroke={cYellow} strokeWidth="3.2" {...dash(p2, 120)} />
+              <circle cx="500" cy="142" r="4" fill={cInk} />
+              <path d="M 526 142 A 26 26 0 0 0 474 142" fill="none" stroke={cGreen} strokeWidth="2.4" />
+              <text x="500" y="174" textAnchor="middle" fill={cYellow} fontSize="13" fontWeight="700" className="m3-svg-chalk">Straight</text>
+              <text x="500" y="192" textAnchor="middle" fill={cInk} fontSize="11.5">= 180°</text>
+            </g>
+            {/* 5. Reflex (180°–360°) — outer large-arc clearly shown */}
+            <g opacity={p3 > 0.1 ? 1 : 0.25}>
+              <line x1="636" y1="112" x2="698" y2="112" stroke={cPink} strokeWidth="3.2" {...dash(p3, 75)} />
+              <line x1="636" y1="112" x2="594" y2="152" stroke={cPink} strokeWidth="3.2" {...dash(p3, 75)} />
+              <circle cx="636" cy="112" r="4" fill={cInk} />
+              <path d="M 664 112 A 28 28 0 1 0 616 132" fill="none" stroke={cCyan} strokeWidth="2.8" />
+              <text x="640" y="174" textAnchor="middle" fill={cCyan} fontSize="13" fontWeight="700" className="m3-svg-chalk">Reflex</text>
+              <text x="640" y="192" textAnchor="middle" fill={cInk} fontSize="11.5">180°–360°</text>
             </g>
           </g>
         )}

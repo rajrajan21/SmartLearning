@@ -91,6 +91,33 @@ function ChalkLab({ step, previous, onContinue }: { step: Model3Step; previous?:
   );
 }
 
+const TOPIC_STOP = new Set(["and", "the", "of", "in", "to", "a", "an", "with", "for", "on", "by", "from", "its", "them", "their", "daily", "life", "using", "into"]);
+
+function findInitialStepForTopic(lesson: Model3Lesson, topic?: string): { level: LevelKey; stepIdx: number } {
+  if (!topic || topic === "whole-chapter" || topic === "full-chapter-lesson") return { level: "1", stepIdx: 0 };
+  const tokens = topic.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !TOPIC_STOP.has(w));
+  if (!tokens.length) return { level: "1", stepIdx: 0 };
+  let best: { level: LevelKey; stepIdx: number; score: number } = { level: "1", stepIdx: 0, score: 0 };
+  for (const lvl of ["1", "2"] as const) {
+    const arr = lesson.levels[lvl] || [];
+    arr.forEach((st, idx) => {
+      if (isLessonReview(st)) return;
+      const head = `${st.id} ${st.pill} ${st.visual?.title || ""}`.toLowerCase();
+      const body = `${st.textbookBox?.ref || ""} ${st.textbookBox?.concept || ""}`.toLowerCase();
+      let score = 0;
+      for (const tok of tokens) {
+        const stem = tok.replace(/(ing|ed|es|s)$/, "");
+        if (head.includes(tok)) score += 4;
+        else if (stem.length >= 3 && head.includes(stem)) score += 3;
+        if (body.includes(tok)) score += 2;
+        else if (stem.length >= 3 && body.includes(stem)) score += 1;
+      }
+      if (score > best.score) best = { level: lvl, stepIdx: idx, score };
+    });
+  }
+  return best.score > 0 ? { level: best.level, stepIdx: best.stepIdx } : { level: "1", stepIdx: 0 };
+}
+
 export function TextbookPlayer({
   lesson,
   topic,
@@ -109,9 +136,18 @@ export function TextbookPlayer({
   review?: { questions: ReactNode; tamil?: boolean };
 }) {
   const s = useSettings();
-  const [level, setLevel] = useState<LevelKey>("1");
+  const initialPos = useMemo(() => findInitialStepForTopic(lesson, topic), [lesson, topic]);
+  const [level, setLevel] = useState<LevelKey>(initialPos.level);
   const [tab, setTab] = useState<LessonTab>("lesson");
-  const [stepIdx, setStepIdx] = useState(0);
+  const [stepIdx, setStepIdx] = useState(initialPos.stepIdx);
+  useEffect(() => {
+    setLevel(initialPos.level);
+    setStepIdx(initialPos.stepIdx);
+    setBeatIdx(0);
+    setBeatProg(0);
+    setPlaying(false);
+    setDone(false);
+  }, [initialPos]);
   const [beatIdx, setBeatIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [done, setDone] = useState(false);
