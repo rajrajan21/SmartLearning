@@ -138,22 +138,27 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
       if (!audio) return lesson;
       const use = voice || "malar";
       const isTamilSubject = lesson.subject === "tamil";
+      const maleVoices = new Set(["valluvar", "arul", "arun", "kumar", "ravi2", "kiran", "murali", "madhur"]);
+      const preferValluvar = voice ? maleVoices.has(voice) : (perf().defaultTamilVoice || "valluvar") === "valluvar";
+      const tamilVoiceOrder = preferValluvar ? ["valluvar", "pallavi"] : ["pallavi", "valluvar"];
       const mapSteps = (steps: Model3Lesson["levels"]["1"]) =>
         steps.map((st) => ({
           ...st,
           beats: st.beats.map((b) => {
             if (isTamilSubject) {
-              const bilingual = audio.refs("pallavi", { en: b.en, ta: b.ta ?? b.en });
-              const enClip = bilingual?.en;
-              const taClip = bilingual?.ta ?? bilingual?.en;
-              if (enClip || taClip) {
-                return {
-                  ...b,
-                  audio: {
-                    ...(enClip ? { en: { url: enClip.url, ms: enClip.durationMs } } : {}),
-                    ...(taClip ? { ta: { url: taClip.url, ms: taClip.durationMs } } : {}),
-                  },
-                };
+              for (const tv of tamilVoiceOrder) {
+                const bilingual = audio.refs(tv, { en: b.en, ta: b.ta ?? b.en });
+                const enClip = bilingual?.en;
+                const taClip = bilingual?.ta ?? bilingual?.en;
+                if (enClip || taClip) {
+                  return {
+                    ...b,
+                    audio: {
+                      ...(enClip ? { en: { url: enClip.url, ms: enClip.durationMs } } : {}),
+                      ...(taClip ? { ta: { url: taClip.url, ms: taClip.durationMs } } : {}),
+                    },
+                  };
+                }
               }
             }
             const refs = pairedAudio(use, { en: b.speakEn ?? b.en, ta: b.speakTa ?? b.ta });

@@ -40,9 +40,18 @@ OVERLAY_PATH = AUDIO_DIR / "foundation-manifest.json"
 LOCK_PATH = AUDIO_DIR / ".foundation-manifest.lock"
 MODEL3_DIR = Path(os.environ.get("MODEL3_DIR", "/opt/studysmart/content/model3"))
 
-VOICE_KEY = "edge:ta-IN-PallaviNeural+en-IN-NeerjaNeural"
-TA_VOICE = "ta-IN-PallaviNeural"
-EN_VOICE = "en-IN-NeerjaNeural"
+VOICE_PAIRS = {
+    "valluvar": {
+        "voice_key": "edge:ta-IN-ValluvarNeural+en-IN-PrabhatNeural",
+        "ta_voice": "ta-IN-ValluvarNeural",
+        "en_voice": "en-IN-PrabhatNeural",
+    },
+    "pallavi": {
+        "voice_key": "edge:ta-IN-PallaviNeural+en-IN-NeerjaNeural",
+        "ta_voice": "ta-IN-PallaviNeural",
+        "en_voice": "en-IN-NeerjaNeural",
+    },
+}
 SPEED = 0.92
 RATE_STR = f"{int(round((SPEED - 1.0) * 100)):+d}%"
 
@@ -280,38 +289,50 @@ def merge_manifest_atomic(new_entries: dict[str, dict]) -> int:
             fcntl.flock(lock_f, fcntl.LOCK_UN)
 
 
-def collect_tamil_jobs(only_class: int | None = None) -> list[dict]:
+def collect_tamil_jobs(pairs: list[str], only_class: int | None = None) -> list[dict]:
     files = sorted(MODEL3_DIR.glob("*.json"))
     # Prioritize Class 6 Tamil first!
     files.sort(key=lambda p: (0 if p.name.startswith("cbse-6-tamil-") else 1, p.name))
     seen: set[str] = set()
     jobs: list[dict] = []
-    for p in files:
-        try:
-            data = json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if data.get("subject") != "tamil":
-            continue
-        if only_class is not None and data.get("classLevel") != only_class:
-            continue
-        for lvl in ("1", "2"):
-            for st in (data.get("levels") or {}).get(lvl, []):
-                for b in st.get("beats", []):
-                    raw_en = (b.get("en") or "").strip()
-                    if not raw_en:
-                        continue
-                    spoken_key_text = speech_text_en(raw_en)
-                    k = audio_key("en", VOICE_KEY, SPEED, spoken_key_text)
-                    if k in seen:
-                        continue
-                    seen.add(k)
-                    jobs.append({
-                        "key": k,
-                        "raw_en": raw_en,
-                        "spoken_key_text": spoken_key_text,
-                        "lesson": p.name,
-                    })
+    # Run Class 6 for all requested pairs first, then remaining classes for all requested pairs
+    class_groups = [
+        [p for p in files if p.name.startswith("cbse-6-tamil-")],
+        [p for p in files if not p.name.startswith("cbse-6-tamil-")],
+    ]
+    for group in class_groups:
+        for pair_name in pairs:
+            cfg = VOICE_PAIRS[pair_name]
+            for p in group:
+                try:
+                    data = json.loads(p.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if data.get("subject") != "tamil":
+                    continue
+                if only_class is not None and data.get("classLevel") != only_class:
+                    continue
+                for lvl in ("1", "2"):
+                    for st in (data.get("levels") or {}).get(lvl, []):
+                        for b in st.get("beats", []):
+                            raw_en = (b.get("en") or "").strip()
+                            if not raw_en:
+                                continue
+                            spoken_key_text = speech_text_en(raw_en)
+                            k = audio_key("en", cfg["voice_key"], SPEED, spoken_key_text)
+                            if k in seen:
+                                continue
+                            seen.add(k)
+                            jobs.append({
+                                "key": k,
+                                "pair": pair_name,
+                                "voice_key": cfg["voice_key"],
+                                "ta_voice": cfg["ta_voice"],
+                                "en_voice": cfg["en_voice"],
+                                "raw_en": raw_en,
+                                "spoken_key_text": spoken_key_text,
+                                "lesson": p.name,
+                            })
     return jobs
 
 
@@ -334,7 +355,7 @@ async def process_one(sem: asyncio.Semaphore, job: dict) -> tuple[str, dict | st
             try:
                 seg_mp3s: list[bytes] = []
                 for lang, chunk in segments:
-                    voice = TA_VOICE if lang == "ta" else EN_VOICE
+                    voice = job["ta_voice"] if lang == "ta" else job["en_voice"]
                     mp3_bytes = await asyncio.wait_for(synth_segment_mp3(chunk, voice), timeout=40)
                     seg_mp3s.append(mp3_bytes)
                 out_mp3, dur_ms = await asyncio.to_thread(stitch_segments_to_mp3, seg_mp3s)
@@ -353,7 +374,7 @@ async def process_one(sem: asyncio.Semaphore, job: dict) -> tuple[str, dict | st
                     "file": f"{key}.mp3",
                     "durationMs": dur_ms,
                     "bytes": len(out_mp3),
-                    "voice": VOICE_KEY,
+                    "voice": job["voice_key"],
                     "lang": "en",
                     "text": job["spoken_key_text"],
                     "words": [],
@@ -369,12 +390,14 @@ async def process_one(sem: asyncio.Semaphore, job: dict) -> tuple[str, dict | st
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--class", dest="only_class", type=int, default=None)
+    ap.add_argument("--pair", choices=["valluvar", "pallavi", "both"], default="both")
     ap.add_argument("--concurrency", type=int, default=3)
-    ap.add_argument("--checkpoint", type=int, default=20)
+    ap.add_argument("--checkpoint", type=int, default=10)
     args = ap.parse_args()
 
+    pairs = ["valluvar", "pallavi"] if args.pair == "both" else [args.pair]
     FILES_DIR.mkdir(parents=True, exist_ok=True)
-    jobs = collect_tamil_jobs(args.only_class)
+    jobs = collect_tamil_jobs(pairs, args.only_class)
     # Also ensure already-existing files are registered in foundation-manifest.json
     existing_manifest = {}
     if OVERLAY_PATH.exists():
