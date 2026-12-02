@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 import { matches as matchSearch } from "../components/SearchBox";
 import { VoiceSearchInput } from "../components/VoiceSearchInput";
@@ -41,10 +41,10 @@ function lessonsCountText(count: number, ta: boolean): string {
   return `${count} ${count === 1 ? "lesson" : "lessons"}`;
 }
 
-function ClassroomGroup({ label, count, ta, initiallyOpen, children }: { label: string; count: number; ta: boolean; initiallyOpen: boolean; children: ReactNode }) {
+function ClassroomGroup({ label, count, ta, initiallyOpen, dataKey, children }: { label: string; count: number; ta: boolean; initiallyOpen: boolean; dataKey?: string; children: ReactNode }) {
   const [open, setOpen] = useState(initiallyOpen);
   return (
-    <details className="classroom-group" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <details className="classroom-group" data-ch-key={dataKey} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>
         <span>{label}</span>
         <span className="ch-sub-pill">{lessonsCountText(count, ta)}</span>
@@ -127,12 +127,36 @@ export function ClassroomHub() {
   const on = s.get("feature.classroom") === true;
   const [attempt, retry] = useRetry();
   const idx = useClassroomIndex(on, attempt);
-  const [query, setQuery] = useState("");
-  const [board, setBoard] = useState("");
-  const [grade, setGrade] = useState("");
-  const [subject, setSubject] = useState("");
+  const initialParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
+  const [query, setQuery] = useState(() => initialParams.get("q") ?? "");
+  const [board, setBoard] = useState(() => initialParams.get("board") ?? "");
+  const [grade, setGrade] = useState(() => initialParams.get("grade") ?? "");
+  const [subject, setSubject] = useState(() => initialParams.get("sub") ?? "");
+  const [returnTarget] = useState(() => ({
+    cls: initialParams.get("class") ?? "",
+    subject: initialParams.get("subject") ?? "",
+    chapter: initialParams.get("chapter") ?? "",
+  }));
+  const scrolledRef = useRef(false);
+  useEffect(() => {
+    if (scrolledRef.current || idx.status !== "ready" || !returnTarget.cls) return;
+    scrolledRef.current = true;
+    const key = returnTarget.chapter
+      ? `${returnTarget.cls}/${returnTarget.subject}/${returnTarget.chapter}`
+      : returnTarget.subject
+        ? `${returnTarget.cls}/${returnTarget.subject}`
+        : "";
+    if (!key) return;
+    requestAnimationFrame(() => {
+      const el = document.querySelector(`[data-ch-key="${CSS.escape(key)}"]`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }, [idx.status, returnTarget]);
   if (!on) return <NotFound />;
   const ta = s.lang === "ta";
+  const practiceOn = s.get("feature.practice") === true;
+  const worksheetsOn = practiceOn && s.get("feature.worksheets") === true;
+  const examsOn = practiceOn && s.get("feature.exams") === true;
   const items = idx.status === "ready" ? idx.data.items.filter(item => s.openClasses(item.board).includes(item.classLevel)) : [];
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = items.filter((item) => {
@@ -143,6 +167,23 @@ export function ClassroomHub() {
   const classes = classroomGroups(matches, (item) => item.classLevel).sort(([a], [b]) => a - b);
   const openMatches = words.length > 0 || Boolean(grade);
   const filterKey = [query, board, grade, subject].join("|");
+  const buildLessonHref = (
+    item: { board: string; classLevel: number; subject: string; chapter: string; topic: string },
+    tab?: "practice" | "worksheet" | "exam",
+  ) => {
+    const base = ["", "classroom", item.board.toLowerCase(), item.classLevel, item.subject, item.chapter, item.topic].join("/");
+    const p = new URLSearchParams();
+    if (tab) p.set("tab", tab);
+    p.set("from", "classroom");
+    p.set("c_class", String(item.classLevel));
+    p.set("c_subject", item.subject);
+    p.set("c_chapter", item.chapter);
+    if (board) p.set("c_board", board);
+    if (grade) p.set("c_grade", grade);
+    if (subject) p.set("c_sub", subject);
+    if (query.trim()) p.set("c_q", query.trim());
+    return `${base}?${p.toString()}`;
+  };
   const boards = [...new Set(items.map((item) => item.board))].sort();
   const grades = [...new Set(items.map((item) => item.classLevel))].sort((a, b) => a - b);
   const subjects = [...new Set(items.map((item) => item.subject))].sort();
@@ -276,27 +317,52 @@ export function ClassroomHub() {
                     count={lessons.length}
                     subjectPreview={subjectPreview}
                     ta={ta}
-                    initiallyOpen={openMatches || classes.length === 1}
+                    initiallyOpen={openMatches || classes.length === 1 || returnTarget.cls === String(level)}
                   >
                     <div className="classroom-groups">
                       {groups.map(([name, subjectLessons]) => {
                         const chapters = classroomGroups(subjectLessons, (item) => item.chapter).sort(([a], [b]) => a.localeCompare(b));
+                        const openSubject = words.length > 0 || groups.length === 1
+                          || (returnTarget.cls === String(level) && returnTarget.subject === name);
                         return (
-                          <ClassroomGroup key={name} label={classroomLabel(name)} count={subjectLessons.length} ta={ta} initiallyOpen={words.length > 0 || groups.length === 1}>
+                          <ClassroomGroup key={name} dataKey={`${level}/${name}`} label={classroomLabel(name)} count={subjectLessons.length} ta={ta} initiallyOpen={openSubject}>
                             <div className="classroom-groups">
-                              {chapters.map(([chapter, chapterLessons]) => (
-                                <ClassroomGroup key={chapter} label={classroomLabel(chapter)} count={chapterLessons.length} ta={ta} initiallyOpen={words.length > 0 || chapters.length === 1}>
-                                  <ul className="class-list">
-                                    {[...chapterLessons].sort((a, b) => s.name(a.title).localeCompare(s.name(b.title), s.lang)).map((i) => (
-                                      <li key={[i.board, i.classLevel, i.subject, i.chapter, i.topic].join("/")}>
-                                        <Link className="class-card" href={["", "classroom", i.board.toLowerCase(), i.classLevel, i.subject, i.chapter, i.topic].join("/")}>
-                                          <b>{s.name(i.title)}</b><span>{i.board} · {i.steps} {ui("classroomSteps", s.lang)}</span>
+                              {chapters.map(([chapter, chapterLessons]) => {
+                                const sortedLessons = [...chapterLessons].sort((a, b) => s.name(a.title).localeCompare(s.name(b.title), s.lang));
+                                const firstLesson = sortedLessons[0];
+                                const openChapter = words.length > 0 || chapters.length === 1
+                                  || (returnTarget.cls === String(level) && returnTarget.subject === name && returnTarget.chapter === chapter);
+                                return (
+                                  <ClassroomGroup key={chapter} dataKey={`${level}/${name}/${chapter}`} label={classroomLabel(chapter)} count={chapterLessons.length} ta={ta} initiallyOpen={openChapter}>
+                                    {practiceOn && firstLesson && (
+                                      <div className="ch-chapter-actions" role="group" aria-label={ta ? "பாடப் பயிற்சி மற்றும் தேர்வுகள்" : "Chapter practice, worksheet and test"}>
+                                        <Link className="ch-chapter-pill" href={buildLessonHref(firstLesson, "practice")}>
+                                          <span aria-hidden="true">📝</span> {ta ? "பயிற்சி" : "Practice"}
                                         </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </ClassroomGroup>
-                              ))}
+                                        {worksheetsOn && (
+                                          <Link className="ch-chapter-pill" href={buildLessonHref(firstLesson, "worksheet")}>
+                                            <span aria-hidden="true">📄</span> {ta ? "பயிற்சித் தாள்" : "Worksheet"}
+                                          </Link>
+                                        )}
+                                        {examsOn && (
+                                          <Link className="ch-chapter-pill" href={buildLessonHref(firstLesson, "exam")}>
+                                            <span aria-hidden="true">🏆</span> {ta ? "பாடத் தேர்வு" : "Chapter Test"}
+                                          </Link>
+                                        )}
+                                      </div>
+                                    )}
+                                    <ul className="class-list">
+                                      {sortedLessons.map((i) => (
+                                        <li key={[i.board, i.classLevel, i.subject, i.chapter, i.topic].join("/")}>
+                                          <Link className="class-card" href={buildLessonHref(i)}>
+                                            <b>{s.name(i.title)}</b><span>{i.board} · {i.steps} {ui("classroomSteps", s.lang)}</span>
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </ClassroomGroup>
+                                );
+                              })}
                             </div>
                           </ClassroomGroup>
                         );

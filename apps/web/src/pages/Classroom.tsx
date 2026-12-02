@@ -70,10 +70,32 @@ export function ClassroomPage() {
   const topicId = showModel && modelTopic.status === "ready" ? modelTopic.data.topic.id : currentLesson?.topicId;
   const title = showModel ? m3?.title : currentLesson && s.name(currentLesson.title);
   const teacher = tutor && topicId && title ? <AskTeacher key={topicId} topicId={topicId} about={title} /> : null;
-  const back = `/${board}/${cls}/${subject}/${chapter}/${topic}`;
+  const topicHref = `/${board}/${cls}/${subject}/${chapter}/${topic}`;
+  const searchParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
+  const rawTab = searchParams.get("tab");
+  const initialTab: LessonTab = rawTab === "practice" || rawTab === "worksheet" || rawTab === "exam" ? rawTab : "lesson";
+  const fromClassroom = searchParams.get("from") === "classroom";
+  const back = (() => {
+    if (!fromClassroom) return topicHref;
+    const p = new URLSearchParams();
+    p.set("class", searchParams.get("c_class") || cls);
+    p.set("subject", searchParams.get("c_subject") || subject);
+    p.set("chapter", searchParams.get("c_chapter") || chapter);
+    const cBoard = searchParams.get("c_board");
+    const cGrade = searchParams.get("c_grade");
+    const cSub = searchParams.get("c_sub");
+    const cQ = searchParams.get("c_q");
+    if (cBoard) p.set("board", cBoard);
+    if (cGrade) p.set("grade", cGrade);
+    if (cSub) p.set("sub", cSub);
+    if (cQ) p.set("q", cQ);
+    return `/classroom?${p.toString()}`;
+  })();
+  const backLabel = fromClassroom ? (s.lang === "ta" ? "← கூர்மை வகுப்பறை" : "← Sharp Classroom") : undefined;
+  const classroomQuery = fromClassroom ? `?${searchParams.toString()}` : "";
   if (!on) return <NotFound />;
   if (m3 && showModel) {
-    return <><TextbookPlayer lesson={m3} topic={topic} back={back} foundationLoading={switchingToFoundation && st.status === "loading"}
+    return <><TextbookPlayer lesson={m3} topic={topic} back={back} backLabel={backLabel} initialTab={initialTab} foundationLoading={switchingToFoundation && st.status === "loading"}
       foundationUnavailable={switchingToFoundation && st.status !== "loading"}
       onSwitchModel1={foundation ? () => {
         if (st.status === "error" || (st.status === "ready" && !st.data)) retryFoundation();
@@ -88,9 +110,9 @@ export function ClassroomPage() {
     : [];
   const curIdx = sameSubject.findIndex((i) => i.chapter === chapter && i.topic === topic);
   const nextItem = curIdx >= 0 ? sameSubject[curIdx + 1] : undefined;
-  const nextHref = nextItem ? `/classroom/${nextItem.board.toLowerCase()}/${nextItem.classLevel}/${nextItem.subject}/${nextItem.chapter}/${nextItem.topic}` : null;
+  const nextHref = nextItem ? `/classroom/${nextItem.board.toLowerCase()}/${nextItem.classLevel}/${nextItem.subject}/${nextItem.chapter}/${nextItem.topic}${classroomQuery}` : null;
   const nextLabel = nextItem ? s.name(nextItem.title) : null;
-  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic])} profile={profile} lesson={pilotLesson ?? st.data} malarPilot={malarPilot} voices={voices} voice={st.data.voiceUsed ?? voice} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={back} nextHref={nextHref} nextLabel={nextLabel} hasTextbook={!!m3} onSwitchTextbook={() => setMode("advanced")} />{teacher}</>;
+  return <><Player key={JSON.stringify([profile, board, cls, subject, chapter, topic, initialTab])} profile={profile} lesson={pilotLesson ?? st.data} malarPilot={malarPilot} voices={voices} voice={st.data.voiceUsed ?? voice} onVoice={(v) => { setVoice(v); if (!demo) store.set("ss_class_voice", v); }} related={demo ? sample.chapterHref : undefined} back={back} backLabel={backLabel} topicHref={topicHref} initialTab={initialTab} nextHref={nextHref} nextLabel={nextLabel} hasTextbook={!!m3} onSwitchTextbook={() => setMode("advanced")} />{teacher}</>;
 }
 
 const recording = (step: PublicClassroom["steps"][number], lang: "en" | "ta" | "hi", mute: boolean) => mute ? undefined : step.audio?.[lang] ?? step.audio?.en;
@@ -100,7 +122,7 @@ function timeIndex<T>(entries: readonly T[], at: number, start: (entry: T) => nu
 }
 const timelineTime = (ms: number) => { const seconds = Math.floor(ms / 1000); return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`; };
 
-function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profile, nextHref, nextLabel, hasTextbook, onSwitchTextbook, malarPilot }: { malarPilot: boolean; profile: string; lesson: PublicClassroom; back: string; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasTextbook?: boolean; onSwitchTextbook?: () => void }) {
+function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "lesson", voices, voice, onVoice, related, profile, nextHref, nextLabel, hasTextbook, onSwitchTextbook, malarPilot }: { malarPilot: boolean; profile: string; lesson: PublicClassroom; back: string; backLabel?: string; topicHref: string; initialTab?: LessonTab; related?: string; voices: VoiceInfo[]; voice: string; onVoice: (v: string) => void; nextHref?: string | null; nextLabel?: string | null; hasTextbook?: boolean; onSwitchTextbook?: () => void }) {
   const s = useSettings();
   const { lang } = s;
   const L = (k: Parameters<typeof ui>[0]) => ui(k, lang);
@@ -124,7 +146,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
   }, [lessonIn.subject, related, s]);
 
   const [step, setStep] = useState(0);
-  const [tab, setTab] = useState<LessonTab>("lesson");
+  const [tab, setTab] = useState<LessonTab>(initialTab);
   const [phase, setPhase] = useState<Phase>("idle");
   const [t, setT] = useState(0);
   const [rate, setRate] = useState(() => malarPilot ? 1 : Number(store.get("ss_class_speed")) || Number(s.get<string>("classroom.speed")) || 0.85);
@@ -191,7 +213,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
   }, []);
 
   const begin = useCallback((i: number, offset = 0, autoplay = true) => {
-    recordLessonOpened(`classroom:${back}`);
+    recordLessonOpened(`classroom:${topicHref}`);
     const topicId = R.current.lesson.topicId;
     if (topicId) {
       const progress = getProgress(topicId);
@@ -224,7 +246,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
       const nx = R.current.lesson.steps[n]!, ref = nx.audio?.[narrationLang] ?? nx.audio?.en;
       if (ref && !pre.current.has(ref.url)) { const pa = new Audio(); pa.preload = "auto"; pa.src = ref.url; pre.current.set(ref.url, pa); }
     }
-  }, [back, narrationLang, stopVoice]);
+  }, [topicHref, narrationLang, stopVoice]);
 
   const sayInMode = useCallback((
     audioMap: { en?: { url: string }; ta?: { url: string }; hi?: { url: string } } | undefined,
@@ -352,15 +374,15 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
     setClassroomAudioPlaying(playing || talking);
     return () => setClassroomAudioPlaying(false);
   }, [playing, talking]);
-  const [, routeBoard = "", routeCls = "", routeSubject = "", routeChapter = ""] = back.split("/");
-  const chapterHref = back.split("/").slice(0, -1).join("/");
+  const [, routeBoard = "", routeCls = "", routeSubject = "", routeChapter = ""] = topicHref.split("/");
+  const chapterHref = topicHref.split("/").slice(0, -1).join("/");
   const quickJumps = useMemo<HelpQuickJump[]>(() => {
     const ta = lang === "ta";
     const items: HelpQuickJump[] = [
       { id: "topics", href: chapterHref, icon: "📚", label: ui("topics", lang) },
     ];
     if (s.get("feature.practice") === true) {
-      items.push({ id: "practice", href: `${back}/practice`, icon: "✏️", label: ta ? "பயிற்சியைத் தொடங்கு" : "Start practice" });
+      items.push({ id: "practice", href: `${topicHref}/practice`, icon: "✏️", label: ta ? "பயிற்சியைத் தொடங்கு" : "Start practice" });
       if (s.get("feature.exams") === true) {
         items.push({ id: "exam", href: `/exam/${routeBoard}/${routeCls}/${routeSubject}/${routeChapter}`, icon: "📝", label: ui("chapterTest", lang) });
       }
@@ -376,13 +398,13 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
       items.push({ id: "next", href: nextHref, icon: "➡️", label: nextLabel ? `${ui("nextTopic", lang)}: ${nextLabel}` : (ta ? "அடுத்த பாடம்" : "Next lesson") });
     }
     return items;
-  }, [back, chapterHref, lang, nextHref, nextLabel, routeBoard, routeChapter, routeCls, routeSubject, s]);
+  }, [topicHref, chapterHref, lang, nextHref, nextLabel, routeBoard, routeChapter, routeCls, routeSubject, s]);
   usePageTour({ pageType: "lesson", tourActive: phase === "idle", quickJumps });
   const sections = lesson.steps.reduce<{ name: string; first: number }[]>((acc, st, i) => { const n = st.section ?? ""; if (n && acc[acc.length - 1]?.name !== n) acc.push({ name: n, first: i }); return acc; }, []);
   const curSection = lesson.steps[step]?.section;
   const notes = useNotebook(), noteOn = s.get("notebook.enabled") === true;
-  const noteId = ("cr:" + back.replace(/^\//, "").replace(/\//g, "-")).slice(0, 60), noteSaved = !!notes[noteId], subjectSlug = back.split("/")[3] ?? "";
-  const resume = s.get("classroom.resume") === true, saveKey = `ss.class.${profile}.${back}`;
+  const noteId = ("cr:" + topicHref.replace(/^\//, "").replace(/\//g, "-")).slice(0, 60), noteSaved = !!notes[noteId], subjectSlug = topicHref.split("/")[3] ?? "";
+  const resume = s.get("classroom.resume") === true, saveKey = `ss.class.${profile}.${topicHref}`;
   const [seen, setSeen] = useState<{ last: number; done: string[] }>(() => { try { return JSON.parse(localStorage.getItem(saveKey) ?? "") as { last: number; done: string[] }; } catch { return { last: 0, done: [] }; } });
   useEffect(() => {
     if (!resume || !started) return;
@@ -403,7 +425,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
 
   return (
     <div className="paper classroom" ref={frame} data-sample={related ? "true" : undefined}>
-      <p className="small"><Link href={back}>← {L("backToTopic")}</Link>{noteOn && <> <button type="button" className="link heart" aria-pressed={noteSaved} onClick={() => toggleNote({ id: noteId, href: `/classroom${back}`, title: lesson.title, subject: { en: subjectSlug.replace(/-/g, " ") } })}><span aria-hidden="true">{noteSaved ? "❤️" : "🤍"}</span> {noteSaved ? L("nbSaved") : L("nbSave")}</button></>}</p>
+      <p className="small"><Link href={back}>{backLabel ?? `← ${L("backToTopic")}`}</Link>{noteOn && <> <button type="button" className="link heart" aria-pressed={noteSaved} onClick={() => toggleNote({ id: noteId, href: `/classroom${topicHref}`, title: lesson.title, subject: { en: subjectSlug.replace(/-/g, " ") } })}><span aria-hidden="true">{noteSaved ? "❤️" : "🤍"}</span> {noteSaved ? L("nbSaved") : L("nbSave")}</button></>}</p>
       <div className="lesson-title-row no-print">
         <h1>{s.name(related ? sample.title : lesson.title)}</h1>
         {hasTextbook && s.get("classroom.model3.enabled") !== false && !related && onSwitchTextbook && (
@@ -488,7 +510,7 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
             <LessonCompletionHub
               mode="classroom"
               topicId={lesson.topicId}
-              topicHref={back}
+              topicHref={topicHref}
               chapterHref={chapterHref}
               nextHref={nextHref}
               nextLabel={nextLabel}

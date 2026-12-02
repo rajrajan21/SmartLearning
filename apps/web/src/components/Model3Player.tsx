@@ -130,6 +130,8 @@ export function TextbookPlayer({
   lesson,
   topic,
   back,
+  backLabel,
+  initialTab = "lesson",
   onSwitchModel1,
   foundationLoading = false,
   foundationUnavailable = false,
@@ -138,6 +140,8 @@ export function TextbookPlayer({
   lesson: Model3Lesson;
   topic?: string;
   back: string;
+  backLabel?: string;
+  initialTab?: LessonTab;
   onSwitchModel1?: () => void;
   foundationLoading?: boolean;
   foundationUnavailable?: boolean;
@@ -146,7 +150,8 @@ export function TextbookPlayer({
   const s = useSettings();
   const initialPos = useMemo(() => findInitialStepForTopic(lesson, topic), [lesson, topic]);
   const [level, setLevel] = useState<LevelKey>(initialPos.level);
-  const [tab, setTab] = useState<LessonTab>("lesson");
+  const [tab, setTab] = useState<LessonTab>(initialTab);
+  useEffect(() => { setTab(initialTab); }, [initialTab]);
   const [stepIdx, setStepIdx] = useState(initialPos.stepIdx);
   useEffect(() => {
     setLevel(initialPos.level);
@@ -367,7 +372,7 @@ export function TextbookPlayer({
     <div className={`m3-shell${lightBoard ? " light-board" : ""}${wide ? " board-wide" : ""}`}>
       <div className="m3-topbar no-print">
         <div className="m3-top-left">
-          <Link href={back} className="m3-back">{review ? "← Pilot chapters" : "← Topic"}</Link>
+          <Link href={back} className="m3-back">{review ? "← Pilot chapters" : (backLabel ?? "← Topic")}</Link>
           <span className="m3-crumb">{lesson.board.toUpperCase()} Class {lesson.classLevel} · {lesson.subject}</span>
           <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
             {onSwitchModel1 && <button type="button" className="m3-mode-btn" disabled={foundationLoading} onClick={() => { stopSpeech(); setPlaying(false); onSwitchModel1(); }}>

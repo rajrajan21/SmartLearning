@@ -313,3 +313,35 @@ html[data-layout] .page:has(> .ch-hub),
   .ch-banner-num { width: 40px; height: 40px; font-size: 1.2rem; border-radius: 11px; }
   .ch-banner-cta { padding: .35rem .65rem; font-size: .78rem; }
 }
+
+/* Chapter-level Practice / Worksheet / Chapter Test pill bar */
+.ch-chapter-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  margin: .35rem 0 .75rem;
+  padding: .3rem .45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand, #2b5b3c) 8%, var(--surface, #ffffff));
+  border: 1px solid color-mix(in srgb, var(--brand, #2b5b3c) 16%, transparent);
+}
+.ch-chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--ink, #1f2e24);
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease, transform .12s ease;
+}
+.ch-chapter-pill:hover,
+.ch-chapter-pill:focus-visible {
+  background: var(--brand, #2b5b3c);
+  color: var(--on-brand, #ffffff);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
