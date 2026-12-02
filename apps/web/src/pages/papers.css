@@ -210,3 +210,111 @@
   font-weight: 700;
   color: var(--muted);
 }
+
+/* 3-Level Folded Class -> Subject -> Exam Term Hierarchy */
+.pp-class-fold {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(18, 36, 22, .05);
+}
+.pp-class-head {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  padding: .85rem 1.1rem;
+  cursor: pointer;
+  user-select: none;
+}
+.pp-class-head::-webkit-details-marker { display: none; }
+.pp-class-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--brand), color-mix(in srgb, var(--brand) 65%, #000));
+  color: #ffffff;
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  font-style: italic;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.pp-class-meta { display: grid; gap: .2rem; min-width: 0; }
+.pp-class-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pp-class-subjs { font-size: .84rem; color: var(--muted); }
+.pp-class-cta {
+  padding: .36rem .78rem;
+  border-radius: .6rem;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--rule));
+  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+  color: var(--brand);
+  font-size: .8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pp-class-body {
+  padding: .75rem 1rem 1rem;
+  border-top: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--brand) 3%, var(--surface));
+}
+.pp-subjects { display: grid; gap: .65rem; }
+
+/* Paper Page Action Bar + View Mode + Upload Sheet */
+.pp-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: .85rem 0 1.1rem;
+  padding: .65rem .8rem;
+  border-radius: .85rem;
+  background: color-mix(in srgb, var(--brand) 6%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--rule));
+}
+.pp-mode-btn {
+  padding: .48rem .92rem;
+  border-radius: .65rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .86rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .12s, border-color .15s, background .15s;
+}
+.pp-mode-btn:hover { border-color: var(--brand); transform: translateY(-1px); }
+.pp-mode-btn.active {
+  background: var(--brand);
+  color: #ffffff;
+  border-color: var(--brand);
+}
+.pp-mode-btn.primary:not(.active) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.pp-view-opts {
+  list-style: none;
+  margin: .45rem 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .3rem 1.2rem;
+  font-size: .94rem;
+}
+.pp-upload-box {
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.15rem;
+  border-radius: .9rem;
+  border: 1.5px dashed color-mix(in srgb, var(--brand) 45%, var(--rule));
+  background: color-mix(in srgb, var(--brand) 4%, var(--surface));
+  display: grid;
+  gap: .55rem;
+}
+.pp-upload-box h3 { margin: 0; font-size: 1rem; color: var(--brand); }
+.pp-uploaded-preview { display: grid; gap: .6rem; margin-top: .4rem; }
+.pp-sheet-img { max-width: 100%; max-height: 520px; object-fit: contain; border-radius: .6rem; border: 1px solid var(--rule); }
+.pp-sheet-pdf { width: 100%; height: 480px; border: 1px solid var(--rule); border-radius: .6rem; }

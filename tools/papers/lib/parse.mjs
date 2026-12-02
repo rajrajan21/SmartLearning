@@ -22,6 +22,59 @@ const SECTION = /^\s*(SECTION|Section|PART|Part)\s*[-–:.]?\s*([A-E]|I{1,3}|IV|
 const QSTART = /^\s*(?:Q\.?\s*)?(\d{1,3})\s*[.)]\s+(?=\S)/;
 const OPTSTART = /^\s*\(?([a-dA-D])[.)]\s+(?=\S)/;
 
+/** Detects exam instructions, watermarks, URLs, or garbled OCR fragments that are NOT real questions. */
+export function isInstructionOrJunk(text) {
+  const t = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (!t || t === "(see paper)") return true;
+  // Must have meaningful length or contain digits/math/Tamil/Hindi script
+  const hasScript = /[A-Za-z\u0B80-\u0BFF\u0900-\u097F]/.test(t);
+  if (!hasScript) return true;
+  if (t.length < 10 && !/[=?+\-×÷\d]/.test(t)) return true;
+
+  // General exam instructions mistakenly parsed as Q1..Q5
+  const INSTRUCTION_PATTERNS = [
+    /^(?:the\s+)?question\s+paper\s+(?:has|consists\s+of|contains|is\s+divided)/i,
+    /^(?:this\s+)?paper\s+(?:has|consists\s+of|contains|is\s+divided)/i,
+    /^(?:general\s+)?instructions?\s*[:\-–]?$/i,
+    /^all\s+questions\s+are\s+compulsory\b/i,
+    /^answer\s+all\s+(?:the\s+)?questions\.?$/i,
+    /^section\s+[a-e]\s*[:\-–]\s*\d+\s+(?:multiple\s+choice\s+)?questions?/i,
+    /^part\s*[-–]?\s*[ivx1-5a-e]\s*[:\-–]?\s*(?:contains|has|consists|\d+\s+questions?)/i,
+    /^(?:there\s+is\s+)?(?:no\s+overall\s+choice|an?\s+internal\s+choice\s+(?:has\s+been|is)\s+provided)/i,
+    /^(?:each\s+question\s+(?:in\s+section\s+[a-e]\s+)?(?:carries|has\s+an?\s+internal\s+choice))/i,
+    /^(?:use\s+of\s+calculator|calculators?\s+(?:are|is)\s+not\s+(?:allowed|permitted))/i,
+    /^(?:draw\s+(?:neat|labelled|labeled)?\s*(?:figures?|diagrams?)\s+wherever\s+necessary)/i,
+    /^(?:marks?\s+(?:are\s+)?indicated\s+against\s+each|figures?\s+to\s+the\s+right\s+indicate)/i,
+    /^(?:read\s+the\s+following\s+instructions|please\s+check\s+that\s+this\s+question\s+paper)/i,
+    /^(?:write\s+down\s+the\s+serial\s+number|candidates?\s+must\s+write)/i,
+    /^(?:time\s*(?:allowed)?\s*[:\-–]|max(?:imum)?\.?\s*marks?\s*[:\-–])/i,
+    /^(?:15\s+minutes?\s+time\s+has\s+been\s+allotted|cool[\s-]*off\s+time)/i,
+    // Website watermarks & forum spam
+    /kindly\s+send\s+(?:me\s+)?your\s+(?:study|question|answer)/i,
+    /(?:padasalai\.net|kalvikavi|educationobserver|trbtnpsc|kalvisolai|kalviseithi)/i,
+    /^https?:\/\/\S+$/i,
+    /^www\.\S+$/i,
+    /^(?:prepared\s+by|compiled\s+by|downloaded\s+from|visit\s+us\s+at)\b/i,
+  ];
+  if (INSTRUCTION_PATTERNS.some((re) => re.test(t))) return true;
+
+  // Garbled OCR check: >45% non-alphanumeric symbols (excluding normal Tamil/Hindi)
+  const cleanChars = t.replace(/[^A-Za-z0-9\u0B80-\u0BFF\u0900-\u097F\s]/g, "").length;
+  if (t.length > 20 && cleanChars / t.length < 0.45) return true;
+
+  return false;
+}
+
+/** Strips inline website watermarks/URLs from inside otherwise valid questions. */
+export function scrubQuestionText(text) {
+  return String(text ?? "")
+    .replace(/https?:\/\/\S+/gi, "")
+    .replace(/\bwww\.[a-z0-9.-]+\.[a-z]{2,}\b/gi, "")
+    .replace(/\b(?:padasalai\.net|kalvikavi\.com|educationobserver\.com)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function marksOf(text) {
   const m = text.match(/[\[(]\s*(\d+(?:\.\d+)?)\s*(?:marks?|m)?\s*[\])]\s*$/i) ?? text.match(/\s{3,}(\d{1,2})\s*$/);
   return m ? Number(m[1]) : undefined;
@@ -105,11 +158,11 @@ export function parsePaper(raw) {
         const raw = b.lines.join("\n").replace(/\n{2,}/g, "\n").trim();
         const { stem, options } = splitOptions(raw);
         const marks = marksOf(stem.trim().split("\n").pop() ?? "") ?? marksOf(stem.trim()) ?? hint;
-        const textOut = stripMarks(stem.replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ").trim()).slice(0, 4000);
+        const textOut = scrubQuestionText(stripMarks(stem.replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ").trim())).slice(0, 4000);
         const q = { n: b.n, text: textOut, ...(marks !== undefined ? { marks } : {}), options };
         const type = guessType(q, s.title);
         return { n: q.n, text: q.text || "(see paper)", ...(q.marks !== undefined ? { marks: q.marks } : {}), type, ...(options.length ? { options } : {}) };
-      }).filter((q) => q.text.length > 1),
+      }).filter((q) => !isInstructionOrJunk(q.text)),
     };
   }).filter((s) => s.questions.length);
   return { sections: out, meta };
