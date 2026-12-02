@@ -159,16 +159,16 @@ export function PapersListPage() {
         <div className="hub-main">
           {rows.length === 0 ? <div className="notice"><p>{all.length === 0 ? T(lang, "No papers yet. They appear here after the collector job runs.", "இன்னும் வினாத்தாள்கள் இல்லை.") : T(lang, "No papers match these filters.", "பொருந்தும் வினாத்தாள் இல்லை.")}</p></div> : (() => {
             const grouped = new Map<string, { cls: number; subject: string; items: PaperIndexEntry[] }>();
-            for (const p of shown) {
+            for (const p of rows) {
               const gk = `${p.cls}|${p.subject}`;
               const g = grouped.get(gk);
               if (g) g.items.push(p);
               else grouped.set(gk, { cls: p.cls, subject: p.subject, items: [p] });
             }
-            const groupList = [...grouped.values()];
+            const groupList = [...grouped.values()].sort((a, b) => a.cls - b.cls || a.subject.localeCompare(b.subject));
             return (
               <div className="pp-groups">
-                {groupList.map((grp, gi) => {
+                {groupList.map((grp) => {
                   const pal = subjectPalette(grp.subject);
                   const boards = [...new Set(grp.items.map((x) => BOARD_NAME[x.board] || x.board))].join(" · ");
                   return (
@@ -176,7 +176,7 @@ export function PapersListPage() {
                       key={`${grp.cls}-${grp.subject}`}
                       className="pp-group"
                       style={{ "--pp-accent": pal.accent, "--pp-soft": pal.soft } as CSSProperties}
-                      open={hasFilters || gi < 3}
+                      open={hasFilters || groupList.length === 1}
                     >
                       <summary className="pp-group-head">
                         <span className="pp-group-left">
@@ -219,7 +219,6 @@ export function PapersListPage() {
               </div>
             );
           })()}
-          {rows.length > per && <p className="papers-pager"><button className="btn ghost sm" disabled={page === 0} onClick={() => setPage(page - 1)}>‹</button> {page + 1} / {Math.ceil(rows.length / per)} <button className="btn ghost sm" disabled={(page + 1) * per >= rows.length} onClick={() => setPage(page + 1)}>›</button></p>}
         </div>
       </div>
     </section>
