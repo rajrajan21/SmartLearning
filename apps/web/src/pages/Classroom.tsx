@@ -46,14 +46,15 @@ export function ClassroomPage() {
   const demo = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sample")
     && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
   const malarPilot = demo && new URLSearchParams(window.location.search).has("malar-pilot");
+  const isTamilSubject = subject === "tamil" || subject.startsWith("tamil-");
   const [mode, setMode] = useState<"foundation" | "advanced">();
-  const prefersAdvanced = (demo && textbook) || s.get<string>("classroom.model3.defaultMode") !== "model1";
+  const prefersAdvanced = !isTamilSubject && ((demo && textbook) || s.get<string>("classroom.model3.defaultMode") !== "model1");
   const preferred = mode ?? (prefersAdvanced && !malarPilot ? "advanced" : "foundation");
   const model = useModelLesson(board, cls, subject, chapter, topic, on && textbook && !malarPilot, attempt);
   const m3 = model.status === "ready" ? model.data : null;
   const waitingForModel = preferred === "advanced" && model.status === "loading";
   const loadFoundation = on && foundation && !waitingForModel;
-  const [voice, setVoice] = useState(() => demo ? (malarPilot ? "malar" : "kani") : store.get("ss_class_voice") ?? "");
+  const [voice, setVoice] = useState(() => isTamilSubject ? "valluvar" : (demo ? (malarPilot ? "malar" : "kani") : store.get("ss_class_voice") ?? ""));
   const st = useClassroom(board, cls, subject, chapter, topic, loadFoundation, foundationAttempt, voice);
   const pilotLesson = useMemo(() =>
     malarPilot && st.status === "ready" && st.data ? withMalarPilot(st.data) : undefined, [malarPilot, st]);
