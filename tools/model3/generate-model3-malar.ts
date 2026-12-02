@@ -26,6 +26,10 @@ const SPEED = 0.92;
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
+const exportIdx = args.indexOf("--export-jobs");
+const exportPath = exportIdx >= 0 && args[exportIdx + 1] ? args[exportIdx + 1] : null;
+const voiceIdx = args.indexOf("--voice");
+const activeVoice = voiceIdx >= 0 && args[voiceIdx + 1] ? args[voiceIdx + 1] : VOICE;
 const prefixIdx = args.indexOf("--prefix");
 const prefix = prefixIdx >= 0 && args[prefixIdx + 1] ? args[prefixIdx + 1] : "cbse-6-maths-";
 
@@ -134,7 +138,7 @@ async function main() {
           if (!raw) continue;
           const spoken = speechText(raw, "en");
           if (!spoken) continue;
-          const key = audioKey({ lang: "en", voice: VOICE, speed: SPEED, text: spoken });
+          const key = audioKey({ lang: "en", voice: activeVoice, speed: SPEED, text: spoken });
           if (seen.has(key)) continue;
           seen.add(key);
           totalBeats++;
@@ -148,7 +152,12 @@ async function main() {
     }
   }
 
-  console.log(JSON.stringify({ prefix, chapters: files.length, uniqueBeats: totalBeats, alreadyHave, missing: jobs.length, dryRun }));
+  console.log(JSON.stringify({ prefix, voice: activeVoice, chapters: files.length, uniqueBeats: totalBeats, alreadyHave, missing: jobs.length, dryRun }));
+  if (exportPath) {
+    writeFileSync(exportPath, JSON.stringify(jobs));
+    console.log(`Exported ${jobs.length} jobs to ${exportPath}`);
+    return;
+  }
   if (dryRun || jobs.length === 0) return;
 
   mkdirSync(FILES_DIR, { recursive: true });
