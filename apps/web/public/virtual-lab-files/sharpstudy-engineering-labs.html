@@ -121,6 +121,39 @@
   .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
   .metric span { display: block; font-size: .7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
   .metric b { font-size: .92rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* 3-Step Learn Concepts Modal (matches other Virtual Labs) */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .concept-modal {
+    width: min(620px, 96vw); background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28); display: grid; gap: 10px;
+  }
+  .concept-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .concept-step-pill {
+    font-size: .76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand);
+  }
+  .concept-modal h3 { margin: 0; font-size: 1.08rem; }
+  .concept-modal p { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--muted); }
+  .concept-tip {
+    padding: 8px 11px; border-radius: 10px; background: var(--ok-bg); color: var(--ok);
+    font-size: .82rem; font-weight: 700;
+  }
+  .mini-visual {
+    width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); display: block;
+  }
+  .concept-dots { display: flex; gap: 6px; justify-content: center; }
+  .concept-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--line); }
+  .concept-dot.active { width: 22px; background: var(--brand); }
+  .concept-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .concept-foot-right { display: flex; gap: 8px; flex-wrap: wrap; }
 </style>
 <script id="ss-board-default-init">
 (function () {
@@ -142,6 +175,7 @@
     </div>
     <div class="top-actions">
       <button type="button" class="btn" id="allLabsBtn" onclick="document.documentElement.removeAttribute('data-lab-focus')">All 5 Engineering Labs</button>
+      <button type="button" class="btn primary" id="learnConceptsBtn" onclick="openConceptModal(true)">📖 Learn Concepts</button>
       <button type="button" class="btn" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
       <button type="button" class="btn" onclick="toggleDeep()">📘 Engineering Concept & Trap</button>
       <button type="button" class="btn" onclick="resetLab()">↺ Reset</button>
@@ -208,6 +242,28 @@
     </section>
   </main>
 
+  <!-- LEARN FIRST 3-STEP CONCEPT MODAL -->
+  <div class="modal-backdrop" id="conceptModal" role="dialog" aria-modal="true" aria-labelledby="conceptTitle">
+    <div class="concept-modal">
+      <div class="concept-head">
+        <span class="concept-step-pill" id="conceptStepPill">📖 Learn Concepts · Step 1 of 3</span>
+        <button type="button" class="btn" onclick="closeConceptModal(false)">Skip ✕</button>
+      </div>
+      <h3 id="conceptTitle">1. Why Triangles Make Bridges Strong</h3>
+      <canvas id="miniConceptCanvas" class="mini-visual" width="560" height="126"></canvas>
+      <p id="conceptDesc"></p>
+      <div class="concept-tip" id="conceptTip"></div>
+      <div class="concept-dots" id="conceptDots"></div>
+      <div class="concept-foot">
+        <button type="button" class="btn" id="modalPrevBtn" onclick="stepConcept(-1)">← Back</button>
+        <div class="concept-foot-right">
+          <button type="button" class="btn" id="conceptPlayBtn" onclick="speakCurrentConcept()">🔊 Play step 1</button>
+          <button type="button" class="btn primary" id="modalNextBtn" onclick="stepConcept(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script>
 const LABS = {
   bridge: {
@@ -216,6 +272,11 @@ const LABS = {
     mission: "Carry a 40-ton truck safely with Safety Factor ≥ 2.0 and budget ≤ ₹80 Cr!",
     concept: "Triangular trusses distribute heavy vertical loads into pure tension and compression along beams. Deeper trusses and steel alloys dramatically cut peak bending stress.",
     trap: "Adding a heavier deck without enough truss depth or cable support spikes bending stress at mid-span and causes buckling!",
+    concepts: [
+      { t: "1. Why Triangles Beat Squares", d: "A rectangle frame collapses sideways under a heavy truck, but a triangle cannot change shape without stretching or crushing its sides. Truss bridges lock forces into pure tension and compression.", tip: "Key idea: More triangle bays spread the truck's weight evenly across the whole span." },
+      { t: "2. Truss Depth Cuts Bending Stress", d: "Increasing the height or depth of the truss gives the top and bottom chords more leverage to resist bending, just like holding a ruler on its edge instead of flat.", tip: "Formula: Safety Factor equals Material Capacity divided by Peak Truss Stress." },
+      { t: "3. Balancing Safety Factor and Cost", d: "Carbon steel is strongest, but costs much more than standard steel or timber. Real civil engineers aim for Safety Factor at least 2.0 while staying within budget.", tip: "Try in the lab: Raise truss depth and triangle bays with Steel before spending extra on Carbon Steel!" },
+    ],
     defaults: { load: 40, depth: 3.5, material: "steel", bays: 4 },
     solveTarget: { load: 40, depth: 5.5, material: "steel", bays: 6 },
     controls: [
@@ -231,6 +292,11 @@ const LABS = {
     mission: "Position the robotic gripper within 12 mm of the green target crate!",
     concept: "Forward kinematics computes the gripper's (x, y) coordinates from shoulder angle θ₁ and elbow angle θ₂. Factory robots solve inverse kinematics 1,000 times per second.",
     trap: "Changing θ₁ rotates BOTH the upper arm AND the forearm together, so θ₂ is measured relative to the upper arm!",
+    concepts: [
+      { t: "1. Links and Joint Angles", d: "A 2-link robotic arm has an upper arm of length L1 and a forearm of length L2, controlled by a shoulder angle theta 1 and an elbow angle theta 2.", tip: "Remember: Changing shoulder angle theta 1 swings both links together!" },
+      { t: "2. Forward Kinematics Formula", d: "Using sine and cosine trigonometry, the robot calculates the exact gripper position (x, y) from the two link lengths and two joint angles.", tip: "Formula: x = L1 cos(theta 1) + L2 cos(theta 1 + theta 2)." },
+      { t: "3. Inverse Kinematics for Precision", d: "To pick up a crate at a target point, the robot works backwards to find the exact shoulder and elbow angles that land the gripper within a few millimetres.", tip: "Try in the lab: Sweep shoulder angle first to get close, then fine-tune elbow angle theta 2!" },
+    ],
     defaults: { t1: 35, t2: -20, l1: 150, l2: 120 },
     solveTarget: { t1: 58, t2: -62, l1: 150, l2: 120 },
     controls: [
@@ -246,6 +312,11 @@ const LABS = {
     mission: "Generate ≥ 120 kN of Lift while keeping Lift-to-Drag ratio ≥ 10 without stalling!",
     concept: "Faster airflow over the curved upper wing lowers pressure (Bernoulli's principle) while downward air deflection creates upward reaction lift. Too steep an angle causes flow separation (stall).",
     trap: "Cranking Angle of Attack past 15° does NOT add more lift — airflow breaks away from the wing, lift collapses, and drag explodes!",
+    concepts: [
+      { t: "1. How a Wing Creates Lift", d: "Air rushing over the curved upper surface of an airfoil moves faster and has lower pressure than air underneath, while the tilted wing deflects air downward to push the plane up.", tip: "Key idea: Both Bernoulli pressure difference and Newton's 3rd Law work together." },
+      { t: "2. Airspeed Squared Power", d: "Lift grows with the square of airspeed. Doubling wind tunnel speed produces four times as much lift, while wing camber adds extra lift at moderate angles.", tip: "Formula: Lift L = 1/2 rho v squared A C_L." },
+      { t: "3. The 15-Degree Stall Cliff", d: "Tilting the wing up increases lift only up to about 15 degrees. Past that critical angle of attack, smooth airflow breaks into turbulent eddies and the wing stalls!", tip: "Try in the lab: Keep Angle of Attack near 8 to 11 degrees and boost airspeed for high Lift-to-Drag!" },
+    ],
     defaults: { aoa: 4, speed: 65, camber: 4 },
     solveTarget: { aoa: 9, speed: 88, camber: 6 },
     controls: [
@@ -260,6 +331,11 @@ const LABS = {
     mission: "Balance 100 MW city demand to keep grid frequency within 49.9–50.1 Hz using ≥ 70% clean energy!",
     concept: "Electrical grids must match power generation to city demand every single second. When supply drops below demand, turbine frequency falls below 50 Hz and risks a blackout.",
     trap: "Relying only on solar when clouds pass without battery dispatch causes an instant frequency dip!",
+    concepts: [
+      { t: "1. Why Grid Frequency Must Stay at 50 Hz", d: "An electrical grid cannot store energy in the wires. Total power generated by solar, wind, and batteries must equal city demand every second to hold frequency at 50.00 hertz.", tip: "Watch the gauge: Below 49.9 Hz risks a brownout; above 50.1 Hz overloads equipment." },
+      { t: "2. Combining Solar and Wind", d: "Solar peaks at midday and wind shifts with weather. Pairing solar farms with wind turbines supplies most of the city cleanly without burning fossil fuels.", tip: "Goal: Keep clean energy share at least 70 percent of total city load." },
+      { t: "3. Grid Batteries as Shock Absorbers", d: "A grid battery can discharge extra megawatts when demand spikes, or charge with negative megawatts when renewable power exceeds demand.", tip: "Try in the lab: Match Solar + Wind + Battery to exactly 100 MW city demand!" },
+    ],
     defaults: { solar: 35, wind: 20, battery: 15, demand: 100 },
     solveTarget: { solar: 50, wind: 35, battery: 15, demand: 100 },
     controls: [
@@ -275,6 +351,11 @@ const LABS = {
     mission: "Tune Kp, Ki, Kd so Overshoot < 8% and Steady-State Error < 1.5%!",
     concept: "PID controllers power car cruise control, drones, rockets, and thermostats. Proportional (Kp) drives speed, Integral (Ki) eliminates steady offset, and Derivative (Kd) damps wild oscillation.",
     trap: "High Kp with zero Kd causes violent overshoot and ringing! Derivative damping Kd acts like a shock absorber.",
+    concepts: [
+      { t: "1. Proportional Gain (Kp) Drives Speed", d: "Proportional control pushes harder the farther you are from the target speed. Higher Kp makes the system respond quickly, but too much Kp makes it overshoot wildly.", tip: "Think of Kp as pressing the gas pedal based on how far you are from 100 km/h." },
+      { t: "2. Integral Gain (Ki) Removes Steady Error", d: "If the car settles slightly below the target because of hills or wind drag, the Integral term adds up that lingering error over time and gently closes the remaining gap to zero.", tip: "Key idea: Without enough Ki, steady-state error stays stubbornly above 1.5 percent." },
+      { t: "3. Derivative Gain (Kd) Acts Like a Brake", d: "Derivative control watches how fast the error is shrinking and applies damping before the curve slams past the target line, stopping overshoot and oscillation.", tip: "Try in the lab: Add Kd damping around 0.6 to smooth the curve cleanly onto the target!" },
+    ],
     defaults: { kp: 1.8, ki: 0.1, kd: 0.05 },
     solveTarget: { kp: 1.6, ki: 0.45, kd: 0.65 },
     controls: [
@@ -436,26 +517,181 @@ function stopSpeech() {
   if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
 }
 
+function pickBestNaturalVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const list = window.speechSynthesis.getVoices() || [];
+  const en = list.filter(v => /^en/i.test(v.lang));
+  return (
+    en.find(v => /Natural|Neural/i.test(v.name) && /Ava|Aria|Neerja|Jenny|Sonia/i.test(v.name)) ||
+    en.find(v => /Natural|Neural|Google US English|Google UK English Female|Samantha/i.test(v.name)) ||
+    en.find(v => /en-IN/i.test(v.lang)) ||
+    en[0] ||
+    null
+  );
+}
+
+function speakBrowserFallback(text) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickBestNaturalVoice();
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : "en-US";
+    u.rate = Math.max(0.75, Math.min(1.25, audioSpeed));
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+
+let speechToken = 0;
 function speakText(raw, force) {
   if (!voiceEnabled && !force) return;
   const text = cleanForSpeech(raw).slice(0, 480);
   if (!text) return;
   stopSpeech();
+  const tok = ++speechToken;
   const url = "/api/v1/audio/speak-malar?text=" + encodeURIComponent(text);
   const a = new Audio(url);
   a.playbackRate = audioSpeed;
   malarAudio = a;
+  let settled = false;
+  const fallbackTimer = setTimeout(() => {
+    if (settled || speechToken !== tok) return;
+    settled = true;
+    try { a.pause(); a.src = ""; } catch {}
+    if (malarAudio === a) malarAudio = null;
+    speakBrowserFallback(text);
+  }, 3200);
+  a.addEventListener("playing", () => { settled = true; clearTimeout(fallbackTimer); }, { once: true });
+  a.addEventListener("error", () => {
+    if (settled || speechToken !== tok) return;
+    settled = true;
+    clearTimeout(fallbackTimer);
+    if (malarAudio === a) malarAudio = null;
+    speakBrowserFallback(text);
+  }, { once: true });
   a.play().catch(() => {
-    if (malarAudio !== a) return;
-    if ("speechSynthesis" in window) {
-      try {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-IN";
-        u.rate = audioSpeed;
-        window.speechSynthesis.speak(u);
-      } catch {}
-    }
+    if (settled || speechToken !== tok) return;
+    settled = true;
+    clearTimeout(fallbackTimer);
+    if (malarAudio === a) malarAudio = null;
+    speakBrowserFallback(text);
   });
+}
+
+let conceptStep = 0;
+let conceptSeen = new Set();
+
+function drawMiniConcept() {
+  const c = document.getElementById("miniConceptCanvas");
+  if (!c) return;
+  const g = c.getContext("2d");
+  const w = c.width, h = c.height;
+  const dark = document.documentElement.getAttribute("data-lab-theme") === "dark";
+  g.fillStyle = dark ? "#0f172a" : "#f8fafc";
+  g.fillRect(0, 0, w, h);
+  g.strokeStyle = dark ? "#334155" : "#e2e8f0";
+  g.lineWidth = 1;
+  for (let x = 28; x < w; x += 28) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  for (let y = 28; y < h; y += 28) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  const ink = dark ? "#f1f5f9" : "#0f172a";
+  if (currentId === "bridge") {
+    g.strokeStyle = "#16a34a"; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(70, 96); g.lineTo(490, 96); g.stroke();
+    const bays = conceptStep === 0 ? 3 : 5;
+    const bw = 420 / bays;
+    g.strokeStyle = "#2563eb"; g.lineWidth = 3;
+    for (let i = 0; i < bays; i++) {
+      const x1 = 70 + i * bw, x2 = x1 + bw, xm = (x1 + x2) / 2;
+      g.beginPath(); g.moveTo(x1, 96); g.lineTo(xm, 32); g.lineTo(x2, 96); g.stroke();
+      if (i < bays - 1) { g.beginPath(); g.moveTo(xm, 32); g.lineTo(xm + bw, 32); g.stroke(); }
+    }
+    g.fillStyle = "#dc2626"; g.font = "bold 13px system-ui"; g.fillText("↓ 40 t Truck Load", 225, 22);
+    g.fillStyle = ink; g.fillText("Tension & Compression distributed cleanly across triangles", 110, 118);
+  } else if (currentId === "robot") {
+    g.strokeStyle = "#2563eb"; g.lineWidth = 8; g.lineCap = "round";
+    g.beginPath(); g.moveTo(150, 98); g.lineTo(275, 44); g.stroke();
+    g.strokeStyle = "#0ea5e9";
+    g.beginPath(); g.moveTo(275, 44); g.lineTo(395, 70); g.stroke();
+    g.fillStyle = "#16a34a"; g.fillRect(390, 56, 26, 26);
+    g.fillStyle = ink; g.font = "bold 13px system-ui";
+    g.fillText("Shoulder θ₁", 112, 116); g.fillText("Elbow θ₂", 252, 32); g.fillText("Target Crate (x, y)", 350, 108);
+  } else if (currentId === "airfoil") {
+    g.strokeStyle = "#0284c7"; g.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      const y = 26 + i * 24;
+      g.beginPath(); g.moveTo(40, y); g.quadraticCurveTo(280, y - (i < 2 ? 14 : 0), 520, y + 6); g.stroke();
+    }
+    g.fillStyle = "#334155";
+    g.beginPath(); g.moveTo(190, 72); g.quadraticCurveTo(260, 42, 370, 68); g.quadraticCurveTo(270, 78, 190, 72); g.fill();
+    g.strokeStyle = "#16a34a"; g.lineWidth = 4; g.beginPath(); g.moveTo(275, 58); g.lineTo(275, 16); g.stroke();
+    g.fillStyle = "#16a34a"; g.font = "bold 13px system-ui"; g.fillText("↑ LIFT (Low Pressure Top)", 290, 26);
+  } else if (currentId === "microgrid") {
+    const boxes = [["☀️ Solar", 55, "#d97706"], ["🌬️ Wind", 185, "#0284c7"], ["🔋 Battery", 315, "#7c3aed"], ["🏙️ 50.00 Hz", 445, "#16a34a"]];
+    boxes.forEach(([lbl, x, col]) => {
+      g.fillStyle = col; g.fillRect(x, 34, 96, 54);
+      g.fillStyle = "#fff"; g.font = "bold 13px system-ui"; g.textAlign = "center";
+      g.fillText(lbl, x + 48, 66);
+    });
+    g.textAlign = "left";
+    g.fillStyle = ink; g.font = "bold 12px system-ui"; g.fillText("Supply (Solar + Wind + Battery) = City Demand → 50.00 Hz", 115, 114);
+  } else {
+    g.strokeStyle = "#16a34a"; g.setLineDash([6, 4]); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(50, 44); g.lineTo(520, 44); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = "#2563eb"; g.lineWidth = 3.5;
+    g.beginPath(); g.moveTo(50, 108); g.bezierCurveTo(140, 12, 230, 56, 330, 44); g.lineTo(520, 44); g.stroke();
+    g.fillStyle = ink; g.font = "bold 12px system-ui";
+    g.fillText("Kp = Speed  ·  Ki = Zero Steady Error  ·  Kd = Smooth Damping", 108, 118);
+  }
+}
+
+function renderConceptModal() {
+  const lab = LABS[currentId];
+  const steps = lab.concepts || [];
+  if (!steps.length) return;
+  conceptStep = Math.max(0, Math.min(steps.length - 1, conceptStep));
+  const cur = steps[conceptStep];
+  document.getElementById("conceptStepPill").textContent = `📖 Learn Concepts · Step ${conceptStep + 1} of ${steps.length}`;
+  document.getElementById("conceptTitle").textContent = cur.t;
+  document.getElementById("conceptDesc").textContent = cur.d;
+  document.getElementById("conceptTip").textContent = "💡 " + cur.tip;
+  document.getElementById("conceptPlayBtn").textContent = `🔊 Play step ${conceptStep + 1}`;
+  document.getElementById("modalPrevBtn").disabled = conceptStep === 0;
+  document.getElementById("modalNextBtn").textContent = conceptStep === steps.length - 1 ? "Start Experiment →" : "Next →";
+  document.getElementById("conceptDots").innerHTML = steps.map((_, idx) => `<span class="concept-dot ${idx === conceptStep ? "active" : ""}"></span>`).join("");
+  drawMiniConcept();
+}
+
+function speakCurrentConcept() {
+  const lab = LABS[currentId];
+  const cur = (lab.concepts || [])[conceptStep];
+  if (!cur) return;
+  speakText(`${cur.t}. ${cur.d} ${cur.tip}`, true);
+}
+
+function openConceptModal(autoSpeak) {
+  conceptStep = 0;
+  renderConceptModal();
+  document.getElementById("conceptModal").classList.add("open");
+  if (autoSpeak && voiceEnabled) speakCurrentConcept();
+}
+
+function closeConceptModal(speakMission) {
+  document.getElementById("conceptModal").classList.remove("open");
+  conceptSeen.add(currentId);
+  stopSpeech();
+  if (speakMission && voiceEnabled) speakCoach(true);
+}
+
+function stepConcept(delta) {
+  const steps = LABS[currentId].concepts || [];
+  if (conceptStep + delta >= steps.length) {
+    closeConceptModal(true);
+    return;
+  }
+  conceptStep = Math.max(0, conceptStep + delta);
+  renderConceptModal();
+  if (voiceEnabled) speakCurrentConcept();
 }
 
 function toggleVoice() {
@@ -745,6 +981,7 @@ function draw() {
 }
 
 loadLab(currentId);
+openConceptModal(false);
 requestAnimationFrame(draw);
 </script>
 </body>

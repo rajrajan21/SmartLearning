@@ -6,15 +6,16 @@ import { rateLimit } from "../../http/rate-limit.js";
 import { audioKey, speechText, type AudioStore } from "./manifest.js";
 
 const KOKORO_URL = process.env.KOKORO_SPEAK_URL || "http://127.0.0.1:18180/api/speak";
+const EDGE_TTS_URL = process.env.EDGE_TTS_URL || "http://127.0.0.1:18181/speak";
 
 /** Recorded teacher speech. File names are content hashes, so they can be cached for a year. */
 export function audioRoutes(store: AudioStore): Router {
   const r = Router();
-  const speakLimiter = rateLimit({ windowMs: 60_000, max: 90, message: "Too many speech requests. Please wait a moment." });
+  const speakLimiter = rateLimit({ windowMs: 60_000, max: 120, message: "Too many speech requests. Please wait a moment." });
 
   r.get("/phrases", (_req, res) => void res.set("Cache-Control", "public, max-age=300").json(store.phrases()));
 
-  // Cached on-demand Malar (af_heart) TTS for E-Library e-books (100% local Oracle Kokoro, ₹0 cost, cached permanently on disk).
+  // Instant real-time natural TTS for E-Library Read Aloud & Virtual Labs (warm Edge Neural TTS ~0.5s, cached on disk, Kokoro fallback).
   r.get("/speak-malar", speakLimiter, async (req, res) => {
     const raw = String(req.query.text ?? "").trim().slice(0, 600);
     if (!raw) return void res.status(400).json({ error: { code: "bad_request", message: "Missing text" } });
@@ -22,7 +23,7 @@ export function audioRoutes(store: AudioStore): Router {
     if (!spoken) return void res.status(400).json({ error: { code: "bad_request", message: "Empty text" } });
     const key = audioKey({ lang: "en", voice: "af_heart", speed: 0.92, text: spoken });
 
-    // Reuse existing clip if already recorded in main audio files
+    // 1. Reuse existing clip if already recorded in main audio files
     const existing = store.filePath(`${key}.mp3`);
     if (existing) {
       return void res.set("Cache-Control", "public, max-age=31536000, immutable").type("audio/mpeg").sendFile(existing);
@@ -34,6 +35,29 @@ export function audioRoutes(store: AudioStore): Router {
       return void res.set("Cache-Control", "public, max-age=31536000, immutable").type("audio/mpeg").sendFile(cached);
     }
 
+    // 2. Fast real-time Edge Neural TTS (~0.4-0.7s, natural voice, zero pre-generation needed)
+    try {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 5000);
+      const edgeResp = await fetch(EDGE_TTS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: spoken, voice: "en-US-AvaMultilingualNeural", rate: "-8%" }),
+        signal: ac.signal,
+      }).finally(() => clearTimeout(timer));
+      if (edgeResp.ok) {
+        const mp3Buf = Buffer.from(await edgeResp.arrayBuffer());
+        if (mp3Buf.length >= 200) {
+          mkdirSync(dirname(cached), { recursive: true });
+          writeFileSync(cached, mp3Buf);
+          return void res.set("Cache-Control", "public, max-age=31536000, immutable").type("audio/mpeg").send(mp3Buf);
+        }
+      }
+    } catch {
+      /* fall through to local Kokoro */
+    }
+
+    // 3. Fallback: local Oracle Kokoro TTS
     try {
       const resp = await fetch(KOKORO_URL, {
         method: "POST",
