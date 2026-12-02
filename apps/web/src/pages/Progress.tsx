@@ -1,5 +1,5 @@
 import { useActiveBoard } from "../lib/activeBoard";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { chapterPct, type Mastery, type MasteryLevel } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
@@ -7,10 +7,14 @@ import { ui, type UiKey } from "../lib/i18n";
 import { useBoard, useRetry } from "../lib/curriculum";
 import { useMastery } from "../lib/mastery";
 import { useDueCount } from "../lib/revision";
+import { useAllProgress } from "../lib/progress";
+import { useAllResults } from "../lib/practice";
+import { totalStars } from "../lib/streak";
+import { levelOf as rewardLevelOf } from "../lib/tier2";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
 import { MasteryBar } from "../components/Tier1";
-import { LevelCard } from "../components/RewardsPanel";
-import { Badges, NextSuggestion, WeekCalendar } from "../components/RewardsPanel";
+import { Badges, LevelCard, NextSuggestion, WeekCalendar } from "../components/RewardsPanel";
+import "./progress.css";
 
 export const LEVEL_KEY: Record<MasteryLevel, UiKey> = { new: "lvlNew", learning: "lvlLearning", practising: "lvlPractising", strong: "lvlStrong", mastered: "lvlMastered" };
 export function MasteryTag({ m }: { m: Mastery }) {
@@ -21,14 +25,26 @@ export function MasteryTag({ m }: { m: Mastery }) {
 export function ProgressPage() {
   const s = useSettings();
   const { lang } = s;
+  const ta = lang === "ta";
   const board = useActiveBoard();
   const [attempt, retry] = useRetry();
   const state = useBoard(board, attempt);
   const of = useMastery(true);
   const due = useDueCount();
+  const allProgress = useAllProgress();
+  const allResults = useAllResults();
   const open = s.openClasses(board);
   const [tab, setTab] = useState<number | null>(null);
   if (s.get("feature.mastery") !== true || s.get("mastery.progressPage") !== true) return <NotFound />;
+
+  const lessonsDone = Object.values(allProgress).filter((p) => p.done).length;
+  const stars = totalStars(allResults as never);
+  const lv = rewardLevelOf(lessonsDone, stars);
+  const showLevel = s.get("rewards.level.show") === true;
+  const showCert = s.get("rewards.certificate.show") === true;
+  const showNext = s.get("progress.nextSuggestion.show") === true && state.status === "ready";
+  const showRevise = s.get("mastery.revision.enabled") === true && due > 0;
+
   const allClasses = state.status === "ready" ? state.data.classes.filter((c) => open.includes(c.classLevel)) : [];
   const cards = (s.get("progress.layout") as unknown) !== "list";
   const tabs = s.get("progress.classTabs") !== false && allClasses.length > 1;
@@ -37,13 +53,69 @@ export function ProgressPage() {
   const showEmpty = s.get("progress.showEmptyChapters") === true;
   let any = false;
   const levelOf = (ms: Mastery[]): MasteryLevel => ms.every((m) => m.level === "mastered") ? "mastered" : ms.every((m) => m.level === "mastered" || m.level === "strong") ? "strong" : ms.some((m) => m.level !== "new") ? "practising" : "new";
+
   return (
-    <div className="paper progress">
-      <h1>{ui("myProgress", lang)}</h1>
-      <p className="lead">{ui("progressIntro", lang)}</p>
-      {s.get("mastery.revision.enabled") === true && due > 0 && <p className="actions"><Link className="btn" href="/revise">{ui("reviseToday", lang)} ({due})</Link></p>}
-      {(s.get("rewards.level.show") === true || s.get("rewards.certificate.show") === true) && <LevelCard level={s.get("rewards.level.show") === true} cert={s.get("rewards.certificate.show") === true} />}
-      {s.get("progress.nextSuggestion.show") === true && state.status === "ready" && <NextSuggestion tree={state.data} board={board} />}
+    <div className="paper progress pg-dash">
+      <header className="pg-head">
+        <div className="pg-head-left">
+          <h1>{ui("myProgress", lang)}</h1>
+          <p className="pg-sub">{ui("progressIntro", lang)}</p>
+        </div>
+        {showRevise && (
+          <Link className="pg-revise-cta" href="/revise">
+            {ui("reviseToday", lang)} ({due}) →
+          </Link>
+        )}
+      </header>
+
+      {showLevel && (
+        <section className="pg-kpis" aria-label={ta ? "முன்னேற்றச் சுருக்கம்" : "Progress summary"}>
+          <div className="pg-kpi" style={{ "--kpi-accent": "#355e3b" } as CSSProperties}>
+            <span className="pg-kpi-label">{ta ? "தற்போதைய நிலை" : "Current Rank"}</span>
+            <div className="pg-kpi-row">
+              <span className="pg-kpi-val">{ui("levelWord", lang)} {lv.level}</span>
+              <span className="pg-kpi-sub">{ui("levelNext", lang).replace("{n}", String(lv.toNext))}</span>
+            </div>
+            <div className="pg-kpi-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={lv.pct} aria-label={ui("levelWord", lang)}>
+              <span style={{ width: `${lv.pct}%` }} />
+            </div>
+          </div>
+
+          <div className="pg-kpi" style={{ "--kpi-accent": "#1f6a6f" } as CSSProperties}>
+            <span className="pg-kpi-label">{ta ? "முடித்த பாடங்கள்" : "Lessons Done"}</span>
+            <span className="pg-kpi-val">{lessonsDone}</span>
+            <span className="pg-kpi-sub">{ta ? "தொடர்ந்து கற்று முன்னேறுங்கள்!" : "Keep your learning streak going!"}</span>
+          </div>
+
+          <div className="pg-kpi" style={{ "--kpi-accent": "#9a631b" } as CSSProperties}>
+            <span className="pg-kpi-label">{ta ? "பெற்ற நட்சத்திரங்கள்" : "Stars Earned"}</span>
+            <span className="pg-kpi-val stars">★ {stars}</span>
+            <span className="pg-kpi-sub">{board.toUpperCase()}</span>
+          </div>
+
+          <div className="pg-kpi" style={{ "--kpi-accent": "#7a2e43" } as CSSProperties}>
+            <span className="pg-kpi-label">{ta ? "திருப்புதலுக்குத் தயார்" : "Due for Revision"}</span>
+            <span className="pg-kpi-val due">{due}</span>
+            <span className="pg-kpi-sub">
+              {due > 0
+                ? <Link href="/revise">{ta ? "இப்போது திருப்புதல் செய் →" : "Quick spaced review →"}</Link>
+                : (ta ? "அனைத்தும் புதுப்பிக்கப்பட்டது!" : "All caught up!")}
+            </span>
+          </div>
+        </section>
+      )}
+
+      {(showNext || showCert) && (
+        <div className={showNext && showCert ? "pg-top-split" : ""}>
+          {showNext && state.status === "ready" && <NextSuggestion tree={state.data} board={board} />}
+          {showCert && (
+            <div className="pg-cert-wrap">
+              <LevelCard level={false} cert={true} />
+            </div>
+          )}
+        </div>
+      )}
+
       {s.get("rewards.weekCalendar.show") === true && <WeekCalendar />}
       {s.get("rewards.badges.enabled") === true && <Badges />}
       {state.status === "loading" && <Loading />}
@@ -69,10 +141,10 @@ export function ProgressPage() {
                   </header>
                   <ul className="p-tiles">
                     {chs.map(({ ch, ms }, n) => {
-                      const pct = ms.length ? chapterPct(ms) : 0, lv = ms.length ? levelOf(ms) : "new";
+                      const pct = ms.length ? chapterPct(ms) : 0, lvCh = ms.length ? levelOf(ms) : "new";
                       return (
                         <li key={ch.id}>
-                          <Link className={`p-tile m-${lv}`} href={`/${board.toLowerCase()}/${c.classLevel}/${sub.slug}/${ch.slug}`} title={`${s.name(ch.name)} · ${pct}%`}>
+                          <Link className={`p-tile m-${lvCh}`} href={`/${board.toLowerCase()}/${c.classLevel}/${sub.slug}/${ch.slug}`} title={`${s.name(ch.name)} · ${pct}%`}>
                             <span className="p-n">{n + 1}</span>
                             <span className="p-name">{s.name(ch.name)}</span>
                             <span className="p-pct">{pct}%</span>

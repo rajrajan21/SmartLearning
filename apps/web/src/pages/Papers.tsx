@@ -1,5 +1,5 @@
 import { VoiceSearchInput } from "../components/VoiceSearchInput";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { keyedPaperAnswer, qKey, scoreByChapter, scorePaper, type Paper, type PaperAttempt, type PaperIndexEntry } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
@@ -8,6 +8,18 @@ import { ErrorBox, Loading, NotFound } from "../components/bits";
 import { publicResource, readPublicJson } from "../lib/publicResource";
 import { paperIndex, paperListUrl } from "../lib/paperIndex";
 import "../components/hubLayout.css";
+import "./papers.css";
+
+function subjectPalette(subject: string): { accent: string; soft: string } {
+  const s = subject.toLowerCase();
+  if (s.includes("english")) return { accent: "#a85a34", soft: "#fdf3ee" };
+  if (s.includes("math")) return { accent: "#395294", soft: "#eef2fb" };
+  if (s.includes("social") || s.includes("history") || s.includes("geo") || s.includes("civics")) return { accent: "#6f4787", soft: "#f6effa" };
+  if (s.includes("science") || s.includes("evs") || s.includes("phys") || s.includes("chem") || s.includes("bio")) return { accent: "#226a6f", soft: "#ebf6f6" };
+  if (s.includes("tamil")) return { accent: "#9a631b", soft: "#fcf6eb" };
+  if (s.includes("hindi")) return { accent: "#85334a", soft: "#fbeef2" };
+  return { accent: "#355e3b", soft: "#eef5ef" };
+}
 
 const HISTORY = "papers.history";
 type Hist = Record<string, { total: number; of: number; at: string }>;
@@ -145,19 +157,68 @@ export function PapersListPage() {
         </aside>
 
         <div className="hub-main">
-          {rows.length === 0 ? <div className="notice"><p>{all.length === 0 ? T(lang, "No papers yet. They appear here after the collector job runs.", "இன்னும் வினாத்தாள்கள் இல்லை.") : T(lang, "No papers match these filters.", "பொருந்தும் வினாத்தாள் இல்லை.")}</p></div> : (
-            <ul className="papers-list">
-              {shown.map((p) => (
-                <li key={p.id}><Link href={`/papers/${p.id}`} className="papers-card">
-                  <b>{p.title}</b>
-                  <span>{BOARD_NAME[p.board]} · {T(lang, "Class", "வகுப்பு")} {p.cls} · {p.subject}{p.year ? ` · ${p.year}` : ""}</span>
-                  <span>{KIND_NAME[p.kind]} · {p.questions} {T(lang, "questions", "கேள்விகள்")}{p.mcq ? ` (${p.mcq} ${T(lang, "multiple choice", "பல தேர்வு")})` : ""}{p.maxMarks ? ` · ${p.maxMarks} ${T(lang, "marks", "மதிப்பெண்")}` : ""}</span>
-                  {s.get("papers.list.showSource") !== false && <small>{T(lang, "Source", "மூலம்")}: {p.source.site}</small>}
-                  {s.get("papers.list.showLastScore") !== false && hist[p.id] && <strong className="papers-last">{T(lang, "Last score", "கடைசி மதிப்பெண்")}: {hist[p.id]!.total} / {hist[p.id]!.of}</strong>}
-                </Link></li>
-              ))}
-            </ul>
-          )}
+          {rows.length === 0 ? <div className="notice"><p>{all.length === 0 ? T(lang, "No papers yet. They appear here after the collector job runs.", "இன்னும் வினாத்தாள்கள் இல்லை.") : T(lang, "No papers match these filters.", "பொருந்தும் வினாத்தாள் இல்லை.")}</p></div> : (() => {
+            const grouped = new Map<string, { cls: number; subject: string; items: PaperIndexEntry[] }>();
+            for (const p of shown) {
+              const gk = `${p.cls}|${p.subject}`;
+              const g = grouped.get(gk);
+              if (g) g.items.push(p);
+              else grouped.set(gk, { cls: p.cls, subject: p.subject, items: [p] });
+            }
+            const groupList = [...grouped.values()];
+            return (
+              <div className="pp-groups">
+                {groupList.map((grp, gi) => {
+                  const pal = subjectPalette(grp.subject);
+                  const boards = [...new Set(grp.items.map((x) => BOARD_NAME[x.board] || x.board))].join(" · ");
+                  return (
+                    <details
+                      key={`${grp.cls}-${grp.subject}`}
+                      className="pp-group"
+                      style={{ "--pp-accent": pal.accent, "--pp-soft": pal.soft } as CSSProperties}
+                      open={hasFilters || gi < 3}
+                    >
+                      <summary className="pp-group-head">
+                        <span className="pp-group-left">
+                          <span className="pp-group-stripe" aria-hidden="true" />
+                          <span className="pp-group-badge" aria-hidden="true">{grp.cls}</span>
+                          <span className="pp-group-title">{T(lang, "Class", "வகுப்பு")} {grp.cls} · {grp.subject}</span>
+                          <span className="pp-group-count">{grp.items.length} {T(lang, grp.items.length === 1 ? "paper" : "papers", "வினாத்தாள்கள்")}</span>
+                        </span>
+                        <span className="pp-group-boards">{boards} ▾</span>
+                      </summary>
+                      <ul className="pp-rows">
+                        {grp.items.map((p, idx) => (
+                          <li key={p.id} className="pp-row">
+                            <Link href={`/papers/${p.id}`} className="pp-row-link">
+                              <span className="pp-row-main">
+                                <span className="pp-row-num">#{idx + 1}</span>
+                                <span className="pp-row-info">
+                                  <span className="pp-row-title">{p.title}</span>
+                                  <span className="pp-row-meta">
+                                    {BOARD_NAME[p.board] || p.board} · {KIND_NAME[p.kind] || p.kind}{p.year ? ` · ${p.year}` : ""}
+                                    {s.get("papers.list.showSource") !== false ? ` · ${T(lang, "Source", "மூலம்")}: ${p.source.site}` : ""}
+                                  </span>
+                                </span>
+                              </span>
+                              <span className="pp-row-pills">
+                                <span className="pp-pill qs">📝 {p.questions} {T(lang, "Qs", "கே")}{p.mcq ? ` (${p.mcq} MCQ)` : ""}</span>
+                                {p.maxMarks ? <span className="pp-pill marks">🏆 {p.maxMarks} {T(lang, "marks", "மதிப்பெண்")}</span> : null}
+                                {s.get("papers.list.showLastScore") !== false && hist[p.id] && (
+                                  <span className="pp-pill score">{T(lang, "Last", "கடைசி")}: {hist[p.id]!.total}/{hist[p.id]!.of}</span>
+                                )}
+                                <span className="pp-start-btn">{T(lang, "Start →", "தொடங்கு →")}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  );
+                })}
+              </div>
+            );
+          })()}
           {rows.length > per && <p className="papers-pager"><button className="btn ghost sm" disabled={page === 0} onClick={() => setPage(page - 1)}>‹</button> {page + 1} / {Math.ceil(rows.length / per)} <button className="btn ghost sm" disabled={(page + 1) * per >= rows.length} onClick={() => setPage(page + 1)}>›</button></p>}
         </div>
       </div>
