@@ -440,6 +440,7 @@ export function TextbookPlayer({
                       <ChalkVisual
                         visual={step.visual}
                         beatIdx={beatIdx}
+                        beatCount={step.beats.length}
                         beatProg={beatProg}
                         playing={playing}
                         lightBoard={lightBoard}

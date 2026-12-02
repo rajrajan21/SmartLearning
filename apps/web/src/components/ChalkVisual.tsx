@@ -3,6 +3,7 @@ import type { Model3Visual } from "@studysmart/shared";
 interface Props {
   visual: Model3Visual;
   beatIdx: number;
+  beatCount?: number;
   beatProg: number;
   playing: boolean;
   lightBoard: boolean;
@@ -13,7 +14,7 @@ const dash = (prog: number, len = 600) => ({
   strokeDashoffset: Math.max(0, len * (1 - Math.min(1, Math.max(0, prog)))),
 });
 
-export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: Props) {
+export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing, lightBoard }: Props) {
   const cGreen = lightBoard ? "#166544" : "#4ade80";
   const cYellow = lightBoard ? "#b45309" : "#fde047";
   const cCyan = lightBoard ? "#1d4ed8" : "#38bdf8";
@@ -248,14 +249,26 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
                   const x = 42 + i * 230;
                   const colors = [cGreen, cYellow, cCyan];
                   const col = colors[i % colors.length]!;
-                  const op = i === 0 ? p0 : i === 1 ? p1 : p2;
+                  // For 4+ beat lessons (Beat 0 = intro, Beats 1-3 = Steps 1-3), align Step 1/2/3 with Beats 1/2/3 so visuals never run ahead of audio
+                  const targetBeat = beatCount >= 4 ? i + 1 : i;
+                  const op = beatIdx > targetBeat ? 1
+                    : beatIdx === targetBeat ? (!playing && beatProg <= 0.01 ? 1 : Math.min(1, beatProg * 1.9))
+                    : (!playing && beatProg >= 1 ? 1 : 0.16);
+                  const words = label.trim().split(/\s+/);
+                  let line1 = "", line2 = "";
+                  for (const w of words) {
+                    if (!line2 && (line1 + " " + w).trim().length <= 19) line1 = (line1 + " " + w).trim();
+                    else line2 = (line2 + " " + w).trim();
+                  }
+                  if (line2.length > 21) line2 = line2.slice(0, 20) + "…";
                   return (
-                    <g key={i} opacity={op > 0.05 ? 1 : 0.25}>
-                      <rect x={x} y="54" width="185" height="96" rx="14" fill="rgba(56,189,248,0.1)" stroke={col} strokeWidth="3" {...dash(op, 580)} />
-                      <text x={x + 92} y="82" textAnchor="middle" fill={col} fontSize="13" fontWeight="800">STEP {i + 1}</text>
-                      <text x={x + 92} y="114" textAnchor="middle" fill={cInk} fontSize="14" fontWeight="700">{label.slice(0, 22)}</text>
+                    <g key={i} opacity={op > 0.2 ? 1 : 0.22}>
+                      <rect x={x} y="50" width="185" height="104" rx="14" fill="rgba(56,189,248,0.1)" stroke={col} strokeWidth="3" {...dash(op, 580)} />
+                      <text x={x + 92} y="76" textAnchor="middle" fill={col} fontSize="13" fontWeight="800">STEP {i + 1}</text>
+                      <text x={x + 92} y={line2 ? "104" : "114"} textAnchor="middle" fill={cInk} fontSize="13" fontWeight="700">{line1}</text>
+                      {line2 && <text x={x + 92} y="124" textAnchor="middle" fill={cInk} fontSize="13" fontWeight="700">{line2}</text>}
                       {i < 2 && (
-                        <g opacity={op}>
+                        <g opacity={op > 0.2 ? 1 : 0.2}>
                           <line x1={x + 190} y1="102" x2={x + 224} y2="102" stroke={col} strokeWidth="3" />
                           <polygon points={`${x + 216},95 ${x + 228},102 ${x + 216},109`} fill={col} />
                         </g>
