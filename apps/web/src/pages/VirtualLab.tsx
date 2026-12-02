@@ -34,6 +34,7 @@ export function VirtualLabHub() {
   const [filter, setFilter] = useState(subject ?? "all");
   const [topic, setTopic] = useState(params.get("topic") ?? "all");
   const [grade, setGrade] = useState(params.get("grade") ?? "all");
+  const [board, setBoard] = useState(params.get("board") ?? "all");
   const [query, setQuery] = useState("");
   const [pack, setPack] = useState(params.get("pack") ?? "all");
   if (s.get("feature.virtualLab") !== true) return <NotFound />;
@@ -45,6 +46,7 @@ export function VirtualLabHub() {
     (!active || entry.subject === active.id) &&
     (active?.id !== "maths" || topic === "all" || entry.topic === topic) &&
     (pack === "all" || String(entry.pack) === pack) &&
+    (board === "all" || !entry.boards || entry.boards.includes(board as "CBSE" | "TNMATRIC")) &&
     (grade === "all" || entry.grades?.includes(Number(grade))) &&
     entry.title.toLowerCase().includes(query.trim().toLowerCase()));
   function chooseSubject(next: string) {
@@ -58,15 +60,18 @@ export function VirtualLabHub() {
         <Link className="vl-card" href={"/virtual-lab/" + entry.id + (grade === "all" ? "" : "?grade=" + grade)} key={entry.id}>
           {entry.icon ? <LabCoverSvg id={entry.id} subject={entry.subject} title={entry.title} icon={entry.icon} />
             : <img className="vl-card-preview" src={`/lab-covers/${entry.id}.webp`} alt="" loading="lazy" decoding="async" width="448" height="192" />}
-          <span className="vl-meta">{entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades.join("–")} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}</span>
+          <span className="vl-meta">
+            {entry.boards?.length ? `${entry.boards.map(b => b === "TNMATRIC" ? "TN Matric" : b).join(" · ")} · ` : "CBSE · TN Matric · "}
+            {entry.grades ? `${entry.grades.length === 1 ? "Class" : "Classes"} ${entry.grades[0]}${entry.grades.length > 1 ? `–${entry.grades[entry.grades.length - 1]}` : ""} · ${packLabel(entry.pack)}` : packLabel(entry.pack)}
+          </span>
           <h3>{entry.title}</h3>
           <span className="vl-open">Open lab <span aria-hidden="true">↗</span></span>
         </Link>
       ))}
     </div>;
   }
-  const hasFilters = filter !== "all" || topic !== "all" || grade !== "all" || pack !== "all" || query.trim() !== "";
-  const clearFilters = () => { setFilter("all"); setTopic("all"); setGrade("all"); setPack("all"); setQuery(""); };
+  const hasFilters = filter !== "all" || topic !== "all" || grade !== "all" || board !== "all" || pack !== "all" || query.trim() !== "";
+  const clearFilters = () => { setFilter("all"); setTopic("all"); setGrade("all"); setBoard("all"); setPack("all"); setQuery(""); };
   return <div className="vl vl-catalog">
     <header className="vl-topbar">
       <div className="vl-topbar-title">
@@ -108,6 +113,13 @@ export function VirtualLabHub() {
             <select value={pack} onChange={event => setPack(event.target.value)}>
               <option value="all">All packs</option>
               {allPacks.map(id => <option key={id} value={id}>{packLabel(id)}</option>)}
+            </select>
+          </label>
+          <label>Board
+            <select value={board} onChange={event => setBoard(event.target.value)}>
+              <option value="all">All boards (CBSE & TN Matric)</option>
+              <option value="CBSE">CBSE</option>
+              <option value="TNMATRIC">TN Matric / State Board</option>
             </select>
           </label>
           <label>Class
