@@ -11,6 +11,21 @@ import { ENG_CH2 } from "./chapters/c6-eng-ch2.mjs";
 import { ENG_CH3 } from "./chapters/c6-eng-ch3.mjs";
 import { ENG_CH4 } from "./chapters/c6-eng-ch4.mjs";
 import { ENG_CH5 } from "./chapters/c6-eng-ch5.mjs";
+import { ENG_CH6 } from "./chapters/c6-eng-ch6.mjs";
+import { ENG_CH7 } from "./chapters/c6-eng-ch7.mjs";
+import { ENG_CH8 } from "./chapters/c6-eng-ch8.mjs";
+import { ENG_CH9 } from "./chapters/c6-eng-ch9.mjs";
+import { ENG_CH10 } from "./chapters/c6-eng-ch10.mjs";
+import { ENG_CH11 } from "./chapters/c6-eng-ch11.mjs";
+import { ENG_CH12 } from "./chapters/c6-eng-ch12.mjs";
+import { ENG_CH13 } from "./chapters/c6-eng-ch13.mjs";
+import { ENG_CH14 } from "./chapters/c6-eng-ch14.mjs";
+import { ENG_CH15 } from "./chapters/c6-eng-ch15.mjs";
+import { ENG_CH16 } from "./chapters/c6-eng-ch16.mjs";
+import { ENG_CH17 } from "./chapters/c6-eng-ch17.mjs";
+import { ENG_CH18 } from "./chapters/c6-eng-ch18.mjs";
+import { ENG_CH19 } from "./chapters/c6-eng-ch19.mjs";
+import { ENG_CH20 } from "./chapters/c6-eng-ch20.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const M3_DIR = join(ROOT, "content", "model3");
@@ -23,6 +38,21 @@ const RAW_CHAPTERS = [
   ENG_CH3,
   ENG_CH4,
   ENG_CH5,
+  ENG_CH6,
+  ENG_CH7,
+  ENG_CH8,
+  ENG_CH9,
+  ENG_CH10,
+  ENG_CH11,
+  ENG_CH12,
+  ENG_CH13,
+  ENG_CH14,
+  ENG_CH15,
+  ENG_CH16,
+  ENG_CH17,
+  ENG_CH18,
+  ENG_CH19,
+  ENG_CH20,
 ];
 
 function normalizeVisual(v, fallbackTitle) {
