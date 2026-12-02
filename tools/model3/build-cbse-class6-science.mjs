@@ -8,6 +8,16 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCI_CH1 } from "./chapters/c6-sci-ch1.mjs";
 import { SCI_CH2 } from "./chapters/c6-sci-ch2.mjs";
+import { SCI_CH3 } from "./chapters/c6-sci-ch3.mjs";
+import { SCI_CH4 } from "./chapters/c6-sci-ch4.mjs";
+import { SCI_CH5 } from "./chapters/c6-sci-ch5.mjs";
+import { SCI_CH6 } from "./chapters/c6-sci-ch6.mjs";
+import { SCI_CH7 } from "./chapters/c6-sci-ch7.mjs";
+import { SCI_CH8 } from "./chapters/c6-sci-ch8.mjs";
+import { SCI_CH9 } from "./chapters/c6-sci-ch9.mjs";
+import { SCI_CH10 } from "./chapters/c6-sci-ch10.mjs";
+import { SCI_CH11 } from "./chapters/c6-sci-ch11.mjs";
+import { SCI_CH12 } from "./chapters/c6-sci-ch12.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const M3_DIR = join(ROOT, "content", "model3");
@@ -17,6 +27,16 @@ const VALID_MARK_COLORS = new Set(["green", "yellow", "cyan", "pink", "white"]);
 const ALL_CHAPTERS = [
   SCI_CH1,
   SCI_CH2,
+  SCI_CH3,
+  SCI_CH4,
+  SCI_CH5,
+  SCI_CH6,
+  SCI_CH7,
+  SCI_CH8,
+  SCI_CH9,
+  SCI_CH10,
+  SCI_CH11,
+  SCI_CH12,
 ];
 
 let errors = 0;
