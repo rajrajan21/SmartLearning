@@ -16,7 +16,6 @@
     "pill": "1. Four Vedas & Oral Tradition",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "The Vedas: India's Oldest Texts",
      "center": "Four Vedas (Vid = Knowledge)",
      "items": [
@@ -25,11 +24,12 @@
       "Sama Veda (Musical Hymns)",
       "Atharva Veda (Daily Life & Healing)",
       "UNESCO 2008 Oral Heritage"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.1 (pp. 105–108)",
-     "text": "Indian culture is like an ancient tree with roots reaching back to the Indus-Sarasvati civilisation. The four Vedas — Rig, Yajur, Sama, and Atharva — come from Sanskrit 'vid' (knowledge) and were preserved orally for 100 to 200 generations."
+     "concept": "Indian culture is like an ancient tree with roots reaching back to the Indus-Sarasvati civilisation. The four Vedas — Rig, Yajur, Sama, and Atharva — come from Sanskrit 'vid' (knowledge) and were preserved orally for 100 to 200 generations."
     },
     "beats": [
      {
@@ -56,23 +56,48 @@
     "cues": [
      {
       "b": 0,
-      "text": "Tree metaphor: common trunk, Indus roots"
+      "at": 0.14,
+      "type": [
+       "Tree metaphor: common trunk, Indus roots",
+       "Tree metaphor: common trunk, Indus roots",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Veda (vid = knowledge): Rig, Yajur, Sama, Atharva"
+      "at": 0.14,
+      "type": [
+       "Veda (vid = knowledge): Rig, Yajur, Sama, Atharva",
+       "Veda (vid = knowledge): Rig, Yajur, Sama, Atharva",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Rishis & rishikas in Sapta Sindhava"
+      "at": 0.14,
+      "type": [
+       "Rishis & rishikas in Sapta Sindhava",
+       "Rishis & rishikas in Sapta Sindhava",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "100–200 generations oral; UNESCO 2008"
+      "at": 0.14,
+      "type": [
+       "100–200 generations oral; UNESCO 2008",
+       "100–200 generations oral; UNESCO 2008",
+       1400
+      ]
      },
      {
       "b": 4,
-      "text": "Ritam & 'Ekam sat vipra bahudha vadanti'"
+      "at": 0.14,
+      "type": [
+       "Ritam & 'Ekam sat vipra bahudha vadanti'",
+       "Ritam & 'Ekam sat vipra bahudha vadanti'",
+       1400
+      ]
      }
     ]
    },
@@ -83,140 +108,134 @@
     "pill": "2. Vedic Society, Sabha & Samiti",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Early Vedic Janas, Assemblies & Professions",
      "marks": [
       {
-       "type": "rect",
+       "shape": "label",
        "x": 30,
        "y": 22,
-       "w": 205,
-       "h": 58,
-       "color": "cyan",
-       "beat": 0
+       "text": "Note",
+       "beat": 0,
+       "color": "cyan"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 45,
        "y": 45,
        "text": "JANAS (30+ CLANS)",
-       "color": "cyan",
-       "beat": 0
+       "beat": 0,
+       "color": "cyan"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 45,
        "y": 67,
        "text": "Bharatas, Purus, Kurus",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
-       "type": "line",
-       "x1": 235,
-       "y1": 50,
-       "x2": 305,
-       "y2": 50,
-       "color": "yellow",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "yellow"
       },
       {
-       "type": "circle",
-       "cx": 345,
-       "cy": 50,
-       "r": 32,
-       "color": "yellow",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 328,
        "y": 54,
        "text": "Raja",
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
-       "type": "rect",
+       "shape": "label",
        "x": 410,
        "y": 24,
-       "w": 125,
-       "h": 52,
-       "color": "green",
-       "beat": 1
+       "text": "Note",
+       "beat": 1,
+       "color": "green"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 446,
        "y": 54,
        "text": "Sabha",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
-       "type": "rect",
+       "shape": "label",
        "x": 560,
        "y": 24,
-       "w": 130,
-       "h": 52,
-       "color": "green",
-       "beat": 1
+       "text": "Note",
+       "beat": 1,
+       "color": "green"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 598,
        "y": 54,
        "text": "Samiti",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
-       "type": "rect",
+       "shape": "label",
        "x": 30,
        "y": 105,
-       "w": 660,
-       "h": 60,
-       "color": "pink",
-       "beat": 2
+       "text": "Note",
+       "beat": 2,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 48,
        "y": 128,
        "text": "Professions: Agriculturist, Weaver, Potter, Builder",
-       "color": "pink",
-       "beat": 2
+       "beat": 2,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 48,
        "y": 150,
        "text": "Carpenter, Healer, Dancer, Barber, Priest",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "line",
-       "x1": 120,
-       "y1": 185,
-       "x2": 600,
-       "y2": 185,
-       "color": "yellow",
-       "beat": 3
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 3,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 165,
        "y": 198,
        "text": "Rig Veda Unity: 'Come together, speak together'",
-       "color": "yellow",
-       "beat": 3
+       "beat": 3,
+       "color": "yellow"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.2 (pp. 108–109)",
-     "text": "Early Vedic society was organised into over 30 janas (clans) such as the Bharatas, Purus, and Kurus. Texts mention a raja (ruler), assemblies called sabha and samiti, and many everyday professions."
+     "concept": "Early Vedic society was organised into over 30 janas (clans) such as the Bharatas, Purus, and Kurus. Texts mention a raja (ruler), assemblies called sabha and samiti, and many everyday professions."
     },
     "beats": [
      {
@@ -239,19 +258,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "30+ janas (clans) in NW subcontinent"
+      "at": 0.14,
+      "type": [
+       "30+ janas (clans) in NW subcontinent",
+       "30+ janas (clans) in NW subcontinent",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Raja, sabha & samiti assemblies"
+      "at": 0.14,
+      "type": [
+       "Raja, sabha & samiti assemblies",
+       "Raja, sabha & samiti assemblies",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Diverse professions from farmer to priest"
+      "at": 0.14,
+      "type": [
+       "Diverse professions from farmer to priest",
+       "Diverse professions from farmer to priest",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Rig Veda call for unity & concord"
+      "at": 0.14,
+      "type": [
+       "Rig Veda call for unity & concord",
+       "Rig Veda call for unity & concord",
+       1400
+      ]
      }
     ]
    },
@@ -262,7 +301,6 @@
     "pill": "3. Upanishads, Atman & Seekers",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Upanishadic Concepts & Stories",
      "center": "Upanishads (Inner Quest)",
      "items": [
@@ -271,11 +309,12 @@
       "Karma & Cycle of Rebirth",
       "Nachiketa & Yama (Katha)",
       "Gargi & Satyakama (Truth)"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.2 (pp. 109–112)",
-     "text": "Building on the Vedas, the Upanishads introduced karma, rebirth, atman (self), and brahman (one divine essence — not the god Brahma). Stories of Shvetaketu, Nachiketa, Gargi, and Satyakama celebrate fearless questioning and truth."
+     "concept": "Building on the Vedas, the Upanishads introduced karma, rebirth, atman (self), and brahman (one divine essence — not the god Brahma). Stories of Shvetaketu, Nachiketa, Gargi, and Satyakama celebrate fearless questioning and truth."
     },
     "beats": [
      {
@@ -302,23 +341,48 @@
     "cues": [
      {
       "b": 0,
-      "text": "Yajna rituals to Upanishadic questions"
+      "at": 0.14,
+      "type": [
+       "Yajna rituals to Upanishadic questions",
+       "Yajna rituals to Upanishadic questions",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Karma, rebirth, atman & brahman"
+      "at": 0.14,
+      "type": [
+       "Karma, rebirth, atman & brahman",
+       "Karma, rebirth, atman & brahman",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Shvetaketu & the banyan seed"
+      "at": 0.14,
+      "type": [
+       "Shvetaketu & the banyan seed",
+       "Shvetaketu & the banyan seed",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Nachiketa asks Yama about immortality"
+      "at": 0.14,
+      "type": [
+       "Nachiketa asks Yama about immortality",
+       "Nachiketa asks Yama about immortality",
+       1400
+      ]
      },
      {
       "b": 4,
-      "text": "Gargi's debate & Satyakama's truth"
+      "at": 0.14,
+      "type": [
+       "Gargi's debate & Satyakama's truth",
+       "Gargi's debate & Satyakama's truth",
+       1400
+      ]
      }
     ]
    },
@@ -329,17 +393,17 @@
     "pill": "4. Siddhartha Gautama & Buddhism",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "Siddhartha's Journey to the Buddha",
      "items": [
       "1. Left Lumbini palace at 29",
       "2. Awakened at Bodh Gaya (Buddha)",
       "3. Taught Four Truths & Sangha"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.3 (pp. 112–115, 117)",
-     "text": "Born in Lumbini around 2,500 years ago, Prince Siddhartha Gautama became the Buddha ('enlightened one') at Bodh Gaya. He taught that overcoming ignorance and attachment ends suffering, and founded the Sangha."
+     "concept": "Born in Lumbini around 2,500 years ago, Prince Siddhartha Gautama became the Buddha ('enlightened one') at Bodh Gaya. He taught that overcoming ignorance and attachment ends suffering, and founded the Sangha."
     },
     "beats": [
      {
@@ -362,19 +426,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Siddhartha born at Lumbini (~2,500 yrs ago)"
+      "at": 0.14,
+      "type": [
+       "Siddhartha born at Lumbini (~2,500 yrs ago)",
+       "Siddhartha born at Lumbini (~2,500 yrs ago)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Left palace at 29 after seeing suffering"
+      "at": 0.14,
+      "type": [
+       "Left palace at 29 after seeing suffering",
+       "Left palace at 29 after seeing suffering",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Enlightened at Bodh Gaya -> Buddha"
+      "at": 0.14,
+      "type": [
+       "Enlightened at Bodh Gaya -> Buddha",
+       "Enlightened at Bodh Gaya -> Buddha",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Four Truths, Eightfold Path, ahimsa, Sangha"
+      "at": 0.14,
+      "type": [
+       "Four Truths, Eightfold Path, ahimsa, Sangha",
+       "Four Truths, Eightfold Path, ahimsa, Sangha",
+       1400
+      ]
      }
     ]
    },
@@ -385,7 +469,6 @@
     "pill": "5. Vardhamana Mahavira & Jainism",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Jainism & Mahavira's Teachings",
      "center": "Mahavira (The Jina / Conqueror)",
      "items": [
@@ -394,11 +477,12 @@
       "Aparigraha (Non-Possession)",
       "12 Years Ascetic Quest (Vaishali)",
       "Rohineya: Power of Reform"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.4 (pp. 115–119)",
-     "text": "Prince Vardhamana, born near Vaishali (Bihar), left home at 30 and attained supreme wisdom after 12 years, becoming Mahavira ('great hero') and Jina. Jainism centres on ahimsa, anekantavada, and aparigraha."
+     "concept": "Prince Vardhamana, born near Vaishali (Bihar), left home at 30 and attained supreme wisdom after 12 years, becoming Mahavira ('great hero') and Jina. Jainism centres on ahimsa, anekantavada, and aparigraha."
     },
     "beats": [
      {
@@ -425,23 +509,48 @@
     "cues": [
      {
       "b": 0,
-      "text": "Vardhamana born near Vaishali (6th c. BCE)"
+      "at": 0.14,
+      "type": [
+       "Vardhamana born near Vaishali (6th c. BCE)",
+       "Vardhamana born near Vaishali (6th c. BCE)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Left at 30; 12 years quest -> Mahavira / Jina"
+      "at": 0.14,
+      "type": [
+       "Left at 30; 12 years quest -> Mahavira / Jina",
+       "Left at 30; 12 years quest -> Mahavira / Jina",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Ahimsa: non-hurting all living beings"
+      "at": 0.14,
+      "type": [
+       "Ahimsa: non-hurting all living beings",
+       "Ahimsa: non-hurting all living beings",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Anekantavada & aparigraha"
+      "at": 0.14,
+      "type": [
+       "Anekantavada & aparigraha",
+       "Anekantavada & aparigraha",
+       1400
+      ]
      },
      {
       "b": 4,
-      "text": "Rohineya's repentance & second chance"
+      "at": 0.14,
+      "type": [
+       "Rohineya's repentance & second chance",
+       "Rohineya's repentance & second chance",
+       1400
+      ]
      }
     ]
    },
@@ -452,143 +561,118 @@
     "pill": "6. Folk, Tribal & Nature Roots",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Folk, Tribal Traditions & Sacred Nature",
      "marks": [
       {
-       "type": "polygon",
-       "points": [
-        [
-         35,
-         138
-        ],
-        [
-         90,
-         50
-        ],
-        [
-         145,
-         138
-        ]
-       ],
-       "color": "cyan",
-       "beat": 0
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 0,
+       "color": "cyan"
       },
       {
-       "type": "polygon",
-       "points": [
-        [
-         115,
-         138
-        ],
-        [
-         165,
-         65
-        ],
-        [
-         215,
-         138
-        ]
-       ],
-       "color": "cyan",
-       "beat": 0
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 0,
+       "color": "cyan"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 35,
        "y": 158,
        "text": "Nilgiris: Todas (30+ Peaks)",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
-       "type": "circle",
-       "cx": 335,
-       "cy": 80,
-       "r": 34,
-       "color": "green",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "green"
       },
       {
-       "type": "line",
-       "x1": 335,
-       "y1": 114,
-       "x2": 335,
-       "y2": 145,
-       "color": "yellow",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 268,
        "y": 162,
        "text": "Sacred Groves & Oral Lore",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
-       "type": "rect",
+       "shape": "label",
        "x": 445,
        "y": 28,
-       "w": 245,
-       "h": 112,
-       "color": "pink",
-       "beat": 2
+       "text": "Note",
+       "beat": 2,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 462,
        "y": 55,
        "text": "Tribal Supreme Deities:",
-       "color": "pink",
-       "beat": 2
+       "beat": 2,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 462,
        "y": 82,
        "text": "Donyipolo (Sun & Moon)",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 462,
        "y": 106,
        "text": "Khandoba (Central India)",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 462,
        "y": 130,
        "text": "Singbonga (Munda, Santhal)",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "line",
-       "x1": 130,
-       "y1": 182,
-       "x2": 590,
-       "y2": 182,
-       "color": "yellow",
-       "beat": 3
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 3,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 185,
        "y": 198,
        "text": "705 Tribes (2011) • Mutual Exchange with Hinduism",
-       "color": "yellow",
-       "beat": 3
+       "beat": 3,
+       "color": "yellow"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.5 (pp. 120–122)",
-     "text": "Alongside written traditions, India's folk and tribal communities preserved oral knowledge and revered mountains, rivers, trees, and animals as sacred. Many tribes also worship a supreme creator."
+     "concept": "Alongside written traditions, India's folk and tribal communities preserved oral knowledge and revered mountains, rivers, trees, and animals as sacred. Many tribes also worship a supreme creator."
     },
     "beats": [
      {
@@ -611,19 +695,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Toda tribals: 30+ sacred Nilgiri peaks"
+      "at": 0.14,
+      "type": [
+       "Toda tribals: 30+ sacred Nilgiri peaks",
+       "Toda tribals: 30+ sacred Nilgiri peaks",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Oral folk lore & sacred nature"
+      "at": 0.14,
+      "type": [
+       "Oral folk lore & sacred nature",
+       "Oral folk lore & sacred nature",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Donyipolo, Khandoba & Singbonga"
+      "at": 0.14,
+      "type": [
+       "Donyipolo, Khandoba & Singbonga",
+       "Donyipolo, Khandoba & Singbonga",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "705 tribes; mutual exchange with Hinduism"
+      "at": 0.14,
+      "type": [
+       "705 tribes; mutual exchange with Hinduism",
+       "705 tribes; mutual exchange with Hinduism",
+       1400
+      ]
      }
     ]
    }
@@ -636,156 +740,150 @@
     "pill": "1. Ekam Sat & Oral Precision",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "One Truth, Many Names & Oral Precision",
      "marks": [
       {
-       "type": "circle",
-       "cx": 185,
-       "cy": 105,
-       "r": 44,
-       "color": "yellow",
-       "beat": 0
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 0,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 152,
        "y": 100,
        "text": "EKAM SAT",
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 152,
        "y": 120,
        "text": "One Truth",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
-       "type": "line",
-       "x1": 229,
-       "y1": 88,
-       "x2": 295,
-       "y2": 45,
-       "color": "cyan",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "cyan"
       },
       {
-       "type": "line",
-       "x1": 229,
-       "y1": 100,
-       "x2": 295,
-       "y2": 85,
-       "color": "cyan",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "cyan"
       },
       {
-       "type": "line",
-       "x1": 229,
-       "y1": 112,
-       "x2": 295,
-       "y2": 125,
-       "color": "cyan",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "cyan"
       },
       {
-       "type": "line",
-       "x1": 229,
-       "y1": 124,
-       "x2": 295,
-       "y2": 165,
-       "color": "cyan",
-       "beat": 1
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 1,
+       "color": "cyan"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 302,
        "y": 48,
        "text": "Agni (Fire)",
-       "color": "pink",
-       "beat": 1
+       "beat": 1,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 302,
        "y": 88,
        "text": "Indra (Sky/Rain)",
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 302,
        "y": 128,
        "text": "Varuna (Cosmic Law)",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 302,
        "y": 168,
        "text": "Sarasvati (Wisdom)",
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
-       "type": "rect",
+       "shape": "label",
        "x": 455,
        "y": 28,
-       "w": 235,
-       "h": 72,
-       "color": "green",
-       "beat": 2
+       "text": "Note",
+       "beat": 2,
+       "color": "green"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 472,
        "y": 55,
        "text": "Exact Oral Memory",
-       "color": "green",
-       "beat": 2
+       "beat": 2,
+       "color": "green"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 472,
        "y": 78,
        "text": "100-200 Generations",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "rect",
+       "shape": "label",
        "x": 455,
        "y": 118,
-       "w": 235,
-       "h": 66,
-       "color": "pink",
-       "beat": 3
+       "text": "Note",
+       "beat": 3,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 472,
        "y": 144,
        "text": "UNESCO (2008)",
-       "color": "pink",
-       "beat": 3
+       "beat": 3,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 472,
        "y": 167,
        "text": "Intangible Heritage",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.1 (pp. 107–108)",
-     "text": "Vedic rishis saw many deities as expressions of one supreme reality ('ekam sat vipra bahudha vadanti'), and trained students to recite every syllable accurately without written books."
+     "concept": "Vedic rishis saw many deities as expressions of one supreme reality ('ekam sat vipra bahudha vadanti'), and trained students to recite every syllable accurately without written books."
     },
     "beats": [
      {
@@ -808,19 +906,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "One Truth (Sat) behind many names"
+      "at": 0.14,
+      "type": [
+       "One Truth (Sat) behind many names",
+       "One Truth (Sat) behind many names",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Deities sustain ritam (cosmic order)"
+      "at": 0.14,
+      "type": [
+       "Deities sustain ritam (cosmic order)",
+       "Deities sustain ritam (cosmic order)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Memorised pitch-perfect for 100–200 generations"
+      "at": 0.14,
+      "type": [
+       "Memorised pitch-perfect for 100–200 generations",
+       "Memorised pitch-perfect for 100–200 generations",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "UNESCO 2008 living heritage honour"
+      "at": 0.14,
+      "type": [
+       "UNESCO 2008 living heritage honour",
+       "UNESCO 2008 living heritage honour",
+       1400
+      ]
      }
     ]
    },
@@ -831,28 +949,28 @@
     "pill": "2. Yajna vs Upanishadic Inquiry",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Ritual Yajna vs Upanishadic Inquiry",
      "leftHeader": "Early Vedic Yajna",
      "rightHeader": "Upanishadic Thought",
      "pairs": [
-      {
-       "left": "Fire offerings to Agni & gods",
-       "right": "Inner search for atman & truth"
-      },
-      {
-       "left": "External ritual ceremonies",
-       "right": "Questions, debate & experience"
-      },
-      {
-       "left": "Prayers for group well-being",
-       "right": "Vedanta & Yoga inner discipline"
-      }
-     ]
+      [
+       "Fire offerings to Agni & gods",
+       "Inner search for atman & truth"
+      ],
+      [
+       "External ritual ceremonies",
+       "Questions, debate & experience"
+      ],
+      [
+       "Prayers for group well-being",
+       "Vedanta & Yoga inner discipline"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.2 (pp. 109–112)",
-     "text": "From Vedic roots grew Vedanta ('everything is brahman') and Yoga (inner discipline to realise brahman in one's consciousness). Together they became foundations of what we call Hinduism today."
+     "concept": "From Vedic roots grew Vedanta ('everything is brahman') and Yoga (inner discipline to realise brahman in one's consciousness). Together they became foundations of what we call Hinduism today."
     },
     "beats": [
      {
@@ -875,19 +993,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Shift from elaborate yajnas to deeper inquiry"
+      "at": 0.14,
+      "type": [
+       "Shift from elaborate yajnas to deeper inquiry",
+       "Shift from elaborate yajnas to deeper inquiry",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Brahman (essence) vs Brahma (deity)"
+      "at": 0.14,
+      "type": [
+       "Brahman (essence) vs Brahma (deity)",
+       "Brahman (essence) vs Brahma (deity)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Vedanta & Yoga -> foundations of Hinduism"
+      "at": 0.14,
+      "type": [
+       "Vedanta & Yoga -> foundations of Hinduism",
+       "Vedanta & Yoga -> foundations of Hinduism",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Inquiry open to children, women & all seekers"
+      "at": 0.14,
+      "type": [
+       "Inquiry open to children, women & all seekers",
+       "Inquiry open to children, women & all seekers",
+       1400
+      ]
      }
     ]
    },
@@ -898,17 +1036,17 @@
     "pill": "3. Eightfold Path & Inner Purity",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "Buddha's Path Beyond External Ritual",
      "items": [
       "1. Spot cause: ignorance & greed",
       "2. Practise Eightfold Path & ahimsa",
       "3. Serve others via Sangha & love"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.3 (pp. 113–115, 117)",
-     "text": "'Not by water is one made pure, though many people may bathe here [in sacred rivers].' The Buddha taught that purity comes from truth, dharma, compassion, and overcoming ignorance and attachment."
+     "concept": "'Not by water is one made pure, though many people may bathe here [in sacred rivers].' The Buddha taught that purity comes from truth, dharma, compassion, and overcoming ignorance and attachment."
     },
     "beats": [
      {
@@ -931,19 +1069,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Inner moral purity over sacred river baths"
+      "at": 0.14,
+      "type": [
+       "Inner moral purity over sacred river baths",
+       "Inner moral purity over sacred river baths",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Cause of suffering: ignorance & attachment"
+      "at": 0.14,
+      "type": [
+       "Cause of suffering: ignorance & attachment",
+       "Cause of suffering: ignorance & attachment",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Eightfold Path & ahimsa in thought/deed"
+      "at": 0.14,
+      "type": [
+       "Eightfold Path & ahimsa in thought/deed",
+       "Eightfold Path & ahimsa in thought/deed",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Sangha & Monkey King self-sacrifice"
+      "at": 0.14,
+      "type": [
+       "Sangha & Monkey King self-sacrifice",
+       "Sangha & Monkey King self-sacrifice",
+       1400
+      ]
      }
     ]
    },
@@ -954,28 +1112,28 @@
     "pill": "4. Comparing Vedic, Buddhist & Jain",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Buddhism & Jainism Compared",
      "leftHeader": "Buddhism (The Buddha)",
      "rightHeader": "Jainism (Mahavira)",
      "pairs": [
-      {
-       "left": "Ends suffering via Middle Path",
-       "right": "Strict asceticism & Jina path"
-      },
-      {
-       "left": "Ahimsa: avoid intentional harm",
-       "right": "Ahimsa: protect tiniest life"
-      },
-      {
-       "left": "Four Truths & Sangha community",
-       "right": "Anekantavada & aparigraha vows"
-      }
-     ]
+      [
+       "Ends suffering via Middle Path",
+       "Strict asceticism & Jina path"
+      ],
+      [
+       "Ahimsa: avoid intentional harm",
+       "Ahimsa: protect tiniest life"
+      ],
+      [
+       "Four Truths & Sangha community",
+       "Anekantavada & aparigraha vows"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.4 (pp. 116–119)",
-     "text": "Though Buddhism, Jainism, and the materialist Charvaka school departed from Vedic authority, Vedic, Buddhist, and Jain traditions shared key ideals: dharma, karma, rebirth, ahimsa, and ending suffering — symbolised at the Ellora Caves."
+     "concept": "Though Buddhism, Jainism, and the materialist Charvaka school departed from Vedic authority, Vedic, Buddhist, and Jain traditions shared key ideals: dharma, karma, rebirth, ahimsa, and ending suffering — symbolised at the Ellora Caves."
     },
     "beats": [
      {
@@ -998,19 +1156,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Diverse schools including Charvaka materialism"
+      "at": 0.14,
+      "type": [
+       "Diverse schools including Charvaka materialism",
+       "Diverse schools including Charvaka materialism",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Buddhist vs Jain ahimsa (lion & deer panel)"
+      "at": 0.14,
+      "type": [
+       "Buddhist vs Jain ahimsa (lion & deer panel)",
+       "Buddhist vs Jain ahimsa (lion & deer panel)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Anekantavada (tolerance) & aparigraha"
+      "at": 0.14,
+      "type": [
+       "Anekantavada (tolerance) & aparigraha",
+       "Anekantavada (tolerance) & aparigraha",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Shared dharma, karma, rebirth; Ellora Caves"
+      "at": 0.14,
+      "type": [
+       "Shared dharma, karma, rebirth; Ellora Caves",
+       "Shared dharma, karma, rebirth; Ellora Caves",
+       1400
+      ]
      }
     ]
    },
@@ -1021,28 +1199,28 @@
     "pill": "5. Two-Way Folk & Tribal Exchange",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Mutual Enrichment of Traditions",
      "leftHeader": "Tribal & Folk Traditions",
      "rightHeader": "Shared Indian Heritage",
      "pairs": [
-      {
-       "left": "Sacred groves, peaks & rivers",
-       "right": "Nature revered as conscious"
-      },
-      {
-       "left": "Donyipolo, Khandoba, Singbonga",
-       "right": "Concept of one supreme being"
-      },
-      {
-       "left": "Oral legends, art & rituals",
-       "right": "Free two-way cultural exchange"
-      }
-     ]
+      [
+       "Sacred groves, peaks & rivers",
+       "Nature revered as conscious"
+      ],
+      [
+       "Donyipolo, Khandoba, Singbonga",
+       "Concept of one supreme being"
+      ],
+      [
+       "Oral legends, art & rituals",
+       "Free two-way cultural exchange"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.5 (pp. 120–122)",
-     "text": "Sociologist Andre Beteille noted that tribal religions influenced Hinduism just as Hinduism influenced tribal beliefs. Both view nature — mountains, rivers, sacred groves, and animals — as filled with sacred consciousness."
+     "concept": "Sociologist Andre Beteille noted that tribal religions influenced Hinduism just as Hinduism influenced tribal beliefs. Both view nature — mountains, rivers, sacred groves, and animals — as filled with sacred consciousness."
     },
     "beats": [
      {
@@ -1065,19 +1243,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Shared belief in conscious, sacred nature"
+      "at": 0.14,
+      "type": [
+       "Shared belief in conscious, sacred nature",
+       "Shared belief in conscious, sacred nature",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Sacred groves conserve biodiversity & water"
+      "at": 0.14,
+      "type": [
+       "Sacred groves conserve biodiversity & water",
+       "Sacred groves conserve biodiversity & water",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Supreme beings ease cultural dialogue"
+      "at": 0.14,
+      "type": [
+       "Supreme beings ease cultural dialogue",
+       "Supreme beings ease cultural dialogue",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Andre Beteille: two-way exchange"
+      "at": 0.14,
+      "type": [
+       "Andre Beteille: two-way exchange",
+       "Andre Beteille: two-way exchange",
+       1400
+      ]
      }
     ]
    },
@@ -1088,154 +1286,150 @@
     "pill": "6. Synthesis: One Trunk, Many Branches",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "The Banyan Tree of India's Cultural Roots",
      "marks": [
       {
-       "type": "line",
-       "x1": 325,
-       "y1": 155,
-       "x2": 205,
-       "y2": 190,
-       "color": "yellow",
-       "beat": 0
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 0,
+       "color": "yellow"
       },
       {
-       "type": "line",
-       "x1": 360,
-       "y1": 155,
-       "x2": 360,
-       "y2": 192,
-       "color": "yellow",
-       "beat": 0
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 0,
+       "color": "yellow"
       },
       {
-       "type": "line",
-       "x1": 395,
-       "y1": 155,
-       "x2": 515,
-       "y2": 190,
-       "color": "yellow",
-       "beat": 0
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 0,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 145,
        "y": 204,
        "text": "Roots: Indus, Vedas, Folk & Tribal Traditions",
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
-       "type": "rect",
+       "shape": "label",
        "x": 310,
        "y": 95,
-       "w": 100,
-       "h": 60,
-       "color": "pink",
-       "beat": 1
+       "text": "Note",
+       "beat": 1,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 255,
        "y": 122,
        "text": "TRUNK: Dharma, Karma",
-       "color": "pink",
-       "beat": 1
+       "beat": 1,
+       "color": "pink"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 270,
        "y": 142,
        "text": "Truth & Ahimsa",
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
-       "type": "circle",
-       "cx": 360,
-       "cy": 52,
-       "r": 42,
-       "color": "green",
-       "beat": 2
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 2,
+       "color": "green"
       },
       {
-       "type": "circle",
-       "cx": 215,
-       "cy": 62,
-       "r": 36,
-       "color": "cyan",
-       "beat": 2
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 2,
+       "color": "cyan"
       },
       {
-       "type": "circle",
-       "cx": 505,
-       "cy": 62,
-       "r": 36,
-       "color": "green",
-       "beat": 2
+       "shape": "label",
+       "x": 20,
+       "y": 30,
+       "text": "Note",
+       "beat": 2,
+       "color": "green"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 322,
        "y": 56,
        "text": "Vedanta/Yoga",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 185,
        "y": 66,
        "text": "Buddhism",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 480,
        "y": 66,
        "text": "Jainism",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 558,
        "y": 45,
        "text": "Arts, Science",
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 558,
        "y": 67,
        "text": "& Governance",
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 30,
        "y": 45,
        "text": "Banyan Sacred",
-       "color": "yellow",
-       "beat": 3
+       "beat": 3,
+       "color": "yellow"
       },
       {
-       "type": "label",
+       "shape": "label",
        "x": 30,
        "y": 67,
        "text": "to All Schools",
-       "color": "yellow",
-       "beat": 3
+       "beat": 3,
+       "color": "yellow"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 7 · Sec. 7.1–7.5 (pp. 106, 122–124)",
-     "text": "The banyan tree — sacred to Hinduism, Buddhism, and Jainism alike — symbolises Indian civilisation: deep roots in ancient and folk wisdom, a shared trunk of core values, and countless branches of thought and art."
+     "concept": "The banyan tree — sacred to Hinduism, Buddhism, and Jainism alike — symbolises Indian civilisation: deep roots in ancient and folk wisdom, a shared trunk of core values, and countless branches of thought and art."
     },
     "beats": [
      {
@@ -1258,19 +1452,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Deep roots: Indus, Vedas, folk & tribal"
+      "at": 0.14,
+      "type": [
+       "Deep roots: Indus, Vedas, folk & tribal",
+       "Deep roots: Indus, Vedas, folk & tribal",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Common trunk: sat, dharma, karma, ahimsa"
+      "at": 0.14,
+      "type": [
+       "Common trunk: sat, dharma, karma, ahimsa",
+       "Common trunk: sat, dharma, karma, ahimsa",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Branches: philosophies, arts & sciences"
+      "at": 0.14,
+      "type": [
+       "Branches: philosophies, arts & sciences",
+       "Branches: philosophies, arts & sciences",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Banyan sacred across Indian traditions"
+      "at": 0.14,
+      "type": [
+       "Banyan sacred across Indian traditions",
+       "Banyan sacred across Indian traditions",
+       1400
+      ]
      }
     ]
    }

@@ -16,7 +16,6 @@
     "pill": "1. Studying the Past",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Four Experts Who Uncover the Past",
      "center": "Studying the Past",
      "items": [
@@ -24,11 +23,12 @@
       "Palaeontologists: Study fossils of ancient plants & animals",
       "Anthropologists: Study human societies & cultures over time",
       "Archaeologists: Dig up tools, pots, beads, bones & ruins"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.1 (p. 59–61)",
-     "text": "History is the study of the human past—an 'unending dialogue between the present and the past' (E.H. Carr). Geologists, palaeontologists, anthropologists and archaeologists uncover clues beneath Earth's surface."
+     "concept": "History is the study of the human past—an 'unending dialogue between the present and the past' (E.H. Carr). Geologists, palaeontologists, anthropologists and archaeologists uncover clues beneath Earth's surface."
     },
     "beats": [
      {
@@ -51,19 +51,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "History links today with yesterday (E.H. Carr's dialogue)"
+      "at": 0.14,
+      "type": [
+       "History links today with yesterday (E.H. Carr's dialogue)",
+       "History links today with yesterday (E.H. Carr's dialogue)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Earth (~4.54 billion yrs) vs Homo sapiens (~300,000 yrs)"
+      "at": 0.14,
+      "type": [
+       "Earth (~4.54 billion yrs) vs Homo sapiens (~300,000 yrs)",
+       "Earth (~4.54 billion yrs) vs Homo sapiens (~300,000 yrs)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Geologists (rocks & landforms) & Palaeontologists (fossils)"
+      "at": 0.14,
+      "type": [
+       "Geologists (rocks & landforms) & Palaeontologists (fossils)",
+       "Geologists (rocks & landforms) & Palaeontologists (fossils)",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Anthropologists (cultures) & Archaeologists (excavations)"
+      "at": 0.14,
+      "type": [
+       "Anthropologists (cultures) & Archaeologists (excavations)",
+       "Anthropologists (cultures) & Archaeologists (excavations)",
+       1400
+      ]
      }
     ]
    },
@@ -74,28 +94,28 @@
     "pill": "2. Calendars & Eras",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Calendars, Indian Panchanga & Time Units",
      "leftHeader": "Solar & Global Calendar",
      "rightHeader": "Indian Calendars & Time Units",
      "pairs": [
-      {
-       "left": "Gregorian: 365 days + leap year",
-       "right": "Panchanga: solar & lunar cycles"
-      },
-      {
-       "left": "Decade 10 yrs; Century 100 yrs",
-       "right": "Millennium: 1,000 years span"
-      },
-      {
-       "left": "Era: starts at a key milestone",
-       "right": "Vikrama (57 BCE) & Shaka (78 CE)"
-      }
-     ]
+      [
+       "Gregorian: 365 days + leap year",
+       "Panchanga: solar & lunar cycles"
+      ],
+      [
+       "Decade 10 yrs; Century 100 yrs",
+       "Millennium: 1,000 years span"
+      ],
+      [
+       "Era: starts at a key milestone",
+       "Vikrama (57 BCE) & Shaka (78 CE)"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.2 (p. 61–65)",
-     "text": "Every culture developed calendars around days and years. Alongside the global Gregorian calendar, India uses the Panchanga and traditional eras such as Vikrama Samvat and Shaka Samvat, plus units like decades, centuries and millennia."
+     "concept": "Every culture developed calendars around days and years. Alongside the global Gregorian calendar, India uses the Panchanga and traditional eras such as Vikrama Samvat and Shaka Samvat, plus units like decades, centuries and millennia."
     },
     "beats": [
      {
@@ -114,15 +134,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Units: days, years, decade (10), century (100), millennium (1,000)"
+      "at": 0.14,
+      "type": [
+       "Units: days, years, decade (10), century (100), millennium (1,000)",
+       "Units: days, years, decade (10), century (100), millennium (1,000)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Gregorian calendar coexists with cultural & religious calendars"
+      "at": 0.14,
+      "type": [
+       "Gregorian calendar coexists with cultural & religious calendars",
+       "Gregorian calendar coexists with cultural & religious calendars",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Panchanga tracks sun/moon; Vikrama & Shaka Samvat eras"
+      "at": 0.14,
+      "type": [
+       "Panchanga tracks sun/moon; Vikrama & Shaka Samvat eras",
+       "Panchanga tracks sun/moon; Vikrama & Shaka Samvat eras",
+       1400
+      ]
      }
     ]
    },
@@ -133,97 +168,97 @@
     "pill": "3. Timelines & BCE/CE",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Reading a Historical Timeline (No Year Zero)",
      "marks": [
       {
        "shape": "line",
-       "x1": 40,
-       "y1": 115,
+       "x": 40,
+       "y": 115,
        "x2": 680,
        "y2": 115,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "line",
-       "x1": 350,
-       "y1": 60,
+       "x": 350,
+       "y": 60,
        "x2": 350,
        "y2": 170,
-       "color": "pink",
-       "beat": 1
+       "beat": 1,
+       "color": "pink"
       },
       {
        "shape": "circle",
-       "cx": 140,
-       "cy": 115,
+       "x": 140,
+       "y": 115,
        "r": 8,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 140,
        "y": 90,
        "text": "560 BCE (Buddha)",
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 245,
        "y": 150,
        "text": "<- BCE / BC (Backwards)",
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 560,
-       "cy": 115,
+       "x": 560,
+       "y": 115,
        "r": 8,
-       "color": "cyan",
-       "beat": 2
+       "beat": 2,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 560,
        "y": 90,
        "text": "2024 CE",
-       "color": "cyan",
-       "beat": 2
+       "beat": 2,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 465,
        "y": 150,
        "text": "CE / AD (Forwards) ->",
-       "color": "cyan",
-       "beat": 2
+       "beat": 2,
+       "color": "cyan"
       },
       {
        "shape": "rect",
        "x": 265,
        "y": 40,
-       "w": 170,
-       "h": 28,
-       "color": "green",
-       "beat": 3
+       "width": 170,
+       "height": 28,
+       "beat": 3,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 350,
        "y": 58,
        "text": "1 BCE -> 1 CE (NO Year 0)",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.2 (p. 62–64)",
-     "text": "A timeline orders events chronologically. Years before Jesus's conventional birth are counted backwards as BCE (formerly BC), and years after are counted forwards as CE (formerly AD)—with no Year Zero in between."
+     "concept": "A timeline orders events chronologically. Years before Jesus's conventional birth are counted backwards as BCE (formerly BC), and years after are counted forwards as CE (formerly AD)—with no Year Zero in between."
     },
     "beats": [
      {
@@ -246,19 +281,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Timelines arrange dates & events in chronological order"
+      "at": 0.14,
+      "type": [
+       "Timelines arrange dates & events in chronological order",
+       "Timelines arrange dates & events in chronological order",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "BCE / BC counts backwards before the starting point"
+      "at": 0.14,
+      "type": [
+       "BCE / BC counts backwards before the starting point",
+       "BCE / BC counts backwards before the starting point",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "CE / AD counts forwards from the starting point"
+      "at": 0.14,
+      "type": [
+       "CE / AD counts forwards from the starting point",
+       "CE / AD counts forwards from the starting point",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "No Year Zero: 1 BCE jumps straight to 1 CE"
+      "at": 0.14,
+      "type": [
+       "No Year Zero: 1 BCE jumps straight to 1 CE",
+       "No Year Zero: 1 BCE jumps straight to 1 CE",
+       1400
+      ]
      }
     ]
    },
@@ -269,7 +324,6 @@
     "pill": "4. Archaeological Sources",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Archaeological Sources & Material Clues",
      "center": "Material Clues",
      "items": [
@@ -277,11 +331,12 @@
       "Monuments & Mounds: Temples, forts, houses & buried ruins",
       "Inscriptions (Epigraphy): Writings on stone & copper plates",
       "Coins (Numismatics) & Manuscripts: Rulers, trade & texts"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.3 (p. 66–68)",
-     "text": "A source of history is any place, person, text or object giving information about the past. Museums preserve statues, coins and ornaments, while archaeologists uncover mounds, excavations, inscriptions and manuscripts."
+     "concept": "A source of history is any place, person, text or object giving information about the past. Museums preserve statues, coins and ornaments, while archaeologists uncover mounds, excavations, inscriptions and manuscripts."
     },
     "beats": [
      {
@@ -300,15 +355,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Sources act like puzzle pieces (some still missing)"
+      "at": 0.14,
+      "type": [
+       "Sources act like puzzle pieces (some still missing)",
+       "Sources act like puzzle pieces (some still missing)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Excavations, monuments, mounds, pottery, tools & burials"
+      "at": 0.14,
+      "type": [
+       "Excavations, monuments, mounds, pottery, tools & burials",
+       "Excavations, monuments, mounds, pottery, tools & burials",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Inscriptions (epigraphy), coins (numismatics) & manuscripts"
+      "at": 0.14,
+      "type": [
+       "Inscriptions (epigraphy), coins (numismatics) & manuscripts",
+       "Inscriptions (epigraphy), coins (numismatics) & manuscripts",
+       1400
+      ]
      }
     ]
    },
@@ -319,17 +389,17 @@
     "pill": "5. Texts, Oral & Art",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "Piecing Together Written, Oral & Artistic Clues",
      "items": [
       "1. Literary: Vedas, Itihasas, plays, science & foreign accounts",
       "2. Oral & Artistic: Folklore, genealogies, cave art & sculptures",
       "3. Verify: Cross-check sources with science, diaries & archives"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.3 (p. 67–69)",
-     "text": "Historians combine Indian literature and foreign travelogues with oral traditions, artistic sculptures and paintings, and even modern scientific studies and family records to verify what actually happened."
+     "concept": "Historians combine Indian literature and foreign travelogues with oral traditions, artistic sculptures and paintings, and even modern scientific studies and family records to verify what actually happened."
     },
     "beats": [
      {
@@ -352,19 +422,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Multiple source families give a fuller historical picture"
+      "at": 0.14,
+      "type": [
+       "Multiple source families give a fuller historical picture",
+       "Multiple source families give a fuller historical picture",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Step 1: Vedas, Itihasas, plays, science texts & travelogues"
+      "at": 0.14,
+      "type": [
+       "Step 1: Vedas, Itihasas, plays, science texts & travelogues",
+       "Step 1: Vedas, Itihasas, plays, science texts & travelogues",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Step 2: Folklore, genealogies, paintings & sculptures"
+      "at": 0.14,
+      "type": [
+       "Step 2: Folklore, genealogies, paintings & sculptures",
+       "Step 2: Folklore, genealogies, paintings & sculptures",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Step 3: Cross-check with science, diaries & newspapers"
+      "at": 0.14,
+      "type": [
+       "Step 3: Cross-check with science, diaries & newspapers",
+       "Step 3: Cross-check with science, diaries & newspapers",
+       1400
+      ]
      }
     ]
    },
@@ -375,17 +465,17 @@
     "pill": "6. Early Human History",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "From Hunter-Gatherers to Settled Villages",
      "items": [
       "1. Hunter-Gatherers: Fire, stone tools, shell beads & cave art",
       "2. Ice Age (100k–12k yrs ago): Freezing cold, then warming melt",
       "3. Farming & Settlements: Cereals, cattle/goats, rivers & pottery"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.4 (p. 69–72)",
-     "text": "Early Homo sapiens lived in bands as hunter-gatherers using fire and stone tools. When the last Ice Age ended around 12,000 years ago, warmer climates enabled cereal cultivation, animal domestication and river-valley villages."
+     "concept": "Early Homo sapiens lived in bands as hunter-gatherers using fire and stone tools. When the last Ice Age ended around 12,000 years ago, warmer climates enabled cereal cultivation, animal domestication and river-valley villages."
     },
     "beats": [
      {
@@ -408,19 +498,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Homo sapiens cooperated for ~300,000 years to survive"
+      "at": 0.14,
+      "type": [
+       "Homo sapiens cooperated for ~300,000 years to survive",
+       "Homo sapiens cooperated for ~300,000 years to survive",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Step 1: Hunter-gatherers, fire, stone tools & rock art"
+      "at": 0.14,
+      "type": [
+       "Step 1: Hunter-gatherers, fire, stone tools & rock art",
+       "Step 1: Hunter-gatherers, fire, stone tools & rock art",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Step 2: Last Ice Age (~100,000–12,000 yrs ago) & warming"
+      "at": 0.14,
+      "type": [
+       "Step 2: Last Ice Age (~100,000–12,000 yrs ago) & warming",
+       "Step 2: Last Ice Age (~100,000–12,000 yrs ago) & warming",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Step 3: Settled farming, cattle/goats, river villages & pottery"
+      "at": 0.14,
+      "type": [
+       "Step 3: Settled farming, cattle/goats, river villages & pottery",
+       "Step 3: Settled farming, cattle/goats, river villages & pottery",
+       1400
+      ]
      }
     ]
    }
@@ -433,87 +543,87 @@
     "pill": "1. Deep Time & Fossils",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Humans in the Vast Scale of Earth History",
      "marks": [
       {
        "shape": "line",
-       "x1": 45,
-       "y1": 120,
+       "x": 45,
+       "y": 120,
        "x2": 675,
        "y2": 120,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "circle",
-       "cx": 75,
-       "cy": 120,
+       "x": 75,
+       "y": 120,
        "r": 9,
-       "color": "pink",
-       "beat": 0
+       "beat": 0,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 95,
        "y": 88,
        "text": "Earth: 4.54 Bn yrs",
-       "color": "pink",
-       "beat": 0
+       "beat": 0,
+       "color": "pink"
       },
       {
        "shape": "circle",
-       "cx": 260,
-       "cy": 120,
+       "x": 260,
+       "y": 120,
        "r": 8,
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 260,
        "y": 152,
        "text": "Fish / Dinosaurs (Mn yrs)",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "circle",
-       "cx": 470,
-       "cy": 120,
+       "x": 470,
+       "y": 120,
        "r": 7,
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 470,
        "y": 88,
        "text": "Fire ~1 Mn | Humans 300k",
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 635,
-       "cy": 120,
+       "x": 635,
+       "y": 120,
        "r": 7,
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 615,
        "y": 152,
        "text": "Writing ~6,500 yrs",
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Fig. 4.1 & 4.2 (p. 60–61)",
-     "text": "Earth's 4.54-billion-year history spans first cells, atmospheric oxygen, fish, dinosaurs, mammals, primates, fire (~1 million years ago), Homo sapiens (~300,000 years ago) and writing (~6,500 years ago)."
+     "concept": "Earth's 4.54-billion-year history spans first cells, atmospheric oxygen, fish, dinosaurs, mammals, primates, fire (~1 million years ago), Homo sapiens (~300,000 years ago) and writing (~6,500 years ago)."
     },
     "beats": [
      {
@@ -536,19 +646,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Earth (4.54 Bn yrs) & early oxygen/cells predated life on land"
+      "at": 0.14,
+      "type": [
+       "Earth (4.54 Bn yrs) & early oxygen/cells predated life on land",
+       "Earth (4.54 Bn yrs) & early oxygen/cells predated life on land",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Fossils & strata record fish, dinosaurs, birds & mammals"
+      "at": 0.14,
+      "type": [
+       "Fossils & strata record fish, dinosaurs, birds & mammals",
+       "Fossils & strata record fish, dinosaurs, birds & mammals",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Fire (~1 Mn yrs ago) & Homo sapiens (~300,000 yrs ago)"
+      "at": 0.14,
+      "type": [
+       "Fire (~1 Mn yrs ago) & Homo sapiens (~300,000 yrs ago)",
+       "Fire (~1 Mn yrs ago) & Homo sapiens (~300,000 yrs ago)",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Writing (~6,500 yrs ago) marks a very late milestone"
+      "at": 0.14,
+      "type": [
+       "Writing (~6,500 yrs ago) marks a very late milestone",
+       "Writing (~6,500 yrs ago) marks a very late milestone",
+       1400
+      ]
      }
     ]
    },
@@ -559,28 +689,28 @@
     "pill": "2. Date & Century Math",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Solving BCE/CE & Century Problems",
      "leftHeader": "Timeline & Century Rules",
      "rightHeader": "Worked Examples",
      "pairs": [
-      {
-       "left": "No Year Zero: 1 BCE -> 1 CE",
-       "right": "2 BCE to 2 CE = 2+2-1 = 3 yrs"
-      },
-      {
-       "left": "Buddha (560 BCE) to 2024 CE",
-       "right": "560 + 2024 - 1 = 2,583 years"
-      },
-      {
-       "left": "21st century CE: 2001 to 2100",
-       "right": "3rd mill. BCE: 3000 to 2001 BCE"
-      }
-     ]
+      [
+       "No Year Zero: 1 BCE -> 1 CE",
+       "2 BCE to 2 CE = 2+2-1 = 3 yrs"
+      ],
+      [
+       "Buddha (560 BCE) to 2024 CE",
+       "560 + 2024 - 1 = 2,583 years"
+      ],
+      [
+       "21st century CE: 2001 to 2100",
+       "3rd mill. BCE: 3000 to 2001 BCE"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.2 (p. 63–65)",
-     "text": "Because 1 CE follows 1 BCE directly without a Year Zero, calculate spans across BCE and CE by adding both numbers and subtracting 1. Centuries CE run from years ending in 01 to 00 (e.g., 21st century: 2001–2100)."
+     "concept": "Because 1 CE follows 1 BCE directly without a Year Zero, calculate spans across BCE and CE by adding both numbers and subtracting 1. Centuries CE run from years ending in 01 to 00 (e.g., 21st century: 2001–2100)."
     },
     "beats": [
      {
@@ -599,15 +729,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "No Year Zero rule: add BCE + CE dates, then subtract 1"
+      "at": 0.14,
+      "type": [
+       "No Year Zero rule: add BCE + CE dates, then subtract 1",
+       "No Year Zero rule: add BCE + CE dates, then subtract 1",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Buddha example: 560 + 2024 - 1 = 2,583 years"
+      "at": 0.14,
+      "type": [
+       "Buddha example: 560 + 2024 - 1 = 2,583 years",
+       "Buddha example: 560 + 2024 - 1 = 2,583 years",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Centuries & millennia run from ..01 to ..00 (forward & backward)"
+      "at": 0.14,
+      "type": [
+       "Centuries & millennia run from ..01 to ..00 (forward & backward)",
+       "Centuries & millennia run from ..01 to ..00 (forward & backward)",
+       1400
+      ]
      }
     ]
    },
@@ -618,17 +763,17 @@
     "pill": "3. Global & Indian Eras",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "Reading Compressed Timelines & Multiple Calendars",
      "items": [
       "1. Dotted Skips: Compressing 300,000 BCE so timelines fit pages",
       "2. Milestones: 40k BCE art, 4000 BCE cities, 2000 BCE Indus",
       "3. Indian Eras: Panchanga, Vikrama (57 BCE) & Shaka (78 CE)"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Fig. 4.3 & Sec. 4.2 (p. 62–65)",
-     "text": "Fig. 4.3 uses dotted skipped sections because an even-scale timeline from 300,000 BCE would be nearly 3 metres long! Alongside CE/BCE, India's Panchanga and Vikrama and Shaka eras preserve astronomical timekeeping."
+     "concept": "Fig. 4.3 uses dotted skipped sections because an even-scale timeline from 300,000 BCE would be nearly 3 metres long! Alongside CE/BCE, India's Panchanga and Vikrama and Shaka eras preserve astronomical timekeeping."
     },
     "beats": [
      {
@@ -651,19 +796,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "A 300,000-year even-scale timeline would need ~3 metres"
+      "at": 0.14,
+      "type": [
+       "A 300,000-year even-scale timeline would need ~3 metres",
+       "A 300,000-year even-scale timeline would need ~3 metres",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Step 1: Dotted skips compress vast prehistoric intervals"
+      "at": 0.14,
+      "type": [
+       "Step 1: Dotted skips compress vast prehistoric intervals",
+       "Step 1: Dotted skips compress vast prehistoric intervals",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Step 2: 6000 BCE pottery -> 4000 BCE cities -> 2000 BCE Indus"
+      "at": 0.14,
+      "type": [
+       "Step 2: 6000 BCE pottery -> 4000 BCE cities -> 2000 BCE Indus",
+       "Step 2: 6000 BCE pottery -> 4000 BCE cities -> 2000 BCE Indus",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Step 3: Panchanga, Vikrama (57 BCE) & Shaka (78 CE) eras"
+      "at": 0.14,
+      "type": [
+       "Step 3: Panchanga, Vikrama (57 BCE) & Shaka (78 CE) eras",
+       "Step 3: Panchanga, Vikrama (57 BCE) & Shaka (78 CE) eras",
+       1400
+      ]
      }
     ]
    },
@@ -674,28 +839,28 @@
     "pill": "4. Epigraphy & Coins",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "How Historians Cross-Check Sources",
      "leftHeader": "Material & Written Sources",
      "rightHeader": "What Historians Learn",
      "pairs": [
-      {
-       "left": "Epigraphy: stone & copper texts",
-       "right": "Royal orders, laws & donations"
-      },
-      {
-       "left": "Numismatics: ancient coins",
-       "right": "Rulers, dates, metals & trade"
-      },
-      {
-       "left": "Manuscripts & foreign accounts",
-       "right": "Ideas, travel & cross-checking"
-      }
-     ]
+      [
+       "Epigraphy: stone & copper texts",
+       "Royal orders, laws & donations"
+      ],
+      [
+       "Numismatics: ancient coins",
+       "Rulers, dates, metals & trade"
+      ],
+      [
+       "Manuscripts & foreign accounts",
+       "Ideas, travel & cross-checking"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.3 (p. 66–69)",
-     "text": "No single source tells the whole truth. Historians compare epigraphy, numismatics, excavations, manuscripts, travelogues and oral folklore—resolving contradictions just like fitting jigsaw pieces."
+     "concept": "No single source tells the whole truth. Historians compare epigraphy, numismatics, excavations, manuscripts, travelogues and oral folklore—resolving contradictions just like fitting jigsaw pieces."
     },
     "beats": [
      {
@@ -714,15 +879,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Epigraphy reads durable stone & copper-plate inscriptions"
+      "at": 0.14,
+      "type": [
+       "Epigraphy reads durable stone & copper-plate inscriptions",
+       "Epigraphy reads durable stone & copper-plate inscriptions",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Numismatics & manuscripts track trade, rulers & knowledge"
+      "at": 0.14,
+      "type": [
+       "Numismatics & manuscripts track trade, rulers & knowledge",
+       "Numismatics & manuscripts track trade, rulers & knowledge",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Cross-checking resolves bias & fits puzzle pieces together"
+      "at": 0.14,
+      "type": [
+       "Cross-checking resolves bias & fits puzzle pieces together",
+       "Cross-checking resolves bias & fits puzzle pieces together",
+       1400
+      ]
      }
     ]
    },
@@ -733,7 +913,6 @@
     "pill": "5. Ice Age & Rock Art",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Early Human Bands & Ice Age Adaptation",
      "marks": [
       {
@@ -752,87 +931,88 @@
          175
         ]
        ],
-       "color": "cyan",
-       "beat": 0
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 120,
        "y": 48,
        "text": "Ice Age (~100k–12k yrs)",
-       "color": "cyan",
-       "beat": 0
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "circle",
-       "cx": 300,
-       "cy": 115,
+       "x": 300,
+       "y": 115,
        "r": 38,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 300,
        "y": 119,
        "text": "Caves & Fire",
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 390,
        "y": 72,
-       "w": 135,
-       "h": 85,
-       "color": "pink",
-       "beat": 2
+       "width": 135,
+       "height": 85,
+       "beat": 2,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 458,
        "y": 108,
        "text": "Rock Art",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 458,
        "y": 128,
        "text": "(~40,000 BCE)",
-       "color": "pink",
-       "beat": 2
+       "beat": 2,
+       "color": "pink"
       },
       {
        "shape": "circle",
-       "cx": 615,
-       "cy": 115,
+       "x": 615,
+       "y": 115,
        "r": 45,
-       "color": "green",
-       "beat": 3
+       "beat": 3,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 615,
        "y": 112,
        "text": "Tools, Shells",
-       "color": "green",
-       "beat": 3
+       "beat": 3,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 615,
        "y": 130,
        "text": "& Bands",
-       "color": "green",
-       "beat": 3
+       "beat": 3,
+       "color": "green"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.4 (p. 69–71)",
-     "text": "Facing the freezing Ice Age (~100,000 to ~12,000 years ago), early hunter-gatherer bands cooperated closely, crafted stone axes and blades, wore shell and tooth ornaments, and painted animals and human scenes on cave walls."
+     "concept": "Facing the freezing Ice Age (~100,000 to ~12,000 years ago), early hunter-gatherer bands cooperated closely, crafted stone axes and blades, wore shell and tooth ornaments, and painted animals and human scenes on cave walls."
     },
     "beats": [
      {
@@ -855,19 +1035,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Ice Age (~100,000–12,000 yrs ago) reshaped landscapes & survival"
+      "at": 0.14,
+      "type": [
+       "Ice Age (~100,000–12,000 yrs ago) reshaped landscapes & survival",
+       "Ice Age (~100,000–12,000 yrs ago) reshaped landscapes & survival",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Bands used caves, fire & language to survive together"
+      "at": 0.14,
+      "type": [
+       "Bands used caves, fire & language to survive together",
+       "Bands used caves, fire & language to survive together",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Cave rock art (~40,000 BCE) captures early beliefs & hunts"
+      "at": 0.14,
+      "type": [
+       "Cave rock art (~40,000 BCE) captures early beliefs & hunts",
+       "Cave rock art (~40,000 BCE) captures early beliefs & hunts",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Stone blades, axes & shell/tooth ornaments show early skill"
+      "at": 0.14,
+      "type": [
+       "Stone blades, axes & shell/tooth ornaments show early skill",
+       "Stone blades, axes & shell/tooth ornaments show early skill",
+       1400
+      ]
      }
     ]
    },
@@ -878,7 +1078,6 @@
     "pill": "6. Farming & Villages",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "How Warming Triggered Farming & Early Villages",
      "center": "Settled Life",
      "items": [
@@ -886,11 +1085,12 @@
       "Domestication: Cattle, goats & sheep provided steady food & milk",
       "New Tech: Clay pottery (~6000 BCE) & early copper metallurgy",
       "Society: Hamlets -> villages, shared land, chieftains & exchange"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 4 · Sec. 4.4 (p. 71–73)",
-     "text": "As Earth warmed after ~12,000 years ago, settlements rose near rivers. Farming cereals, herding cattle and goats, pottery and copper working transformed small hamlets into thriving villages with leaders and trade networks."
+     "concept": "As Earth warmed after ~12,000 years ago, settlements rose near rivers. Farming cereals, herding cattle and goats, pottery and copper working transformed small hamlets into thriving villages with leaders and trade networks."
     },
     "beats": [
      {
@@ -913,19 +1113,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Post-Ice Age warming (~12,000 yrs ago) opened river valleys"
+      "at": 0.14,
+      "type": [
+       "Post-Ice Age warming (~12,000 yrs ago) opened river valleys",
+       "Post-Ice Age warming (~12,000 yrs ago) opened river valleys",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Cereal crops & domesticated cattle/goats (~10,000 BCE)"
+      "at": 0.14,
+      "type": [
+       "Cereal crops & domesticated cattle/goats (~10,000 BCE)",
+       "Cereal crops & domesticated cattle/goats (~10,000 BCE)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Pottery & early copper tools in India (~6000 BCE onward)"
+      "at": 0.14,
+      "type": [
+       "Pottery & early copper tools in India (~6000 BCE onward)",
+       "Pottery & early copper tools in India (~6000 BCE onward)",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Collective hamlets grew into villages with chieftains & trade"
+      "at": 0.14,
+      "type": [
+       "Collective hamlets grew into villages with chieftains & trade",
+       "Collective hamlets grew into villages with chieftains & trade",
+       1400
+      ]
      }
     ]
    }

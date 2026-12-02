@@ -19,35 +19,15 @@
      "kind": "concept-map",
      "center": "Magnets Around Us",
      "items": [
-      {
-       "label": "Lodestones",
-       "detail": "Natural magnetic rocks",
-       "color": "yellow",
-       "beat": 0
-      },
-      {
-       "label": "Artificial",
-       "detail": "Made from iron & alloys",
-       "color": "cyan",
-       "beat": 1
-      },
-      {
-       "label": "Shapes (Fig 4.2)",
-       "detail": "Bar, U-shaped, ring, disc",
-       "color": "green",
-       "beat": 1
-      },
-      {
-       "label": "Daily Uses",
-       "detail": "Pencil box, purse, duster",
-       "color": "pink",
-       "beat": 2
-      }
+      "Lodestones — Natural magnetic rocks",
+      "Artificial — Made from iron & alloys",
+      "Shapes (Fig 4.2) — Bar, U-shaped, ring, disc",
+      "Daily Uses — Pencil box, purse, duster"
      ]
     },
     "textbookBox": {
      "ref": "Chapter 4 Intro · Fig. 4.1 & Fig. 4.2",
-     "text": "Sailors used magnetic compasses built from natural lodestones. Today, artificial magnets come in bar, U-shaped, and ring forms inside everyday objects like pencil boxes, purses, and board dusters."
+     "concept": "Sailors used magnetic compasses built from natural lodestones. Today, artificial magnets come in bar, U-shaped, and ring forms inside everyday objects like pencil boxes, purses, and board dusters."
     },
     "beats": [
      {
@@ -66,15 +46,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Reshma's spice-ship story & natural lodestones"
+      "at": 0.14,
+      "type": [
+       "Reshma's spice-ship story & natural lodestones",
+       "Reshma's spice-ship story & natural lodestones",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Artificial magnets: bar, U-shaped & ring shapes"
+      "at": 0.14,
+      "type": [
+       "Artificial magnets: bar, U-shaped & ring shapes",
+       "Artificial magnets: bar, U-shaped & ring shapes",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Everyday magnets in pencil boxes, purses & dusters"
+      "at": 0.14,
+      "type": [
+       "Everyday magnets in pencil boxes, purses & dusters",
+       "Everyday magnets in pencil boxes, purses & dusters",
+       1400
+      ]
      }
     ]
    },
@@ -90,26 +85,23 @@
      "leftHeader": "Magnetic (Sticks)",
      "rightHeader": "Non-Magnetic (No Stick)",
      "pairs": [
-      {
-       "left": "Iron nail, steel U-clip, spoon",
-       "right": "Wood pencil, rubber, glass",
-       "beat": 0
-      },
-      {
-       "left": "Nickel & cobalt metals",
-       "right": "Aluminium, copper, brass, gold",
-       "beat": 1
-      },
-      {
-       "left": "Steel = iron alloy -> sticks",
-       "right": "Trap: Not all metals stick!",
-       "beat": 2
-      }
+      [
+       "Iron nail, steel U-clip, spoon",
+       "Wood pencil, rubber, glass"
+      ],
+      [
+       "Nickel & cobalt metals",
+       "Aluminium, copper, brass, gold"
+      ],
+      [
+       "Steel = iron alloy -> sticks",
+       "Trap: Not all metals stick!"
+      ]
      ]
     },
     "textbookBox": {
      "ref": "Section 4.1 · Activity 4.1 & Table 4.1",
-     "text": "Materials attracted towards a magnet are magnetic materials (iron, nickel, cobalt, and steel). Materials not attracted by a magnet are non-magnetic materials (wood, plastic, glass, rubber, copper, aluminium)."
+     "concept": "Materials attracted towards a magnet are magnetic materials (iron, nickel, cobalt, and steel). Materials not attracted by a magnet are non-magnetic materials (wood, plastic, glass, rubber, copper, aluminium)."
     },
     "beats": [
      {
@@ -128,15 +120,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Predict first in Table 4.1; magnetic vs non-magnetic"
+      "at": 0.14,
+      "type": [
+       "Predict first in Table 4.1; magnetic vs non-magnetic",
+       "Predict first in Table 4.1; magnetic vs non-magnetic",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Magnetic metals: iron, nickel, cobalt (and steel)"
+      "at": 0.14,
+      "type": [
+       "Magnetic metals: iron, nickel, cobalt (and steel)",
+       "Magnetic metals: iron, nickel, cobalt (and steel)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Trap: aluminium, copper, brass & gold are non-magnetic"
+      "at": 0.14,
+      "type": [
+       "Trap: aluminium, copper, brass & gold are non-magnetic",
+       "Trap: aluminium, copper, brass & gold are non-magnetic",
+       1400
+      ]
      }
     ]
    },
@@ -155,171 +162,171 @@
        "x": 360,
        "y": 22,
        "text": "Activity 4.2: Iron Filings Cling to Poles",
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 160,
        "y": 56,
-       "w": 400,
-       "h": 42,
-       "color": "white",
-       "beat": 0
+       "width": 400,
+       "height": 42,
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "line",
-       "x1": 360,
-       "y1": 56,
+       "x": 360,
+       "y": 56,
        "x2": 360,
        "y2": 98,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 190,
        "y": 82,
        "text": "N",
-       "color": "pink",
-       "beat": 0
+       "beat": 0,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 530,
        "y": 82,
        "text": "S",
-       "color": "cyan",
-       "beat": 0
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "circle",
-       "cx": 152,
-       "cy": 62,
+       "x": 152,
+       "y": 62,
        "r": 5,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 162,
-       "cy": 48,
+       "x": 162,
+       "y": 48,
        "r": 5,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 155,
-       "cy": 96,
+       "x": 155,
+       "y": 96,
        "r": 5,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 568,
-       "cy": 62,
+       "x": 568,
+       "y": 62,
        "r": 5,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 558,
-       "cy": 48,
+       "x": 558,
+       "y": 48,
        "r": 5,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 565,
-       "cy": 96,
+       "x": 565,
+       "y": 96,
        "r": 5,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 360,
        "y": 118,
        "text": "Maximum filings at BOTH ends (Poles); weakest at centre",
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "rect",
        "x": 160,
        "y": 134,
-       "w": 175,
-       "h": 28,
-       "color": "green",
-       "beat": 2
+       "width": 175,
+       "height": 28,
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "rect",
        "x": 385,
        "y": 134,
-       "w": 175,
-       "h": 28,
-       "color": "green",
-       "beat": 2
+       "width": 175,
+       "height": 28,
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 182,
        "y": 153,
        "text": "N",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 313,
        "y": 153,
        "text": "S",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 407,
        "y": 153,
        "text": "N",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 538,
        "y": 153,
        "text": "S",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "rect",
        "x": 45,
        "y": 172,
-       "w": 630,
-       "h": 28,
-       "color": "pink",
-       "beat": 3
+       "width": 630,
+       "height": 28,
+       "beat": 3,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 360,
        "y": 190,
        "text": "Poles ALWAYS exist in pairs — a single isolated pole cannot exist!",
-       "color": "yellow",
-       "beat": 3
+       "beat": 3,
+       "color": "yellow"
       }
      ]
     },
     "textbookBox": {
      "ref": "Section 4.2 · Activity 4.2 & Fig. 4.4",
-     "text": "Maximum iron filings stick near the two ends of a bar magnet, called its North and South poles. Even if a magnet is broken into smaller pieces, every piece still has both North and South poles."
+     "concept": "Maximum iron filings stick near the two ends of a bar magnet, called its North and South poles. Even if a magnet is broken into smaller pieces, every piece still has both North and South poles."
     },
     "beats": [
      {
@@ -342,19 +349,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Activity 4.2: tap iron filings under a bar magnet"
+      "at": 0.14,
+      "type": [
+       "Activity 4.2: tap iron filings under a bar magnet",
+       "Activity 4.2: tap iron filings under a bar magnet",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Max filings stick at ends = North & South poles"
+      "at": 0.14,
+      "type": [
+       "Max filings stick at ends = North & South poles",
+       "Max filings stick at ends = North & South poles",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Breaking a magnet creates two full N-S magnets"
+      "at": 0.14,
+      "type": [
+       "Breaking a magnet creates two full N-S magnets",
+       "Breaking a magnet creates two full N-S magnets",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Poles always exist in pairs; no single pole exists"
+      "at": 0.14,
+      "type": [
+       "Poles always exist in pairs; no single pole exists",
+       "Poles always exist in pairs; no single pole exists",
+       1400
+      ]
      }
     ]
    },
@@ -373,158 +400,158 @@
        "x": 360,
        "y": 20,
        "text": "Activity 4.3: A Freely Suspended Magnet Settles North-South",
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
        "shape": "line",
-       "x1": 85,
-       "y1": 158,
+       "x": 85,
+       "y": 158,
        "x2": 245,
        "y2": 158,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "line",
-       "x1": 125,
-       "y1": 40,
+       "x": 125,
+       "y": 40,
        "x2": 125,
        "y2": 158,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "line",
-       "x1": 125,
-       "y1": 40,
+       "x": 125,
+       "y": 40,
        "x2": 235,
        "y2": 40,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "line",
-       "x1": 235,
-       "y1": 40,
+       "x": 235,
+       "y": 40,
        "x2": 235,
        "y2": 90,
-       "color": "cyan",
-       "beat": 0
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "rect",
        "x": 170,
        "y": 90,
-       "w": 130,
-       "h": 24,
-       "color": "pink",
-       "beat": 0
+       "width": 130,
+       "height": 24,
+       "beat": 0,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 186,
        "y": 107,
        "text": "N",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 284,
        "y": 107,
        "text": "S",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "line",
-       "x1": 150,
-       "y1": 138,
+       "x": 150,
+       "y": 138,
        "x2": 320,
        "y2": 138,
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 125,
        "y": 142,
        "text": "North",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 345,
        "y": 142,
        "text": "South",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "circle",
-       "cx": 545,
-       "cy": 96,
+       "x": 545,
+       "y": 96,
        "r": 42,
-       "color": "cyan",
-       "beat": 2
+       "beat": 2,
+       "color": "cyan"
       },
       {
        "shape": "line",
-       "x1": 545,
-       "y1": 44,
+       "x": 545,
+       "y": 44,
        "x2": 545,
        "y2": 148,
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 545,
        "y": 38,
        "text": "Geog. North",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 545,
        "y": 162,
        "text": "Geog. South",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 545,
        "y": 96,
        "text": "Earth = Magnet",
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 40,
        "y": 176,
-       "w": 640,
-       "h": 26,
-       "color": "green",
-       "beat": 3
+       "width": 640,
+       "height": 26,
+       "beat": 3,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 360,
        "y": 193,
        "text": "Keep away from steel almirahs & other magnets; sunrise = East -> check N-S",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       }
      ]
     },
     "textbookBox": {
      "ref": "Section 4.3 · Activity 4.3 & Fig. 4.6",
-     "text": "A freely suspended bar magnet always comes to rest along the north–south direction because Earth itself behaves like a giant magnet. The north-seeking end is the North pole; the south-seeking end is the South pole."
+     "concept": "A freely suspended bar magnet always comes to rest along the north–south direction because Earth itself behaves like a giant magnet. The north-seeking end is the North pole; the south-seeking end is the South pole."
     },
     "beats": [
      {
@@ -547,19 +574,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Activity 4.3: suspend bar magnet horizontally on wooden stand"
+      "at": 0.14,
+      "type": [
+       "Activity 4.3: suspend bar magnet horizontally on wooden stand",
+       "Activity 4.3: suspend bar magnet horizontally on wooden stand",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Always settles along the same north-south line"
+      "at": 0.14,
+      "type": [
+       "Always settles along the same north-south line",
+       "Always settles along the same north-south line",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Earth acts like a giant magnet -> N & S seeking poles"
+      "at": 0.14,
+      "type": [
+       "Earth acts like a giant magnet -> N & S seeking poles",
+       "Earth acts like a giant magnet -> N & S seeking poles",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Verify N-S using sunrise (East); non-magnets settle randomly"
+      "at": 0.14,
+      "type": [
+       "Verify N-S using sunrise (East); non-magnets settle randomly",
+       "Verify N-S using sunrise (East); non-magnets settle randomly",
+       1400
+      ]
      }
     ]
    },
@@ -573,35 +620,15 @@
      "kind": "concept-map",
      "center": "Magnetic Compass",
      "items": [
-      {
-       "label": "Needle Magnet",
-       "detail": "Rotates freely on a pivot",
-       "color": "yellow",
-       "beat": 0
-      },
-      {
-       "label": "Marked Dial",
-       "detail": "Align N with red/marked tip",
-       "color": "cyan",
-       "beat": 1
-      },
-      {
-       "label": "Matsya-yantra",
-       "detail": "Indian magnetised oil fish",
-       "color": "green",
-       "beat": 1
-      },
-      {
-       "label": "Why Better?",
-       "detail": "Portable & works in storms",
-       "color": "pink",
-       "beat": 2
-      }
+      "Needle Magnet — Rotates freely on a pivot",
+      "Marked Dial — Align N with red/marked tip",
+      "Matsya-yantra — Indian magnetised oil fish",
+      "Why Better? — Portable & works in storms"
      ]
     },
     "textbookBox": {
      "ref": "Section 4.3 · Fig. 4.7 & More to Know (Matsya-yantra)",
-     "text": "A magnetic compass has a freely rotating magnetised needle in a glass-covered dial. Long before modern compasses, Indian navigators used the matsya-yantra—a magnetised iron fish floating in oil."
+     "concept": "A magnetic compass has a freely rotating magnetised needle in a glass-covered dial. Long before modern compasses, Indian navigators used the matsya-yantra—a magnetised iron fish floating in oil."
     },
     "beats": [
      {
@@ -620,15 +647,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Compass = freely rotating magnet needle in glass-top box"
+      "at": 0.14,
+      "type": [
+       "Compass = freely rotating magnet needle in glass-top box",
+       "Compass = freely rotating magnet needle in glass-top box",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Align dial 'N' with needle tip; Indian matsya-yantra"
+      "at": 0.14,
+      "type": [
+       "Align dial 'N' with needle tip; Indian matsya-yantra",
+       "Align dial 'N' with needle tip; Indian matsya-yantra",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Compass works reliably even under cloudy storm skies"
+      "at": 0.14,
+      "type": [
+       "Compass works reliably even under cloudy storm skies",
+       "Compass works reliably even under cloudy storm skies",
+       1400
+      ]
      }
     ]
    },
@@ -642,26 +684,14 @@
      "kind": "flow-diagram",
      "title": "Activity 4.4: Build Your Own Compass",
      "items": [
-      {
-       "label": "1. Stroke Needle",
-       "detail": "Rub one pole one way 30-40 times",
-       "beat": 1
-      },
-      {
-       "label": "2. Mount on Cork",
-       "detail": "Push needle horizontally through cork",
-       "beat": 2
-      },
-      {
-       "label": "3. Float in Water",
-       "detail": "Use plastic/glass bowl; settles N-S",
-       "beat": 3
-      }
+      "1. Stroke Needle — Rub one pole one way 30-40 times",
+      "2. Mount on Cork — Push needle horizontally through cork",
+      "3. Float in Water — Use plastic/glass bowl; settles N-S"
      ]
     },
     "textbookBox": {
      "ref": "Section 4.3 · Activity 4.4 & Fig. 4.8",
-     "text": "Stroke an iron sewing needle repeatedly in one direction with one pole of a bar magnet, pass it through a cork piece, and float it in a wide plastic or glass bowl of water to make a working compass."
+     "concept": "Stroke an iron sewing needle repeatedly in one direction with one pole of a bar magnet, pass it through a cork piece, and float it in a wide plastic or glass bowl of water to make a working compass."
     },
     "beats": [
      {
@@ -684,19 +714,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Activity 4.4: DIY water compass in 3 steps"
+      "at": 0.14,
+      "type": [
+       "Activity 4.4: DIY water compass in 3 steps",
+       "Activity 4.4: DIY water compass in 3 steps",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Step 1: Stroke needle one-way 30-40 times with one pole"
+      "at": 0.14,
+      "type": [
+       "Step 1: Stroke needle one-way 30-40 times with one pole",
+       "Step 1: Stroke needle one-way 30-40 times with one pole",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Step 2: Push needle horizontally through cork slice"
+      "at": 0.14,
+      "type": [
+       "Step 2: Push needle horizontally through cork slice",
+       "Step 2: Push needle horizontally through cork slice",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Step 3: Float in glass/plastic bowl (never iron/steel!)"
+      "at": 0.14,
+      "type": [
+       "Step 3: Float in glass/plastic bowl (never iron/steel!)",
+       "Step 3: Float in glass/plastic bowl (never iron/steel!)",
+       1400
+      ]
      }
     ]
    }
@@ -717,90 +767,90 @@
        "x": 360,
        "y": 20,
        "text": "Activity 4.5: Like Poles Repel, Unlike Poles Attract",
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 100,
        "y": 72,
-       "w": 175,
-       "h": 28,
-       "color": "cyan",
-       "beat": 0
+       "width": 175,
+       "height": 28,
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 122,
        "y": 91,
        "text": "S",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 252,
        "y": 91,
        "text": "N",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "circle",
-       "cx": 120,
-       "cy": 110,
+       "x": 120,
+       "y": 110,
        "r": 8,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "circle",
-       "cx": 165,
-       "cy": 110,
+       "x": 165,
+       "y": 110,
        "r": 8,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "circle",
-       "cx": 210,
-       "cy": 110,
+       "x": 210,
+       "y": 110,
        "r": 8,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "circle",
-       "cx": 255,
-       "cy": 110,
+       "x": 255,
+       "y": 110,
        "r": 8,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "rect",
        "x": 320,
        "y": 72,
-       "w": 175,
-       "h": 28,
-       "color": "pink",
-       "beat": 1
+       "width": 175,
+       "height": 28,
+       "beat": 1,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 342,
        "y": 91,
        "text": "N",
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 472,
        "y": 91,
        "text": "S",
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "polygon",
@@ -818,8 +868,8 @@
          93
         ]
        ],
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "polygon",
@@ -837,97 +887,97 @@
          93
         ]
        ],
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 598,
        "y": 90,
        "text": "N <-> N : REPEL!",
-       "color": "pink",
-       "beat": 1
+       "beat": 1,
+       "color": "pink"
       },
       {
        "shape": "rect",
        "x": 100,
        "y": 132,
-       "w": 175,
-       "h": 28,
-       "color": "cyan",
-       "beat": 2
+       "width": 175,
+       "height": 28,
+       "beat": 2,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 122,
        "y": 151,
        "text": "S",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 252,
        "y": 151,
        "text": "N",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "rect",
        "x": 320,
        "y": 132,
-       "w": 175,
-       "h": 28,
-       "color": "green",
-       "beat": 2
+       "width": 175,
+       "height": 28,
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 342,
        "y": 151,
        "text": "S",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 472,
        "y": 151,
        "text": "N",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 598,
        "y": 150,
        "text": "N <-> S : ATTRACT!",
-       "color": "green",
-       "beat": 2
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "rect",
        "x": 40,
        "y": 172,
-       "w": 640,
-       "h": 28,
-       "color": "yellow",
-       "beat": 3
+       "width": 640,
+       "height": 28,
+       "beat": 3,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 360,
        "y": 190,
        "text": "Pole marks: N/S letters, white dot on North, or Red = North & Blue = South",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       }
      ]
     },
     "textbookBox": {
      "ref": "Section 4.4 · Activity 4.5 & Pole Markings",
-     "text": "Unlike poles (North–South) of two magnets attract each other, while like poles (North–North or South–South) repel each other. Poles may be marked N/S, with a white dot on North, or painted red (N) and blue (S)."
+     "concept": "Unlike poles (North–South) of two magnets attract each other, while like poles (North–North or South–South) repel each other. Poles may be marked N/S, with a white dot on North, or painted red (N) and blue (S)."
     },
     "beats": [
      {
@@ -950,19 +1000,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Activity 4.5: round pencils let Magnet A roll freely"
+      "at": 0.14,
+      "type": [
+       "Activity 4.5: round pencils let Magnet A roll freely",
+       "Activity 4.5: round pencils let Magnet A roll freely",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Like poles (N-N or S-S) push away = Repulsion"
+      "at": 0.14,
+      "type": [
+       "Like poles (N-N or S-S) push away = Repulsion",
+       "Like poles (N-N or S-S) push away = Repulsion",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Unlike poles (N-S) pull together = Attraction"
+      "at": 0.14,
+      "type": [
+       "Unlike poles (N-S) pull together = Attraction",
+       "Unlike poles (N-S) pull together = Attraction",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Pole markers: N/S, white dot (N), or red (N) & blue (S)"
+      "at": 0.14,
+      "type": [
+       "Pole markers: N/S, white dot (N), or red (N) & blue (S)",
+       "Pole markers: N/S, white dot (N), or red (N) & blue (S)",
+       1400
+      ]
      }
     ]
    },
@@ -978,26 +1048,23 @@
      "leftHeader": "Bar Magnet (Both Poles)",
      "rightHeader": "Unmarked Iron Bar",
      "pairs": [
-      {
-       "left": "Unlike poles (N-S) attract",
-       "right": "Both ends attracted by N",
-       "beat": 0
-      },
-      {
-       "left": "Like poles (N-N, S-S) repel",
-       "right": "Both ends attracted by S",
-       "beat": 1
-      },
-      {
-       "left": "Repulsion PROVES it is magnet",
-       "right": "Never repels; only attracts",
-       "beat": 2
-      }
+      [
+       "Unlike poles (N-S) attract",
+       "Both ends attracted by N"
+      ],
+      [
+       "Like poles (N-N, S-S) repel",
+       "Both ends attracted by S"
+      ],
+      [
+       "Repulsion PROVES it is magnet",
+       "Never repels; only attracts"
+      ]
      ]
     },
     "textbookBox": {
      "ref": "Section 4.4 · Activity 4.5 (Part 2)",
-     "text": "Both ends of an ordinary iron bar are attracted by both poles of a magnet. Only another magnet can show repulsion—therefore, repulsion is the surest test to identify a magnet."
+     "concept": "Both ends of an ordinary iron bar are attracted by both poles of a magnet. Only another magnet can show repulsion—therefore, repulsion is the surest test to identify a magnet."
     },
     "beats": [
      {
@@ -1016,15 +1083,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Iron bar ends attract BOTH N & S poles of a magnet"
+      "at": 0.14,
+      "type": [
+       "Iron bar ends attract BOTH N & S poles of a magnet",
+       "Iron bar ends attract BOTH N & S poles of a magnet",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Attraction alone cannot distinguish iron from a magnet"
+      "at": 0.14,
+      "type": [
+       "Attraction alone cannot distinguish iron from a magnet",
+       "Attraction alone cannot distinguish iron from a magnet",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Repulsion proves both objects are magnets (surest test)"
+      "at": 0.14,
+      "type": [
+       "Repulsion proves both objects are magnets (surest test)",
+       "Repulsion proves both objects are magnets (surest test)",
+       1400
+      ]
      }
     ]
    },
@@ -1043,25 +1125,25 @@
        "x": 360,
        "y": 20,
        "text": "Activity 4.6: Compass Needle Is Also a Magnet",
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 35,
        "y": 40,
-       "w": 315,
-       "h": 122,
-       "color": "pink",
-       "beat": 0
+       "width": 315,
+       "height": 122,
+       "beat": 0,
+       "color": "pink"
       },
       {
        "shape": "circle",
-       "cx": 125,
-       "cy": 96,
+       "x": 125,
+       "y": 96,
        "r": 34,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "polygon",
@@ -1079,58 +1161,58 @@
          102
         ]
        ],
-       "color": "pink",
-       "beat": 0
+       "beat": 0,
+       "color": "pink"
       },
       {
        "shape": "rect",
        "x": 205,
        "y": 82,
-       "w": 120,
-       "h": 28,
-       "color": "cyan",
-       "beat": 0
+       "width": 120,
+       "height": 28,
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 224,
        "y": 101,
        "text": "N",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 304,
        "y": 101,
        "text": "S",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 192,
        "y": 146,
        "text": "Bar N near Compass N -> Moves AWAY",
-       "color": "pink",
-       "beat": 0
+       "beat": 0,
+       "color": "pink"
       },
       {
        "shape": "rect",
        "x": 370,
        "y": 40,
-       "w": 315,
-       "h": 122,
-       "color": "green",
-       "beat": 1
+       "width": 315,
+       "height": 122,
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "circle",
-       "cx": 460,
-       "cy": 96,
+       "x": 460,
+       "y": 96,
        "r": 34,
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "polygon",
@@ -1148,64 +1230,64 @@
          88
         ]
        ],
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "rect",
        "x": 540,
        "y": 82,
-       "w": 120,
-       "h": 28,
-       "color": "cyan",
-       "beat": 1
+       "width": 120,
+       "height": 28,
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 559,
        "y": 101,
        "text": "S",
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 639,
        "y": 101,
        "text": "N",
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 527,
        "y": 146,
        "text": "Bar S near Compass N -> Moves CLOSER",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "rect",
        "x": 40,
        "y": 172,
-       "w": 640,
-       "h": 28,
-       "color": "yellow",
-       "beat": 2
+       "width": 640,
+       "height": 28,
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 360,
        "y": 190,
        "text": "Never keep magnets near a compass when finding true geographic directions!",
-       "color": "white",
-       "beat": 2
+       "beat": 2,
+       "color": "white"
       }
      ]
     },
     "textbookBox": {
      "ref": "Section 4.4 · Activity 4.6 & Fig. 4.9",
-     "text": "A compass needle is itself a small magnet. Bringing the North pole of a bar magnet near the needle's North pole deflects it away (repulsion); bringing the South pole pulls it closer (attraction)."
+     "concept": "A compass needle is itself a small magnet. Bringing the North pole of a bar magnet near the needle's North pole deflects it away (repulsion); bringing the South pole pulls it closer (attraction)."
     },
     "beats": [
      {
@@ -1224,15 +1306,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Activity 4.6: Bar N repels compass needle's N away"
+      "at": 0.14,
+      "type": [
+       "Activity 4.6: Bar N repels compass needle's N away",
+       "Activity 4.6: Bar N repels compass needle's N away",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Bar S attracts compass needle's N closer"
+      "at": 0.14,
+      "type": [
+       "Bar S attracts compass needle's N closer",
+       "Bar S attracts compass needle's N closer",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Keep magnets away when taking true compass bearings"
+      "at": 0.14,
+      "type": [
+       "Keep magnets away when taking true compass bearings",
+       "Keep magnets away when taking true compass bearings",
+       1400
+      ]
      }
     ]
    },
@@ -1248,26 +1345,23 @@
      "leftHeader": "Sheet Placed in Between",
      "rightHeader": "Compass Needle Behaviour",
      "pairs": [
-      {
-       "left": "Wood or cardboard sheet",
-       "right": "Still deflects normally",
-       "beat": 0
-      },
-      {
-       "left": "Thin plastic or glass sheet",
-       "right": "Still deflects normally",
-       "beat": 1
-      },
-      {
-       "left": "Non-magnetic sheet (Air too)",
-       "right": "Does NOT block magnetic effect",
-       "beat": 2
-      }
+      [
+       "Wood or cardboard sheet",
+       "Still deflects normally"
+      ],
+      [
+       "Thin plastic or glass sheet",
+       "Still deflects normally"
+      ],
+      [
+       "Non-magnetic sheet (Air too)",
+       "Does NOT block magnetic effect"
+      ]
      ]
     },
     "textbookBox": {
      "ref": "Section 4.4 · Activity 4.7, Fig. 4.10 & Table 4.2",
-     "text": "Placing wood, cardboard, thin plastic, or thin glass between a bar magnet and a compass needle causes no noticeable change in deflection—magnetic effects pass cleanly through non-magnetic materials."
+     "concept": "Placing wood, cardboard, thin plastic, or thin glass between a bar magnet and a compass needle causes no noticeable change in deflection—magnetic effects pass cleanly through non-magnetic materials."
     },
     "beats": [
      {
@@ -1286,15 +1380,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Activity 4.7: wood barrier does not stop needle deflection"
+      "at": 0.14,
+      "type": [
+       "Activity 4.7: wood barrier does not stop needle deflection",
+       "Activity 4.7: wood barrier does not stop needle deflection",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Cardboard, plastic & glass allow magnetic effect through"
+      "at": 0.14,
+      "type": [
+       "Cardboard, plastic & glass allow magnetic effect through",
+       "Cardboard, plastic & glass allow magnetic effect through",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Magnetic force acts across non-magnetic materials"
+      "at": 0.14,
+      "type": [
+       "Magnetic force acts across non-magnetic materials",
+       "Magnetic force acts across non-magnetic materials",
+       1400
+      ]
      }
     ]
    },
@@ -1308,35 +1417,15 @@
      "kind": "concept-map",
      "center": "Reshma's Fair Games",
      "items": [
-      {
-       "label": "Garland (Fig 4.11)",
-       "detail": "Chain of steel U-clips",
-       "color": "yellow",
-       "beat": 0
-      },
-      {
-       "label": "Maze (Fig 4.12)",
-       "detail": "Move steel balls via card",
-       "color": "cyan",
-       "beat": 1
-      },
-      {
-       "label": "Dry Rescue (4.13)",
-       "detail": "Lift clip out of water",
-       "color": "green",
-       "beat": 2
-      },
-      {
-       "label": "Cars (Fig 4.14)",
-       "detail": "Like repel; unlike chase",
-       "color": "pink",
-       "beat": 3
-      }
+      "Garland (Fig 4.11) — Chain of steel U-clips",
+      "Maze (Fig 4.12) — Move steel balls via card",
+      "Dry Rescue (4.13) — Lift clip out of water",
+      "Cars (Fig 4.14) — Like repel; unlike chase"
      ]
     },
     "textbookBox": {
      "ref": "Section 4.5 · Fig. 4.11, 4.12, 4.13 & 4.14",
-     "text": "Magnets move objects without touching them: creating a steel U-clip garland, guiding steel balls through a cardboard maze, lifting a paper clip from water without wetting fingers, and racing matchbox-magnet cars."
+     "concept": "Magnets move objects without touching them: creating a steel U-clip garland, guiding steel balls through a cardboard maze, lifting a paper clip from water without wetting fingers, and racing matchbox-magnet cars."
     },
     "beats": [
      {
@@ -1359,19 +1448,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Fig. 4.11: magnetic garland of hanging steel U-clips"
+      "at": 0.14,
+      "type": [
+       "Fig. 4.11: magnetic garland of hanging steel U-clips",
+       "Fig. 4.11: magnetic garland of hanging steel U-clips",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Fig. 4.12: steel balls steered through cardboard maze"
+      "at": 0.14,
+      "type": [
+       "Fig. 4.12: steel balls steered through cardboard maze",
+       "Fig. 4.12: steel balls steered through cardboard maze",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Fig. 4.13: lift paper clip via glass without wetting hand"
+      "at": 0.14,
+      "type": [
+       "Fig. 4.13: lift paper clip via glass without wetting hand",
+       "Fig. 4.13: lift paper clip via glass without wetting hand",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Fig. 4.14: matchbox cars repel (like) or attract (unlike)"
+      "at": 0.14,
+      "type": [
+       "Fig. 4.14: matchbox cars repel (like) or attract (unlike)",
+       "Fig. 4.14: matchbox cars repel (like) or attract (unlike)",
+       1400
+      ]
      }
     ]
    },
@@ -1385,26 +1494,14 @@
      "kind": "flow-diagram",
      "title": "Care & Safe Storage of Magnets (Fig. 4.15)",
      "items": [
-      {
-       "label": "1. Pair Unlike Poles",
-       "detail": "Bar pairs N-S same side + wood inside",
-       "beat": 1
-      },
-      {
-       "label": "2. Soft Iron Keepers",
-       "detail": "Place soft iron across ends or U-poles",
-       "beat": 2
-      },
-      {
-       "label": "3. Handle Gently",
-       "detail": "No heat, drops, hammer; away from gadgets",
-       "beat": 3
-      }
+      "1. Pair Unlike Poles — Bar pairs N-S same side + wood inside",
+      "2. Soft Iron Keepers — Place soft iron across ends or U-poles",
+      "3. Handle Gently — No heat, drops, hammer; away from gadgets"
      ]
     },
     "textbookBox": {
      "ref": "Section 4.5 · How to Keep Magnets Safe?",
-     "text": "Store bar magnets in pairs with unlike poles on the same side, separated by wood, with soft iron pieces across the ends (one iron piece across a U-magnet's poles). Never heat, drop, or hammer magnets, and keep them away from phones and remotes."
+     "concept": "Store bar magnets in pairs with unlike poles on the same side, separated by wood, with soft iron pieces across the ends (one iron piece across a U-magnet's poles). Never heat, drop, or hammer magnets, and keep them away from phones and remotes."
     },
     "beats": [
      {
@@ -1427,19 +1524,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Proper care prevents magnets from losing strength"
+      "at": 0.14,
+      "type": [
+       "Proper care prevents magnets from losing strength",
+       "Proper care prevents magnets from losing strength",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Rule 1: Pair bars with unlike poles same side + wood spacer"
+      "at": 0.14,
+      "type": [
+       "Rule 1: Pair bars with unlike poles same side + wood spacer",
+       "Rule 1: Pair bars with unlike poles same side + wood spacer",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Rule 2: Soft iron keepers across ends (or U-magnet poles)"
+      "at": 0.14,
+      "type": [
+       "Rule 2: Soft iron keepers across ends (or U-magnet poles)",
+       "Rule 2: Soft iron keepers across ends (or U-magnet poles)",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Rule 3: Avoid heat, drops, hammer & electronic gadgets"
+      "at": 0.14,
+      "type": [
+       "Rule 3: Avoid heat, drops, hammer & electronic gadgets",
+       "Rule 3: Avoid heat, drops, hammer & electronic gadgets",
+       1400
+      ]
      }
     ]
    }

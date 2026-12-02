@@ -16,7 +16,6 @@
     "pill": "1. Earth: The Blue Planet",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Water and Land on Earth",
      "marks": [
       {
@@ -24,107 +23,108 @@
        "x": 180,
        "y": 24,
        "text": "Earth from Space: The Blue Planet",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "rect",
        "x": 60,
        "y": 42,
-       "w": 600,
-       "h": 42,
-       "color": "white",
-       "beat": 0
+       "width": 600,
+       "height": 42,
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "rect",
        "x": 60,
        "y": 42,
-       "w": 426,
-       "h": 42,
-       "color": "cyan",
-       "beat": 1
+       "width": 426,
+       "height": 42,
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 145,
        "y": 106,
        "text": "Water: ~71% (Nearly Three-Fourths)",
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "rect",
        "x": 486,
        "y": 42,
-       "w": 174,
-       "h": 42,
-       "color": "green",
-       "beat": 2
+       "width": 174,
+       "height": 42,
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 522,
        "y": 106,
        "text": "Land: ~29%",
-       "color": "green",
-       "beat": 2
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "rect",
        "x": 60,
        "y": 128,
-       "w": 285,
-       "h": 60,
-       "color": "yellow",
-       "beat": 3
+       "width": 285,
+       "height": 60,
+       "beat": 3,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 74,
        "y": 152,
        "text": "Northern Hemisphere: More Land",
-       "color": "yellow",
-       "beat": 3
+       "beat": 3,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 74,
        "y": 175,
        "text": "Southern Hemisphere: More Water",
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       },
       {
        "shape": "rect",
        "x": 375,
        "y": 128,
-       "w": 285,
-       "h": 60,
-       "color": "pink",
-       "beat": 3
+       "width": 285,
+       "height": 60,
+       "beat": 3,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 390,
        "y": 152,
        "text": "Indian Navy: Sam no Varunah",
-       "color": "pink",
-       "beat": 3
+       "beat": 3,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 390,
        "y": 175,
        "text": "Be auspicious unto us, O Varuna",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Ch. 2 Opener & Sec. 2.1",
-     "text": "Nearly three-fourths (~71%) of Earth's surface is covered with water, making it look blue from space. The Indian Navy's emblem carries the Vedic motto 'Sam no Varunah' ('Be auspicious unto us, O Varuna')."
+     "concept": "Nearly three-fourths (~71%) of Earth's surface is covered with water, making it look blue from space. The Indian Navy's emblem carries the Vedic motto 'Sam no Varunah' ('Be auspicious unto us, O Varuna')."
     },
     "beats": [
      {
@@ -147,19 +147,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Earth looks blue from space"
+      "at": 0.14,
+      "type": [
+       "Earth looks blue from space",
+       "Earth looks blue from space",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "~71% water (nearly three-fourths)"
+      "at": 0.14,
+      "type": [
+       "~71% water (nearly three-fourths)",
+       "~71% water (nearly three-fourths)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "~29% land above the sea"
+      "at": 0.14,
+      "type": [
+       "~29% land above the sea",
+       "~29% land above the sea",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Hemispheres & Sam no Varunah"
+      "at": 0.14,
+      "type": [
+       "Hemispheres & Sam no Varunah",
+       "Hemispheres & Sam no Varunah",
+       1400
+      ]
      }
     ]
    },
@@ -170,26 +190,17 @@
     "pill": "2. The Five Interconnected Oceans",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "Earth's Five Interconnected Oceans",
      "items": [
-      {
-       "label": "1. Pacific & Atlantic",
-       "detail": "1st & 2nd largest; vast water highways"
-      },
-      {
-       "label": "2. Indian Ocean",
-       "detail": "Arabian Sea (W) & Bay of Bengal (E)"
-      },
-      {
-       "label": "3. Southern & Arctic",
-       "detail": "4th & 5th (smallest, polar oceans)"
-      }
-     ]
+      "1. Pacific & Atlantic — 1st & 2nd largest; vast water highways",
+      "2. Indian Ocean — Arabian Sea (W) & Bay of Bengal (E)",
+      "3. Southern & Arctic — 4th & 5th (smallest, polar oceans)"
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.1 & Fig. 2.1",
-     "text": "Earth's oceans are all connected into one global body of saline water, named in five major regions: Pacific, Atlantic, Indian, Southern (Antarctic), and Arctic Oceans."
+     "concept": "Earth's oceans are all connected into one global body of saline water, named in five major regions: Pacific, Atlantic, Indian, Southern (Antarctic), and Arctic Oceans."
     },
     "beats": [
      {
@@ -212,19 +223,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Connected saline oceans vs freshwater"
+      "at": 0.14,
+      "type": [
+       "Connected saline oceans vs freshwater",
+       "Connected saline oceans vs freshwater",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Pacific (1st) & Atlantic (2nd)"
+      "at": 0.14,
+      "type": [
+       "Pacific (1st) & Atlantic (2nd)",
+       "Pacific (1st) & Atlantic (2nd)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Indian Ocean: Arabian Sea & Bay of Bengal"
+      "at": 0.14,
+      "type": [
+       "Indian Ocean: Arabian Sea & Bay of Bengal",
+       "Indian Ocean: Arabian Sea & Bay of Bengal",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Southern & Arctic (smallest)"
+      "at": 0.14,
+      "type": [
+       "Southern & Arctic (smallest)",
+       "Southern & Arctic (smallest)",
+       1400
+      ]
      }
     ]
    },
@@ -235,31 +266,19 @@
     "pill": "3. Marine Flora & Fauna",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Life Beneath the Ocean Waves",
      "center": "Marine Life",
      "items": [
-      {
-       "label": "Marine Flora",
-       "detail": "Tiny algae & leafy seaweeds"
-      },
-      {
-       "label": "Earth's Lungs",
-       "detail": "Produces over half of Earth's O2"
-      },
-      {
-       "label": "Coastal Fauna",
-       "detail": "Fish, sea turtles, dolphins, corals"
-      },
-      {
-       "label": "Deep-Sea Life",
-       "detail": "Whales & creatures in dark depths"
-      }
-     ]
+      "Marine Flora — Tiny algae & leafy seaweeds",
+      "Earth's Lungs — Produces over half of Earth's O2",
+      "Coastal Fauna — Fish, sea turtles, dolphins, corals",
+      "Deep-Sea Life — Whales & creatures in dark depths"
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.1 Marine Flora and Fauna",
-     "text": "Oceans teem with marine flora (tiny algae and seaweeds) and fauna (fish, dolphins, whales, and deep-sea species). Marine plants produce over half of the world's oxygen."
+     "concept": "Oceans teem with marine flora (tiny algae and seaweeds) and fauna (fish, dolphins, whales, and deep-sea species). Marine plants produce over half of the world's oxygen."
     },
     "beats": [
      {
@@ -278,15 +297,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Rich marine flora & fauna"
+      "at": 0.14,
+      "type": [
+       "Rich marine flora & fauna",
+       "Rich marine flora & fauna",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Algae/seaweeds make >50% oxygen"
+      "at": 0.14,
+      "type": [
+       "Algae/seaweeds make >50% oxygen",
+       "Algae/seaweeds make >50% oxygen",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Fish, dolphins, whales & deep sea"
+      "at": 0.14,
+      "type": [
+       "Fish, dolphins, whales & deep sea",
+       "Fish, dolphins, whales & deep sea",
+       1400
+      ]
      }
     ]
    },
@@ -297,26 +331,17 @@
     "pill": "4. Oceans & Natural Disasters",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "Tsunamis, Cyclones & Early Warning",
      "items": [
-      {
-       "label": "1. Ocean Trigger",
-       "detail": "Warm-sea cyclone or seafloor quake"
-      },
-      {
-       "label": "2. Coastal Impact",
-       "detail": "High winds, floods & 2004 Tsunami"
-      },
-      {
-       "label": "3. Warning Systems",
-       "detail": "NDMA & Indian Ocean Tsunami Watch"
-      }
-     ]
+      "1. Ocean Trigger — Warm-sea cyclone or seafloor quake",
+      "2. Coastal Impact — High winds, floods & 2004 Tsunami",
+      "3. Warning Systems — NDMA & Indian Ocean Tsunami Watch"
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.1 Oceans and Disasters",
-     "text": "Oceans drive rain-bearing monsoons, but also cause cyclones and tsunamis. The devastating 26 December 2004 Indian Ocean tsunami spurred India's NDMA and the Indian Ocean Tsunami Warning System."
+     "concept": "Oceans drive rain-bearing monsoons, but also cause cyclones and tsunamis. The devastating 26 December 2004 Indian Ocean tsunami spurred India's NDMA and the Indian Ocean Tsunami Warning System."
     },
     "beats": [
      {
@@ -339,19 +364,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Monsoon blessings vs coastal hazards"
+      "at": 0.14,
+      "type": [
+       "Monsoon blessings vs coastal hazards",
+       "Monsoon blessings vs coastal hazards",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Cyclone storms & undersea tsunamis"
+      "at": 0.14,
+      "type": [
+       "Cyclone storms & undersea tsunamis",
+       "Cyclone storms & undersea tsunamis",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "26 Dec 2004 Indian Ocean tsunami"
+      "at": 0.14,
+      "type": [
+       "26 Dec 2004 Indian Ocean tsunami",
+       "26 Dec 2004 Indian Ocean tsunami",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "NDMA & Tsunami Warning System"
+      "at": 0.14,
+      "type": [
+       "NDMA & Tsunami Warning System",
+       "NDMA & Tsunami Warning System",
+       1400
+      ]
      }
     ]
    },
@@ -362,28 +407,28 @@
     "pill": "5. Continents & How We Count",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Different Ways to Count Continents",
      "leftHeader": "Continent Count",
      "rightHeader": "How Landmasses Are Grouped",
      "pairs": [
-      {
-       "left": "7 Continents (Standard)",
-       "right": "Asia, Africa, N & S America, etc."
-      },
-      {
-       "left": "6 or 5 Continents",
-       "right": "Eurasia (6); 1 America (5 rings)"
-      },
-      {
-       "left": "4 Continents (Continuous)",
-       "right": "Afro-Eurasia, Americas, Ant, Aus"
-      }
-     ]
+      [
+       "7 Continents (Standard)",
+       "Asia, Africa, N & S America, etc."
+      ],
+      [
+       "6 or 5 Continents",
+       "Eurasia (6); 1 America (5 rings)"
+      ],
+      [
+       "4 Continents (Continuous)",
+       "Afro-Eurasia, Americas, Ant, Aus"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.2 Continents & Fig. 2.3",
-     "text": "A continent is a large continuous expanse of land. Most widely we count seven continents—Asia, Africa, North America, South America, Antarctica, Europe, and Australia—though geographers also count 4, 5, or 6."
+     "concept": "A continent is a large continuous expanse of land. Most widely we count seven continents—Asia, Africa, North America, South America, Antarctica, Europe, and Australia—though geographers also count 4, 5, or 6."
     },
     "beats": [
      {
@@ -406,19 +451,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Large continuous landmasses"
+      "at": 0.14,
+      "type": [
+       "Large continuous landmasses",
+       "Large continuous landmasses",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "7 continents: Asia down to Australia"
+      "at": 0.14,
+      "type": [
+       "7 continents: Asia down to Australia",
+       "7 continents: Asia down to Australia",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Eurasia (6) & single America (5)"
+      "at": 0.14,
+      "type": [
+       "Eurasia (6) & single America (5)",
+       "Eurasia (6) & single America (5)",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "4 landmasses & 5 Olympic rings"
+      "at": 0.14,
+      "type": [
+       "4 landmasses & 5 Olympic rings",
+       "4 landmasses & 5 Olympic rings",
+       1400
+      ]
      }
     ]
    },
@@ -429,31 +494,19 @@
     "pill": "6. Islands & Frozen Antarctica",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Islands & India's Antarctic Presence",
      "center": "Islands & Antarctica",
      "items": [
-      {
-       "label": "Greenland",
-       "detail": "World's largest island (not continent)"
-      },
-      {
-       "label": "Andaman & Nicobar",
-       "detail": "Indian islands in Bay of Bengal"
-      },
-      {
-       "label": "Lakshadweep",
-       "detail": "Indian islands in Arabian Sea"
-      },
-      {
-       "label": "Antarctic Bases",
-       "detail": "Dakshin Gangotri, Maitri, Bharati"
-      }
-     ]
+      "Greenland — World's largest island (not continent)",
+      "Andaman & Nicobar — Indian islands in Bay of Bengal",
+      "Lakshadweep — Indian islands in Arabian Sea",
+      "Antarctic Bases — Dakshin Gangotri, Maitri, Bharati"
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.3 Islands & Antarctica",
-     "text": "Greenland is the largest island, while India has over 1,300 islands—chiefly Andaman & Nicobar and Lakshadweep. India operates Antarctic research stations Maitri and Bharati (after Dakshin Gangotri, 1983)."
+     "concept": "Greenland is the largest island, while India has over 1,300 islands—chiefly Andaman & Nicobar and Lakshadweep. India operates Antarctic research stations Maitri and Bharati (after Dakshin Gangotri, 1983)."
     },
     "beats": [
      {
@@ -476,19 +529,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Islands: Greenland is the largest"
+      "at": 0.14,
+      "type": [
+       "Islands: Greenland is the largest",
+       "Islands: Greenland is the largest",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "India's 1,300+ islands (A&N, Lakshadweep)"
+      "at": 0.14,
+      "type": [
+       "India's 1,300+ islands (A&N, Lakshadweep)",
+       "India's 1,300+ islands (A&N, Lakshadweep)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "1983: Dakshin Gangotri in Antarctica"
+      "at": 0.14,
+      "type": [
+       "1983: Dakshin Gangotri in Antarctica",
+       "1983: Dakshin Gangotri in Antarctica",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Maitri & Bharati polar stations"
+      "at": 0.14,
+      "type": [
+       "Maitri & Bharati polar stations",
+       "Maitri & Bharati polar stations",
+       1400
+      ]
      }
     ]
    }
@@ -501,7 +574,6 @@
     "pill": "1. Comparing the Five Oceans",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Relative Sizes & Features of the Five Oceans",
      "marks": [
       {
@@ -509,148 +581,149 @@
        "x": 145,
        "y": 24,
        "text": "Five Oceans Ranked by Size (Largest -> Smallest)",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "line",
-       "x1": 150,
-       "y1": 38,
+       "x": 150,
+       "y": 38,
        "x2": 150,
        "y2": 190,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "rect",
        "x": 150,
        "y": 42,
-       "w": 440,
-       "h": 22,
-       "color": "cyan",
-       "beat": 1
+       "width": 440,
+       "height": 22,
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 38,
        "y": 58,
        "text": "1. Pacific",
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 600,
        "y": 58,
        "text": "Largest",
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "rect",
        "x": 150,
        "y": 72,
-       "w": 255,
-       "h": 22,
-       "color": "green",
-       "beat": 1
+       "width": 255,
+       "height": 22,
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 38,
        "y": 88,
        "text": "2. Atlantic",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 418,
        "y": 88,
        "text": "Americas <-> Europe/Africa",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "rect",
        "x": 150,
        "y": 102,
-       "w": 215,
-       "h": 22,
-       "color": "yellow",
-       "beat": 2
+       "width": 215,
+       "height": 22,
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 38,
        "y": 118,
        "text": "3. Indian",
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 378,
        "y": 118,
        "text": "Named after India; 2 sea arms",
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 150,
        "y": 132,
-       "w": 100,
-       "h": 22,
-       "color": "pink",
-       "beat": 3
+       "width": 100,
+       "height": 22,
+       "beat": 3,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 38,
        "y": 148,
        "text": "4. Southern",
-       "color": "pink",
-       "beat": 3
+       "beat": 3,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 262,
        "y": 148,
        "text": "Encircles icy Antarctica",
-       "color": "pink",
-       "beat": 3
+       "beat": 3,
+       "color": "pink"
       },
       {
        "shape": "rect",
        "x": 150,
        "y": 162,
-       "w": 62,
-       "h": 22,
-       "color": "white",
-       "beat": 3
+       "width": 62,
+       "height": 22,
+       "beat": 3,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 38,
        "y": 178,
        "text": "5. Arctic",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 224,
        "y": 178,
        "text": "Smallest (North Pole)",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.1 & Map Activity",
-     "text": "From largest to smallest, the five oceans are Pacific, Atlantic, Indian, Southern, and Arctic. Each borders specific continents and plays a key role in Earth's climate and trade."
+     "concept": "From largest to smallest, the five oceans are Pacific, Atlantic, Indian, Southern, and Arctic. Each borders specific continents and plays a key role in Earth's climate and trade."
     },
     "beats": [
      {
@@ -673,19 +746,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Tracing the 5 oceans on world maps"
+      "at": 0.14,
+      "type": [
+       "Tracing the 5 oceans on world maps",
+       "Tracing the 5 oceans on world maps",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Pacific (> all land) & Atlantic"
+      "at": 0.14,
+      "type": [
+       "Pacific (> all land) & Atlantic",
+       "Pacific (> all land) & Atlantic",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Indian Ocean: only one named for nation"
+      "at": 0.14,
+      "type": [
+       "Indian Ocean: only one named for nation",
+       "Indian Ocean: only one named for nation",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Polar Southern & smallest Arctic"
+      "at": 0.14,
+      "type": [
+       "Polar Southern & smallest Arctic",
+       "Polar Southern & smallest Arctic",
+       1400
+      ]
      }
     ]
    },
@@ -696,26 +789,17 @@
     "pill": "2. Ocean-Continent Connections",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "How Oceans Feed Continents via the Water Cycle",
      "items": [
-      {
-       "label": "1. Solar Evaporation",
-       "detail": "Sun heats salty ocean water into vapour"
-      },
-      {
-       "label": "2. Monsoon Clouds",
-       "detail": "Winds blow fresh clouds over India"
-      },
-      {
-       "label": "3. Rivers & Farms",
-       "detail": "Rain refills lakes, wells & fields"
-      }
-     ]
+      "1. Solar Evaporation — Sun heats salty ocean water into vapour",
+      "2. Monsoon Clouds — Winds blow fresh clouds over India",
+      "3. Rivers & Farms — Rain refills lakes, wells & fields"
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.1 Oceans & Climate",
-     "text": "Even though ocean water is saline, evaporation leaves salt behind, turning ocean moisture into freshwater rain clouds. Without oceans, continents would have no monsoons and become deserts."
+     "concept": "Even though ocean water is saline, evaporation leaves salt behind, turning ocean moisture into freshwater rain clouds. Without oceans, continents would have no monsoons and become deserts."
     },
     "beats": [
      {
@@ -738,19 +822,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Inland life still depends on oceans"
+      "at": 0.14,
+      "type": [
+       "Inland life still depends on oceans",
+       "Inland life still depends on oceans",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Evaporation leaves salt behind"
+      "at": 0.14,
+      "type": [
+       "Evaporation leaves salt behind",
+       "Evaporation leaves salt behind",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Monsoon winds carry freshwater rain"
+      "at": 0.14,
+      "type": [
+       "Monsoon winds carry freshwater rain",
+       "Monsoon winds carry freshwater rain",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "No oceans = dry desert continents"
+      "at": 0.14,
+      "type": [
+       "No oceans = dry desert continents",
+       "No oceans = dry desert continents",
+       1400
+      ]
      }
     ]
    },
@@ -761,7 +865,6 @@
     "pill": "3. Seven Continents & Olympic Rings",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Olympic Symbol & Seven Continents",
      "marks": [
       {
@@ -769,111 +872,112 @@
        "x": 115,
        "y": 24,
        "text": "Olympic Rings: 5 Inhabited Continents",
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "circle",
-       "cx": 165,
-       "cy": 80,
+       "x": 165,
+       "y": 80,
        "r": 34,
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "circle",
-       "cx": 245,
-       "cy": 80,
+       "x": 245,
+       "y": 80,
        "r": 34,
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "circle",
-       "cx": 325,
-       "cy": 80,
+       "x": 325,
+       "y": 80,
        "r": 34,
-       "color": "pink",
-       "beat": 1
+       "beat": 1,
+       "color": "pink"
       },
       {
        "shape": "circle",
-       "cx": 205,
-       "cy": 116,
+       "x": 205,
+       "y": 116,
        "r": 34,
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "circle",
-       "cx": 285,
-       "cy": 116,
+       "x": 285,
+       "y": 116,
        "r": 34,
-       "color": "green",
-       "beat": 2
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 78,
        "y": 178,
        "text": "Africa, America, Asia, Australia, Europe",
-       "color": "cyan",
-       "beat": 2
+       "beat": 2,
+       "color": "cyan"
       },
       {
        "shape": "rect",
        "x": 418,
        "y": 38,
-       "w": 272,
-       "h": 144,
-       "color": "yellow",
-       "beat": 3
+       "width": 272,
+       "height": 144,
+       "beat": 3,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 435,
        "y": 66,
        "text": "7 Continents (Size Order):",
-       "color": "yellow",
-       "beat": 3
+       "beat": 3,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 435,
        "y": 94,
        "text": "1. Asia  2. Africa  3. N America",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 435,
        "y": 118,
        "text": "4. S America  5. Antarctica",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 435,
        "y": 142,
        "text": "6. Europe  7. Australia",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 435,
        "y": 166,
        "text": "(Antarctica: no permanent towns)",
-       "color": "green",
-       "beat": 3
+       "beat": 3,
+       "color": "green"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.2 & Fig. 2.4",
-     "text": "The five interlocking rings of the Olympic symbol represent the five inhabited continents: Africa, America, Asia, Australia, and Europe. Antarctica has no permanent human population."
+     "concept": "The five interlocking rings of the Olympic symbol represent the five inhabited continents: Africa, America, Asia, Australia, and Europe. Antarctica has no permanent human population."
     },
     "beats": [
      {
@@ -896,19 +1000,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Olympic flag symbol of unity"
+      "at": 0.14,
+      "type": [
+       "Olympic flag symbol of unity",
+       "Olympic flag symbol of unity",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "5 rings = 5 inhabited continents"
+      "at": 0.14,
+      "type": [
+       "5 rings = 5 inhabited continents",
+       "5 rings = 5 inhabited continents",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "7 continents ranked Asia -> Australia"
+      "at": 0.14,
+      "type": [
+       "7 continents ranked Asia -> Australia",
+       "7 continents ranked Asia -> Australia",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Antarctica: larger than Europe/Aus"
+      "at": 0.14,
+      "type": [
+       "Antarctica: larger than Europe/Aus",
+       "Antarctica: larger than Europe/Aus",
+       1400
+      ]
      }
     ]
    },
@@ -919,31 +1043,19 @@
     "pill": "4. Indian Ocean Heritage & Trade",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "How Oceans Connect Peoples & Nations",
      "center": "Oceans & Humanity",
      "items": [
-      {
-       "label": "Ancient Sea Routes",
-       "detail": "Trade, migrations & shared ideas"
-      },
-      {
-       "label": "Food & Livelihoods",
-       "detail": "Fishing & coastal communities"
-      },
-      {
-       "label": "Modern Lifelines",
-       "detail": "Cargo ships & undersea cables"
-      },
-      {
-       "label": "Sam no Varunah",
-       "detail": "Indian Navy guarding our seas"
-      }
-     ]
+      "Ancient Sea Routes — Trade, migrations & shared ideas",
+      "Food & Livelihoods — Fishing & coastal communities",
+      "Modern Lifelines — Cargo ships & undersea cables",
+      "Sam no Varunah — Indian Navy guarding our seas"
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.1–2.3 Oceans & Culture",
-     "text": "Rather than separating continents, oceans have connected peoples for thousands of years through trade, migration, fisheries, and shared coastal cultures."
+     "concept": "Rather than separating continents, oceans have connected peoples for thousands of years through trade, migration, fisheries, and shared coastal cultures."
     },
     "beats": [
      {
@@ -962,15 +1074,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Oceans as bridges, not barriers"
+      "at": 0.14,
+      "type": [
+       "Oceans as bridges, not barriers",
+       "Oceans as bridges, not barriers",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Ancient Indian Ocean trade & fish"
+      "at": 0.14,
+      "type": [
+       "Ancient Indian Ocean trade & fish",
+       "Ancient Indian Ocean trade & fish",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Shipping, cables & Navy protection"
+      "at": 0.14,
+      "type": [
+       "Shipping, cables & Navy protection",
+       "Shipping, cables & Navy protection",
+       1400
+      ]
      }
     ]
    },
@@ -981,28 +1108,28 @@
     "pill": "5. India in Antarctica & Islands",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "India's Two Major Island Groups",
      "leftHeader": "Andaman & Nicobar",
      "rightHeader": "Lakshadweep",
      "pairs": [
-      {
-       "left": "Located in the Bay of Bengal",
-       "right": "Located in the Arabian Sea"
-      },
-      {
-       "left": "East of mainland India",
-       "right": "West of mainland India"
-      },
-      {
-       "left": "Larger chain of ~572 islands",
-       "right": "Smaller group of coral islands"
-      }
-     ]
+      [
+       "Located in the Bay of Bengal",
+       "Located in the Arabian Sea"
+      ],
+      [
+       "East of mainland India",
+       "West of mainland India"
+      ],
+      [
+       "Larger chain of ~572 islands",
+       "Smaller group of coral islands"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.3 & Fig. 2.5",
-     "text": "India's two major island groups are Andaman & Nicobar in the Bay of Bengal and Lakshadweep in the Arabian Sea. In Antarctica, Indian teams conduct peaceful scientific research at Maitri and Bharati."
+     "concept": "India's two major island groups are Andaman & Nicobar in the Bay of Bengal and Lakshadweep in the Arabian Sea. In Antarctica, Indian teams conduct peaceful scientific research at Maitri and Bharati."
     },
     "beats": [
      {
@@ -1021,15 +1148,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Andaman & Nicobar vs Lakshadweep"
+      "at": 0.14,
+      "type": [
+       "Andaman & Nicobar vs Lakshadweep",
+       "Andaman & Nicobar vs Lakshadweep",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Greenland (island) vs Australia (continent)"
+      "at": 0.14,
+      "type": [
+       "Greenland (island) vs Australia (continent)",
+       "Greenland (island) vs Australia (continent)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Peaceful science at Maitri & Bharati"
+      "at": 0.14,
+      "type": [
+       "Peaceful science at Maitri & Bharati",
+       "Peaceful science at Maitri & Bharati",
+       1400
+      ]
      }
     ]
    },
@@ -1040,28 +1182,28 @@
     "pill": "6. Protecting Our Blue Planet",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Saving Our Oceans (World Oceans Day: 8 June)",
      "leftHeader": "Threats to Oceans",
      "rightHeader": "How We Protect Them",
      "pairs": [
-      {
-       "left": "Millions of tonnes of plastics",
-       "right": "Refuse single-use plastics"
-      },
-      {
-       "left": "Overfishing shrinks marine life",
-       "right": "Follow sustainable fishing"
-      },
-      {
-       "left": "Sewage & factory waste runoff",
-       "right": "Clean rivers & World Oceans Day"
-      }
-     ]
+      [
+       "Millions of tonnes of plastics",
+       "Refuse single-use plastics"
+      ],
+      [
+       "Overfishing shrinks marine life",
+       "Follow sustainable fishing"
+      ],
+      [
+       "Sewage & factory waste runoff",
+       "Clean rivers & World Oceans Day"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Class 6 Exploring Society · Sec. 2.3–2.4 Conservation",
-     "text": "Human activities dump millions of tonnes of plastic waste and pollution into the seas and cause overfishing. The United Nations marks World Oceans Day on 8 June to inspire global ocean protection."
+     "concept": "Human activities dump millions of tonnes of plastic waste and pollution into the seas and cause overfishing. The United Nations marks World Oceans Day on 8 June to inspire global ocean protection."
     },
     "beats": [
      {
@@ -1080,15 +1222,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Oceans sustain all life on Earth"
+      "at": 0.14,
+      "type": [
+       "Oceans sustain all life on Earth",
+       "Oceans sustain all life on Earth",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Plastic waste & overfishing threats"
+      "at": 0.14,
+      "type": [
+       "Plastic waste & overfishing threats",
+       "Plastic waste & overfishing threats",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "World Oceans Day on 8 June"
+      "at": 0.14,
+      "type": [
+       "World Oceans Day on 8 June",
+       "World Oceans Day on 8 June",
+       1400
+      ]
      }
     ]
    }

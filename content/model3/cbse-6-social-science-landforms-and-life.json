@@ -16,17 +16,16 @@
     "pill": "1. Three Major Landforms",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Mountains, Plateaus and Plains",
      "marks": [
       {
        "shape": "line",
-       "x1": 20,
-       "y1": 180,
+       "x": 20,
+       "y": 180,
        "x2": 700,
        "y2": 180,
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "polygon",
@@ -44,8 +43,8 @@
          180
         ]
        ],
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "polygon",
@@ -63,16 +62,16 @@
          80
         ]
        ],
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 160,
        "y": 32,
        "text": "Mountains (Steep & High)",
-       "color": "cyan",
-       "beat": 1
+       "beat": 1,
+       "color": "cyan"
       },
       {
        "shape": "polygon",
@@ -94,48 +93,49 @@
          180
         ]
        ],
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 380,
        "y": 92,
        "text": "Plateau (Flat Top)",
-       "color": "yellow",
-       "beat": 2
+       "beat": 2,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 490,
        "y": 158,
-       "w": 195,
-       "h": 22,
-       "color": "green",
-       "beat": 3
+       "width": 195,
+       "height": 22,
+       "beat": 3,
+       "color": "green"
       },
       {
        "shape": "line",
-       "x1": 240,
-       "y1": 165,
+       "x": 240,
+       "y": 165,
        "x2": 670,
        "y2": 165,
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 585,
        "y": 145,
        "text": "Plains (<= 300 m)",
-       "color": "green",
-       "beat": 3
+       "beat": 3,
+       "color": "green"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.1 (p. 41–43)",
-     "text": "A landform is a physical feature on Earth's surface shaped over millions of years. Travelling from Chhota Nagpur to Prayagraj and Almora reveals the three major categories: mountains, plateaus and plains."
+     "concept": "A landform is a physical feature on Earth's surface shaped over millions of years. Travelling from Chhota Nagpur to Prayagraj and Almora reveals the three major categories: mountains, plateaus and plains."
     },
     "beats": [
      {
@@ -158,19 +158,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Landforms shape Earth's surface over millions of years"
+      "at": 0.14,
+      "type": [
+       "Landforms shape Earth's surface over millions of years",
+       "Landforms shape Earth's surface over millions of years",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Mountains: broad base, steep slopes, high altitude snow"
+      "at": 0.14,
+      "type": [
+       "Mountains: broad base, steep slopes, high altitude snow",
+       "Mountains: broad base, steep slopes, high altitude snow",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Plateaus: raised flat-topped highlands with steep sides"
+      "at": 0.14,
+      "type": [
+       "Plateaus: raised flat-topped highlands with steep sides",
+       "Plateaus: raised flat-topped highlands with steep sides",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Plains: broad flat lowlands under 300 m above sea level"
+      "at": 0.14,
+      "type": [
+       "Plains: broad flat lowlands under 300 m above sea level",
+       "Plains: broad flat lowlands under 300 m above sea level",
+       1400
+      ]
      }
     ]
    },
@@ -181,28 +201,28 @@
     "pill": "2. Mountains & Ranges",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Young Mountains vs Old Mountains & Hills",
      "leftHeader": "Young & High Mountains",
      "rightHeader": "Old & Lower Highlands",
      "pairs": [
-      {
-       "left": "Himalayas: sharp, tall, rising",
-       "right": "Aravalli Range: worn & rounded"
-      },
-      {
-       "left": "Everest 8,849 m; Kanchenjunga",
-       "right": "Hills: gentler slopes, lower"
-      },
-      {
-       "left": "Ranges: Andes, Alps; Kilimanjaro",
-       "right": "Anamudi: South India highest"
-      }
-     ]
+      [
+       "Himalayas: sharp, tall, rising",
+       "Aravalli Range: worn & rounded"
+      ],
+      [
+       "Everest 8,849 m; Kanchenjunga",
+       "Hills: gentler slopes, lower"
+      ],
+      [
+       "Ranges: Andes, Alps; Kilimanjaro",
+       "Anamudi: South India highest"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.2 (p. 43–46)",
-     "text": "Most mountains belong to long ranges such as the Himalayas (Asia), Alps (Europe) and Andes (South America). Young mountains like the Himalayas have sharp peaks; old ranges like the Aravallis are rounded by erosion."
+     "concept": "Most mountains belong to long ranges such as the Himalayas (Asia), Alps (Europe) and Andes (South America). Young mountains like the Himalayas have sharp peaks; old ranges like the Aravallis are rounded by erosion."
     },
     "beats": [
      {
@@ -221,15 +241,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Ranges: Himalayas, Alps, Andes; isolated Kilimanjaro; Anamudi"
+      "at": 0.14,
+      "type": [
+       "Ranges: Himalayas, Alps, Andes; isolated Kilimanjaro; Anamudi",
+       "Ranges: Himalayas, Alps, Andes; isolated Kilimanjaro; Anamudi",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Young mountains (Himalayas): sharp peaks, Everest 8,849 m"
+      "at": 0.14,
+      "type": [
+       "Young mountains (Himalayas): sharp peaks, Everest 8,849 m",
+       "Young mountains (Himalayas): sharp peaks, Everest 8,849 m",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Old mountains (Aravalli): eroded; hills have gentler slopes"
+      "at": 0.14,
+      "type": [
+       "Old mountains (Aravalli): eroded; hills have gentler slopes",
+       "Old mountains (Aravalli): eroded; hills have gentler slopes",
+       1400
+      ]
      }
     ]
    },
@@ -240,7 +275,6 @@
     "pill": "3. Mountain Life & Hazards",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Mountain Ecosystems, Livelihoods & Challenges",
      "center": "Mountain Life",
      "items": [
@@ -248,11 +282,12 @@
       "Fauna: Yak, snow leopard, ibex, tahr, golden eagle",
       "Work: Terrace farming, herding, tourism & pilgrimages",
       "Hazards: Avalanches, landslides, cloudbursts & flash floods"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.3 (p. 46–51)",
-     "text": "Montane forests of conifers give way higher up to grasses, mosses and lichens. People practise terrace farming and herding, welcome pilgrims and climbers like Bachendri Pal and Arunima Sinha, and face hazards like landslides and avalanches."
+     "concept": "Montane forests of conifers give way higher up to grasses, mosses and lichens. People practise terrace farming and herding, welcome pilgrims and climbers like Bachendri Pal and Arunima Sinha, and face hazards like landslides and avalanches."
     },
     "beats": [
      {
@@ -275,19 +310,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Montane conifers & alpine fauna (yak, snow leopard, ibex)"
+      "at": 0.14,
+      "type": [
+       "Montane conifers & alpine fauna (yak, snow leopard, ibex)",
+       "Montane conifers & alpine fauna (yak, snow leopard, ibex)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Terrace farming, herding, tourism; Bachendri Pal & Arunima Sinha"
+      "at": 0.14,
+      "type": [
+       "Terrace farming, herding, tourism; Bachendri Pal & Arunima Sinha",
+       "Terrace farming, herding, tourism; Bachendri Pal & Arunima Sinha",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Sacred peaks: Chomolungma, Sagarmatha & Mount Kailash"
+      "at": 0.14,
+      "type": [
+       "Sacred peaks: Chomolungma, Sagarmatha & Mount Kailash",
+       "Sacred peaks: Chomolungma, Sagarmatha & Mount Kailash",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Hazards: avalanches, landslides, cloudbursts, flash floods"
+      "at": 0.14,
+      "type": [
+       "Hazards: avalanches, landslides, cloudbursts, flash floods",
+       "Hazards: avalanches, landslides, cloudbursts, flash floods",
+       1400
+      ]
      }
     ]
    },
@@ -298,7 +353,6 @@
     "pill": "4. Plateaus & Minerals",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Plateaus: Minerals, Soils & Waterfalls",
      "marks": [
       {
@@ -321,81 +375,82 @@
          175
         ]
        ],
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 265,
        "y": 55,
        "text": "Elevated Flat Surface (Tibetan / Deccan)",
-       "color": "yellow",
-       "beat": 0
+       "beat": 0,
+       "color": "yellow"
       },
       {
        "shape": "rect",
        "x": 120,
        "y": 110,
-       "w": 120,
-       "h": 45,
-       "color": "pink",
-       "beat": 1
+       "width": 120,
+       "height": 45,
+       "beat": 1,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 180,
        "y": 137,
        "text": "Iron, Coal, Gold",
-       "color": "white",
-       "beat": 1
+       "beat": 1,
+       "color": "white"
       },
       {
        "shape": "rect",
        "x": 280,
        "y": 70,
-       "w": 150,
-       "h": 18,
-       "color": "green",
-       "beat": 2
+       "width": 150,
+       "height": 18,
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 355,
        "y": 103,
        "text": "Lava Black vs Laterite Soil",
-       "color": "green",
-       "beat": 2
+       "beat": 2,
+       "color": "green"
       },
       {
        "shape": "line",
-       "x1": 465,
-       "y1": 70,
+       "x": 465,
+       "y": 70,
        "x2": 520,
        "y2": 175,
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       },
       {
        "shape": "circle",
-       "cx": 525,
-       "cy": 175,
+       "x": 525,
+       "y": 175,
        "r": 10,
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       },
       {
        "shape": "label",
        "x": 590,
        "y": 120,
        "text": "Hundru, Jog, Nohkalikai",
-       "color": "cyan",
-       "beat": 3
+       "beat": 3,
+       "color": "cyan"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.4 (p. 51–52)",
-     "text": "Plateaus are raised flat-topped landforms with steep slopes, from the Tibetan Plateau ('Roof of the World') to the ancient volcanic Deccan Plateau. Known as 'storehouses of minerals', they also host spectacular waterfalls."
+     "concept": "Plateaus are raised flat-topped landforms with steep slopes, from the Tibetan Plateau ('Roof of the World') to the ancient volcanic Deccan Plateau. Known as 'storehouses of minerals', they also host spectacular waterfalls."
     },
     "beats": [
      {
@@ -418,19 +473,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Tibetan ('Roof of the World') & ancient volcanic Deccan Plateau"
+      "at": 0.14,
+      "type": [
+       "Tibetan ('Roof of the World') & ancient volcanic Deccan Plateau",
+       "Tibetan ('Roof of the World') & ancient volcanic Deccan Plateau",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Mineral storehouses: iron, coal, manganese; gold & diamonds"
+      "at": 0.14,
+      "type": [
+       "Mineral storehouses: iron, coal, manganese; gold & diamonds",
+       "Mineral storehouses: iron, coal, manganese; gold & diamonds",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Rocky/laterite soil vs fertile volcanic black lava soil"
+      "at": 0.14,
+      "type": [
+       "Rocky/laterite soil vs fertile volcanic black lava soil",
+       "Rocky/laterite soil vs fertile volcanic black lava soil",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Waterfalls: Hundru, Jog, Nohkalikai (340 m) & Victoria Falls"
+      "at": 0.14,
+      "type": [
+       "Waterfalls: Hundru, Jog, Nohkalikai (340 m) & Victoria Falls",
+       "Waterfalls: Hundru, Jog, Nohkalikai (340 m) & Victoria Falls",
+       1400
+      ]
      }
     ]
    },
@@ -441,17 +516,17 @@
     "pill": "5. Plains & Rivers",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "How River Plains Support Life & Face Pressures",
      "items": [
       "1. Sediments: Ganga, Indus & Brahmaputra deposit fertile alluvium",
       "2. Life: 40 crore in Ganga Plain; crops, irrigation & boat transport",
       "3. Strain: Groundwater depletion, crowding & river pollution"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.5 (p. 53–56)",
-     "text": "Plains lie mostly under 300 m above sea level. Rivers deposit rock, sand and silt sediments to build fertile floodplains like the Ganga, Indus and Brahmaputra plains, supporting dense populations, farming and river transport."
+     "concept": "Plains lie mostly under 300 m above sea level. Rivers deposit rock, sand and silt sediments to build fertile floodplains like the Ganga, Indus and Brahmaputra plains, supporting dense populations, farming and river transport."
     },
     "beats": [
      {
@@ -474,19 +549,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Plains (< 300 m): Indus, Ganga & Brahmaputra river systems"
+      "at": 0.14,
+      "type": [
+       "Plains (< 300 m): Indus, Ganga & Brahmaputra river systems",
+       "Plains (< 300 m): Indus, Ganga & Brahmaputra river systems",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Step 1: Himalayan sediments build fertile alluvial floodplains"
+      "at": 0.14,
+      "type": [
+       "Step 1: Himalayan sediments build fertile alluvial floodplains",
+       "Step 1: Himalayan sediments build fertile alluvial floodplains",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Step 2: 40 crore people, diverse crops, irrigation & river boats"
+      "at": 0.14,
+      "type": [
+       "Step 2: 40 crore people, diverse crops, irrigation & river boats",
+       "Step 2: 40 crore people, diverse crops, irrigation & river boats",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Step 3: Groundwater depletion, overcrowding & river pollution"
+      "at": 0.14,
+      "type": [
+       "Step 3: Groundwater depletion, overcrowding & river pollution",
+       "Step 3: Groundwater depletion, overcrowding & river pollution",
+       1400
+      ]
      }
     ]
    },
@@ -497,7 +592,6 @@
     "pill": "6. Deserts & Five Tinais",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Beyond the Big Three: Deserts, Coasts & Culture",
      "center": "Human Resilience",
      "items": [
@@ -505,11 +599,12 @@
       "Cold Deserts: Gobi (Asia) & Antarctica",
       "Coasts & Islands: Fishing, seafaring & ports",
       "Sangam Five Tinais: Kurinji, Mullai, Marudam, Neydal, Palai"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.6 (p. 56–57)",
-     "text": "Beyond mountains, plateaus and plains, dry deserts (hot like the Thar and Sahara, cold like the Gobi) and coastal regions show human resilience. Ancient Tamil Sangam poetry classified life into five tinais."
+     "concept": "Beyond mountains, plateaus and plains, dry deserts (hot like the Thar and Sahara, cold like the Gobi) and coastal regions show human resilience. Ancient Tamil Sangam poetry classified life into five tinais."
     },
     "beats": [
      {
@@ -528,15 +623,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Hot deserts (Thar, Sahara) vs cold deserts (Gobi, Antarctica)"
+      "at": 0.14,
+      "type": [
+       "Hot deserts (Thar, Sahara) vs cold deserts (Gobi, Antarctica)",
+       "Hot deserts (Thar, Sahara) vs cold deserts (Gobi, Antarctica)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Resilience: desert folk songs, coastal fishing & island adaptation"
+      "at": 0.14,
+      "type": [
+       "Resilience: desert folk songs, coastal fishing & island adaptation",
+       "Resilience: desert folk songs, coastal fishing & island adaptation",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Five tinais link mountains, forests, plains, coasts & deserts to life"
+      "at": 0.14,
+      "type": [
+       "Five tinais link mountains, forests, plains, coasts & deserts to life",
+       "Five tinais link mountains, forests, plains, coasts & deserts to life",
+       1400
+      ]
      }
     ]
    }
@@ -549,7 +659,6 @@
     "pill": "1. Young vs Old Mountains",
     "kind": "chalkboard",
     "visual": {
-     "type": "board-scene",
      "title": "Altitude Zones & Mountain Age",
      "marks": [
       {
@@ -568,8 +677,8 @@
          185
         ]
        ],
-       "color": "cyan",
-       "beat": 0
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "polygon",
@@ -587,50 +696,50 @@
          80
         ]
        ],
-       "color": "white",
-       "beat": 0
+       "beat": 0,
+       "color": "white"
       },
       {
        "shape": "label",
        "x": 185,
        "y": 22,
        "text": "Young: Himalayas (Sharp & Rising)",
-       "color": "cyan",
-       "beat": 0
+       "beat": 0,
+       "color": "cyan"
       },
       {
        "shape": "line",
-       "x1": 85,
-       "y1": 145,
+       "x": 85,
+       "y": 145,
        "x2": 285,
        "y2": 145,
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "line",
-       "x1": 120,
-       "y1": 105,
+       "x": 120,
+       "y": 105,
        "x2": 250,
        "y2": 105,
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "label",
        "x": 350,
        "y": 145,
        "text": "Montane Conifers (Pine, Fir, Deodar)",
-       "color": "green",
-       "beat": 1
+       "beat": 1,
+       "color": "green"
       },
       {
        "shape": "label",
        "x": 350,
        "y": 105,
        "text": "Alpine Grasses, Mosses & Lichens",
-       "color": "yellow",
-       "beat": 1
+       "beat": 1,
+       "color": "yellow"
       },
       {
        "shape": "polygon",
@@ -652,30 +761,31 @@
          185
         ]
        ],
-       "color": "pink",
-       "beat": 2
+       "beat": 2,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 550,
        "y": 170,
        "text": "Old: Aravalli (Eroded)",
-       "color": "pink",
-       "beat": 2
+       "beat": 2,
+       "color": "pink"
       },
       {
        "shape": "label",
        "x": 460,
        "y": 55,
        "text": "Kalidasa: Lord of Mountains",
-       "color": "white",
-       "beat": 3
+       "beat": 3,
+       "color": "white"
       }
-     ]
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.2–3.3 (p. 44–48)",
-     "text": "Young mountains like the Himalayas are still growing taller, whereas ancient ranges like the Aravallis were rounded by erosion. Kalidasa's Kumarasambhava praises the Himalayas for shaking deodars and feeding the Ganga."
+     "concept": "Young mountains like the Himalayas are still growing taller, whereas ancient ranges like the Aravallis were rounded by erosion. Kalidasa's Kumarasambhava praises the Himalayas for shaking deodars and feeding the Ganga."
     },
     "beats": [
      {
@@ -698,19 +808,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Tectonic uplift builds young sharp peaks (Himalayas, Andes)"
+      "at": 0.14,
+      "type": [
+       "Tectonic uplift builds young sharp peaks (Himalayas, Andes)",
+       "Tectonic uplift builds young sharp peaks (Himalayas, Andes)",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Altitude zones: montane conifers -> alpine moss -> snow"
+      "at": 0.14,
+      "type": [
+       "Altitude zones: montane conifers -> alpine moss -> snow",
+       "Altitude zones: montane conifers -> alpine moss -> snow",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Long erosion rounds old mountains like the Aravalli Range"
+      "at": 0.14,
+      "type": [
+       "Long erosion rounds old mountains like the Aravalli Range",
+       "Long erosion rounds old mountains like the Aravalli Range",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Kalidasa's Kumarasambhava links Himalayas, deodars & Ganga"
+      "at": 0.14,
+      "type": [
+       "Kalidasa's Kumarasambhava links Himalayas, deodars & Ganga",
+       "Kalidasa's Kumarasambhava links Himalayas, deodars & Ganga",
+       1400
+      ]
      }
     ]
    },
@@ -721,17 +851,17 @@
     "pill": "2. Courage & Fragility",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "Balancing Human Spirit & Fragile Mountain Ecosystems",
      "items": [
       "1. Adaptation & Courage: Terrace farming, herding, Pal & Sinha",
       "2. Sacred Reverence: Chomolungma, Sagarmatha & Mount Kailash",
       "3. Fragile Risks: Avalanches, cloudbursts & excess tourism"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.3 (p. 48–51)",
-     "text": "People adapt to rugged slopes through terrace farming, herding and tourism, yet must guard against avalanches, landslides, cloudbursts, flash floods and environmental stress from uncontrolled tourism."
+     "concept": "People adapt to rugged slopes through terrace farming, herding and tourism, yet must guard against avalanches, landslides, cloudbursts, flash floods and environmental stress from uncontrolled tourism."
     },
     "beats": [
      {
@@ -754,19 +884,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Mountain life balances rugged terrain with human grit"
+      "at": 0.14,
+      "type": [
+       "Mountain life balances rugged terrain with human grit",
+       "Mountain life balances rugged terrain with human grit",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Step 1: Bachendri Pal (1984) & Arunima Sinha (2013, 7 summits)"
+      "at": 0.14,
+      "type": [
+       "Step 1: Bachendri Pal (1984) & Arunima Sinha (2013, 7 summits)",
+       "Step 1: Bachendri Pal (1984) & Arunima Sinha (2013, 7 summits)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Step 2: Sacred peaks revered across four faiths at Kailash"
+      "at": 0.14,
+      "type": [
+       "Step 2: Sacred peaks revered across four faiths at Kailash",
+       "Step 2: Sacred peaks revered across four faiths at Kailash",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Step 3: Avalanches, landslides, cloudbursts & tourism strain"
+      "at": 0.14,
+      "type": [
+       "Step 3: Avalanches, landslides, cloudbursts & tourism strain",
+       "Step 3: Avalanches, landslides, cloudbursts & tourism strain",
+       1400
+      ]
      }
     ]
    },
@@ -777,28 +927,28 @@
     "pill": "3. Plateaus: Minerals & Soil",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Plateau Soils, Minerals & Waterfalls",
      "leftHeader": "Plateau Soils & Waterfalls",
      "rightHeader": "Plateau Mineral Storehouses",
      "pairs": [
-      {
-       "left": "Rocky & laterite: less fertile",
-       "right": "Chhota Nagpur: iron, coal, ore"
-      },
-      {
-       "left": "Deccan lava: rich black soil",
-       "right": "East Africa: gold and diamonds"
-      },
-      {
-       "left": "Hundru, Jog, Nohkalikai (340 m)",
-       "right": "Victoria Falls on Zambezi River"
-      }
-     ]
+      [
+       "Rocky & laterite: less fertile",
+       "Chhota Nagpur: iron, coal, ore"
+      ],
+      [
+       "Deccan lava: rich black soil",
+       "East Africa: gold and diamonds"
+      ],
+      [
+       "Hundru, Jog, Nohkalikai (340 m)",
+       "Victoria Falls on Zambezi River"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.4 (p. 51–52)",
-     "text": "Plateau environments vary widely: rocky or weathered laterite soils limit farming compared to plains, whereas volcanic lava plateaus hold rich black soil. Steep escarpments form dramatic waterfalls and expose mineral wealth."
+     "concept": "Plateau environments vary widely: rocky or weathered laterite soils limit farming compared to plains, whereas volcanic lava plateaus hold rich black soil. Steep escarpments form dramatic waterfalls and expose mineral wealth."
     },
     "beats": [
      {
@@ -817,15 +967,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Rocky/laterite plateau soil vs fertile volcanic black soil"
+      "at": 0.14,
+      "type": [
+       "Rocky/laterite plateau soil vs fertile volcanic black soil",
+       "Rocky/laterite plateau soil vs fertile volcanic black soil",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Mining wealth: Chhota Nagpur (iron/coal) & East Africa (gold)"
+      "at": 0.14,
+      "type": [
+       "Mining wealth: Chhota Nagpur (iron/coal) & East Africa (gold)",
+       "Mining wealth: Chhota Nagpur (iron/coal) & East Africa (gold)",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Steep edges create Hundru, Jog, Nohkalikai & Victoria Falls"
+      "at": 0.14,
+      "type": [
+       "Steep edges create Hundru, Jog, Nohkalikai & Victoria Falls",
+       "Steep edges create Hundru, Jog, Nohkalikai & Victoria Falls",
+       1400
+      ]
      }
     ]
    },
@@ -836,17 +1001,17 @@
     "pill": "4. Ganga Plain Pressures",
     "kind": "chalkboard",
     "visual": {
-     "type": "flow-diagram",
      "title": "From Mountain Snowmelt to Ganga Plain Sustainability",
      "items": [
       "1. River Network: Ganga + Yamuna & Ghagara feed alluvial plains",
       "2. Dense Settlement: Ancient cities to 40 crore people today",
       "3. Modern Challenge: Canal/well irrigation lowers groundwater"
-     ]
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.5 (p. 48, 53–56)",
-     "text": "The nearly 2,500 km Ganga and its tributaries like the Yamuna and Ghagara nourish India's most populous plain. Shifting from rainfed crops to groundwater irrigation boosted harvests but depleted water tables alongside pollution."
+     "concept": "The nearly 2,500 km Ganga and its tributaries like the Yamuna and Ghagara nourish India's most populous plain. Shifting from rainfed crops to groundwater irrigation boosted harvests but depleted water tables alongside pollution."
     },
     "beats": [
      {
@@ -869,19 +1034,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Fertile floodplains nurtured Earth's earliest civilisations"
+      "at": 0.14,
+      "type": [
+       "Fertile floodplains nurtured Earth's earliest civilisations",
+       "Fertile floodplains nurtured Earth's earliest civilisations",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Step 1: Ganga (2,500 km) + Yamuna & Ghagara deposit silt"
+      "at": 0.14,
+      "type": [
+       "Step 1: Ganga (2,500 km) + Yamuna & Ghagara deposit silt",
+       "Step 1: Ganga (2,500 km) + Yamuna & Ghagara deposit silt",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Step 2: Boats, roads & sacred confluences serve 40 crore people"
+      "at": 0.14,
+      "type": [
+       "Step 2: Boats, roads & sacred confluences serve 40 crore people",
+       "Step 2: Boats, roads & sacred confluences serve 40 crore people",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Step 3: Tubewell irrigation depletes groundwater; pollution rises"
+      "at": 0.14,
+      "type": [
+       "Step 3: Tubewell irrigation depletes groundwater; pollution rises",
+       "Step 3: Tubewell irrigation depletes groundwater; pollution rises",
+       1400
+      ]
      }
     ]
    },
@@ -892,28 +1077,28 @@
     "pill": "5. Landscapes & Livelihoods",
     "kind": "chalkboard",
     "visual": {
-     "type": "compare-table",
      "title": "Ancient Tamil Five Tinais & Human Adaptation",
      "leftHeader": "Tamil Tinai & Landscape",
      "rightHeader": "Main Occupation & Adaptation",
      "pairs": [
-      {
-       "left": "Kurinji (hills) & Mullai (forest)",
-       "right": "Hunting, gathering; cattle care"
-      },
-      {
-       "left": "Marudam (plains) & Neydal (coast)",
-       "right": "Crop farming; fishing, seafaring"
-      },
-      {
-       "left": "Palai (arid) & Thar/Gobi deserts",
-       "right": "Journeying, herding, folk lore"
-      }
-     ]
+      [
+       "Kurinji (hills) & Mullai (forest)",
+       "Hunting, gathering; cattle care"
+      ],
+      [
+       "Marudam (plains) & Neydal (coast)",
+       "Crop farming; fishing, seafaring"
+      ],
+      [
+       "Palai (arid) & Thar/Gobi deserts",
+       "Journeying, herding, folk lore"
+      ]
+     ],
+     "kind": "compare-table"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Sec. 3.6 (p. 56–57)",
-     "text": "Resilience is the capacity to adapt to and overcome challenges. From hot Thar and Sahara deserts to the cold Gobi, and across the five Sangam tinais, geography shapes occupations, poetry and culture."
+     "concept": "Resilience is the capacity to adapt to and overcome challenges. From hot Thar and Sahara deserts to the cold Gobi, and across the five Sangam tinais, geography shapes occupations, poetry and culture."
     },
     "beats": [
      {
@@ -932,15 +1117,30 @@
     "cues": [
      {
       "b": 0,
-      "text": "Hot (Thar, Sahara) & cold (Gobi) deserts showcase resilience"
+      "at": 0.14,
+      "type": [
+       "Hot (Thar, Sahara) & cold (Gobi) deserts showcase resilience",
+       "Hot (Thar, Sahara) & cold (Gobi) deserts showcase resilience",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Coasts & islands foster fishing, seafaring & maritime trade"
+      "at": 0.14,
+      "type": [
+       "Coasts & islands foster fishing, seafaring & maritime trade",
+       "Coasts & islands foster fishing, seafaring & maritime trade",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Five tinais show deep ancient awareness of land & lifestyle"
+      "at": 0.14,
+      "type": [
+       "Five tinais show deep ancient awareness of land & lifestyle",
+       "Five tinais show deep ancient awareness of land & lifestyle",
+       1400
+      ]
      }
     ]
    },
@@ -951,7 +1151,6 @@
     "pill": "6. Landform Synthesis",
     "kind": "chalkboard",
     "visual": {
-     "type": "concept-map",
      "title": "Landforms, Resources & Human Responsibility",
      "center": "Landforms & Life",
      "items": [
@@ -959,11 +1158,12 @@
       "Plateaus: Minerals (iron, coal, gold), lava soil, waterfalls",
       "Plains: Alluvial crops, dense cities, boats, water stress",
       "Deserts & Coasts: Resilience, migration, fishing & cultural heritage"
-     ]
+     ],
+     "kind": "concept-map"
     },
     "textbookBox": {
      "ref": "NCERT Ch. 3 · Review (p. 41–58)",
-     "text": "Every landform offers unique opportunities and challenges. Understanding how mountains, plateaus, plains, deserts and coasts connect helps us protect fragile ecosystems and sustain human life."
+     "concept": "Every landform offers unique opportunities and challenges. Understanding how mountains, plateaus, plains, deserts and coasts connect helps us protect fragile ecosystems and sustain human life."
     },
     "beats": [
      {
@@ -986,19 +1186,39 @@
     "cues": [
      {
       "b": 0,
-      "text": "Mountains: river sources, biodiversity & fragile slope care"
+      "at": 0.14,
+      "type": [
+       "Mountains: river sources, biodiversity & fragile slope care",
+       "Mountains: river sources, biodiversity & fragile slope care",
+       1400
+      ]
      },
      {
       "b": 1,
-      "text": "Plateaus: mining wealth, waterfalls & volcanic black soils"
+      "at": 0.14,
+      "type": [
+       "Plateaus: mining wealth, waterfalls & volcanic black soils",
+       "Plateaus: mining wealth, waterfalls & volcanic black soils",
+       1400
+      ]
      },
      {
       "b": 2,
-      "text": "Plains: food baskets needing clean rivers & saved groundwater"
+      "at": 0.14,
+      "type": [
+       "Plains: food baskets needing clean rivers & saved groundwater",
+       "Plains: food baskets needing clean rivers & saved groundwater",
+       1400
+      ]
      },
      {
       "b": 3,
-      "text": "Resilience across deserts & coasts honours Bhumi Sukta"
+      "at": 0.14,
+      "type": [
+       "Resilience across deserts & coasts honours Bhumi Sukta",
+       "Resilience across deserts & coasts honours Bhumi Sukta",
+       1400
+      ]
      }
     ]
    }
