@@ -160,6 +160,12 @@ async function main() {
     "library.storage.maxGB": cfg.maxGB, "library.storage.serverMaxGB": cfg.serverMaxGB, "library.storage.useServerCap": cfg.useServerCap,
   };
   if (!cfg.enabled || !insideWindow(cfg)) { console.log("Collector is OFF or outside its run window."); return; }
-  console.log(JSON.stringify(await runReviewed({ dir: cfg.libraryDir, values })));
+  const reviewed = await runReviewed({ dir: cfg.libraryDir, values });
+  const sitesDoc = readJson(join(HERE, "sites.json"), { sites: [] });
+  const statePath = join(dirname(cfg.catalog), "state.json");
+  const harvested = await runHarvest({ cfg, sites: sitesDoc.sites ?? [], statePath });
+  const state = readJson(statePath, { sites: {} });
+  writeStatus(cfg, sitesDoc.sites ?? [], state, harvested, { reviewedAdded: reviewed?.added ?? 0 });
+  console.log(JSON.stringify({ reviewed, harvested: { added: harvested.added.length, skipped: harvested.skipped, stoppedBecause: harvested.stoppedBecause, titles: harvested.added.map((b) => b.title) } }));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e); process.exit(1); });

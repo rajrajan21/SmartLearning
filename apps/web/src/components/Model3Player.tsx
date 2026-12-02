@@ -6,6 +6,7 @@ import { store } from "../lib/storage";
 import { ChalkVisual } from "./ChalkVisual";
 import { ClassroomReview, isLessonReview, prepareLessonReview } from "./ClassroomReview";
 import { LessonAssessments, type LessonTab } from "./LessonAssessments";
+import { LessonModeGuide } from "./LessonModeGuide";
 
 type LevelKey = "1" | "2";
 type VoiceMode = "tanglish" | "en" | "en-ta" | "ta";
@@ -380,6 +381,26 @@ export function TextbookPlayer({
           <button type="button" className={`m3-lvl-btn l2${level === "2" ? " active" : ""}`} onClick={() => { stopSpeech(); setLevel("2"); setStepIdx(0); setBeatIdx(0); setDone(false); setPlaying(false); }}>🔵 Level 2 · Advanced</button>
         </div>
       </div>
+
+      {!review && (
+        <LessonModeGuide
+          activeModel="2"
+          hasModel1={Boolean(onSwitchModel1)}
+          hasModel2
+          activeLevel={level}
+          tamil={s.lang === "ta"}
+          onSelectModel1={onSwitchModel1 ? () => { stopSpeech(); setPlaying(false); onSwitchModel1(); } : undefined}
+          onSelectModel2={() => {}}
+          onSelectLevel={(nextLvl) => {
+            stopSpeech();
+            setLevel(nextLvl);
+            setStepIdx(0);
+            setBeatIdx(0);
+            setDone(false);
+            setPlaying(false);
+          }}
+        />
+      )}
 
       <div className="lesson-title-row no-print">
         <h1>{lesson.title}</h1>

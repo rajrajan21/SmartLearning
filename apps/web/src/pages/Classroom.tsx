@@ -11,6 +11,7 @@ import { recordLessonOpened } from "../lib/lesson-guide";
 import { Link, useParams } from "wouter";
 import { catalogIsHidden, catalogKey, catalogVisibilityKey, estimateDurationMs, hiddenCatalogKeys, sceneAt, type PublicClassroom, type VoiceInfo } from "@studysmart/shared";
 import { TextbookPlayer } from "../components/Model3Player";
+import { LessonModeGuide } from "../components/LessonModeGuide";
 import { useSettings } from "../lib/settings";
 import { visualsPolicy, withoutGeneratedSteps, withoutVisualSteps } from "../lib/visuals";
 import { ui } from "../lib/i18n";
@@ -425,6 +426,16 @@ function Player({ lesson: lessonIn, back, voices, voice, onVoice, related, profi
           </nav>
         )}
       </div>
+      {hasTextbook && s.get("classroom.model3.enabled") !== false && !related && onSwitchTextbook && (
+        <LessonModeGuide
+          activeModel="1"
+          hasModel1
+          hasModel2
+          tamil={s.lang === "ta"}
+          onSelectModel1={() => {}}
+          onSelectModel2={() => { stopVoice(); onSwitchTextbook(); }}
+        />
+      )}
       {tab !== "lesson" ? (
         <LessonAssessments tab={tab} board={lesson.board} cls={lesson.classLevel} subject={lesson.subject} chapter={lesson.chapter} topic={lesson.topic} />
       ) : (

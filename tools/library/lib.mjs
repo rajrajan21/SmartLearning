@@ -242,7 +242,11 @@ export const DEFAULTS = { enabled: false, runsPerDay: 3, perRun: 11, perSiteMax:
 const MAP = { enabled: "job.enabled", runsPerDay: "job.runsPerDay", perRun: "job.perRun", perSiteMax: "job.perSiteMax", siteOrder: "job.siteOrder", licences: "job.licences", languages: "job.languages", ageBands: "job.ageBands", onlyTags: "job.onlyTags", skipTags: "job.skipTags", minPages: "job.minPages", maxPages: "job.maxPages", disabledSites: "job.disabledSites", extraSites: "job.extraSites", browserMode: "job.browserMode", pauseSeconds: "job.pauseSeconds", maxBookMB: "job.maxBookMB", reopenDays: "job.reopenDays", retryBlockedHours: "job.retryBlockedHours", startHour: "job.startHour", endHour: "job.endHour", minFreeDiskGB: "job.minFreeDiskGB", maxGB: "storage.maxGB", serverMaxGB: "storage.serverMaxGB", useServerCap: "storage.useServerCap" };
 export async function loadConfig({ fetchImpl = fetch, file = join(HERE, "config.json") } = {}) {
   const local = readJson(file, {});
-  const cfg = { ...DEFAULTS, ...(local.settings ?? {}), siteUrls: local.siteUrls ?? ["http://localhost:3100", "https://sharpstudy.in"], libraryDir: local.libraryDir ?? join(ROOT, "data", "library"), catalog: local.catalog ?? join(ROOT, "content", "library", "catalog.json"), source: "config.json" };
+  const libraryDir = process.env.LIBRARY_DIR || local.libraryDir || join(ROOT, "data", "library");
+  const defaultCatalog = existsSync(join(libraryDir, "collector", "catalog.json")) || process.env.LIBRARY_DIR
+    ? join(libraryDir, "collector", "catalog.json")
+    : join(ROOT, "content", "library", "catalog.json");
+  const cfg = { ...DEFAULTS, ...(local.settings ?? {}), siteUrls: local.siteUrls ?? ["http://localhost:3100", "https://sharpstudy.in"], libraryDir, catalog: local.catalog ?? defaultCatalog, source: "config.json" };
   cfg.statusFile = local.statusFile ?? join(dirname(cfg.catalog), "status.json");
   cfg.commandsFile = local.commandsFile ?? join(cfg.libraryDir, "commands.json");
   for (const base of cfg.siteUrls) {
