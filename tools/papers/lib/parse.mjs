@@ -22,10 +22,57 @@ const SECTION = /^\s*(SECTION|Section|PART|Part)\s*[-–:.]?\s*([A-E]|I{1,3}|IV|
 const QSTART = /^\s*(?:Q\.?\s*)?(\d{1,3})\s*[.)]\s+(?=\S)/;
 const OPTSTART = /^\s*\(?([a-dA-D])[.)]\s+(?=\S)/;
 
+const VALID_SHORT_EN = new Set([
+  "a", "i", "am", "an", "as", "at", "be", "by", "do", "go", "he", "hi", "if", "in", "is", "it",
+  "me", "my", "no", "of", "oh", "ok", "on", "or", "so", "to", "up", "us", "we",
+  "x", "y", "z", "n", "m", "g", "l", "s", "t", "r", "p", "q", "k", "c", "v", "w", "f", "e", "d", "b",
+  "cm", "mm", "km", "kg", "mg", "ml", "hr", "rs", "dr", "mr", "ms", "st", "nd", "rd", "th", "vs", "eg", "ie", "ph", "ac", "dc", "si", "ii", "iv", "vi", "ix", "xi",
+]);
+
+/** Detects garbled Tesseract OCR text (broken mid-word punctuation, stray tildes/backticks, fragmented letter confetti, watermark corruption). */
+export function isGarbledOcr(text) {
+  const t = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (!t) return true;
+
+  // 1. Tilde / backtick / backslash / middle-dot / pipe OCR noise
+  const noiseMatches = t.match(/[~`\\·¬¦§¶¤]/g) || [];
+  if (noiseMatches.length >= 2 || (t.length < 120 && noiseMatches.length >= 1)) return true;
+
+  // 2. Broken mid-word punctuation inside Latin words (e.g. "Electrjc\ty", "hec;1.t", "rus:t", "und.esir", "PC?Wer", "o.f")
+  const midWordPunct = t.match(/[A-Za-z][;:,?!\\/~`][A-Za-z]|[A-Za-z]\.[a-z]{1,2}\b/g) || [];
+  if (midWordPunct.length >= 2 || (t.length < 100 && midWordPunct.length >= 1)) return true;
+
+  // 3. Repeated-letter watermark/OCR gibberish (e.g. "wwww", "aaaa", "PPaadd", "laalai")
+  if (/(.)\1{3,}/i.test(t.replace(/[._\-\s=]/g, ""))) return true;
+  if (/\b(?:laalai|ppaadd|padasalai|kalvikavi)\b/i.test(t)) return true;
+
+  // 4. Isolated single/double-letter garbage token density (e.g. "s aa s l la", "w w . wwww", "eet t")
+  const latinWords = t.match(/\b[A-Za-z]+\b/g) || [];
+  if (latinWords.length >= 6) {
+    let badShort = 0;
+    for (const w of latinWords) {
+      const lw = w.toLowerCase();
+      if (lw.length <= 2 && !VALID_SHORT_EN.has(lw)) badShort++;
+    }
+    if (badShort >= 3 || badShort / latinWords.length > 0.14) return true;
+  }
+
+  // 5. Excessive stray punctuation tokens (e.g. ". , . , - '")
+  const strayPunct = t.match(/(?:^|\s)[.,;:'"`~\-·]+(?=\s|$)/g) || [];
+  if (strayPunct.length >= 3) return true;
+
+  // 6. Broken spacing inside common English words or high ratio of mixed-case glitches (e.g. "PC?Wer", "he,a vier")
+  const mixedCaseGlitch = t.match(/\b[a-z]+[A-Z][a-z]*\b/g) || [];
+  if (mixedCaseGlitch.length >= 2) return true;
+
+  return false;
+}
+
 /** Detects exam instructions, watermarks, URLs, or garbled OCR fragments that are NOT real questions. */
 export function isInstructionOrJunk(text) {
   const t = String(text ?? "").replace(/\s+/g, " ").trim();
   if (!t || t === "(see paper)") return true;
+  if (isGarbledOcr(t)) return true;
   // Must have meaningful length or contain digits/math/Tamil/Hindi script
   const hasScript = /[A-Za-z\u0B80-\u0BFF\u0900-\u097F]/.test(t);
   if (!hasScript) return true;

@@ -14,13 +14,25 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFile
 import { gunzipSync, gzipSync } from "node:zlib";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isInstructionOrJunk, scrubQuestionText } from "./lib/parse.mjs";
+import { isGarbledOcr, isInstructionOrJunk, scrubQuestionText } from "./lib/parse.mjs";
 
 const HERE = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const ROOT = resolve(HERE, "../..");
 const PAPERS_DIR = process.env.PAPERS_DIR || join(ROOT, "content", "papers");
 const DRY_RUN = process.argv.includes("--dry-run");
-const MIN_VALID_QUESTIONS = 3;
+const MIN_VALID_QUESTIONS = 4;
+
+/** Checks if a paper tagged as English is actually a mislabeled Science/Maths paper. */
+function isSubjectMismatch(paper, sections) {
+  const subj = String(paper.subject || "").toLowerCase();
+  const body = sections.flatMap((s) => s.questions.map((q) => q.text)).join(" ").toLowerCase();
+  if (!body) return true;
+  if (subj === "english") {
+    const sciHits = (body.match(/\b(electricity|circuit|magnet|photosynthesis|molecule|chlorophyll|reversible|irreversible|thermometer|conductor|insulator|evaporation|condensation|newton|joule|volt|battery|respiration|digestion|habitat|herbivore|carnivore)\b/g) || []).length;
+    if (sciHits >= 4) return true;
+  }
+  return false;
+}
 
 function cleanSectionQuestions(sec) {
   const kept = [];
@@ -51,7 +63,7 @@ function cleanSectionQuestions(sec) {
     seen.add(dedupKey);
     const cleaned = { ...q, text };
     if (Array.isArray(cleaned.options)) {
-      cleaned.options = cleaned.options.map((o) => scrubQuestionText(o)).filter(Boolean);
+      cleaned.options = cleaned.options.map((o) => scrubQuestionText(o)).filter((o) => o && !isGarbledOcr(o));
       if (cleaned.options.length < 2) {
         delete cleaned.options;
         if (cleaned.type === "mcq") cleaned.type = "short";
@@ -64,9 +76,13 @@ function cleanSectionQuestions(sec) {
   kept.forEach((q, idx) => { q.n = String(idx + 1); });
 
   const nextSec = { ...sec, questions: kept };
+  const cleanInst = sec.instructions && !isGarbledOcr(sec.instructions) ? [scrubQuestionText(sec.instructions)] : [];
   if (movedInstructions.length) {
-    const existing = sec.instructions ? [sec.instructions] : [];
-    nextSec.instructions = [...existing, ...movedInstructions].join(" ").replace(/\s+/g, " ").slice(0, 1200);
+    nextSec.instructions = [...cleanInst, ...movedInstructions].join(" ").replace(/\s+/g, " ").slice(0, 1200);
+  } else if (cleanInst.length) {
+    nextSec.instructions = cleanInst[0];
+  } else {
+    delete nextSec.instructions;
   }
   return { section: nextSec, dropped };
 }
@@ -109,11 +125,14 @@ function main() {
       if (section.questions.length > 0) newSections.push(section);
     }
 
+    const origQCount = (paper.sections || []).reduce((acc, s) => acc + (s.questions || []).length, 0);
     const qCount = newSections.reduce((acc, s) => acc + s.questions.length, 0);
     const mcqCount = newSections.reduce((acc, s) => acc + s.questions.filter((q) => q.type === "mcq").length, 0);
     totalDroppedQs += paperDropped;
 
-    if (qCount < MIN_VALID_QUESTIONS) {
+    // Quarantine if < MIN_VALID_QUESTIONS, OR if >50% of the paper's questions were garbled OCR/junk (whole scan is bad), OR subject mismatch
+    const highCorruption = origQCount >= 4 && paperDropped / origQCount > 0.5;
+    if (qCount < MIN_VALID_QUESTIONS || highCorruption || isSubjectMismatch(paper, newSections)) {
       quarantinedPapers++;
       if (!DRY_RUN) {
         mkdirSync(quarantineDir, { recursive: true });
