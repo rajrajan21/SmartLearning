@@ -147,8 +147,9 @@ function main() {
     const mcqCount = newSections.reduce((acc, s) => acc + s.questions.filter((q) => q.type === "mcq").length, 0);
     totalDroppedQs += paperDropped;
 
-    // Quarantine if < MIN_VALID_QUESTIONS, OR if >50% of the paper's questions were garbled OCR/junk (whole scan is bad)
-    const highCorruption = origQCount >= 4 && paperDropped / origQCount > 0.5;
+    // Quarantine if < MIN_VALID_QUESTIONS, OR if >20% of the paper's questions were garbled OCR/junk (whole scan is bad), OR Padasalai watermarked scan with any OCR corruption
+    const isPadasalai = /padasalai/i.test(paper.source?.site || "");
+    const highCorruption = origQCount >= 4 && paperDropped / origQCount > (isPadasalai ? 0.12 : 0.25);
     if (qCount < MIN_VALID_QUESTIONS || highCorruption) {
       quarantinedPapers++;
       if (!DRY_RUN) {

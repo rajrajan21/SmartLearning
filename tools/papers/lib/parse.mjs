@@ -42,28 +42,31 @@ export function isGarbledOcr(text) {
   const midWordPunct = t.match(/[A-Za-z][;:,?!\\/~`][A-Za-z]|[A-Za-z]\.[a-z]{1,2}\b/g) || [];
   if (midWordPunct.length >= 2 || (t.length < 100 && midWordPunct.length >= 1)) return true;
 
-  // 3. Repeated-letter watermark/OCR gibberish (e.g. "wwww", "aaaa", "PPaadd", "laalai")
+  // 3. Repeated-letter watermark/OCR gibberish (e.g. "wwww", "aaaa", "PPaadd", "laalai", "ddaass", "assaa", "eett", "wwstart")
   if (/(.)\1{3,}/i.test(t.replace(/[._\-\s=]/g, ""))) return true;
-  if (/\b(?:laalai|ppaadd|padasalai|kalvikavi)\b/i.test(t)) return true;
+  if (/\b(?:laalai|lalai|ppaadd|padasalai|kalvikavi|ddaass|assaa|eett|ww\w*|twoPP|anyw)\b/i.test(t)) return true;
+  if (/\baa\b|\bii\b|\buu\b|\bPP\b/i.test(t)) return true;
 
-  // 4. Isolated single/double-letter garbage token density (e.g. "s aa s l la", "w w . wwww", "eet t")
+  // 4. Isolated single/double-letter garbage token density (e.g. "s aa s l la", "w w . wwww", "eet t", "i N . Ne")
   const latinWords = t.match(/\b[A-Za-z]+\b/g) || [];
-  if (latinWords.length >= 6) {
+  if (latinWords.length >= 4) {
     let badShort = 0;
     for (const w of latinWords) {
       const lw = w.toLowerCase();
       if (lw.length <= 2 && !VALID_SHORT_EN.has(lw)) badShort++;
     }
-    if (badShort >= 3 || badShort / latinWords.length > 0.14) return true;
+    if (badShort >= 2 || badShort / latinWords.length > 0.12) return true;
   }
 
-  // 5. Excessive stray punctuation tokens (e.g. ". , . , - '")
+  // 5. Excessive stray punctuation tokens or dot-letter OCR confetti (e.g. ". , . , - '", "i N . Ne", "w. twoPP .")
   const strayPunct = t.match(/(?:^|\s)[.,;:'"`~\-·]+(?=\s|$)/g) || [];
-  if (strayPunct.length >= 3) return true;
+  if (strayPunct.length >= 2) return true;
+  if (/\b[A-Za-z]\s*\.\s*[A-Za-z]\b/.test(t) && !/\b(?:a\.m|p\.m|e\.g|i\.e|u\.s|u\.k|s\.i|a\.p|t\.n|m\.p|u\.p|b\.c|a\.d|n\.c|r\.s|c\.m|k\.m)\b/i.test(t)) return true;
 
-  // 6. Broken spacing inside common English words or high ratio of mixed-case glitches (e.g. "PC?Wer", "he,a vier")
-  const mixedCaseGlitch = t.match(/\b[a-z]+[A-Z][a-z]*\b/g) || [];
-  if (mixedCaseGlitch.length >= 2) return true;
+  // 6. Broken spacing inside words or mixed-case OCR glitches (e.g. "PC?Wer", "twoPP", "ringsaaare", "Nunmber")
+  const mixedCaseGlitch = t.match(/\b[a-z]+[A-Z][A-Za-z]*\b/g) || [];
+  if (mixedCaseGlitch.length >= 1) return true;
+  if (/\b\w*(?:aa|uu)\w*\b/i.test(t) && !/\b(bazaar|aardvark|vacuum|continuum|residuum|naan|aadhaar|maharashtra|mahabharata|ramayana|tamil|sanskrit|kerala|gujarat)\b/i.test(t)) return true;
 
   return false;
 }
