@@ -30,7 +30,7 @@ function detectTrueSubject(paper, sections) {
   if (!body) return null;
   const mathHits = (body.match(/\b(bijective|euclid|polynomial|quadratic|trigonometry|hypotenuse|theorem|perimeter|algebra|equation|fraction|denominator|numerator|factorise|factorize|lcm|hcf|radius|diameter|parallelogram|isosceles|equilateral|rational\s+number|integer|decimal|tangent|chord|secant|probability|median|mode|arithmetic\s+progression|matrix|matrices|derivative|integral|find\s+the\s+value\s+of|solve\s+for)\b/g) || []).length;
   const sciHits = (body.match(/\b(electricity|circuit|magnet|photosynthesis|molecule|chlorophyll|reversible|irreversible|thermometer|conductor|insulator|evaporation|condensation|newton|joule|volt|battery|respiration|digestion|habitat|herbivore|carnivore|atom|electron|proton|nucleus|refraction|reflection|concave|convex|enzyme|mitochondria|ecosystem|acid|alkali|valency)\b/g) || []).length;
-  const sstHits = (body.match(/\b(conventional\s+symbols|delta|harappan|constitution|democracy|panchayat|latitude|longitude|plateau|continent|dynasty|maurya|mughal|parliament|governor|monsoon|glacier|volcano|earthquake|peninsula|archipelago|colonial|independence|fundamental\s+rights|judiciary|legislature|executive|municipality|civilisation|civilization)\b/g) || []).length;
+  const sstHits = (body.match(/\b(conventional\s+symbols|delta|harappan|constitution|democracy|panchayat|latitude|longitude|plateau|continent|dynasty|maurya|mughal|parliament|governor|monsoon|glacier|volcano|earthquake|peninsula|archipelago|colonial|independence|fundamental\s+rights|judiciary|legislature|executive|municipality|civilisation|civilization|aryans?|buddhist|vedic|mahajanapadas?|ashoka|chola|pandya|pallava|indus|mesopotamia|empire|emperor|kingdom)\b/g) || []).length;
   const best = Math.max(mathHits, sciHits, sstHits);
   if (best < 4) return null;
   if (mathHits === best) return "Mathematics";
@@ -64,6 +64,12 @@ function cleanSectionQuestions(sec) {
     if (gluedSec) {
       movedInstructions.push(gluedSec[1].trim());
       text = gluedSec[2].trim();
+    }
+    // Strip leading "SECTION – A 20 × 1 = 20 Choose the correct answer... 1." banner glued onto Q1
+    const leadSec = text.match(/^(SECTION\s*[-–:]?\s*[A-E]\b.*?\b(?:answer|letter|option|following|questions|marks?)[^.?!]{0,40}[.:]?)\s+\d{1,2}\s*[.)]\s+(.+)$/i);
+    if (leadSec) {
+      movedInstructions.push(leadSec[1].trim());
+      text = leadSec[2].trim();
     }
     if (isInstructionOrJunk(text)) {
       if (text.length >= 15 && text.length <= 260 && !/padasalai|kalvikavi|educationobserver|http|www\./i.test(text)) {
