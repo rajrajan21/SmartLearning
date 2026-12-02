@@ -188,7 +188,7 @@ def stitch_segments_to_mp3(seg_mp3s: list[bytes]) -> tuple[bytes, int]:
                 [
                     "ffmpeg", "-nostdin", "-loglevel", "error",
                     "-i", in_path,
-                    "-af", "aresample=24000,silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=1:stop_threshold=-45dB",
+                    "-af", "aformat=sample_rates=24000:channel_layouts=mono,silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB,areverse",
                     "-ac", "1", "-ar", "24000", "-b:a", "48k", "-f", "mp3", "pipe:1",
                 ],
                 capture_output=True, check=True, timeout=30,
@@ -215,7 +215,8 @@ def stitch_segments_to_mp3(seg_mp3s: list[bytes]) -> tuple[bytes, int]:
             for idx in range(len(tmp_paths)):
                 filter_parts.append(
                     f"[{idx}:a]aformat=sample_rates=24000:channel_layouts=mono,"
-                    f"silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=1:stop_threshold=-45dB,"
+                    f"silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB,"
+                    f"areverse,silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB,areverse,"
                     f"apad=pad_dur=0.09[s{idx}]"
                 )
                 concat_inputs.append(f"[s{idx}]")
