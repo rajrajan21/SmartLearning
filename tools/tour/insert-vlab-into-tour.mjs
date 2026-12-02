@@ -187,13 +187,18 @@ function main() {
   const totalCompStr = totalCompDur.toFixed(3);
   const fadeOutSt = Math.max(0, totalCompDur - 0.04).toFixed(3);
 
+  // Strip Google Flow stereo room-reverb/echo & boxy mids so the Virtual Lab clip matches the dry studio tone of all other tour clips
+  const dryStudioChain = VOICE_AUDIO && existsSync(VOICE_AUDIO)
+    ? ""
+    : "pan=mono|c0=0.5*c0+0.5*c1,highpass=f=100,lowpass=f=8500,equalizer=f=280:t=q:w=1.3:g=-4.5,equalizer=f=520:t=q:w=1.5:g=-2.5,afftdn=nf=-24:tn=1,agate=threshold=-34dB:ratio=4:attack=4:release=45:knee=2,equalizer=f=3000:t=q:w=1.2:g=2.5,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=110:makeup=1.5,pan=stereo|c0=c0|c1=c0,";
+
   const compFc = [
     `[0:v]scale=1280:720:flags=lanczos:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=24,tpad=stop_mode=clone:stop_duration=${padTail},trim=0:${totalCompStr},setpts=PTS-STARTPTS,split=2[bg][bg_copy]`,
     `[1:v]scale=1280:720:flags=lanczos:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,unsharp=3:3:0.5:3:3:0.0,setpts=${stretch}*(PTS-STARTPTS),fps=24,tpad=stop_mode=clone:stop_duration=2,trim=0:${totalCompStr},setpts=PTS-STARTPTS,format=rgba,pad=1284:724:2:2:color=black@0,perspective=x0=${q.x0}:y0=${q.y0}:x1=${q.x1}:y1=${q.y1}:x2=${q.x2}:y2=${q.y2}:x3=${q.x3}:y3=${q.y3}:sense=destination:interpolation=cubic[scr]`,
     `[bg][scr]overlay=x=0:y=0:shortest=1[with_scr]`,
     `[bg_copy]format=rgba,colorkey=color=0x383838:similarity=0.16:blend=0.05[fg_hand]`,
     `[with_scr][fg_hand]overlay=x=0:y=0:shortest=1,trim=0:${totalCompStr},setpts=PTS-STARTPTS,format=yuv420p[vout]`,
-    `[${audioIdx}]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad=pad_dur=${padTail},atrim=0:${totalCompStr},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.03,afade=t=out:st=${fadeOutSt}:d=0.04[aout]`,
+    `[${audioIdx}]aresample=48000,${dryStudioChain}aformat=sample_fmts=fltp:channel_layouts=stereo,apad=pad_dur=${padTail},atrim=0:${totalCompStr},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.03,afade=t=out:st=${fadeOutSt}:d=0.04[aout]`,
   ].join(";");
 
   runFfmpeg([
