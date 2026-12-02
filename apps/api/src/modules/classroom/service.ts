@@ -137,10 +137,25 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
     attachModel3Audio(lesson: Model3Lesson, voice?: string): Model3Lesson {
       if (!audio) return lesson;
       const use = voice || "malar";
+      const isTamilSubject = lesson.subject === "tamil";
       const mapSteps = (steps: Model3Lesson["levels"]["1"]) =>
         steps.map((st) => ({
           ...st,
           beats: st.beats.map((b) => {
+            if (isTamilSubject) {
+              const bilingual = audio.refs("pallavi", { en: b.en, ta: b.ta ?? b.en });
+              const enClip = bilingual?.en;
+              const taClip = bilingual?.ta ?? bilingual?.en;
+              if (enClip || taClip) {
+                return {
+                  ...b,
+                  audio: {
+                    ...(enClip ? { en: { url: enClip.url, ms: enClip.durationMs } } : {}),
+                    ...(taClip ? { ta: { url: taClip.url, ms: taClip.durationMs } } : {}),
+                  },
+                };
+              }
+            }
             const refs = pairedAudio(use, { en: b.speakEn ?? b.en, ta: b.speakTa ?? b.ta });
             if (!refs?.en && !refs?.ta) return b;
             return {
