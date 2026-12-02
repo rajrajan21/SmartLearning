@@ -6,10 +6,9 @@ import { ui } from "../lib/i18n";
 import { dueIds, readAllRevision } from "../lib/revision";
 import { shuffled } from "../lib/practice";
 import { ErrorBox, Loading, NotFound } from "../components/bits";
+import { QuestionCard } from "../components/QuestionCard";
 import { peekRevisionQuestions, readRevisionQuestions } from "../lib/revisionQuestions";
 
-const loadCard = () => import("../components/QuestionCard");
-const QuestionCard = lazy(() => loadCard().then(module => ({ default: module.QuestionCard })));
 const Groups = lazy(() => import("../components/TryIt").then(module => ({ default: module.Groups })));
 
 export function RevisePage() {
@@ -34,7 +33,6 @@ export function RevisePage() {
     if (cached) setQs(shuffled(cached));
     else setQs(null);
     setI(0); setRight(0);
-    void loadCard().catch(() => {});
     readRevisionQuestions(ids, tries > 0)
       .then(data => { if (alive) setQs(shuffled(data)); })
       .catch(() => { if (alive) setQs("error"); });
@@ -61,7 +59,7 @@ export function RevisePage() {
       <p className="small step-count">{ui("questionOf", lang)} {i + 1} {ui("ofWord", lang)} {qs.length}</p>
       <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={qs.length} aria-valuenow={i}><span style={{ width: `${(i / qs.length) * 100}%` }} /></div>
       {s.get("explore.tryIt.show") === true && i === 0 && <details className="small explorer" onToggle={event => setExplore(event.currentTarget.open)}><summary>{ui("explorerTitle", lang)}</summary>{explore && <Suspense fallback={<Loading />}><Groups /></Suspense>}</details>}
-      <Suspense fallback={<Loading />}><QuestionCard key={qs[i]!.id} q={qs[i]!} nextLabel={i === qs.length - 1 ? ui("seeResults", lang) : undefined} onDone={(r) => { if (r.correct) setRight((n) => n + 1); setI((n) => n + 1); }} /></Suspense>
+      <QuestionCard key={qs[i]!.id} q={qs[i]!} nextLabel={i === qs.length - 1 ? ui("seeResults", lang) : undefined} onDone={(r) => { if (r.correct) setRight((n) => n + 1); setI((n) => n + 1); }} />
     </div>
   );
 }

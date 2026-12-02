@@ -54,11 +54,11 @@ export function practiceRoutes(svc: PracticeService, maxAge: () => Promise<numbe
     res.set("Cache-Control", age > 0 ? `public, max-age=${age}` : "no-store").json({ questions });
   });
 
-  // The revision set: questions the child answered before, fetched by id (at most 30 at a time).
-  r.post("/by-ids", rateLimit({ windowMs: 60_000, max: 60 }), async (req, res) => {
-    const b = z.object({ ids: z.array(z.string().uuid()).min(1).max(30) }).safeParse(req.body);
+  // The revision set: questions the child answered before, fetched by id (up to 100 at a time).
+  r.post("/by-ids", rateLimit({ windowMs: 60_000, max: 120 }), async (req, res) => {
+    const b = z.object({ ids: z.array(z.string().uuid()).min(1).max(100) }).safeParse(req.body);
     if (!b.success) return void res.status(400).json({ error: { code: "bad_request", message: "Invalid ids" } });
-    res.set("Cache-Control", "no-store").json({ questions: await svc.getByIds(b.data.ids) });
+    res.set("Cache-Control", "private, max-age=120").json({ questions: await svc.getByIds(b.data.ids) });
   });
 
   // Worksheet answer key: only for a signed-in parent, and only while the admin allows it.
