@@ -10,6 +10,7 @@ import { ENG_CH1 } from "./chapters/c6-eng-ch1.mjs";
 import { ENG_CH2 } from "./chapters/c6-eng-ch2.mjs";
 import { ENG_CH3 } from "./chapters/c6-eng-ch3.mjs";
 import { ENG_CH4 } from "./chapters/c6-eng-ch4.mjs";
+import { ENG_CH5 } from "./chapters/c6-eng-ch5.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const M3_DIR = join(ROOT, "content", "model3");
@@ -21,6 +22,7 @@ const RAW_CHAPTERS = [
   ENG_CH2,
   ENG_CH3,
   ENG_CH4,
+  ENG_CH5,
 ];
 
 function normalizeVisual(v, fallbackTitle) {
