@@ -175,3 +175,38 @@
   font-weight: 800;
   white-space: nowrap;
 }
+
+/* Exam-term sub-categorization (Quarterly / Half-Yearly / Annual / Unit / Model) */
+.pp-terms {
+  display: grid;
+}
+
+.pp-term + .pp-term {
+  border-top: 1px solid color-mix(in srgb, var(--pp-accent, var(--brand)) 18%, var(--rule));
+}
+
+.pp-term-head {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .5rem 1rem .5rem 1.25rem;
+  background: color-mix(in srgb, var(--pp-soft, var(--surface)) 42%, var(--surface));
+  cursor: pointer;
+  user-select: none;
+}
+.pp-term-head::-webkit-details-marker { display: none; }
+
+.pp-term-title {
+  font-size: .84rem;
+  font-weight: 800;
+  color: var(--pp-accent, var(--brand));
+  letter-spacing: .01em;
+}
+
+.pp-term-count {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--muted);
+}

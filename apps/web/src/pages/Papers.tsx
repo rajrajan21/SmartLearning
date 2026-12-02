@@ -21,6 +21,26 @@ function subjectPalette(subject: string): { accent: string; soft: string } {
   return { accent: "#355e3b", soft: "#eef5ef" };
 }
 
+const TERM_ORDER = ["quarterly", "half-yearly", "annual", "unit-revision", "model-sample"] as const;
+type TermKey = (typeof TERM_ORDER)[number];
+
+function examTermOf(p: PaperIndexEntry): { key: TermKey; en: string; ta: string } {
+  const t = `${p.title} ${p.kind}`.toLowerCase();
+  if (/quarter|term\s*1\b|first\s*term|1st\s*term|காலாண்டு/i.test(t)) {
+    return { key: "quarterly", en: "Quarterly / Term 1", ta: "காலாண்டுத் தேர்வு" };
+  }
+  if (/half[\s-]*year|term\s*2\b|second\s*term|2nd\s*term|அரையாண்டு/i.test(t)) {
+    return { key: "half-yearly", en: "Half-Yearly / Term 2", ta: "அரையாண்டுத் தேர்வு" };
+  }
+  if (/annual|final|public|board|term\s*3\b|third\s*term|3rd\s*term|முழு\s*ஆண்டு|ஆண்டுத்/i.test(t)) {
+    return { key: "annual", en: "Annual / Final Exam", ta: "ஆண்டுத் தேர்வு" };
+  }
+  if (/unit|revision|mid[\s-]*term|monthly|slip|திருப்புதல்/i.test(t)) {
+    return { key: "unit-revision", en: "Unit & Revision Tests", ta: "அலகு & திருப்புதல் தேர்வுகள்" };
+  }
+  return { key: "model-sample", en: "Model, Sample & Practice Papers", ta: "மாதிரி & பயிற்சி வினாத்தாள்கள்" };
+}
+
 const HISTORY = "papers.history";
 type Hist = Record<string, { total: number; of: number; at: string }>;
 const sorter = (m: string) => (a: PaperIndexEntry, b: PaperIndexEntry) => (m === "class" ? a.cls - b.cls || a.subject.localeCompare(b.subject) : m === "subject" ? a.subject.localeCompare(b.subject) || a.cls - b.cls : m === "questions" ? b.questions - a.questions : b.added.localeCompare(a.added)) || a.title.localeCompare(b.title);
@@ -187,32 +207,54 @@ export function PapersListPage() {
                         </span>
                         <span className="pp-group-boards">{boards} ▾</span>
                       </summary>
-                      <ul className="pp-rows">
-                        {grp.items.map((p, idx) => (
-                          <li key={p.id} className="pp-row">
-                            <Link href={`/papers/${p.id}`} className="pp-row-link">
-                              <span className="pp-row-main">
-                                <span className="pp-row-num">#{idx + 1}</span>
-                                <span className="pp-row-info">
-                                  <span className="pp-row-title">{p.title}</span>
-                                  <span className="pp-row-meta">
-                                    {BOARD_NAME[p.board] || p.board} · {KIND_NAME[p.kind] || p.kind}{p.year ? ` · ${p.year}` : ""}
-                                    {s.get("papers.list.showSource") !== false ? ` · ${T(lang, "Source", "மூலம்")}: ${p.source.site}` : ""}
-                                  </span>
-                                </span>
-                              </span>
-                              <span className="pp-row-pills">
-                                <span className="pp-pill qs">📝 {p.questions} {T(lang, "Qs", "கே")}{p.mcq ? ` (${p.mcq} MCQ)` : ""}</span>
-                                {p.maxMarks ? <span className="pp-pill marks">🏆 {p.maxMarks} {T(lang, "marks", "மதிப்பெண்")}</span> : null}
-                                {s.get("papers.list.showLastScore") !== false && hist[p.id] && (
-                                  <span className="pp-pill score">{T(lang, "Last", "கடைசி")}: {hist[p.id]!.total}/{hist[p.id]!.of}</span>
-                                )}
-                                <span className="pp-start-btn">{T(lang, "Start →", "தொடங்கு →")}</span>
-                              </span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                      {(() => {
+                        const byTerm = new Map<TermKey, { en: string; ta: string; items: PaperIndexEntry[] }>();
+                        for (const p of grp.items) {
+                          const tm = examTermOf(p);
+                          const bucket = byTerm.get(tm.key);
+                          if (bucket) bucket.items.push(p);
+                          else byTerm.set(tm.key, { en: tm.en, ta: tm.ta, items: [p] });
+                        }
+                        const termGroups = TERM_ORDER.map((k) => byTerm.get(k)).filter((x): x is { en: string; ta: string; items: PaperIndexEntry[] } => Boolean(x));
+                        return (
+                          <div className="pp-terms">
+                            {termGroups.map((tg) => (
+                              <details key={tg.en} className="pp-term" open={hasFilters || termGroups.length <= 2}>
+                                <summary className="pp-term-head">
+                                  <span className="pp-term-title">📅 {T(lang, tg.en, tg.ta)}</span>
+                                  <span className="pp-term-count">{tg.items.length} {T(lang, tg.items.length === 1 ? "paper" : "papers", "வினாத்தாள்கள்")} ▾</span>
+                                </summary>
+                                <ul className="pp-rows">
+                                  {tg.items.map((p, idx) => (
+                                    <li key={p.id} className="pp-row">
+                                      <Link href={`/papers/${p.id}`} className="pp-row-link">
+                                        <span className="pp-row-main">
+                                          <span className="pp-row-num">#{idx + 1}</span>
+                                          <span className="pp-row-info">
+                                            <span className="pp-row-title">{p.title}</span>
+                                            <span className="pp-row-meta">
+                                              {BOARD_NAME[p.board] || p.board} · {KIND_NAME[p.kind] || p.kind}{p.year ? ` · ${p.year}` : ""}
+                                              {s.get("papers.list.showSource") !== false ? ` · ${T(lang, "Source", "மூலம்")}: ${p.source.site}` : ""}
+                                            </span>
+                                          </span>
+                                        </span>
+                                        <span className="pp-row-pills">
+                                          <span className="pp-pill qs">📝 {p.questions} {T(lang, "Qs", "கே")}{p.mcq ? ` (${p.mcq} MCQ)` : ""}</span>
+                                          {p.maxMarks ? <span className="pp-pill marks">🏆 {p.maxMarks} {T(lang, "marks", "மதிப்பெண்")}</span> : null}
+                                          {s.get("papers.list.showLastScore") !== false && hist[p.id] && (
+                                            <span className="pp-pill score">{T(lang, "Last", "கடைசி")}: {hist[p.id]!.total}/{hist[p.id]!.of}</span>
+                                          )}
+                                          <span className="pp-start-btn">{T(lang, "Start →", "தொடங்கு →")}</span>
+                                        </span>
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </details>
+                            ))}
+                          </div>
+                        );
+                      })()}
                     </details>
                   );
                 })}
