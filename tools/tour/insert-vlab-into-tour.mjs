@@ -182,13 +182,18 @@ function main() {
     : (flowInfo.hasAudio ? [] : ["-f", "lavfi", "-t", durStr, "-i", "anullsrc=r=48000:cl=stereo"]);
   const audioIdx = VOICE_AUDIO && existsSync(VOICE_AUDIO) ? "2:a" : (flowInfo.hasAudio ? "0:a" : "2:a");
 
+  const padTail = 0.25;
+  const totalCompDur = dur + padTail;
+  const totalCompStr = totalCompDur.toFixed(3);
+  const fadeOutSt = Math.max(0, totalCompDur - 0.04).toFixed(3);
+
   const compFc = [
-    `[0:v]scale=1280:720:flags=lanczos:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=24,trim=0:${durStr},setpts=PTS-STARTPTS,split=2[bg][bg_copy]`,
-    `[1:v]scale=1280:720:flags=lanczos:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,unsharp=3:3:0.5:3:3:0.0,setpts=${stretch}*(PTS-STARTPTS),fps=24,tpad=stop_mode=clone:stop_duration=2,trim=0:${durStr},setpts=PTS-STARTPTS,format=rgba,pad=1284:724:2:2:color=black@0,perspective=x0=${q.x0}:y0=${q.y0}:x1=${q.x1}:y1=${q.y1}:x2=${q.x2}:y2=${q.y2}:x3=${q.x3}:y3=${q.y3}:sense=destination:interpolation=cubic[scr]`,
+    `[0:v]scale=1280:720:flags=lanczos:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=24,tpad=stop_mode=clone:stop_duration=${padTail},trim=0:${totalCompStr},setpts=PTS-STARTPTS,split=2[bg][bg_copy]`,
+    `[1:v]scale=1280:720:flags=lanczos:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,unsharp=3:3:0.5:3:3:0.0,setpts=${stretch}*(PTS-STARTPTS),fps=24,tpad=stop_mode=clone:stop_duration=2,trim=0:${totalCompStr},setpts=PTS-STARTPTS,format=rgba,pad=1284:724:2:2:color=black@0,perspective=x0=${q.x0}:y0=${q.y0}:x1=${q.x1}:y1=${q.y1}:x2=${q.x2}:y2=${q.y2}:x3=${q.x3}:y3=${q.y3}:sense=destination:interpolation=cubic[scr]`,
     `[bg][scr]overlay=x=0:y=0:shortest=1[with_scr]`,
     `[bg_copy]format=rgba,colorkey=color=0x383838:similarity=0.16:blend=0.05[fg_hand]`,
-    `[with_scr][fg_hand]overlay=x=0:y=0:shortest=1,trim=0:${durStr},setpts=PTS-STARTPTS,format=yuv420p[vout]`,
-    `[${audioIdx}]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=0:${durStr},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`,
+    `[with_scr][fg_hand]overlay=x=0:y=0:shortest=1,trim=0:${totalCompStr},setpts=PTS-STARTPTS,format=yuv420p[vout]`,
+    `[${audioIdx}]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad=pad_dur=${padTail},atrim=0:${totalCompStr},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.03,afade=t=out:st=${fadeOutSt}:d=0.04[aout]`,
   ].join(";");
 
   runFfmpeg([
@@ -199,7 +204,7 @@ function main() {
     "-map", "[vout]", "-map", "[aout]",
     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
     "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
-    "-t", durStr,
+    "-t", totalCompStr,
     vlabComp,
   ]);
 
@@ -207,23 +212,24 @@ function main() {
   runFfmpeg(["-ss", "2.0", "-i", vlabComp, "-frames:v", "1", "-q:v", "2", checkImg]);
   console.log(`[insert-vlab] Saved monitor fit check -> ${checkImg}`);
 
-  // 2. Split existing tour-en.mp4 at insertAt, normalize loudness, and splice with 0.2s audio crossfade
+  // 2. Split original tour-en.mp4 at insertAt with exact lockstep A/V trim and concat=n=3:v=1:a=1 (0.000ms A/V drift)
   const part1 = join(WORK_DIR, "part1.mp4");
   const part2 = join(WORK_DIR, "part2.mp4");
   const finalOut = join(OUT_DIR, "tour-en.mp4");
   const finalTmp = join(WORK_DIR, "tour-en-merged.mp4");
 
+  const origDur = probeMedia(backupMp4).duration;
+  const p1Dur = insertAt;
+  const p2Dur = Math.max(0.5, origDur - insertAt);
+
   const normV = "scale=1280:720:flags=lanczos:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p";
-  const normA = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11";
+  const normA1 = `aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:${p1Dur.toFixed(3)},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=out:st=${Math.max(0, p1Dur - 0.03).toFixed(3)}:d=0.03`;
+  const normA2 = `aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:${p2Dur.toFixed(3)},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.03`;
 
-  runFfmpeg(["-i", backupMp4, "-t", insertAt.toFixed(3), "-vf", normV, "-af", normA, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", part1]);
-  runFfmpeg(["-ss", insertAt.toFixed(3), "-i", backupMp4, "-vf", normV, "-af", normA, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", part2]);
+  runFfmpeg(["-i", backupMp4, "-t", p1Dur.toFixed(3), "-vf", `${normV},trim=0:${p1Dur.toFixed(3)},setpts=PTS-STARTPTS`, "-af", normA1, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", "-t", p1Dur.toFixed(3), part1]);
+  runFfmpeg(["-ss", insertAt.toFixed(3), "-i", backupMp4, "-t", p2Dur.toFixed(3), "-vf", `${normV},trim=0:${p2Dur.toFixed(3)},setpts=PTS-STARTPTS`, "-af", normA2, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", "-t", p2Dur.toFixed(3), part2]);
 
-  const spliceFc = [
-    `[0:v][1:v][2:v]concat=n=3:v=1:a=0[vout]`,
-    `[0:a][1:a]acrossfade=d=0.20:c1=tri:c2=tri[a01]`,
-    `[a01][2:a]acrossfade=d=0.20:c1=tri:c2=tri[aout]`,
-  ].join(";");
+  const spliceFc = `[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[vout][aout]`;
 
   runFfmpeg([
     "-i", part1,
@@ -240,7 +246,7 @@ function main() {
   copyFileSync(finalTmp, finalOut);
   const finalInfo = probeMedia(finalOut);
   const compDur = probeMedia(vlabComp).duration;
-  const effectiveShift = Number((compDur - 0.40).toFixed(3));
+  const effectiveShift = Number(compDur.toFixed(3));
 
   // 3. Update VTT & Chapters
   const newVtt = updateVtt(vttText, insertAt, effectiveShift);

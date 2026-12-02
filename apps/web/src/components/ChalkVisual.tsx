@@ -40,6 +40,7 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
             {/* Triangle */}
             <g opacity={p0 > 0.05 ? 1 : 0.2}>
               <polygon points="95,38 35,142 155,142" fill="rgba(74,222,128,0.12)" stroke={cGreen} strokeWidth="3.5" strokeLinejoin="round" {...dash(p0, 420)} />
+              {/symmetry/i.test(title) && <line x1="95" y1="28" x2="95" y2="150" stroke={cPink} strokeWidth="2.2" strokeDasharray="5 4" opacity={p0} />}
               {[[95, 38], [35, 142], [155, 142]].map(([cx, cy], i) => (
                 <circle key={i} cx={cx} cy={cy} r="5" fill={cYellow} opacity={p0} />
               ))}
@@ -50,6 +51,14 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
             {/* Square */}
             <g opacity={p0 > 0.15 ? 1 : 0.2}>
               <rect x="205" y="42" width="100" height="100" rx="3" fill="rgba(253,224,71,0.12)" stroke={cYellow} strokeWidth="3.5" {...dash(p0, 420)} />
+              {/symmetry/i.test(title) && (
+                <g stroke={cPink} strokeWidth="1.8" strokeDasharray="5 4" opacity={p0}>
+                  <line x1="255" y1="32" x2="255" y2="152" />
+                  <line x1="195" y1="92" x2="315" y2="92" />
+                  <line x1="202" y1="39" x2="308" y2="145" />
+                  <line x1="308" y1="39" x2="202" y2="145" />
+                </g>
+              )}
               {[[205, 42], [305, 42], [205, 142], [305, 142]].map(([cx, cy], i) => (
                 <circle key={i} cx={cx} cy={cy} r="5" fill={cPink} opacity={p0} />
               ))}
@@ -60,6 +69,12 @@ export function ChalkVisual({ visual, beatIdx, beatProg, playing, lightBoard }: 
             {/* Rectangle */}
             <g opacity={p1 > 0.1 ? 1 : 0.25}>
               <rect x="355" y="52" width="145" height="84" rx="3" fill="rgba(56,189,248,0.14)" stroke={cCyan} strokeWidth="3.5" {...dash(p1, 480)} />
+              {/symmetry/i.test(title) && (
+                <g stroke={cPink} strokeWidth="2" strokeDasharray="5 4" opacity={p1}>
+                  <line x1="427" y1="42" x2="427" y2="146" />
+                  <line x1="345" y1="94" x2="510" y2="94" />
+                </g>
+              )}
               {[[355, 52], [500, 52], [355, 136], [500, 136]].map(([cx, cy], i) => (
                 <circle key={i} cx={cx} cy={cy} r="5.5" fill={cYellow} opacity={p1} />
               ))}
