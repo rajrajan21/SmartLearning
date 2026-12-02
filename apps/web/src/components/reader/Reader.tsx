@@ -205,6 +205,7 @@ export function Reader({ book, open, onFail }: Props) {
   const [audiobookMode, setAudiobookMode] = useState(false);
   const [audiobookTapPrompt, setAudiobookTapPrompt] = useState(false);
   const wasPortraitRef = useRef(typeof window !== "undefined" ? window.innerHeight >= window.innerWidth : false);
+  const dismissedLandscapeRef = useRef(false);
   const voice = useMemo(() => pickVoice(voices, want, voiceNames[readLang]), [voices, want, voiceNames, readLang]);
   const canSpeak = Boolean(synth) || useMalar;
   const T = useRef({ state: "idle" as TtsState, i: 0, token: 0, empties: 0, list: [] as Spoken[], listKey: "", utter: null as SpeechSynthesisUtterance | null, audio: null as HTMLAudioElement | null, voice, useMalar, want, rate, autoTurn });
@@ -582,6 +583,7 @@ export function Reader({ book, open, onFail }: Props) {
 
   // Portrait -> Landscape on phones/tablets: auto-enter full-screen Audiobook mode (read aloud + auto-turn pages)
   const enterAudiobookMode = useCallback((autoStart = true, tryLockLandscape = false) => {
+    dismissedLandscapeRef.current = false;
     setAudiobookMode(true);
     setAutoTurn(true);
     T.current.autoTurn = true;
@@ -609,6 +611,20 @@ export function Reader({ book, open, onFail }: Props) {
     }
   }, [aloudOn, canSpeak, doc]);
 
+  const exitAudiobookMode = useCallback(() => {
+    dismissedLandscapeRef.current = true;
+    ttsStop();
+    setAudiobookMode(false);
+    setAudiobookTapPrompt(false);
+    if (typeof document !== "undefined" && document.fullscreenElement) {
+      void document.exitFullscreen?.().catch(() => undefined);
+    }
+    try {
+      const ori = (screen as Screen & { orientation?: { unlock?: () => void } }).orientation;
+      ori?.unlock?.();
+    } catch { /* ignore */ }
+  }, [ttsStop]);
+
   useEffect(() => {
     if (typeof window === "undefined" || !landscapeAudiobookOn || !aloudOn) return;
     const mq = typeof window.matchMedia === "function" ? window.matchMedia("(orientation: landscape)") : null;
@@ -618,10 +634,13 @@ export function Reader({ book, open, onFail }: Props) {
       const isLandscape = (mq ? mq.matches : w > h) && w > h;
       const isPhoneOrCompactTablet = Math.min(w, h) <= 560;
       if (isLandscape && isPhoneOrCompactTablet && doc) {
-        if (!audiobookMode) enterAudiobookMode(true, false);
-      } else if (!isLandscape && audiobookMode) {
-        setAudiobookMode(false);
-        setAudiobookTapPrompt(false);
+        if (!audiobookMode && !dismissedLandscapeRef.current) enterAudiobookMode(true, false);
+      } else if (!isLandscape) {
+        dismissedLandscapeRef.current = false;
+        if (audiobookMode) {
+          setAudiobookMode(false);
+          setAudiobookTapPrompt(false);
+        }
       }
       wasPortraitRef.current = !isLandscape;
     };
@@ -983,7 +1002,7 @@ export function Reader({ book, open, onFail }: Props) {
             <button type="button" className="rd-ab-btn" disabled={atEnd} onClick={() => step(1)} aria-label="Next page">⏭</button>
             <span className="rd-ab-page">{label}</span>
             <button type="button" className="rd-ab-btn" onClick={cycleAudiobookSpeed} title="Change speed">{rate.toFixed(2).replace(/0$/, "")}×</button>
-            <button type="button" className="rd-ab-btn rd-ab-exit" onClick={() => { setAudiobookMode(false); setAudiobookTapPrompt(false); }}>✕ Exit</button>
+            <button type="button" className="rd-ab-btn rd-ab-exit" onClick={exitAudiobookMode}>✕ Exit</button>
           </div>
         </div>
       )}
