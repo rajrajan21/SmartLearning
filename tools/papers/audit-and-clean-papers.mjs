@@ -22,16 +22,33 @@ const PAPERS_DIR = process.env.PAPERS_DIR || join(ROOT, "content", "papers");
 const DRY_RUN = process.argv.includes("--dry-run");
 const MIN_VALID_QUESTIONS = 4;
 
-/** Checks if a paper tagged as English is actually a mislabeled Science/Maths paper. */
-function isSubjectMismatch(paper, sections) {
+/** Detects true subject when an "English Medium" Maths/Science/SST paper was mislabeled as "English". */
+function detectTrueSubject(paper, sections) {
   const subj = String(paper.subject || "").toLowerCase();
+  if (subj !== "english") return null;
   const body = sections.flatMap((s) => s.questions.map((q) => q.text)).join(" ").toLowerCase();
-  if (!body) return true;
-  if (subj === "english") {
-    const sciHits = (body.match(/\b(electricity|circuit|magnet|photosynthesis|molecule|chlorophyll|reversible|irreversible|thermometer|conductor|insulator|evaporation|condensation|newton|joule|volt|battery|respiration|digestion|habitat|herbivore|carnivore)\b/g) || []).length;
-    if (sciHits >= 4) return true;
+  if (!body) return null;
+  const mathHits = (body.match(/\b(bijective|euclid|polynomial|quadratic|trigonometry|hypotenuse|theorem|perimeter|algebra|equation|fraction|denominator|numerator|factorise|factorize|lcm|hcf|radius|diameter|parallelogram|isosceles|equilateral|rational\s+number|integer|decimal|tangent|chord|secant|probability|median|mode|arithmetic\s+progression|matrix|matrices|derivative|integral|find\s+the\s+value\s+of|solve\s+for)\b/g) || []).length;
+  const sciHits = (body.match(/\b(electricity|circuit|magnet|photosynthesis|molecule|chlorophyll|reversible|irreversible|thermometer|conductor|insulator|evaporation|condensation|newton|joule|volt|battery|respiration|digestion|habitat|herbivore|carnivore|atom|electron|proton|nucleus|refraction|reflection|concave|convex|enzyme|mitochondria|ecosystem|acid|alkali|valency)\b/g) || []).length;
+  const sstHits = (body.match(/\b(conventional\s+symbols|delta|harappan|constitution|democracy|panchayat|latitude|longitude|plateau|continent|dynasty|maurya|mughal|parliament|governor|monsoon|glacier|volcano|earthquake|peninsula|archipelago|colonial|independence|fundamental\s+rights|judiciary|legislature|executive|municipality|civilisation|civilization)\b/g) || []).length;
+  const best = Math.max(mathHits, sciHits, sstHits);
+  if (best < 4) return null;
+  if (mathHits === best) return "Mathematics";
+  if (sciHits === best) return "Science";
+  return "Social Science";
+}
+
+/** Splits inline "a) ... b) ... c) ... d) ..." options out of a question stem into structured MCQ choices. */
+function extractInlineOptions(q) {
+  if (Array.isArray(q.options) && q.options.length >= 2) return q;
+  const m = q.text.match(/^(.*?)\s+(?:a\)|\(a\)|A\)|\(A\))\s+(.+?)\s+(?:b\)|\(b\)|B\)|\(B\))\s+(.+?)(?:\s+(?:c\)|\(c\)|C\)|\(C\))\s+(.+?))?(?:\s+(?:d\)|\(d\)|D\)|\(D\))\s+(.+))?$/);
+  if (!m) return q;
+  const stem = m[1].trim();
+  const opts = [m[2], m[3], m[4], m[5]].filter(Boolean).map((o) => scrubQuestionText(o)).filter((o) => o && !isGarbledOcr(o));
+  if (stem.length >= 8 && opts.length >= 2) {
+    return { ...q, text: stem, type: "mcq", options: opts };
   }
-  return false;
+  return q;
 }
 
 function cleanSectionQuestions(sec) {
@@ -61,7 +78,7 @@ function cleanSectionQuestions(sec) {
       continue;
     }
     seen.add(dedupKey);
-    const cleaned = { ...q, text };
+    const cleaned = extractInlineOptions({ ...q, text });
     if (Array.isArray(cleaned.options)) {
       cleaned.options = cleaned.options.map((o) => scrubQuestionText(o)).filter((o) => o && !isGarbledOcr(o));
       if (cleaned.options.length < 2) {
@@ -130,9 +147,9 @@ function main() {
     const mcqCount = newSections.reduce((acc, s) => acc + s.questions.filter((q) => q.type === "mcq").length, 0);
     totalDroppedQs += paperDropped;
 
-    // Quarantine if < MIN_VALID_QUESTIONS, OR if >50% of the paper's questions were garbled OCR/junk (whole scan is bad), OR subject mismatch
+    // Quarantine if < MIN_VALID_QUESTIONS, OR if >50% of the paper's questions were garbled OCR/junk (whole scan is bad)
     const highCorruption = origQCount >= 4 && paperDropped / origQCount > 0.5;
-    if (qCount < MIN_VALID_QUESTIONS || highCorruption || isSubjectMismatch(paper, newSections)) {
+    if (qCount < MIN_VALID_QUESTIONS || highCorruption) {
       quarantinedPapers++;
       if (!DRY_RUN) {
         mkdirSync(quarantineDir, { recursive: true });
@@ -141,9 +158,21 @@ function main() {
       continue;
     }
 
+    // Reclassify "English Medium" Maths/Science/Social Science papers to their true subject
+    const trueSubj = detectTrueSubject(paper, newSections);
+    let subjectChanged = false;
+    if (trueSubj && trueSubj !== paper.subject) {
+      paper.subject = trueSubj;
+      if (/\bEnglish\b/i.test(paper.title)) {
+        paper.title = paper.title.replace(/\bEnglish\b/i, trueSubj);
+      }
+      subjectChanged = true;
+    }
+
     keptPapers++;
     totalKeptQs += qCount;
-    if (paperDropped > 0) {
+    const inlineFixed = JSON.stringify(paper.sections) !== JSON.stringify(newSections);
+    if (paperDropped > 0 || subjectChanged || inlineFixed) {
       modifiedPapers++;
       paper.sections = newSections;
       if (!DRY_RUN) {
