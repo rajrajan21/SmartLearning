@@ -15,9 +15,9 @@ import { audioKey, speechText } from "../../apps/api/src/modules/audio/manifest.
 const LIBRARY_PDF_DIR = process.env.LIBRARY_PDF_DIR || "/opt/studysmart/data/library/pdf";
 const AUDIO_DIR = process.env.AUDIO_DIR || "/srv/studysmart/audio";
 const CACHE_DIR = join(AUDIO_DIR, "ebook-malar");
-const KOKORO_URL = process.env.KOKORO_SPEAK_URL || "http://127.0.0.1:18180/api/speak";
-const MAX_PER_RUN = Number(process.env.EBOOK_AUDIO_MAX_PER_RUN || 25);
-const SLEEP_MS = Number(process.env.EBOOK_AUDIO_SLEEP_MS || 1500);
+const EDGE_TTS_URL = process.env.EDGE_TTS_URL || "http://127.0.0.1:18181/speak";
+const MAX_PER_RUN = Number(process.env.EBOOK_AUDIO_MAX_PER_RUN || 150);
+const SLEEP_MS = Number(process.env.EBOOK_AUDIO_SLEEP_MS || 300);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -96,25 +96,20 @@ async function main() {
         continue;
       }
       try {
-        const resp = await fetch(KOKORO_URL, {
+        // Zero-CPU Edge Neural TTS (direct MP3 bytes, no ffmpeg, ~0% CPU / ~15 MB RAM)
+        const resp = await fetch(EDGE_TTS_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: spoken, voice: "af_heart", speed: 0.92, priority: "low" }),
+          body: JSON.stringify({ text: spoken, voice: "en-US-AvaMultilingualNeural", rate: "-8%" }),
         });
         if (!resp.ok) continue;
-        const ans = (await resp.json()) as { audio?: string };
-        if (!ans.audio) continue;
-        const wavBuf = Buffer.from(ans.audio, "base64");
-        const ff = spawnSync("ffmpeg", ["-loglevel", "error", "-i", "pipe:0", "-b:a", "48k", "-ar", "24000", "-ac", "1", "-f", "mp3", "pipe:1"], {
-          input: wavBuf,
-          maxBuffer: 8 * 1024 * 1024,
-        });
-        if (ff.status === 0 && ff.stdout && ff.stdout.length >= 200) {
-          writeFileSync(outPath, ff.stdout);
+        const mp3Buf = Buffer.from(await resp.arrayBuffer());
+        if (mp3Buf.length >= 200) {
+          writeFileSync(outPath, mp3Buf);
           generated++;
         }
       } catch {
-        /* ignore transient Kokoro busy */
+        /* ignore transient Edge TTS network error */
       }
       await sleep(SLEEP_MS);
     }

@@ -757,10 +757,10 @@ a { color: var(--brand); }
 .notebooks > li { min-width: 0; }
 
 /* ===== v3 layout: body row, wider page, board/class rail, layout styles ===== */
-.body-row { flex: 1; width: 100%; max-width: 1760px; margin: 0 auto; display: flex; align-items: flex-start; gap: 1.5rem; padding: 0 clamp(.5rem, 2vw, 2rem); }
-.body-row > .page { min-width: 0; flex: 1 1 0; padding-left: clamp(.5rem, 2vw, 1.5rem); padding-right: clamp(.5rem, 2vw, 1.5rem); }
-html[data-width="standard"] .page { max-width: 960px; }
-html[data-width="wide"] .page { max-width: 1280px; }
+.body-row { flex: 1; width: 100%; max-width: 1760px; margin: 0 auto; display: flex; align-items: flex-start; gap: 1.25rem; padding: 0 clamp(.45rem, 1.2vw, 1.15rem); }
+.body-row > .page { min-width: 0; flex: 1 1 0; padding-left: clamp(.5rem, 1.5vw, 1.25rem); padding-right: clamp(.5rem, 1.5vw, 1.25rem); }
+html[data-width="standard"] .page { max-width: min(1240px, 97vw); }
+html[data-width="wide"] .page { max-width: min(1600px, 98.5vw); }
 html[data-width="full"] .page { max-width: none; }
 html[data-width] .body-row:not([data-picker="left"]):not([data-picker="right"]) .page { margin-left: auto; margin-right: auto; }
 .rail { flex: 0 0 270px; width: 270px; position: sticky; top: 1rem; margin-top: 1.5rem; max-height: calc(100vh - 2rem); overflow: auto; display: block; padding: 1.1rem 1rem 1.2rem; border-radius: calc(var(--radius) * 1.6); background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid color-mix(in srgb, var(--rule) 80%, transparent); box-shadow: 0 14px 40px color-mix(in srgb, var(--brand) 14%, transparent); backdrop-filter: blur(10px); }
@@ -813,7 +813,7 @@ html[data-width] .body-row:not([data-picker="left"]):not([data-picker="right"]) 
 /* layout style: grand */
 html[data-layout="grand"] .top { border-bottom: 0; background: linear-gradient(100deg, var(--surface), color-mix(in srgb, var(--brand) 9%, var(--surface))); box-shadow: 0 4px 24px color-mix(in srgb, var(--brand) 18%, transparent); position: relative; }
 html[data-layout="grand"] .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--brand), var(--accent), var(--brand)); }
-html[data-layout="grand"] .page { background: var(--surface); margin-top: 1.5rem; border-radius: calc(var(--radius) * 2); box-shadow: 0 24px 60px color-mix(in srgb, var(--brand) 16%, transparent), 0 2px 6px rgba(0,0,0,.05); padding: clamp(1.2rem, 2.5vw, 2.4rem); border-top: 6px solid var(--brand); }
+html[data-layout="grand"] .page { background: var(--surface); margin-top: .5rem; border-radius: calc(var(--radius) * 1.6); box-shadow: 0 18px 48px color-mix(in srgb, var(--brand) 14%, transparent), 0 2px 6px rgba(0,0,0,.05); padding: clamp(.85rem, 1.6vw, 1.45rem); border-top: 5px solid var(--brand); }
 html[data-layout="grand"] .page h1 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.01em; }
 html[data-layout="grand"] .page h2 { position: relative; padding-bottom: .35rem; }
 html[data-layout="grand"] .page h2::after { content: ""; display: block; width: 3rem; height: 4px; border-radius: 4px; margin-top: .3rem; background: linear-gradient(90deg, var(--brand), var(--accent)); }
