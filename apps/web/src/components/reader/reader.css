@@ -618,3 +618,122 @@ html .page .rd-wrap .rd-reader header h1 {
 
 .rd-wrap .rd-textbook-credit { padding: 0.65rem 1rem; font-size: 0.82rem; line-height: 1.45; text-align: center; color: inherit; }
 @media print { .rd-wrap .rd-textbook-credit { display: none; } }
+
+/* Mobile Portrait & Landscape Audiobook Mode */
+@media (max-width: 759px) {
+  .rd-c .rd-reader {
+    height: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .rd-c .rd-shelf {
+    padding: 6px 10px 0;
+    gap: 6px;
+    border-bottom-width: 6px;
+  }
+  .rd-c .rd-rail {
+    flex-direction: row;
+    width: auto;
+    padding: 4px 8px;
+    justify-content: space-around;
+    border-bottom: 1px solid var(--line);
+  }
+  .rd-c .rd-rail hr { display: none; }
+  .rd-c .rd-tool { min-height: 40px; width: auto; padding: 4px 8px; font-size: 11px; }
+  .rd-c .rd-nook { height: min(132vw, 66dvh); flex: none; }
+  .rd-c .rd-stage { padding: 4px; }
+  .rd-c .rd-card { margin: 8px 10px; }
+  .rd-c .rd-nav { padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
+}
+
+.rd-reader.rd-audiobook-mode {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 90 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 6px 8px 62px !important;
+  display: grid !important;
+  grid-template: "stage" 1fr / 1fr !important;
+  background: #101916 !important;
+}
+.rd-reader.rd-audiobook-mode :is(.rd-top, .rd-shelf, .rd-rail, .rd-card, .rd-aloud, .rd-nav, .rd-bar, .rd-film, .rd-open) {
+  display: none !important;
+}
+.rd-reader.rd-audiobook-mode :is(.rd-nook, .rd-deskwrap, .rd-canvas) {
+  grid-area: stage !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+}
+.rd-reader.rd-audiobook-mode .rd-stage {
+  padding: 4px 8px !important;
+}
+.rd-ab-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 16px);
+}
+.rd-ab-tap {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: #16a34a;
+  color: #fff;
+  font: 700 15px/1.2 system-ui, sans-serif;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.rd-ab-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.88);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  font: 600 13px/1 system-ui, sans-serif;
+}
+.rd-ab-badge {
+  color: #86efac;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-inline: 4px;
+}
+.rd-ab-page {
+  color: #cbd5e1;
+  font-size: 12px;
+  white-space: nowrap;
+  padding-inline: 4px;
+}
+.rd-ab-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font: 700 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rd-ab-btn:disabled { opacity: 0.35; cursor: default; }
+.rd-ab-play { background: #16a34a; border-color: #16a34a; }
+.rd-ab-exit { background: rgba(239, 68, 68, 0.25); border-color: rgba(248, 113, 113, 0.45); }
+@media (max-width: 520px) {
+  .rd-ab-badge { display: none; }
+}

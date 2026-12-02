@@ -201,6 +201,10 @@ export function Reader({ book, open, onFail }: Props) {
   const usable = useMemo(() => voicesFor(voices, want), [voices, want]);
   const malarEnabled = s.get("library.malarVoice.enabled") !== false;
   const useMalar = malarEnabled && readLang === "en" && (!voiceNames.en || voiceNames.en === MALAR_VOICE);
+  const landscapeAudiobookOn = s.get("library.reader.landscapeAudiobook") !== false;
+  const [audiobookMode, setAudiobookMode] = useState(false);
+  const [audiobookTapPrompt, setAudiobookTapPrompt] = useState(false);
+  const wasPortraitRef = useRef(typeof window !== "undefined" ? window.innerHeight >= window.innerWidth : false);
   const voice = useMemo(() => pickVoice(voices, want, voiceNames[readLang]), [voices, want, voiceNames, readLang]);
   const canSpeak = Boolean(synth) || useMalar;
   const T = useRef({ state: "idle" as TtsState, i: 0, token: 0, empties: 0, list: [] as Spoken[], listKey: "", utter: null as SpeechSynthesisUtterance | null, audio: null as HTMLAudioElement | null, voice, useMalar, want, rate, autoTurn });
@@ -308,7 +312,15 @@ export function Reader({ book, open, onFail }: Props) {
             ttsStop("rdVoiceFail");
           }
         };
-        void a.play().catch(() => { if (token === x.token && x.state === "playing") ttsStop("rdVoiceFail"); });
+        void a.play().catch((err) => {
+          if (token !== x.token || x.state !== "playing") return;
+          if (err && (err.name === "NotAllowedError" || String(err).includes("NotAllowed"))) {
+            x.state = "paused"; syncTts();
+            setAudiobookTapPrompt(true);
+            return;
+          }
+          ttsStop("rdVoiceFail");
+        });
         return;
       }
 
@@ -559,12 +571,65 @@ export function Reader({ book, open, onFail }: Props) {
     const x = T.current;
     if (!canSpeak || !doc) return;
     setTestMsg(null);
+    setAudiobookTapPrompt(false);
     if (x.state === "playing") { x.token++; stopAudio(x); synth?.cancel(); x.state = "paused"; syncTts(); return; }
     const from = x.state === "idle" ? 0 : x.i;
     x.empties = 0; x.state = "playing";
     const key = listKeyOf(live.current.page, live.current.single);
     if (x.listKey === key && x.list.length > 0) flow.current.speakAt(Math.min(from, x.list.length - 1)); // straight from the tap: phones need that
     else { const token = ++x.token; syncTts(); void flow.current.startSpread(live.current.page, token, from); }
+  };
+
+  // Portrait -> Landscape on phones/tablets: auto-enter full-screen Audiobook mode (read aloud + auto-turn pages)
+  const enterAudiobookMode = useCallback((autoStart = true) => {
+    setAudiobookMode(true);
+    setAutoTurn(true);
+    T.current.autoTurn = true;
+    readerStore.setAutoTurn(true);
+    setSingle(false);
+    live.current.single = false;
+    if (autoStart && aloudOn && canSpeak && doc && T.current.state !== "playing") {
+      setAudiobookTapPrompt(false);
+      const x = T.current;
+      const from = x.state === "paused" ? x.i : 0;
+      x.empties = 0;
+      x.state = "playing";
+      const token = ++x.token;
+      syncTts();
+      void flow.current.startSpread(live.current.page, token, from);
+    }
+  }, [aloudOn, canSpeak, doc]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !landscapeAudiobookOn || !aloudOn) return;
+    const checkOrientation = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const isPortrait = h >= w;
+      const isMobileLandscape = w > h && h <= 620 && w <= 1024;
+      if (wasPortraitRef.current && isMobileLandscape && doc) {
+        enterAudiobookMode(true);
+      } else if (!wasPortraitRef.current && isPortrait && audiobookMode) {
+        setAudiobookMode(false);
+        setAudiobookTapPrompt(false);
+      }
+      wasPortraitRef.current = isPortrait;
+    };
+    window.addEventListener("orientationchange", checkOrientation);
+    window.addEventListener("resize", checkOrientation);
+    return () => {
+      window.removeEventListener("orientationchange", checkOrientation);
+      window.removeEventListener("resize", checkOrientation);
+    };
+  }, [landscapeAudiobookOn, aloudOn, doc, audiobookMode, enterAudiobookMode]);
+
+  const cycleAudiobookSpeed = () => {
+    const speeds = [0.8, 0.9, 1.0, 1.15];
+    const next = speeds[(speeds.findIndex((v) => Math.abs(v - rate) < 0.05) + 1) % speeds.length] ?? 0.9;
+    setRate(next);
+    readerStore.setRate(next);
+    if (T.current.audio) T.current.audio.playbackRate = next;
+    else if (T.current.state === "playing") flow.current.speakAt(T.current.i);
   };
   const speakFrom = (i: number) => { if (!canSpeak) return; setTestMsg(null); T.current.empties = 0; flow.current.speakAt(i); };
   const chooseVoice = (name: string) => { setVoiceNames((v) => ({ ...v, [readLang]: name })); readerStore.setVoice(readLang, name); };
@@ -787,7 +852,7 @@ export function Reader({ book, open, onFail }: Props) {
   );
 
   const rootProps = {
-    className: `rd-reader${night && style === "c" ? " rd-night" : ""}${zoom > 1 ? " rd-zoomed" : ""}${single ? " rd-is-single" : ""}${fullscreen ? " rd-is-fullscreen" : ""}${ready ? " rd-ready" : ""}${aloudOn ? "" : " rd-noaloud"}`,
+    className: `rd-reader${night && style === "c" ? " rd-night" : ""}${zoom > 1 ? " rd-zoomed" : ""}${single && !audiobookMode ? " rd-is-single" : ""}${fullscreen ? " rd-is-fullscreen" : ""}${audiobookMode ? " rd-audiobook-mode" : ""}${ready ? " rd-ready" : ""}${aloudOn ? "" : " rd-noaloud"}`,
     "data-r": "root", "data-pos": pos, "data-tts": ttsState, "data-mark": markHere ? "here" : mark ? "else" : "none", "data-style": style,
   };
 
@@ -850,6 +915,11 @@ export function Reader({ book, open, onFail }: Props) {
           {heading}
           {stylePick}
           {tocBtn("rd-btn")}
+          {aloudOn && landscapeAudiobookOn && (
+            <button className="rd-btn rd-ab-trigger" type="button" onClick={() => enterAudiobookMode(true)} title="Open Audiobook mode (reads aloud & turns pages)">
+              <Ic id="voice" /><span className="rd-lbl">Audiobook</span><span className="rd-sl">Audio</span>
+            </button>
+          )}
           <button className="rd-btn" type="button" data-act="night" aria-pressed={night} onClick={toggleNight}><Ic id="moon" /><span className="rd-lbl">{night ? t("rdDay") : t("rdNight")}</span><span className="rd-sl">{night ? t("rdSDay") : t("rdSNight")}</span></button>
           {download("rd-btn")}
         </header>
@@ -880,6 +950,26 @@ export function Reader({ book, open, onFail }: Props) {
     <div className={`rd-wrap rd-${style}`} ref={wrapRef} style={{ ["--turn-ms" as string]: `${sopts.turnMs}ms` } as CSSProperties}>
       <Icons />
       {chrome}
+      {audiobookMode && (
+        <div className="rd-ab-hud" role="region" aria-label="Audiobook controls">
+          {audiobookTapPrompt && (
+            <button type="button" className="rd-ab-tap" onClick={() => { setAudiobookTapPrompt(false); ttsToggle(); }}>
+              🎧 Tap to start Audiobook
+            </button>
+          )}
+          <div className="rd-ab-bar">
+            <span className="rd-ab-badge">🎧 Audiobook</span>
+            <button type="button" className="rd-ab-btn" disabled={atStart} onClick={() => step(-1)} aria-label="Previous page">⏮</button>
+            <button type="button" className="rd-ab-btn rd-ab-play" onClick={ttsToggle}>
+              {ttsState === "playing" ? "⏸ Pause" : "▶ Play"}
+            </button>
+            <button type="button" className="rd-ab-btn" disabled={atEnd} onClick={() => step(1)} aria-label="Next page">⏭</button>
+            <span className="rd-ab-page">{label}</span>
+            <button type="button" className="rd-ab-btn" onClick={cycleAudiobookSpeed} title="Change speed">{rate.toFixed(2).replace(/0$/, "")}×</button>
+            <button type="button" className="rd-ab-btn rd-ab-exit" onClick={() => { setAudiobookMode(false); setAudiobookTapPrompt(false); }}>✕ Exit</button>
+          </div>
+        </div>
+      )}
       {book.textbookCredit && <footer className="rd-textbook-credit">
         {lang === "ta"
           ? <>{book.textbookCredit.publisher ? `பதிப்பாளர்: ${book.textbookCredit.publisher}.` : "பதிப்புரிமை அந்தந்த உரிமையாளர்களுக்குச் சொந்தமானது."} மாணவர்களின் படிப்புக்காக மட்டும். மறுபதிப்பு செய்யவோ வணிக நோக்கங்களுக்குப் பயன்படுத்தவோ கூடாது.</>
