@@ -64,6 +64,8 @@ export type Model3Visual = z.infer<typeof Model3Visual>;
 export const Model3Step = z.object({
   id: z.string().min(1),
   pill: z.string().min(1),
+  section: z.string().optional(),
+  sectionTitle: z.string().optional(),
   kind: z.enum(["chalkboard", "interactive-lab"]),
   autoStop: z.boolean().optional(),
   confirmPrompt: z.string().optional(),

@@ -94,6 +94,13 @@ function ChalkLab({ step, previous, onContinue }: { step: Model3Step; previous?:
 const TOPIC_STOP = new Set(["and", "the", "of", "in", "to", "a", "an", "with", "for", "on", "by", "from", "its", "them", "their", "daily", "life", "using", "into"]);
 
 function findInitialStepForTopic(lesson: Model3Lesson, topic?: string): { level: LevelKey; stepIdx: number } {
+  const secParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("section")?.trim() : "";
+  if (secParam) {
+    for (const lvl of ["1", "2"] as const) {
+      const idx = (lesson.levels[lvl] || []).findIndex((st) => st.section === secParam);
+      if (idx >= 0) return { level: lvl, stepIdx: idx };
+    }
+  }
   if (!topic || topic === "whole-chapter" || topic === "full-chapter-lesson") return { level: "1", stepIdx: 0 };
   const tokens = topic.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !TOPIC_STOP.has(w));
   if (!tokens.length) return { level: "1", stepIdx: 0 };
@@ -392,6 +399,59 @@ export function TextbookPlayer({
         <LessonAssessments tab={tab} board={lesson.board} cls={lesson.classLevel} subject={lesson.subject} chapter={lesson.chapter} topic={topic ?? lesson.chapter} />
       ) : (
         <>
+          {(() => {
+            const allSections: { section: string; title: string; level: LevelKey; idx: number }[] = [];
+            const seen = new Set<string>();
+            for (const lvl of ["1", "2"] as const) {
+              (lesson.levels[lvl] || []).forEach((st, idx) => {
+                if (st.section && !seen.has(st.section)) {
+                  seen.add(st.section);
+                  allSections.push({ section: st.section, title: st.sectionTitle || st.section, level: lvl, idx });
+                }
+              });
+            }
+            if (allSections.length === 0) return null;
+            const jumpSection = (sec: typeof allSections[number] | null) => {
+              stopSpeech();
+              const targetLvl: LevelKey = sec ? sec.level : "1";
+              const targetIdx = sec ? sec.idx : 0;
+              setLevel(targetLvl);
+              setStepIdx(targetIdx);
+              setBeatIdx(0);
+              setBeatProg(0);
+              setDone(false);
+              setPlaying(true);
+              if (typeof window !== "undefined") {
+                const u = new URL(window.location.href);
+                if (sec) u.searchParams.set("section", sec.section);
+                else u.searchParams.delete("section");
+                window.history.replaceState({}, "", u.pathname + u.search);
+              }
+            };
+            return (
+              <nav className="m3-phases m3-sections-nav" aria-label="NCERT Textbook Sections" style={{ marginBottom: "0.45rem" }}>
+                <button
+                  type="button"
+                  className={`m3-phase-pill${level === "1" && stepIdx === 0 ? " active" : ""}`}
+                  onClick={() => jumpSection(null)}
+                >
+                  📖 Whole Chapter
+                </button>
+                {allSections.map((sec) => (
+                  <button
+                    key={sec.section}
+                    type="button"
+                    className={`m3-phase-pill${step.section === sec.section ? " active" : ""}`}
+                    onClick={() => jumpSection(sec)}
+                    title={sec.title}
+                  >
+                    {sec.title}
+                  </button>
+                ))}
+              </nav>
+            );
+          })()}
+
           <nav className="m3-phases" aria-label="Lesson steps">
             {steps.map((st, idx) => (
               <button key={st.id} type="button" className={`m3-phase-pill${idx === stepIdx ? " active" : idx < stepIdx ? " done" : ""}`} onClick={() => jumpTo(idx, 0, true)}>

@@ -6,11 +6,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PART1_CHAPTERS } from "./chapters/c6-part1-ch1-ch2.mjs";
-import { PART2_CHAPTERS } from "./chapters/c6-part2-ch3-ch4.mjs";
-import { PART3_CHAPTERS } from "./chapters/c6-part3-ch5-ch6.mjs";
-import { PART4_CHAPTERS } from "./chapters/c6-part4-ch7-ch8.mjs";
-import { PART5_CHAPTERS } from "./chapters/c6-part5-ch9-ch10.mjs";
+import { CH1_DEEP } from "./chapters/c6-deep-ch1.mjs";
+import { CH2_DEEP } from "./chapters/c6-deep-ch2.mjs";
+import { CH3_DEEP } from "./chapters/c6-deep-ch3.mjs";
+import { CH4_DEEP } from "./chapters/c6-deep-ch4.mjs";
+import { CH5_DEEP } from "./chapters/c6-deep-ch5.mjs";
+import { CH6_DEEP } from "./chapters/c6-deep-ch6.mjs";
+import { CH7_DEEP } from "./chapters/c6-deep-ch7.mjs";
+import { CH8_DEEP } from "./chapters/c6-deep-ch8.mjs";
+import { CH9_DEEP } from "./chapters/c6-deep-ch9.mjs";
+import { CH10_DEEP } from "./chapters/c6-deep-ch10.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const M3_DIR = join(ROOT, "content", "model3");
@@ -18,11 +23,16 @@ mkdirSync(M3_DIR, { recursive: true });
 
 const VALID_MARK_COLORS = new Set(["green", "yellow", "cyan", "pink", "white"]);
 const ALL_CHAPTERS = [
-  ...PART1_CHAPTERS,
-  ...PART2_CHAPTERS,
-  ...PART3_CHAPTERS,
-  ...PART4_CHAPTERS,
-  ...PART5_CHAPTERS,
+  CH1_DEEP,
+  CH2_DEEP,
+  CH3_DEEP,
+  CH4_DEEP,
+  CH5_DEEP,
+  CH6_DEEP,
+  CH7_DEEP,
+  CH8_DEEP,
+  CH9_DEEP,
+  CH10_DEEP,
 ];
 
 let errors = 0;
