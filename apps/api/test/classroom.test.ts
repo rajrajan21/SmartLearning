@@ -63,6 +63,41 @@ describe("classroom API", () => {
   });
 });
 
+describe("Foundation English teacher choices", () => {
+  it("uses complete voices only, prefers Maya when ready and keeps complete Ram and Arul recordings", () => {
+    const dirs = { lessonsDir, questionsDir, classroomDir };
+    const lessonKey = ["cbse", 3, "maths", "fair-share", "halves-and-quarters"] as const;
+    const plain = createClassroomService(dirs).get(...lessonKey)!;
+    const firstLine = plain.steps[0]!.narration.en;
+    const complete = new Set(["kani", "ravi2", "arul"]);
+    const ref = (voice: string, lang: string, text?: string) => {
+      if (!text) return undefined;
+      const known = lang === "en" ? complete.has(voice) || (voice === "maya" && text === firstLine) || voice === "malar" : lang === "ta" && voice === "valluvar";
+      return known ? { url: "/audio/" + voice, durationMs: 800 } : undefined;
+    };
+    const audio = {
+      ref, refs: (id: string, text: { en?: string; ta?: string; hi?: string }) =>
+        ({ en: ref(id, "en", text.en), ta: ref(id, "ta", text.ta), hi: ref(id, "hi", text.hi) }),
+      teachers: () => [{ id: "valluvar", langs: ["ta"] }],
+    };
+    const svc = createClassroomService(dirs, audio as never);
+    const partial = svc.get(...lessonKey, "maya")!;
+    expect(partial.voicesReadyByLanguage?.en).toEqual(["kani", "ravi2", "arul"]);
+    expect(partial.voiceUsed).toBe("kani");
+    expect(partial.steps[0]!.audio?.en?.url).toBe("/audio/kani");
+    expect(svc.get(...lessonKey, "malar")?.voiceUsed).toBe("kani");
+    expect(svc.get(...lessonKey, "ravi2")?.steps[0]!.audio?.en?.url).toBe("/audio/ravi2");
+    expect(svc.get(...lessonKey, "arul")?.voiceUsed).toBe("arul");
+
+    complete.add("maya");
+    const ready = svc.get(...lessonKey)!;
+    expect(ready.voicesReadyByLanguage?.en).toEqual(["kani", "maya", "ravi2", "arul"]);
+    expect(ready.voiceUsed).toBe("maya");
+    expect(ready.steps[0]!.audio?.en?.url).toBe("/audio/maya");
+    expect(svc.get(...lessonKey, "kani")?.voiceUsed).toBe("kani");
+  });
+});
+
 describe("the real phrases file", () => {
   it("is readable by the audio builder (it crashed on this once)", async () => {
     const { audioDir: real } = await import("../src/server-paths.js");
