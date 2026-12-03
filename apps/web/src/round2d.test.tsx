@@ -126,16 +126,15 @@ describe("Listen in the bottom bar", () => {
 });
 
 describe("Explore filters sheet and language chip", () => {
-  it("opens a bottom sheet with class and subject filters and a language chip", async () => {
+  it("filters the gallery by class and Tamil availability and clears the filters", async () => {
     mount("/explore");
-    const open = await screen.findByRole("button", { name: /Filters/ });
-    fireEvent.click(open);
-    const dlg = screen.getByRole("dialog", { name: "Filters" });
-    fireEvent.change(within(dlg).getByLabelText("Class"), { target: { value: "3" } });
-    fireEvent.click(within(dlg).getByRole("button", { name: /Has Tamil/ }));
-    expect(within(dlg).getByRole("button", { name: /Show topics \(1\)/ })).toBeTruthy();
-    fireEvent.click(within(dlg).getByRole("button", { name: /Clear all/ }));
-    expect(within(dlg).getByRole("button", { name: /Show topics \(2\)/ })).toBeTruthy();
+    fireEvent.change(await screen.findByRole("combobox", { name: "Class" }), { target: { value: "3" } });
+    const tamil = screen.getByRole("button", { name: /Has Tamil/ });
+    fireEvent.click(tamil);
+    expect(tamil.getAttribute("aria-pressed")).toBe("true");
+    expect(document.querySelector(".hub-count")?.textContent).toMatch(/^1 /);
+    fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
+    expect(document.querySelector(".hub-count")?.textContent).toMatch(/^2 /);
   });
   it("switches work: no sheet button when off; no language chip when off", async () => {
     mount("/explore", { "browse.explore.sheet": false, "browse.explore.langChip": false });

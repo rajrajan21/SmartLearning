@@ -125,6 +125,7 @@ describe("chapter tests, worksheets and games", () => {
     signedIn = true;
     mount("/worksheet/cbse/3/maths/shapes");
     fireEvent.click(await screen.findByRole("button", { name: "Show answer key" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Yes, Show Answer Key" }));
     await screen.findAllByText(/KEY-/);
     fireEvent.click(screen.getByRole("button", { name: "Hide answer key" }));
     expect(screen.queryByText(/KEY-/)).toBeNull();

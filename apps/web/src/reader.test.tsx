@@ -363,8 +363,10 @@ describe("book reader", () => {
     await waitFor(() => expect(counter()).toContain("page 1"));
     click(".rd-open");
     await waitFor(() => expect(document.querySelectorAll(".rd-sent")).toHaveLength(4));
+    expect((document.querySelector("[data-r=voice]") as HTMLSelectElement).value).toBe("__malar__");
+    fireEvent.change(document.querySelector("[data-r=voice]")!, { target: { value: "Heera" } });
     expect((document.querySelector("[data-r=voice]") as HTMLSelectElement).value).toBe("Heera");
-    expect([...(document.querySelector("[data-r=voice]") as HTMLSelectElement).options].map((o) => o.value)).toEqual(["Heera", "Emma", "Sam"]);
+    expect([...(document.querySelector("[data-r=voice]") as HTMLSelectElement).options].map((o) => o.value)).toEqual(["__malar__", "Heera", "Emma", "Sam"]);
     click("[data-act=play]");
     expect(sp.said).toEqual([{ text: "First sentence of page 2.", lang: "en-IN", voice: "Heera", rate: 0.9 }]);
     expect(document.querySelector(".rd-reader")!.getAttribute("data-tts")).toBe("playing");
@@ -422,7 +424,7 @@ describe("book reader", () => {
     // the reader may still choose English for this book, and that is remembered
     fireEvent.change(document.querySelector("[data-r=readLang]")!, { target: { value: "en" } });
     expect(document.querySelector("[data-r=tamilHelp]")).toBeNull();
-    expect((document.querySelector("[data-r=voice]") as HTMLSelectElement).value).toBe("Heera");
+    expect((document.querySelector("[data-r=voice]") as HTMLSelectElement).value).toBe("__malar__");
     expect(localStorage.getItem("ss_reader_lang_3/tamil.pdf")).toBe("en");
   });
   it("uses the Tamil voice when the device has one, and the help box can be switched off", async () => {

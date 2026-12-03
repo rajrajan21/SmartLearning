@@ -228,6 +228,7 @@ describe("Assessment Upgrade UI (Practice, Worksheet, Chapter Test)", () => {
 
     // Self-study Answer Key & Solutions toggle
     fireEvent.click(screen.getByRole("button", { name: /Show Answer Key & Solutions/i }));
+    fireEvent.click(await screen.findByRole("button", { name: "Yes, Show Answer Key" }));
     await waitFor(() => expect(screen.getAllByText(/Step 1: Apply formula/i).length).toBeGreaterThan(0));
     fireEvent.click(screen.getByRole("button", { name: /Hide Answer Key & Solutions/i }));
 

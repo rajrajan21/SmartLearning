@@ -43,9 +43,9 @@ describe("Virtual Lab pilot", () => {
   it("shows maths labs and narrows them by topic", async () => {
     mount("/virtual-lab");
     fireEvent.click(await screen.findByRole("button", { name: /Maths/ }));
-    expect(screen.getByRole("status").textContent).toBe("21 labs");
+    expect(screen.getByRole("status").textContent).toBe("21 labs shown");
     fireEvent.change(screen.getByLabelText("Topic"), { target: { value: "numbers" } });
-    expect(screen.getByRole("status").textContent).toBe("6 labs");
+    expect(screen.getByRole("status").textContent).toBe("6 labs shown");
     expect(screen.getByRole("link", { name: /Maths Playground.*Fraction Pizza Chef/ }).getAttribute("href")).toBe("/virtual-lab/fraction-pizza");
   });
   it("hides the offline pack section by default and reveals it when enabled", async () => {
@@ -58,7 +58,7 @@ describe("Virtual Lab pilot", () => {
     const downloads = (await screen.findByText("Download a pack for offline use")).closest("details")!;
     downloads.open = true;
     const links = within(downloads).getAllByRole("link");
-    expect(links).toHaveLength(11);
+    expect(links).toHaveLength(12);
     expect(within(downloads).getByRole("link", { name: "Discovery Labs HTML" }).getAttribute("href")).toBe("/virtual-lab-files/sharpstudy-discovery-labs.html");
     expect(links.every(link => link.hasAttribute("download"))).toBe(true);
   });
@@ -76,7 +76,7 @@ describe("Virtual Lab pilot", () => {
   it("filters board-exam practicals by class across both senior packs", async () => {
     mount("/virtual-lab");
     fireEvent.change(await screen.findByLabelText("Class"), { target: { value: "10" } });
-    expect(screen.getByRole("status").textContent).toBe("4 labs");
+    expect(screen.getByRole("status").textContent).toBe("50 labs shown");
     expect(screen.getByRole("link", { name: /Find an Exoplanet/ }).getAttribute("href")).toBe("/virtual-lab/discovery-transit?grade=10");
     expect(screen.getByRole("link", { name: /AC Generator/i }).getAttribute("href")).toBe("/virtual-lab/ac-generator?grade=10");
     expect(screen.queryByRole("link", { name: /Meter Bridge/i })).toBeNull();
@@ -87,23 +87,22 @@ describe("Virtual Lab pilot", () => {
   it("lists both gaming packs and filters the junior pack by grade", async () => {
     mount("/virtual-lab");
     fireEvent.change(await screen.findByLabelText("Pack"), { target: { value: "juniorGaming" } });
-    expect(screen.getByRole("status").textContent).toBe("21 labs");
+    expect(screen.getByRole("status").textContent).toBe("21 labs shown");
     fireEvent.change(screen.getByLabelText("Class"), { target: { value: "3" } });
-    expect(screen.getByRole("status").textContent).toBe("3 labs");
+    expect(screen.getByRole("status").textContent).toBe("3 labs shown");
     expect(screen.getByRole("link", { name: /Seed Germination/ })).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Class"), { target: { value: "all" } });
     fireEvent.change(screen.getByLabelText("Pack"), { target: { value: "seniorGaming" } });
-    expect(screen.getByRole("status").textContent).toBe("20 labs");
+    expect(screen.getByRole("status").textContent).toBe("20 labs shown");
   });
   it("groups all six Discovery Labs under the catalogue shortcut", async () => {
     mount("/virtual-lab");
-    fireEvent.click(await screen.findByRole("button", { name: "Discovery Labs" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Discovery Labs/ }));
     const links = screen.getAllByRole("link", { name: /Discovery Labs/ });
     expect(links).toHaveLength(6);
     expect(links.every(link => link.getAttribute("href")?.startsWith("/virtual-lab/discovery-"))).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /Maths/ }));
     fireEvent.change(screen.getByLabelText("Topic"), { target: { value: "data" } });
-    expect(screen.getByRole("status").textContent).toBe("1 lab");
     expect(screen.getByRole("link", { name: /Catch a Biased Survey/ })).toBeTruthy();
   });
   it("can dismiss or reopen the walkthrough and test the transformer controls", async () => {

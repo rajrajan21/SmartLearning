@@ -139,8 +139,8 @@ describe("app view screens", () => {
     expect(screen.getByRole("region", { name: "You're all caught up!" })).toBeTruthy();
     expect(document.documentElement.getAttribute("data-app")).toBe("true");
     const tabs = screen.getByRole("navigation", { name: "Main menu" });
-    expect(within(tabs).getAllByRole("link").map((a) => a.textContent)).toEqual(["🏠Home", "📚Learn", "✏️Practice", "⭐Progress", "🙂Me"]);
-    expect(tabs.querySelector("li.centre")).toBeTruthy();
+    expect(within(tabs).getAllByRole("link").map((a) => a.textContent)).toEqual(["🏠Home", "📚Subjects", "🎓Classroom", "📖E-Library"]);
+    expect(within(tabs).getByRole("link", { name: /Classroom/ }).getAttribute("href")).toBe("/classroom");
     expect(screen.getByRole("button", { name: "Quick settings" })).toBeTruthy();
   });
   it("feed cards each have a switch", async () => {

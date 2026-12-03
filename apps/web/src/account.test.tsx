@@ -100,7 +100,7 @@ describe("accounts", () => {
     signedIn = id1;
     mount("/account");
     fireEvent.click((await screen.findAllByRole("button", { name: "Start student mode" }))[0]!);
-    await screen.findByText("Riya", { selector: ".acct-link" });
+    await screen.findByRole("link", { name: /Riya/ });
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Remove" })).toBeNull();
     expect(screen.queryByRole("link", { name: /Parent dashboard/ })).toBeNull();

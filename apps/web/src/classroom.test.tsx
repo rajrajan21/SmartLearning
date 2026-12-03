@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -99,7 +99,7 @@ describe("classroom", () => {
       if (target === "/api/v1/classroom/index") return new Response(null, { status: 404 });
       return undefined;
     });
-    const switchButton = await screen.findByRole("button", { name: /Foundation/ });
+    const switchButton = await screen.findByRole("button", { name: /^📚 Foundation$/ });
     expect(vi.mocked(fetch).mock.calls.filter(([target]) => target === "/api/v1" + path)).toHaveLength(1);
     fireEvent.click(switchButton);
     expect(screen.getByText(/Model 2\.0 · Textbook/)).toBeTruthy();
@@ -138,7 +138,7 @@ describe("classroom", () => {
     mount(path, target => target === url ? Response.json(sampleModel) : undefined);
     const textbook = await screen.findByText(/Model 2\.0 · Textbook/, {}, { timeout: 5000 });
     expect(textbook.getAttribute("aria-current")).toBe("true");
-    expect(screen.getByRole("button", { name: /Foundation/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^📚 Foundation$/ })).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Model 3\.0|Sharp$/ })).toBeNull();
   });
 
@@ -179,7 +179,7 @@ describe("classroom", () => {
   it("combines Classroom filters and restores results when cleared", async () => {
     mount("/classroom");
     await screen.findByText("Halves and quarters");
-    fireEvent.change(screen.getByRole("combobox", { name: "Class" }), { target: { value: "3" } });
+    fireEvent.click(within(screen.getByRole("group", { name: "Class" })).getByRole("button", { name: "3", exact: true }));
     fireEvent.change(screen.getByRole("combobox", { name: "Subject" }), { target: { value: "maths" } });
     const search = screen.getByRole("searchbox", { name: "Find a Classroom lesson" });
     fireEvent.change(search, { target: { value: "fair share" } });

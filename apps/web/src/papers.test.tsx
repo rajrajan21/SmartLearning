@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { indexEntry, type Paper } from "@studysmart/shared";
@@ -39,6 +39,7 @@ describe("question papers pages", () => {
   it("lets a student answer, submit, and see automatic marks plus reviewer marks", async () => {
     mount("/papers/cbse-10-science-sample-abc123");
     await screen.findByText("Which gas is released in photosynthesis?");
+    fireEvent.click(within(screen.getByRole("toolbar", { name: "Question paper actions" })).getByRole("button", { name: /Take Online Test/ }));
     fireEvent.click(screen.getByLabelText(/Oxygen/));
     fireEvent.change(screen.getByLabelText("Answer to question 2"), { target: { value: "Plants use oxygen" } });
     fireEvent.change(screen.getByLabelText("Answer to question 3"), { target: { value: "  CHLOROPHYLL  " } });
