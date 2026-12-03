@@ -98,10 +98,6 @@ html[data-layout] .page:has(> .ch-hub),
   line-height: 1;
   cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s, color .15s;
 }
-.ch-class-tile:hover {
-  transform: translateY(-3px) rotate(-2deg);
-  box-shadow: 0 10px 20px color-mix(in srgb, var(--brand) 22%, transparent);
-}
 .ch-class-tile[aria-pressed="true"] {
   background: linear-gradient(145deg, var(--brand), color-mix(in srgb, var(--brand) 50%, var(--accent)));
   color: var(--on-brand, #ffffff);
@@ -112,7 +108,6 @@ html[data-layout] .page:has(> .ch-hub),
   border: 2px dashed var(--rule);
   color: var(--muted); opacity: .75; cursor: default;
 }
-.ch-class-tile.soon:hover { transform: none; box-shadow: none; background: transparent; }
 .ch-class-tile .ch-soon-sub {
   position: absolute; bottom: 3px;
   font: 600 .55rem var(--font-body, system-ui);
@@ -162,7 +157,7 @@ html[data-layout] .page:has(> .ch-hub),
   transition: transform .15s, background .15s, box-shadow .15s;
 }
 .ch-studio-cta:hover {
-  transform: translateY(-1px); background: #fbe07a;
+  background: #fbe07a;
   box-shadow: 0 7px 18px rgba(0, 0, 0, .24);
 }
 
@@ -176,11 +171,6 @@ html[data-layout] .page:has(> .ch-hub),
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(18, 36, 22, .05);
   transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-}
-.ch-class-banner:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(18, 36, 22, .1);
-  border-color: color-mix(in srgb, var(--ch-accent, var(--brand)) 48%, var(--rule));
 }
 .ch-class-banner[open] {
   border-color: var(--ch-accent, var(--brand));
@@ -276,7 +266,7 @@ html[data-layout] .page:has(> .ch-hub),
   font-size: .83rem; font-weight: 800; white-space: nowrap;
   transition: background .15s, color .15s;
 }
-.ch-class-banner:hover .ch-banner-cta,
+.ch-banner-summary:hover .ch-banner-cta,
 .ch-class-banner[open] .ch-banner-cta {
   background: var(--ch-accent, var(--brand));
   color: #ffffff;
@@ -342,6 +332,68 @@ html[data-layout] .page:has(> .ch-hub),
 .ch-chapter-pill:focus-visible {
   background: var(--brand, #2b5b3c);
   color: var(--on-brand, #ffffff);
-  transform: translateY(-1px);
   text-decoration: none;
+}
+
+/* Lift the clickable row or card without moving the expanded content. */
+.ch-hub :where(summary, a[href], button:enabled, select:enabled) {
+  cursor: pointer;
+  transition: translate .15s ease, box-shadow .15s ease, background-color .15s ease,
+    border-color .15s ease, color .15s ease;
+}
+
+.ch-hub :where(summary, a[href], button:enabled, select:enabled):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.ch-hub .ch-banner-summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.ch-hub .classroom-group > summary {
+  border-radius: inherit;
+}
+
+.ch-hub :is(.classroom-group > summary, .class-card):focus-visible {
+  background-color: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  color: var(--brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ch-hub :where(summary, a[href], button:enabled, select:enabled):hover {
+    translate: 0 -2px;
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--brand) 20%, transparent);
+  }
+
+  .ch-hub :where(summary, select:enabled):hover {
+    background-color: color-mix(in srgb, var(--brand) 8%, var(--surface));
+  }
+
+  .ch-hub :is(.classroom-group > summary, .class-card):hover {
+    background-color: color-mix(in srgb, var(--brand) 12%, var(--surface));
+    color: var(--brand);
+    box-shadow: inset 0 0 0 1px var(--brand),
+      0 6px 14px color-mix(in srgb, var(--brand) 24%, transparent);
+  }
+
+  .ch-hub .ch-banner-summary:hover {
+    translate: none;
+  }
+
+  .ch-hub .ch-banner-summary:hover .ch-banner-num {
+    translate: 0 -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-hub :where(summary, a[href], button:enabled, select:enabled),
+  .ch-hub .ch-banner-num {
+    transition: none;
+  }
+
+  .ch-hub :where(summary, a[href], button:enabled, select:enabled):hover,
+  .ch-hub .ch-banner-summary:hover .ch-banner-num {
+    translate: none;
+  }
 }

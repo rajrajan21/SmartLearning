@@ -140,7 +140,8 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
       const isTamilSubject = lesson.subject === "tamil";
       const maleVoices = new Set(["valluvar", "arul", "arun", "kumar", "ravi2", "kiran", "murali", "madhur"]);
       const preferValluvar = voice ? maleVoices.has(voice) : (perf().defaultTamilVoice || "valluvar") === "valluvar";
-      const tamilVoiceOrder = preferValluvar ? ["valluvar", "pallavi"] : ["pallavi", "valluvar"];
+      const tamilVoiceOrder = preferValluvar ? ["valluvar", "pallavi"] as const : ["pallavi", "valluvar"] as const;
+      const classSixTextbook = lesson.classLevel === 6 && lesson.board.toLowerCase() === "cbse";
       const mapSteps = (steps: Model3Lesson["levels"]["1"]) =>
         steps.map((st) => ({
           ...st,
@@ -155,19 +156,22 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
                     ...b,
                     audio: {
                       ...(enClip ? { en: { url: enClip.url, ms: enClip.durationMs } } : {}),
-                      ...(taClip ? { ta: { url: taClip.url, ms: taClip.durationMs } } : {}),
+                      ...(taClip ? { ta: { url: taClip.url, ms: taClip.durationMs, ...(classSixTextbook ? { teacher: tv } : {}) } } : {}),
                     },
                   };
                 }
               }
             }
-            const refs = pairedAudio(use, { en: b.speakEn ?? b.en, ta: b.speakTa ?? b.ta });
-            if (!refs?.en && !refs?.ta) return b;
+            const enText = b.speakEn ?? b.en;
+            const maya = classSixTextbook && !isTamilSubject && !voice ? audio.ref("maya", "en", enText) : undefined;
+            const refs = pairedAudio(use, { en: maya ? undefined : enText, ta: b.speakTa ?? b.ta });
+            const enClip = maya ?? refs?.en;
+            if (!enClip && !refs?.ta) return b;
             return {
               ...b,
               audio: {
-                ...(refs.en ? { en: { url: refs.en.url, ms: refs.en.durationMs } } : {}),
-                ...(refs.ta ? { ta: { url: refs.ta.url, ms: refs.ta.durationMs } } : {}),
+                ...(enClip ? { en: { url: enClip.url, ms: enClip.durationMs, ...(maya ? { teacher: "maya" as const } : {}) } } : {}),
+                ...(refs?.ta ? { ta: { url: refs.ta.url, ms: refs.ta.durationMs } } : {}),
               },
             };
           }),

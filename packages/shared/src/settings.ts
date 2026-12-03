@@ -90,6 +90,40 @@ const color = (key: string, label: string, def: string, section: string, o: Part
 const planned = (key: string, label: string, help: string): SettingDef =>
   bool(key, "features", "Coming in later modules", label, false, { help, availability: "planned" });
 
+export const CLASSROOM_DEFAULT_BOARDS = [
+  { id: "cbse", label: "CBSE" },
+  { id: "tnmatric", label: "TN Matriculation / State Board" },
+  { id: "tnstate", label: "State Board Tamil Medium" },
+] as const;
+export const CLASSROOM_DEFAULT_SECTION = "Default lesson model by board and class";
+
+export function classroomDefaultModelKey(board: string, classLevel: number | string) {
+  const code = board.toLowerCase();
+  const normalized = code === "matric" ? "tnmatric" : code === "state-tamil" ? "tnstate" : code;
+  return `classroom.model3.defaultMode.${normalized}.${Number(classLevel)}`;
+}
+
+const classroomClassDefaults: SettingDef[] = CLASSROOM_DEFAULT_BOARDS.flatMap(board =>
+  Array.from({ length: 12 }, (_, index): SettingDef => {
+    const classLevel = index + 1;
+    return {
+      key: classroomDefaultModelKey(board.id, classLevel),
+      panel: "classroom",
+      section: CLASSROOM_DEFAULT_SECTION,
+      label: `${board.label} · Class ${classLevel}`,
+      public: true,
+      type: "select",
+      default: board.id === "cbse" && classLevel === 6 ? "model3" : "site",
+      dependsOn: "classroom.model3.enabled",
+      options: [
+        { value: "site", label: "Follow site default" },
+        { value: "model1", label: "Model 1.0 · Foundation" },
+        { value: "model3", label: "Model 2.0 · Textbook" },
+      ],
+    };
+  }),
+);
+
 export const SETTINGS: SettingDef[] = [
   // ---------------- Features ----------------
   bool("feature.browse", "features", "Learning", "Browse classes, subjects and chapters", true, { help: "The main curriculum browser." }),
@@ -243,6 +277,7 @@ export const SETTINGS: SettingDef[] = [
   bool("classroom.model3.enabled", "classroom", "Model 2.0 Textbook Mode", "Enable Model 2.0 (Textbook Live Chalkboard) alongside Foundation mode", true, { dependsOn: "feature.classroom", help: "Adds Level 1 & Level 2 interactive chalkboard lessons with on-spot writing, mandatory lab auto-stop confirmation, and zero-lag audio." }),
   { key: "classroom.model3.defaultMode", panel: "classroom", section: "Model 2.0 Textbook Mode", label: "Default lesson mode when Model 2.0 is available", public: true, type: "select", default: "model3", dependsOn: "classroom.model3.enabled",
     options: [{ value: "model3", label: "Model 2.0 · Textbook (Live Chalkboard)" }, { value: "model1", label: "Foundation (Quick Classroom)" }] },
+  ...classroomClassDefaults,
   bool("classroom.model3.darkBoard", "classroom", "Model 2.0 Textbook Mode", "Start Model 2.0 chalkboard in Dark mode (off = Light mode default)", false, { dependsOn: "classroom.model3.enabled", help: "Off (default): starts lessons on a crisp Light chalkboard. On: starts on a Dark chalkboard (#0b0f14). Students can switch between Light and Dark Board directly in the board header." }),
   { key: "classroom.model3.defaultSpeed", panel: "classroom", section: "Model 2.0 Textbook Mode", label: "Model 2.0 default narration speed", public: true, type: "number", default: 0.78, min: 0.7, max: 1.25, step: 0.02, unit: "×", dependsOn: "classroom.model3.enabled", help: "Starting voice speed for Model 2.0 chalkboard lessons (0.78× Calm Teacher recommended)." },
   bool("classroom.voicePicker.onlyRecorded", "classroom", "Voice", "Show only the voices that have audio for this lesson", true, { dependsOn: "classroom.voicePicker", help: "On: the teacher list on a lesson shows only voices that are recorded for that lesson (nothing greyed out). Off: shows every voice, greying out the ones not recorded yet." }),

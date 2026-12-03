@@ -9,6 +9,7 @@ import { Routes } from "./App";
 import { useClassroom } from "./lib/classroom";
 import { sample } from "./lib/sampleLesson";
 import sampleModel from "../../../content/model3/cbse-6-science-exploring-magnets.json";
+import tamilModel from "../../../content/model3/cbse-6-tamil-iyal-2.json";
 
 import { getProgress } from "./lib/progress";
 import { dayNumber } from "./lib/streak";
@@ -107,6 +108,28 @@ describe("classroom", () => {
     const board = await screen.findByRole("img", { name: "Poles of a magnet" });
     expect(board).toBeTruthy();
     expect(vi.mocked(fetch).mock.calls.filter(([target]) => target === "/api/v1" + path)).toHaveLength(1);
+  });
+
+  it("uses the CBSE Class 6 textbook default in Tamil even when the site default is Foundation", async () => {
+    settings["classroom.model3.defaultMode"] = "model1";
+    const path = "/classroom/cbse/6/tamil/iyal-2/whole-chapter";
+    const textbook = structuredClone(tamilModel);
+    const clip = { url: "/audio/valluvar.mp3", teacher: "valluvar" };
+    for (const step of Object.values(textbook.levels).flat()) {
+      step.beats = step.beats.map(beat => ({ ...beat, audio: { en: clip, ta: clip } }));
+    }
+    mount(path, target => target.startsWith("/api/v1/classroom/textbook/") ? Response.json(textbook) : undefined);
+    expect(await screen.findByText("Valluvar")).toBeTruthy();
+    expect(screen.getByText("Tamil + English recording")).toBeTruthy();
+    expect(screen.queryByLabelText("Teacher")).toBeNull();
+  });
+
+  it("honors an Admin Foundation override for CBSE Class 6", async () => {
+    settings["classroom.model3.defaultMode.cbse.6"] = "model1";
+    const path = "/classroom/cbse/6/science/exploring-magnets/poles-of-a-magnet";
+    mount(path, target => target.startsWith("/api/v1/classroom/textbook/") ? Response.json(sampleModel)
+      : target.startsWith("/api/v1" + path) ? Response.json(lesson) : undefined);
+    expect(await screen.findByRole("img", { name: "Halves and quarters" })).toBeTruthy();
   });
 
   it("shows only Textbook and Foundation on the regular classroom route", async () => {

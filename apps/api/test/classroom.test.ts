@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import request from "supertest";
-import { ClassroomLesson } from "@studysmart/shared";
+import { ClassroomLesson, Model3Lesson } from "@studysmart/shared";
 import { classroomDir, curriculumDir } from "../src/server-paths.js";
 import { createClassroomService } from "../src/modules/classroom/service.js";
 import { collectJobs } from "../src/modules/audio/build.js";
@@ -92,4 +92,23 @@ describe("voice list 'recorded' flag", () => {
     expect(v.find((x) => x.id === "priya")!.ready).toBe(true);
     expect(v.find((x) => x.id === "ghost")!.ready).toBe(false);
   });
+});
+
+it("uses Maya for CBSE Class 6 textbooks and identifies the Tamil recordings actually attached", () => {
+  const modelDir = join(classroomDir, "..", "model3");
+  const loadModel = (file: string) => Model3Lesson.parse(JSON.parse(readFileSync(join(modelDir, file), "utf8")));
+  const ref = (teacher: string) => ({ url: "/audio/" + teacher, durationMs: 800 });
+  const audio = {
+    ref: (teacher: string) => teacher === "maya" ? ref(teacher) : undefined,
+    refs: (teacher: string, words: { en?: string }) => words.en ? { en: ref(teacher) } : undefined,
+  };
+  const svc = createClassroomService({ lessonsDir }, audio as never);
+  const physics = loadModel("cbse-6-science-a-journey-through-states-of-water.json");
+  const tamil = loadModel("cbse-6-tamil-iyal-2.json");
+  const audioFor = (model: Model3Lesson, teacher?: string) => svc.attachModel3Audio!(model, teacher).levels["1"][0]!.beats[0]!.audio;
+  expect(audioFor(physics)?.en).toEqual({ url: "/audio/maya", ms: 800, teacher: "maya" });
+  expect(audioFor(physics, "malar")?.en?.url).toBe("/audio/malar");
+  expect(audioFor({ ...physics, classLevel: 7 })?.en?.url).toBe("/audio/malar");
+  expect(audioFor(tamil, "valluvar")?.ta).toEqual({ url: "/audio/valluvar", ms: 800, teacher: "valluvar" });
+  expect(audioFor(tamil, "pallavi")?.ta?.teacher).toBe("pallavi");
 });

@@ -13,7 +13,7 @@ export function sections(s: Settings, board: string): Section[] {
     if (enabled) links.push({ href, label, detail, keywords });
   };
   add(s.get("feature.classroom") === true, "/classroom", "Sharp Classroom", ta ? "ஆசிரியர் விளக்கத்துடன் பாடங்களைக் கற்கலாம்." : "Watch guided lessons and follow the teacher’s explanation.", /classroom|teacher voice|lesson videos|வகுப்பறை/i);
-  add(s.get("feature.virtualLab") === true, "/virtual-lab", ta ? "மெய்நிகர் ஆய்வகம்" : "Virtual Lab", ta ? "ஊடாடும் ஆய்வுகளை முயலுங்கள்." : "Try simulations, maths activities and the 2-Player Arena.", /^(?:virtual )?labs?$|^experiments?$|ஆய்வகம்|^arena$/i);
+  add(s.get("feature.virtualLab") === true, "/virtual-lab", ta ? "மெய்நிகர் ஆய்வகம்" : "Virtual Lab", ta ? "ஊடாடும் ஆய்வுகளை முயலுங்கள்." : "Try simulations, maths activities and the vs Bot Arena.", /^(?:virtual )?labs?$|^experiments?$|ஆய்வகம்|^arena$/i);
   add(s.get("feature.papers") === true, "/papers", ta ? "வினாத்தாள்கள்" : "Question Papers", ta ? "வினாத்தாள்களைத் தேர்ந்தெடுத்துப் பயிற்சி செய்யுங்கள்." : "Browse sample and previous-year papers by board, class and subject.", /^(?:(?:question|sample|previous year|exam) )?papers?$|^வினாத்தாள்(?:கள்)?$/i);
   add(mastery && s.get("mastery.revision.enabled") === true, "/revise", ta ? "மீள்பார்வை" : "Revise", ta ? "முன்பு பயின்ற வினாக்களை மீண்டும் முயலுங்கள்." : "Practise questions you’ve already attempted.", /revis(e|ion)|மீள்பார்வை/i);
   add(mastery && s.get("mastery.progressPage") === true, "/progress", ta ? "என் முன்னேற்றம்" : "My Progress", ta ? "கற்றல் முன்னேற்றத்தைப் பாருங்கள்." : "See completed work and learning progress.", /\bprogress\b|முன்னேற்றம்/i);

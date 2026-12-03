@@ -3,6 +3,7 @@ import { z } from "zod";
 export const Model3AudioClip = z.object({
   url: z.string().min(1),
   ms: z.number().optional(),
+  teacher: z.enum(["maya", "valluvar", "pallavi"]).optional(),
 });
 
 export const Model3Beat = z.object({

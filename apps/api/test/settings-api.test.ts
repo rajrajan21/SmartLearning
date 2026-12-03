@@ -101,6 +101,22 @@ describe("admin settings", () => {
     expect((await admin(request(app).put("/api/v1/admin/settings")).send({ changes: { "made.up": 1 } })).status).toBe(400);
     expect((await admin(request(app).put("/api/v1/admin/settings")).send({})).status).toBe(400);
   });
+  it("saves and resets model defaults independently by board and class", async () => {
+    const cbse6 = "classroom.model3.defaultMode.cbse.6";
+    const tn6 = "classroom.model3.defaultMode.tnmatric.6";
+    const tamil7 = "classroom.model3.defaultMode.tnstate.7";
+    const original = await request(app).get("/api/v1/settings/public");
+    expect(original.body.values[cbse6]).toBe("model3");
+    expect(original.body.values[tn6]).toBe("site");
+    const saved = await admin(request(app).put("/api/v1/admin/settings"))
+      .send({ changes: { [cbse6]: "model1", [tamil7]: "model3" } });
+    expect(saved.status).toBe(200);
+    const settings = await request(app).get("/api/v1/settings/public");
+    expect(settings.body.values).toMatchObject({ [cbse6]: "model1", [tn6]: "site", [tamil7]: "model3" });
+    const reset = await admin(request(app).post("/api/v1/admin/settings/reset")).send({ keys: [cbse6] });
+    expect(reset.body.values[cbse6]).toBe("model3");
+    expect(reset.body.values[tamil7]).toBe("model3");
+  });
   it("resets to defaults", async () => {
     await admin(request(app).put("/api/v1/admin/settings")).send({ changes: { "feature.search": false } });
     const res = await admin(request(app).post("/api/v1/admin/settings/reset")).send({ keys: ["feature.search"] });

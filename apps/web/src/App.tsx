@@ -29,7 +29,7 @@ import { Layout } from "./components/Layout";
 import { NotFound } from "./components/bits";
 import { readBoard, requestTopic } from "./lib/curriculum";
 import { preloadPractice } from "./lib/practice";
-import { preloadModelLesson, readClassroomIndex } from "./lib/classroom";
+import { preloadModelLesson, prefersTextbook, readClassroomIndex } from "./lib/classroom";
 import { useActiveBoard } from "./lib/activeBoard";
 import { matchesSample } from "./lib/sampleLesson";
 import { preloadPapers } from "./lib/paperIndex";
@@ -201,7 +201,7 @@ export function Site() {
     const hidden = hiddenCatalogKeys(s.get(catalogVisibilityKey));
     const textbook = !catalogIsHidden(hidden, key, "2");
     const sample = textbook && matchesSample({ board, classLevel: Number(cls), subject, chapter, topic });
-    if (textbook && (sample || s.get<string>("classroom.model3.defaultMode") !== "model1")) {
+    if (textbook && (sample || prefersTextbook(s.get, board, cls, subject))) {
       void preloadModelLesson(board, cls, subject, chapter, topic).catch(() => {});
     }
   };

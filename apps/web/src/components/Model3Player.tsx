@@ -3,13 +3,17 @@ import { Link } from "wouter";
 import type { Model3Lesson, Model3Step } from "@studysmart/shared";
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
+import { isCbseClassSix } from "../lib/classroom";
 import { ChalkVisual } from "./ChalkVisual";
+import { ChalkMotion } from "./ChalkMotion";
+import { lessonMotion } from "./lessonMotion";
 import { ClassroomReview, isLessonReview, prepareLessonReview } from "./ClassroomReview";
 import { LessonAssessments, type LessonTab } from "./LessonAssessments";
 import { LessonModeGuide } from "./LessonModeGuide";
 
 type LevelKey = "1" | "2";
 type VoiceMode = "tanglish" | "en" | "en-ta" | "ta";
+const recordingTeachers = { maya: "Maya", valluvar: "Valluvar", pallavi: "Pallavi" };
 
 // Symbols that indicate an equation or calculation, rather than punctuation in prose.
 const hasCalculation = (text: string) => /[=×÷≤≥≈]|\d\s*[+−*/-]\s*\d/u.test(text);
@@ -173,7 +177,10 @@ export function TextbookPlayer({
   const [speedSaved, setSpeedSaved] = useState(false);
   const stepPauseMs = Math.max(2200, s.get<number>("classroom.stepPauseMs") || 2200);
   const beatPauseMs = 1400;
-  const [voiceMode, setVoiceMode] = useState<VoiceMode>(review?.tamil ? "ta" : "en");
+  const classSixTextbook = isCbseClassSix(lesson.board, lesson.classLevel);
+  const classSixTamil = classSixTextbook && lesson.subject === "tamil";
+  const canChooseMode = !review?.tamil && (!classSixTextbook || (!classSixTamil && Object.values(lesson.levels).some((level) => level.some((step) => step.beats.some((b) => b.ta || b.audio?.ta)))));
+  const [voiceMode, setVoiceMode] = useState<VoiceMode>(review?.tamil || classSixTamil ? "ta" : "en");
   const [mute, setMute] = useState(false);
   const [beatProg, setBeatProg] = useState(0);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -186,6 +193,11 @@ export function TextbookPlayer({
   const steps = useMemo(() => lesson.levels[level].map(prepareLessonReview), [lesson, level]);
   const step = steps[stepIdx] ?? steps[0]!;
   const beat = step.beats[beatIdx];
+  const motion = lessonMotion(lesson, step.id, beatIdx);
+  const recordedClip = voiceMode === "ta" ? beat?.audio?.ta : beat?.audio?.en;
+  const tamilRecordingUnavailable = classSixTamil && !recordedClip;
+  const recordedTeacher = recordedClip?.teacher ? recordingTeachers[recordedClip.teacher] : "Recorded teacher";
+  const mixedTamilRecording = classSixTamil && recordedClip && (recordedClip.url === beat?.audio?.en?.url || !beat?.ta);
   const spokenText = !beat ? "" : voiceMode === "ta" && beat.ta ? beat.speakTa ?? beat.ta
     : voiceMode === "tanglish" && beat.tanglish ? beat.speakTanglish ?? beat.tanglish
     : beat.speakEn ?? beat.en;
@@ -247,7 +259,7 @@ export function TextbookPlayer({
     setBeatProg(0);
 
     const started = performance.now();
-    let speechDone = mute || typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined";
+    let speechDone = mute || tamilRecordingUnavailable || typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined";
     let animDone = false;
     let advanced = false;
 
@@ -349,7 +361,7 @@ export function TextbookPlayer({
       window.clearTimeout(fallbackTimer);
       if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
     };
-  }, [playing, tab, done, stepIdx, beatIdx, step, steps.length, speed, voiceMode, mute, voices, voiceUri, stepPauseMs, spokenText, estimatedBeatMs]);
+  }, [playing, tab, done, stepIdx, beatIdx, step, steps.length, speed, voiceMode, mute, voices, voiceUri, stepPauseMs, spokenText, estimatedBeatMs, tamilRecordingUnavailable]);
 
   useEffect(() => () => stopSpeech(), [stopSpeech]);
 
@@ -522,7 +534,9 @@ export function TextbookPlayer({
                   </div>
                 ) : (
                   <div className="m3-chalk-stage">
-                    {step.visual && (
+                    {motion ? (
+                      <ChalkMotion scene={motion[0]} label={motion[1]} progress={beatProg} playing={playing} lightBoard={lightBoard} />
+                    ) : step.visual && (
                       <ChalkVisual
                         visual={step.visual}
                         beatIdx={beatIdx}
@@ -538,7 +552,7 @@ export function TextbookPlayer({
                           {c.text}{!c.done && <span className="m3-cursor">✎</span>}
                         </div>
                       ))}
-                      {visibleCues.length === 0 && !step.visual && !(review && step.kind === "interactive-lab") && (
+                      {visibleCues.length === 0 && !motion && !step.visual && !(review && step.kind === "interactive-lab") && (
                         <div className="m3-chalk-line chalk-yellow">{review?.tamil ? step.beats[beatIdx]?.ta : step.beats[beatIdx]?.en}</div>
                       )}
                     </div>
@@ -610,7 +624,7 @@ export function TextbookPlayer({
             <button type="button" className="btn ghost" onClick={() => { store.set("ss_class_speed_v3", String(speed)); setSpeedSaved(true); }}>
               {speedSaved ? "✓ Saved default" : "Set as default"}
             </button>
-            {!review?.tamil && <label className="m3-ctrl">Mode
+            {canChooseMode && <label className="m3-ctrl">Mode
               <select value={voiceMode} onChange={(e) => setVoiceMode(e.target.value as VoiceMode)}>
                 <option value="en">English Only</option>
                 <option value="tanglish">Chennai Classroom (Tanglish)</option>
@@ -618,8 +632,12 @@ export function TextbookPlayer({
                 <option value="ta">Tamil Only</option>
               </select>
             </label>}
-            {voices.length > 0 && (
-              <label className="m3-ctrl">Teacher
+            {classSixTextbook && recordedClip && <div className="m3-ctrl">
+              Teacher <strong>{recordedTeacher}</strong>{mixedTamilRecording && <span>Tamil + English recording</span>}
+            </div>}
+            {tamilRecordingUnavailable && <span className="m3-ctrl" role="status">Tamil recording unavailable for this step</span>}
+            {!classSixTamil && !(classSixTextbook && recordedClip) && voices.length > 0 && (
+              <label className="m3-ctrl">{classSixTextbook ? "Browser voice (recording unavailable)" : "Teacher"}
                 <select value={voiceUri} onChange={(e) => { stopSpeech(); setVoiceUri(e.target.value); }}>
                   {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
                 </select>

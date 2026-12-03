@@ -1,6 +1,7 @@
 import { VoiceSearchInput } from "../components/VoiceSearchInput";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_ADMIN_USER_ID, THEME_PRESETS, SETTINGS, type PanelId, type SettingDef, type SettingValue } from "@studysmart/shared";
+import { CLASSROOM_DEFAULT_BOARDS, CLASSROOM_DEFAULT_SECTION } from "@studysmart/shared";
 import { admin, adminKey, adminUser, AdminError, type AdminData, type AuditEntry, type Values } from "./api";
 import { Field } from "./Field";
 import { Preview } from "./Preview";
@@ -94,6 +95,7 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
   const [draft, setDraft] = useState<Values>({});
   const [overridden, setOverridden] = useState<Set<string>>(new Set());
   const [tab, setTab] = useState<Tab>("overview");
+  const [defaultModelBoard, setDefaultModelBoard] = useState<string>("cbse");
   const [selection, setSelection] = useState<Preset>("classic");
   const searchRef = useRef<HTMLInputElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -293,7 +295,13 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
               )}
               {sections.filter((sec) => !(panel.id === "theme" && sec.startsWith("Custom colours") && draft["theme.palette"] !== "custom")).map((sec) => (
                 <fieldset key={sec} className="group"><legend>{sec}</legend>
-                  {fields.filter((d) => d.section === sec).map((d) => (
+                  {sec === CLASSROOM_DEFAULT_SECTION && <>
+                    <label>Board <select value={defaultModelBoard} onChange={(event) => setDefaultModelBoard(event.target.value)}>
+                      {CLASSROOM_DEFAULT_BOARDS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                    </select></label>
+                    <p>Choose the model students open first. If that model is unavailable, the lesson opens in the other available model.</p>
+                  </>}
+                  {fields.filter((d) => d.section === sec && (sec !== CLASSROOM_DEFAULT_SECTION || d.key.startsWith(`classroom.model3.defaultMode.${defaultModelBoard}.`))).map((d) => (
                     <Field key={d.key} def={d} value={draft[d.key]!} values={draft} changed={!same(draft[d.key], saved[d.key])} disabled={isOff(d)} onChange={(v) => set(d.key, v)} onReset={() => set(d.key, saved[d.key]!)} />
                   ))}
                 </fieldset>

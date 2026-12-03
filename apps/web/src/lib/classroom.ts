@@ -1,10 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
-import { ClassroomIndex, PublicClassroom, catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys, teachingModels, type Model3Lesson } from "@studysmart/shared";
+import { classroomDefaultModelKey, ClassroomIndex, PublicClassroom, catalogIsHidden, catalogKey, catalogVisibilityKey, hiddenCatalogKeys, teachingModels, type Model3Lesson } from "@studysmart/shared";
 import { readLessonJson, useLessonRequest, type Load } from "./curriculum";
 import { publicResource, readPublicJson } from "./publicResource";
 
 import { store } from "./storage";
 import { useSettings } from "./settings";
+
+export const isCbseClassSix = (board: string, classLevel: string | number) => board.toLowerCase() === "cbse" && Number(classLevel) === 6;
+
+export function prefersTextbook(get: (key: string) => unknown, board: string, classLevel: string, subject: string) {
+  const perClass = get(classroomDefaultModelKey(board, classLevel));
+  if (perClass === "model3" || perClass === "model1") return perClass === "model3";
+  return subject !== "tamil" && !subject.startsWith("tamil-") && get("classroom.model3.defaultMode") !== "model1";
+}
 
 const index = publicResource<ClassroomIndex>();
 const modelLessons = publicResource<unknown>();

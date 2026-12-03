@@ -62,15 +62,16 @@ describe("Virtual Lab pilot", () => {
     expect(within(downloads).getByRole("link", { name: "Discovery Labs HTML" }).getAttribute("href")).toBe("/virtual-lab-files/sharpstudy-discovery-labs.html");
     expect(links.every(link => link.hasAttribute("download"))).toBe(true);
   });
-  it("lists twelve distinct two-player workbenches and filters them by subject", async () => {
+  it("lists twelve distinct bot arena workbenches and filters them by subject", async () => {
     mount("/virtual-lab");
-    fireEvent.click(await screen.findByRole("button", { name: "2-Player Arena" }));
-    const section = screen.getByRole("region", { name: "2-Player Arena" });
-    const links = within(section).getAllByRole("link");
+    const pack = await screen.findByLabelText("Pack");
+    expect(within(pack).getByRole("option", { name: "vs Bot Arena" })).toBeTruthy();
+    fireEvent.change(pack, { target: { value: "arena" } });
+    const links = screen.getAllByRole("link");
     expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(12);
     expect(links.every(link => link.getAttribute("href")?.startsWith("/virtual-lab/arena-"))).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /Maths/ }));
-    expect(screen.getByRole("status").textContent).toBe("3 labs");
+    expect(screen.getByRole("status").textContent).toBe("3 labs shown");
   });
   it("filters board-exam practicals by class across both senior packs", async () => {
     mount("/virtual-lab");

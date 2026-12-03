@@ -50,7 +50,7 @@ export function packLabel(pack: keyof typeof packs) {
   if (pack === "discovery") return "Discovery Labs";
   if (pack === "engineering") return "Engineering Labs";
   if (pack === "maths") return "Maths Playground";
-  if (pack === "arena") return "2-Player Arena";
+  if (pack === "arena") return "vs Bot Arena";
   if (pack === "juniorGaming") return "Interactive Labs (Classes 3–9)";
   if (pack === "seniorGaming") return "Senior Interactive Labs (Classes 11–12)";
   if (pack === "senior" || pack === "senior2") return `Senior Pack ${pack === "senior" ? 1 : 2}`;

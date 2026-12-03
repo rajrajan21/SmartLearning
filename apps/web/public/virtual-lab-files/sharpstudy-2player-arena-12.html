@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SharpStudy 2-Player Interactive Lab Arena (12 Competitive &amp; Learning Labs)</title>
+  <title>SharpStudy vs Bot Arena (12 Competitive &amp; Learning Labs)</title>
   <style>
     /* =====================================================================
        1. DESIGN TOKENS — ZPERIOD-INSPIRED LIGHT EDUCATIONAL ARENA THEME
@@ -124,7 +124,6 @@
     .btn-primary { background: var(--p1); border-color: var(--p1); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-voice.active { background: #ecfdf5; border-color: #86efac; color: #15803d; }
-    .btn-bot.active { background: #fff1f2; border-color: #fda4af; color: #be123c; }
     .btn-save {
       background: linear-gradient(135deg, #7c3aed, #6d28d9);
       border-color: #6d28d9;
@@ -371,13 +370,12 @@
       50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); }
     }
 
-    /* Split 2-Player Controls Deck */
+    /* Player Controls */
     .split-controls {
       padding: 14px 18px;
       background: #fff;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: 1fr;
     }
     .player-panel {
       border-radius: var(--radius-md);
@@ -388,10 +386,6 @@
     .player-panel.p1 {
       background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
       border-color: var(--p1-border);
-    }
-    .player-panel.p2 {
-      background: linear-gradient(180deg, #fff8f9 0%, #ffffff 100%);
-      border-color: var(--p2-border);
     }
     .player-panel-head {
       display: flex;
@@ -409,7 +403,6 @@
       gap: 6px;
     }
     .player-panel.p1 .player-label { color: var(--p1); }
-    .player-panel.p2 .player-label { color: var(--p2); }
 
     .kbd-hint {
       font-size: 10px;
@@ -420,15 +413,6 @@
       color: #475569;
       border: 1px solid #cbd5e1;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .bot-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #ffe4e6;
-      color: #be123c;
-      border: 1px solid #fda4af;
     }
 
     .p-grid {
@@ -843,7 +827,7 @@ html[data-lab-theme="dark"][data-lab-base="light"] .choice-card.active small { c
   if (labAddress.get("embedded") === "1" && parent !== window) document.documentElement.dataset.labEmbedded = "";
 </script>
 <style id="ss-cockpit-layout">
-/* SharpStudy Full-Width Cockpit Layout: zero wasted space, large canvas + right-side controls for ALL labs & 2-Player Arena */
+/* SharpStudy Full-Width Cockpit Layout: zero wasted space, large canvas + right-side controls for ALL labs & vs Bot Arena */
 html[data-lab-focus] .topbar { padding: 5px 10px !important; }
 html[data-lab-focus] .topbar .brand p { display: none !important; }
 html[data-lab-focus] .topbar .brand h1 { font-size: .96rem !important; margin: 0 !important; }
@@ -933,7 +917,7 @@ html[data-lab-focus] .workspace { padding: 4px 6px 8px !important; max-width: 10
   }
   .lab-card > .controls-deck > * { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
 
-  /* 2-Player Arena side-by-side cockpit layout */
+  /* vs Bot Arena side-by-side cockpit layout */
   .arena-card {
     display: grid !important;
     grid-template-columns: minmax(0, 1.65fr) minmax(310px, 0.92fr) !important;
@@ -1228,8 +1212,8 @@ html[data-lab-theme="light"] #indianConnText {
       <div class="brand">
         <div class="brand-icon">🏆</div>
         <div>
-          <h1>SharpStudy 2-Player Lab Arena <span class="pill-tag">12 Competitive Science &amp; Maths Labs</span></h1>
-          <p>CBSE &amp; TN Matric • Head-to-head science duels, live scoring, AI Bot &amp; guided Demo Solve</p>
+          <h1>SharpStudy vs Bot Arena <span class="pill-tag">12 Competitive Science &amp; Maths Labs</span></h1>
+          <p>CBSE &amp; TN Matric • Play the bot in science and maths duels with live scores and guided demos.</p>
         </div>
       </div>
 
@@ -1237,10 +1221,9 @@ html[data-lab-theme="light"] #indianConnText {
         <button type="button" class="btn lab-catalogue-button" onclick="document.documentElement.removeAttribute('data-lab-focus')">All labs</button>
         <button class="lab-tool" id="labTutorToggle" type="button" aria-label="Open Lab Tutor" title="Open Lab Tutor" aria-controls="labTutor" aria-expanded="false">?</button>
         <button class="lab-tool" id="labThemeToggle" type="button" aria-label="Switch lab theme" title="Switch lab theme">◐</button>
-        <button class="btn btn-bot" id="botToggleBtn" onclick="toggleBot()">🤖 VS Bot: OFF</button>
         <button class="btn" onclick="openConceptModal()">📖 Learn Concepts</button>
         <button class="btn btn-voice active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice On</button>
-        <button class="btn btn-save" onclick="saveHtmlFile()" title="Download complete 2-Player Lab Arena HTML">⬇️ Save HTML</button>
+        <button class="btn btn-save" onclick="saveHtmlFile()" title="Download the vs Bot Arena HTML">⬇️ Save HTML</button>
       </div>
     </div>
 
@@ -1254,7 +1237,7 @@ html[data-lab-theme="light"] #indianConnText {
     </div>
 
     <!-- Scrollable 12-Lab Selector Strip -->
-    <nav class="lab-strip" id="labStrip" aria-label="Select 2-Player Competitive Lab"></nav>
+    <nav class="lab-strip" id="labStrip" aria-label="Select a vs Bot lab"></nav>
   </header>
 
   <!-- MAIN 2-COLUMN WORKSPACE -->
@@ -1266,9 +1249,9 @@ html[data-lab-theme="light"] #indianConnText {
         <div class="arena-title-group">
           <h2 id="labTitle">🪢 Tug-of-War Net Force Arena</h2>
           <div class="scoreboard-pill">
-            <span class="score-p1" id="p1ScoreEl">🔵 P1: 0</span>
+            <span class="score-p1" id="p1ScoreEl">🔵 You: 0</span>
             <span class="score-round" id="roundEl">🎯 Round 1</span>
-            <span class="score-p2" id="p2ScoreEl">🔴 P2: 0</span>
+            <span class="score-p2" id="p2ScoreEl">🔴 Bot: 0</span>
           </div>
         </div>
         <div class="header-right">
@@ -1293,8 +1276,8 @@ html[data-lab-theme="light"] #indianConnText {
         <div class="coach-left">
           <div class="coach-icon" id="coachIcon">🏆</div>
           <div>
-            <div class="coach-title" id="coachTitle">Welcome to the 2-Player Arena!</div>
-            <div class="coach-text" aria-live="polite" id="coachText">Challenge a friend on the same device or toggle VS Bot ON to compete solo!</div>
+            <div class="coach-title" id="coachTitle">Welcome to the vs Bot Arena!</div>
+            <div class="coach-text" aria-live="polite" id="coachText">You play on the blue side. The bot plays on the red side.</div>
           </div>
         </div>
         <div class="coach-actions">
@@ -1319,7 +1302,7 @@ html[data-lab-theme="light"] #indianConnText {
         </div>
       </div>
 
-      <!-- 4. Split 2-Player Controls Deck -->
+      <!-- 4. Player Controls -->
       <div class="split-controls" id="splitControls"></div>
       <div class="shared-bar" id="sharedBar" style="display:none;"></div>
     </section>
@@ -1481,7 +1464,7 @@ html[data-lab-theme="light"] #indianConnText {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'sharpstudy-2player-arena-12.html';
+      a.download = 'sharpstudy-vs-bot-arena-12.html';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1489,7 +1472,7 @@ html[data-lab-theme="light"] #indianConnText {
     }
 
     /* =====================================================================
-       3. ALL 12 2-PLAYER COMPETITIVE LABS CATALOG
+       3. ALL 12 VS BOT LABS CATALOG
     ===================================================================== */
     const LABS = [
       // PHYSICS (3)
@@ -1624,7 +1607,6 @@ html[data-lab-theme="light"] #indianConnText {
     let activeSubject = 'all';
     let activeLabId = 'tugofwar';
     let displayMode = 'kid';
-    let vsBot = false;
     let isAutoSolving = false;
     let solveRunId = 0;
     let animSpeed = 1.0;
@@ -1682,6 +1664,7 @@ html[data-lab-theme="light"] #indianConnText {
     function initLabRoundState(id) {
       const m = matchState[id];
       m.winner = null;
+      m.started = false;
       const rIdx = (m.round - 1);
 
       if (id === 'tugofwar') {
@@ -1802,15 +1785,6 @@ html[data-lab-theme="light"] #indianConnText {
       VoiceEngine.stop();
     }
 
-    function toggleBot() {
-      vsBot = !vsBot;
-      const btn = document.getElementById('botToggleBtn');
-      btn.classList.toggle('active', vsBot);
-      btn.textContent = vsBot ? '🤖 VS Bot: ON' : '🤖 VS Bot: OFF';
-      renderSplitControls();
-      setCoach('🤖', vsBot ? 'AI Bot Opponent Activated!' : '2-Player Human Mode Active!', vsBot ? 'Player 2 is now controlled by a friendly SharpStudy AI Bot. Good luck, Player 1!' : 'Both Player 1 (Blue) and Player 2 (Red) are ready for human head-to-head play!', 'state-info', true);
-    }
-
     function filterSubject(subj) {
       activeSubject = subj;
       document.querySelectorAll('.subj-btn').forEach(b => {
@@ -1853,9 +1827,9 @@ html[data-lab-theme="light"] #indianConnText {
 
     function updateScoreboardUI() {
       const m = matchState[activeLabId];
-      document.getElementById('p1ScoreEl').textContent = `🔵 P1: ${m.p1}`;
+      document.getElementById('p1ScoreEl').textContent = `🔵 You: ${m.p1}`;
       document.getElementById('roundEl').textContent = `🎯 Round ${m.round}`;
-      document.getElementById('p2ScoreEl').textContent = `🔴 ${vsBot ? 'Bot' : 'P2'}: ${m.p2}`;
+      document.getElementById('p2ScoreEl').textContent = `🔴 Bot: ${m.p2}`;
     }
 
     function awardRound(player, reason) {
@@ -1865,8 +1839,8 @@ html[data-lab-theme="light"] #indianConnText {
       if (player === 1) m.p1++; else m.p2++;
       updateScoreboardUI();
       spawnConfetti(player === 1 ? 260 : 640, 145);
-      const who = player === 1 ? '🔵 Player 1' : (vsBot ? '🤖 AI Bot (P2)' : '🔴 Player 2');
-      setCoach('🏆', `${who} Wins Round ${m.round}!`, `${reason} Click 🆕 New Round to play the next challenge!`, player === 1 ? 'state-p1' : 'state-p2', !isAutoSolving);
+      const title = player === 1 ? 'You win' : 'The bot wins';
+      setCoach('🏆', `${title} round ${m.round}!`, `${reason} Click 🆕 New Round to play the next challenge!`, player === 1 ? 'state-p1' : 'state-p2', !isAutoSolving);
       updateLiveStateSummary();
     }
 
@@ -1902,35 +1876,25 @@ html[data-lab-theme="light"] #indianConnText {
     }
 
     /* =====================================================================
-       6. SPLIT 2-PLAYER CONTROLS DECK FOR ALL 12 LABS
+       6. PLAYER CONTROLS FOR ALL 12 LABS
     ===================================================================== */
     function renderSplitControls() {
       const box = document.getElementById('splitControls');
       const shared = document.getElementById('sharedBar');
       shared.style.display = 'none';
-      const p2Tag = vsBot ? '<span class="bot-badge">🤖 Bot Controlled</span>' : '<span class="kbd-hint">Keys: J / L / Enter</span>';
-      const p1Tag = '<span class="kbd-hint">Keys: A / D / Space</span>';
-
-      const wrapPanels = (p1Html, p2Html) => `
+      const keys = SHORTCUT_KEYS[activeLabId]?.map(key => key === ' ' ? 'Space' : key.toUpperCase()).join(' / ');
+      const playerControls = (content) => `
         <div class="player-panel p1" id="panelP1">
           <div class="player-panel-head">
-            <span class="player-label">🔵 PLAYER 1 (Blue)</span>
-            ${p1Tag}
+            <span class="player-label">🔵 Your controls</span>
+            ${keys ? `<span class="kbd-hint">Keys: ${keys}</span>` : ''}
           </div>
-          ${p1Html}
-        </div>
-        <div class="player-panel p2" id="panelP2">
-          <div class="player-panel-head">
-            <span class="player-label">🔴 ${vsBot ? 'AI BOT (Red)' : 'PLAYER 2 (Red)'}</span>
-            ${p2Tag}
-          </div>
-          ${p2Html}
+          ${content}
         </div>`;
 
       if (activeLabId === 'tugofwar') {
         const t = S.tugofwar;
         const sum1 = t.p1Pullers.reduce((a, b) => a + b, 0);
-        const sum2 = t.p2Pullers.reduce((a, b) => a + b, 0);
         const mk = (pl, sum) => `
           <div class="p-grid" style="margin-bottom:7px;">
             <button class="p-btn" id="p${pl}Add50" onclick="tugAdd(${pl},50)">+50N<small>Small</small></button>
@@ -1941,7 +1905,7 @@ html[data-lab-theme="light"] #indianConnText {
             <button class="p-btn" onclick="tugRemove(${pl})">− Remove<small>Total: ${sum}N</small></button>
             <button class="p-btn p${pl}-cta" id="p${pl}Boost" onclick="tugBoost(${pl})">💪 PULL BOOST!<small>+45N Burst</small></button>
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, sum1), mk(2, sum2));
+        box.innerHTML = playerControls(mk(1, sum1));
         shared.style.display = 'flex';
         shared.innerHTML = `<span>🏔️ Ground Friction: <strong>${t.friction} N</strong></span>
           <input type="range" style="flex:1;max-width:260px;accent-color:#0f172a;" min="0" max="120" step="10" value="${t.friction}" oninput="S.tugofwar.friction=+this.value; renderSplitControls(); updateArenaUI(false);" />`;
@@ -1957,7 +1921,7 @@ html[data-lab-theme="light"] #indianConnText {
             <input type="range" class="p${pl}-slider" id="p${pl}CanSpd" min="20" max="60" step="1" value="${st.spd}" oninput="S.cannon.p${pl}.spd=+this.value; renderSplitControls(); updateArenaUI(false);" />
           </div>
           <button class="p-btn p${pl}-cta" id="p${pl}FireCan" style="width:100%" onclick="fireDuelCannon(${pl})">🔥 FIRE CANNON!</button>`;
-        box.innerHTML = wrapPanels(mk(1, c.p1), mk(2, c.p2));
+        box.innerHTML = playerControls(mk(1, c.p1));
       } else if (activeLabId === 'circuit') {
         const c = S.circuit;
         const mk = (pl, st) => `
@@ -1974,7 +1938,7 @@ html[data-lab-theme="light"] #indianConnText {
               ? `<button class="p-btn p${pl}-cta" onclick="S.circuit.p${pl}.blown=false; S.circuit.p${pl}.v=6; S.circuit.p${pl}.r=6; renderSplitControls();">🔧 Fix Blown Fuse!</button>`
               : `<button class="p-btn p${pl}-cta" id="p${pl}CirCheck" onclick="checkCircuitWin(${pl})">⚡ Lock ${(st.v/st.r).toFixed(2)} A</button>`}
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, c.p1), mk(2, c.p2));
+        box.innerHTML = playerControls(mk(1, c.p1));
       } else if (activeLabId === 'phduel') {
         const d = S.phduel;
         const mk = (pl, st) => `
@@ -1987,7 +1951,7 @@ html[data-lab-theme="light"] #indianConnText {
             <button class="p-btn" onclick="addPh(${pl},0.5)">+0.5</button>
             <button class="p-btn p${pl}-cta" id="p${pl}LockPh" onclick="lockPh(${pl})">✅ Lock ${st.ph.toFixed(1)}</button>
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, d.p1), mk(2, d.p2));
+        box.innerHTML = playerControls(mk(1, d.p1));
       } else if (activeLabId === 'eqbalance') {
         const e = S.eqbalance;
         const slots = e.eq.p2 ? [e.eq.r1, e.eq.r2, e.eq.p1, e.eq.p2] : [e.eq.r1, e.eq.r2, e.eq.p1];
@@ -2000,7 +1964,7 @@ html[data-lab-theme="light"] #indianConnText {
                 <button class="step-mini" onclick="adjEq(${pl},${i},1)">+</button>
               </div>`).join('')}
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, e.p1), mk(2, e.p2));
+        box.innerHTML = playerControls(mk(1, e.p1));
       } else if (activeLabId === 'atomduel') {
         const a = S.atomduel;
         const mk = (pl, st) => `
@@ -2017,7 +1981,7 @@ html[data-lab-theme="light"] #indianConnText {
             </div>
           </div>
           <button class="p-btn p${pl}-cta" id="p${pl}CheckAtom" style="width:100%" onclick="checkAtom(${pl})">✅ Check Neutral ${a.target.name}!</button>`;
-        box.innerHTML = wrapPanels(mk(1, a.p1), mk(2, a.p2));
+        box.innerHTML = playerControls(mk(1, a.p1));
       } else if (activeLabId === 'immune') {
         const im = S.immune;
         const mk = (pl, st) => `
@@ -2027,7 +1991,7 @@ html[data-lab-theme="light"] #indianConnText {
             <button class="p-btn" id="p${pl}AbSq"  style="border-color:#16a34a" onclick="fireAntibody(${pl},'sq')">■ Bact<small>Square Ab</small></button>
             <button class="p-btn p${pl}-cta" id="p${pl}Vax" ${st.shield < 100 ? 'disabled' : ''} onclick="useVaccine(${pl})">💉 Shield<small>${Math.min(100, Math.round(st.shield))}%</small></button>
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, im.p1), mk(2, im.p2));
+        box.innerHTML = playerControls(mk(1, im.p1));
       } else if (activeLabId === 'heartbeat') {
         const hb = S.heartbeat;
         const mk = (pl, st) => `
@@ -2035,7 +1999,7 @@ html[data-lab-theme="light"] #indianConnText {
             <button class="p-btn p${pl}-cta" id="p${pl}Pump" onclick="pumpHeart(${pl})">❤️ Pump Heart<small>${Math.round(st.bpm)} BPM</small></button>
             <button class="p-btn" id="p${pl}Breathe" onclick="breatheIn(${pl})">🫁 Breathe O₂<small>O₂: ${Math.round(st.o2)}%</small></button>
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, hb.p1), mk(2, hb.p2));
+        box.innerHTML = playerControls(mk(1, hb.p1));
       } else if (activeLabId === 'photo') {
         const ph = S.photo;
         const mk = (pl, st) => `
@@ -2051,7 +2015,7 @@ html[data-lab-theme="light"] #indianConnText {
             <div class="p-slider-head"><span>💨 CO₂</span><span>${st.co2}%</span></div>
             <input type="range" class="p${pl}-slider" id="p${pl}PhCo2" min="0" max="100" step="5" value="${st.co2}" oninput="S.photo.p${pl}.co2=+this.value; renderSplitControls();" />
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, ph.p1), mk(2, ph.p2));
+        box.innerHTML = playerControls(mk(1, ph.p1));
       } else if (activeLabId === 'pizza') {
         const pz = S.pizza;
         const mk = (pl, st) => `
@@ -2068,7 +2032,7 @@ html[data-lab-theme="light"] #indianConnText {
             </div>
           </div>
           <button class="p-btn p${pl}-cta" id="p${pl}ServePz" style="width:100%" onclick="serveDuelPizza(${pl})">🛎️ Serve ${st.num}/${st.den} Pizza!</button>`;
-        box.innerHTML = wrapPanels(mk(1, pz.p1), mk(2, pz.p2));
+        box.innerHTML = playerControls(mk(1, pz.p1));
       } else if (activeLabId === 'laser') {
         const ls = S.laser;
         const mk = (pl, st) => `
@@ -2081,7 +2045,7 @@ html[data-lab-theme="light"] #indianConnText {
             <button class="p-btn" onclick="S.laser.p${pl}.ang=Math.min(175,S.laser.p${pl}.ang+5); renderSplitControls();">+5°</button>
             <button class="p-btn p${pl}-cta" id="p${pl}FireLas" onclick="fireLaser(${pl})">⚡ FIRE!</button>
           </div>`;
-        box.innerHTML = wrapPanels(mk(1, ls.p1), mk(2, ls.p2));
+        box.innerHTML = playerControls(mk(1, ls.p1));
       } else if (activeLabId === 'algebra') {
         const al = S.algebra;
         const mk = (pl) => `
@@ -2091,12 +2055,12 @@ html[data-lab-theme="light"] #indianConnText {
             <button class="p-btn p${pl}-cta" id="p${pl}AlgDiv2" onclick="algMove(${pl},'div2')">÷2 Both</button>
             <button class="p-btn p${pl}-cta" id="p${pl}AlgDiv3" onclick="algMove(${pl},'div3')">÷3 Both</button>
           </div>`;
-        box.innerHTML = wrapPanels(mk(1), mk(2));
+        box.innerHTML = playerControls(mk(1));
       }
     }
 
     /* =====================================================================
-       7. GAMEPLAY ACTIONS FOR ALL 12 2-PLAYER LABS
+       7. GAMEPLAY ACTIONS FOR ALL 12 VS BOT LABS
     ===================================================================== */
     function tugAdd(pl, n) {
       if (matchState.tugofwar.winner) return;
@@ -2135,7 +2099,7 @@ html[data-lab-theme="light"] #indianConnText {
       if (st.v / st.r > 4.5) {
         st.blown = true;
         for (let i = 0; i < 14; i++) st.sparks.push({ x: pl === 1 ? 225 : 675, y: 95, vx: (Math.random()-0.5)*6, vy: (Math.random()-0.5)*6, life: 24 });
-        setCoach('💥', `Player ${pl} Blew Their Safety Fuse!`, 'Current exceeded 4.5A! Tap 🔧 Fix Blown Fuse to recover!', 'state-warn', !isAutoSolving);
+        setCoach('💥', 'Your safety fuse blew!', 'Current exceeded 4.5A! Tap 🔧 Fix Blown Fuse to recover!', 'state-warn', !isAutoSolving);
       }
       renderSplitControls(); updateArenaUI(false);
     }
@@ -2146,7 +2110,7 @@ html[data-lab-theme="light"] #indianConnText {
       if (!st.blown && Math.abs(I - S.circuit.targetI) <= 0.06) {
         awardRound(pl, `Hit exact target ${S.circuit.targetI.toFixed(1)} A using ${st.v}V / ${st.r}Ω!`);
       } else {
-        setCoach('⚡', `Player ${pl} at ${I.toFixed(2)} A (Target: ${S.circuit.targetI.toFixed(1)} A)`, 'Adjust Voltage or Resistance using I = V / R!', 'state-warn', false);
+        setCoach('⚡', `You at ${I.toFixed(2)} A (Target: ${S.circuit.targetI.toFixed(1)} A)`, 'Adjust Voltage or Resistance using I = V / R!', 'state-warn', false);
       }
     }
 
@@ -2163,7 +2127,7 @@ html[data-lab-theme="light"] #indianConnText {
       if (Math.abs(st.ph - S.phduel.target.val) < 0.05) {
         awardRound(pl, `Locked exact pH ${S.phduel.target.lbl}!`);
       } else {
-        setCoach('🧪', `Player ${pl} is at pH ${st.ph.toFixed(1)}`, `Target is ${S.phduel.target.lbl}. Add Acid to lower pH or Base to raise pH!`, 'state-warn', false);
+        setCoach('🧪', `You is at pH ${st.ph.toFixed(1)}`, `Target is ${S.phduel.target.lbl}. Add Acid to lower pH or Base to raise pH!`, 'state-warn', false);
       }
     }
 
@@ -2191,7 +2155,7 @@ html[data-lab-theme="light"] #indianConnText {
       if (st.p === z && st.e === z) {
         awardRound(pl, `Built neutral ${S.atomduel.target.name} (${z} Protons, ${z} Electrons)!`);
       } else {
-        setCoach('⚛️', `Player ${pl}: ${st.p}p⁺, ${st.e}e⁻`, `Target ${S.atomduel.target.name} needs ${z} Protons and ${z} Electrons for a neutral atom!`, 'state-warn', false);
+        setCoach('⚛️', `You: ${st.p}p⁺, ${st.e}e⁻`, `Target ${S.atomduel.target.name} needs ${z} Protons and ${z} Electrons for a neutral atom!`, 'state-warn', false);
       }
     }
 
@@ -2248,7 +2212,7 @@ html[data-lab-theme="light"] #indianConnText {
       if (Math.abs((st.num / st.den) - (tgt.n / tgt.d)) < 0.005) {
         awardRound(pl, `Served ${st.num}/${st.den} — exact match for ${tgt.lbl}!`);
       } else {
-        setCoach('🍕', `Player ${pl} served ${st.num}/${st.den}`, `Target is ${tgt.lbl} (${(tgt.n/tgt.d*100).toFixed(0)}%). Adjust slices or toppings!`, 'state-warn', false);
+        setCoach('🍕', `You served ${st.num}/${st.den}`, `Target is ${tgt.lbl} (${(tgt.n/tgt.d*100).toFixed(0)}%). Adjust slices or toppings!`, 'state-warn', false);
       }
     }
 
@@ -2260,7 +2224,7 @@ html[data-lab-theme="light"] #indianConnText {
       if (st.err <= 3) {
         awardRound(pl, `Direct Laser Hit at ${st.ang}° (only ${st.err}° off ${S.laser.target.deg}°)!`);
       } else {
-        setCoach('📐', `Player ${pl} shot ${st.ang}° (Off by ${st.err}°)`, `Target is ${S.laser.target.lbl}. Adjust within ±3° and fire again!`, 'state-warn', false);
+        setCoach('📐', `You shot ${st.ang}° (Off by ${st.err}°)`, `Target is ${S.laser.target.lbl}. Adjust within ±3° and fire again!`, 'state-warn', false);
       }
     }
 
@@ -2281,49 +2245,58 @@ html[data-lab-theme="light"] #indianConnText {
     }
 
     /* =====================================================================
-       8. KEYBOARD SHORTCUTS FOR 2-PLAYER LAPTOP DUELS
+       8. PLAYER KEYBOARD SHORTCUTS
     ===================================================================== */
+    const SHORTCUT_KEYS = { tugofwar: [' '], cannon: ['a', 'd', ' '], heartbeat: ['a', 'd'], laser: ['a', 'd', ' '] };
     window.addEventListener('keydown', (e) => {
-      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.target instanceof Element && e.target.closest('input, button, select, textarea, a, [contenteditable]')) return;
       if (document.getElementById('conceptModal').classList.contains('open')) return;
       if (isAutoSolving) return;
       const k = e.key.toLowerCase();
+      if (!SHORTCUT_KEYS[activeLabId]?.includes(k)) return;
+      beginPlay();
 
       if (activeLabId === 'tugofwar') {
         if (k === ' ') { e.preventDefault(); tugBoost(1); }
-        if (k === 'enter' && !vsBot) { e.preventDefault(); tugBoost(2); }
       } else if (activeLabId === 'cannon') {
         if (k === 'a') { S.cannon.p1.ang = Math.max(15, S.cannon.p1.ang - 2); renderSplitControls(); }
         if (k === 'd') { S.cannon.p1.ang = Math.min(75, S.cannon.p1.ang + 2); renderSplitControls(); }
         if (k === ' ') { e.preventDefault(); fireDuelCannon(1); }
-        if (!vsBot) {
-          if (k === 'j') { S.cannon.p2.ang = Math.max(15, S.cannon.p2.ang - 2); renderSplitControls(); }
-          if (k === 'l') { S.cannon.p2.ang = Math.min(75, S.cannon.p2.ang + 2); renderSplitControls(); }
-          if (k === 'enter') { e.preventDefault(); fireDuelCannon(2); }
-        }
       } else if (activeLabId === 'heartbeat') {
         if (k === 'a') pumpHeart(1);
         if (k === 'd') breatheIn(1);
-        if (!vsBot && k === 'j') pumpHeart(2);
-        if (!vsBot && k === 'l') breatheIn(2);
       } else if (activeLabId === 'laser') {
         if (k === 'a') { S.laser.p1.ang = Math.max(5, S.laser.p1.ang - 3); renderSplitControls(); }
         if (k === 'd') { S.laser.p1.ang = Math.min(175, S.laser.p1.ang + 3); renderSplitControls(); }
         if (k === ' ') { e.preventDefault(); fireLaser(1); }
-        if (!vsBot) {
-          if (k === 'j') { S.laser.p2.ang = Math.max(5, S.laser.p2.ang - 3); renderSplitControls(); }
-          if (k === 'l') { S.laser.p2.ang = Math.min(175, S.laser.p2.ang + 3); renderSplitControls(); }
-          if (k === 'enter') { e.preventDefault(); fireLaser(2); }
-        }
       }
     });
 
     /* =====================================================================
-       9. FRIENDLY SMART AI BOT OPPONENT (WHEN VS BOT IS ON)
+       9. BOT OPPONENT
     ===================================================================== */
+    function beginPlay() {
+      const match = matchState[activeLabId];
+      if (match.started || match.winner || isAutoSolving) return;
+      match.started = true;
+      botTimer = 0;
+    }
+
+    for (const id of ['splitControls', 'sharedBar']) {
+      const controls = document.getElementById(id);
+      controls.addEventListener('click', (event) => {
+        if (event.target.closest('button:enabled')) beginPlay();
+      }, true);
+      controls.addEventListener('input', beginPlay, true);
+    }
+
+    function roundIsRunning() {
+      const match = matchState[activeLabId];
+      return match.started && !match.winner && !isAutoSolving
+        && !document.getElementById('conceptModal').classList.contains('open');
+    }
+
     function runBotTick() {
-      if (!vsBot || isAutoSolving || matchState[activeLabId].winner) return;
-      if (document.getElementById('conceptModal').classList.contains('open')) return;
 
       if (activeLabId === 'tugofwar') {
         const s1 = S.tugofwar.p1Pullers.reduce((a, b) => a + b, 0);
@@ -2337,9 +2310,9 @@ html[data-lab-theme="light"] #indianConnText {
       } else if (activeLabId === 'circuit') {
         const p2 = S.circuit.p2;
         if (p2.blown) { p2.blown = false; p2.v = 6; p2.r = 6; renderSplitControls(); return; }
-        const tgtV = Math.round(S.circuit.targetI * p2.r);
-        if (p2.v < tgtV) setCircuitVal(2, 'v', Math.min(24, p2.v + 2));
-        else if (p2.v > tgtV) setCircuitVal(2, 'v', Math.max(2, p2.v - 2));
+        const tgtV = Math.min(24, Math.max(2, Math.round(S.circuit.targetI * p2.r)));
+        if (p2.v < tgtV) setCircuitVal(2, 'v', Math.min(tgtV, p2.v + 2));
+        else if (p2.v > tgtV) setCircuitVal(2, 'v', Math.max(tgtV, p2.v - 2));
         else checkCircuitWin(2);
       } else if (activeLabId === 'phduel') {
         const p2 = S.phduel.p2, tgt = S.phduel.target.val;
@@ -2574,10 +2547,10 @@ html[data-lab-theme="light"] #indianConnText {
       ctx.beginPath(); ctx.moveTo(450, 12); ctx.lineTo(450, 338); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#eff6ff'; rr(ctx, 18, 12, 185, 28, 14); ctx.fill();
       ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`🔵 P1: ${titleLeft}`, 110, 30);
+      ctx.fillText(`🔵 You: ${titleLeft}`, 110, 30);
       ctx.fillStyle = '#fff1f2'; rr(ctx, 697, 12, 185, 28, 14); ctx.fill();
       ctx.fillStyle = '#e11d48';
-      ctx.fillText(`🔴 ${vsBot ? 'BOT' : 'P2'}: ${titleRight}`, 790, 30);
+      ctx.fillText(`🔴 Bot: ${titleRight}`, 790, 30);
     }
 
     function drawArena() {
@@ -2613,7 +2586,7 @@ html[data-lab-theme="light"] #indianConnText {
       const rawNet = f2 - f1;
       const effNet = Math.abs(rawNet) > t.friction ? rawNet - Math.sign(rawNet) * t.friction : 0;
 
-      if (!matchState.tugofwar.winner) {
+      if (!matchState.tugofwar.winner && (roundIsRunning() || isAutoSolving)) {
         t.ropeV = t.ropeV * 0.85 + effNet * 0.0045 * animSpeed;
         t.ropeX += t.ropeV;
         if (t.ropeX <= -155) awardRound(1, `Overpowered with ${Math.round(f1)}N Left Force!`);
@@ -2908,7 +2881,7 @@ html[data-lab-theme="light"] #indianConnText {
       const im = S.immune;
       drawSplitHeader(`Pops ${im.p1.pops}/${im.goal}`, `Pops ${im.p2.pops}/${im.goal}`);
 
-      if (!matchState.immune.winner && !isAutoSolving) {
+      if (roundIsRunning()) {
         im.spawnTimer += animSpeed;
         if (im.spawnTimer > 55) {
           im.spawnTimer = 0;
@@ -2977,7 +2950,7 @@ html[data-lab-theme="light"] #indianConnText {
         const st = pl === 1 ? hb.p1 : hb.p2;
         const laneY = pl === 1 ? 115 : 245;
 
-        if (!matchState.heartbeat.winner && !isAutoSolving) {
+        if (roundIsRunning()) {
           st.bpm = Math.max(70, st.bpm - 0.14 * animSpeed);
           st.o2 = Math.max(75, st.o2 - 0.055 * animSpeed);
           st.fatigue = Math.max(0, st.fatigue - 0.12 * animSpeed);
@@ -3016,7 +2989,7 @@ html[data-lab-theme="light"] #indianConnText {
         const eff = v => Math.max(0, 1 - Math.abs(v - 80) / 80);
         const rate = eff(st.sun) * eff(st.water) * eff(st.co2);
 
-        if (!matchState.photo.winner && !isAutoSolving) {
+        if (roundIsRunning()) {
           st.height = Math.min(100, st.height + rate * 0.22 * animSpeed);
           if (st.height >= 100) awardRound(pl, 'Hit the Photosynthesis sweet spot and bloomed at 100 cm!');
         }
@@ -3196,7 +3169,11 @@ html[data-lab-theme="light"] #indianConnText {
       document.getElementById('modalNextBtn').textContent = modalStep === 2 ? 'Start Match 🚀' : 'Next →';
     }
     function stepConcept(dir) {
-      if (dir > 0 && modalStep === 2) { closeConceptModal(); return; }
+      if (dir > 0 && modalStep === 2) {
+        closeConceptModal();
+        beginPlay();
+        return;
+      }
       modalStep = Math.max(0, Math.min(2, modalStep + dir));
       renderConceptStep();
       speakCurrentConcept();
@@ -3218,8 +3195,10 @@ html[data-lab-theme="light"] #indianConnText {
 
     function mainLoop() {
       animT += 0.03 * animSpeed;
-      botTimer++;
-      if (botTimer >= 42) { botTimer = 0; runBotTick(); }
+      if (roundIsRunning() && ++botTimer >= 42) {
+        botTimer = 0;
+        runBotTick();
+      }
       drawArena();
       if (document.getElementById('conceptModal').classList.contains('open')) drawMiniConcept();
       requestAnimationFrame(mainLoop);
@@ -3232,7 +3211,7 @@ html[data-lab-theme="light"] #indianConnText {
       const el = document.getElementById('liveStateSummary');
       const lab = LABS.find(l => l.id === activeLabId);
       const m = matchState[activeLabId];
-      el.textContent = `Live: ${lab.short} • P1:${m.p1} vs ${vsBot ? 'Bot' : 'P2'}:${m.p2} (Rd ${m.round})`;
+      el.textContent = `Live: ${lab.short} • You: ${m.p1} vs Bot: ${m.p2} (Rd ${m.round})`;
     }
 
     function updateQuickChips() {
