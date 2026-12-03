@@ -25,6 +25,8 @@ export interface ClassroomDirs {
 }
 
 const DEFAULT_VOICE = "malar";
+const FOUNDATION_ENGLISH = ["kani", "maya", "ravi2", "arul"] as const;
+const FOUNDATION_FALLBACK = "kani";
 const names = (d?: string) => (d && existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".json")) : []);
 /** cheap "did anything change?" mark: file names with size and time, for the three content folders */
 const mtimeOf = (p: string) => { try { const st = statSync(p); return `${st.size}:${Math.floor(st.mtimeMs)}`; } catch { return "gone"; } };
@@ -84,24 +86,26 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
   };
   const currentStamp = throttled(() => stampOf(dirs));
   const load = () => { const s = currentStamp(); if (s !== stamp) build(s); return cache; };
-  const pairedAudio = (voice: string, text: { en?: string; ta?: string; hi?: string } | undefined): ReturnType<AudioStore["refs"]> => {
+  const pairedAudio = (voice: string, text: { en?: string; ta?: string; hi?: string } | undefined, foundationEnglish?: string): ReturnType<AudioStore["refs"]> => {
     if (!audio || !text) return undefined;
     const direct = audio.refs(voice, text);
     // Pair natural Tamil/Hindi voices (valluvar/divya/swara/madhur) with natural English counterparts (arul/kani) so bilingual translation works seamlessly.
     const enPref = (voice === "valluvar" || voice === "madhur") ? "arul" : (voice === "divya" || voice === "swara") ? "kani" : voice;
     const taPref = voice === "arul" ? "valluvar" : voice === "kani" ? (perf().defaultTamilVoice || "divya") : (perf().defaultTamilVoice || "valluvar");
     const hiPref = voice === "arul" ? "madhur" : voice === "kani" ? (perf().defaultHindiVoice || "swara") : (perf().defaultHindiVoice || "swara");
-    const en = direct?.en ?? audio.refs(enPref, { en: text.en })?.en ?? audio.refsPreferred?.(enPref, { en: text.en })?.en;
+    const en = foundationEnglish
+      ? audio.ref(foundationEnglish, "en", text.en) ?? audio.ref("kani", "en", text.en) ?? audio.ref("maya", "en", text.en)
+      : direct?.en ?? audio.refs(enPref, { en: text.en })?.en ?? audio.refsPreferred?.(enPref, { en: text.en })?.en;
     const ta = direct?.ta ?? audio.refs(taPref, { ta: text.ta })?.ta ?? audio.refsPreferred?.(taPref, { ta: text.ta })?.ta;
     const hi = direct?.hi ?? audio.refs(hiPref, { hi: text.hi })?.hi ?? audio.refsPreferred?.(hiPref, { hi: text.hi })?.hi;
     return en || ta || hi ? { ...(en ? { en } : {}), ...(ta ? { ta } : {}), ...(hi ? { hi } : {}) } : undefined;
   };
-  const withAudio = (l: ClassroomLesson, voice: string): PublicClassroom => ({
+  const withAudio = (l: ClassroomLesson, voice: string, english: string): PublicClassroom => ({
     ...l,
     steps: l.steps.map((st) => ({
       ...st,
-      audio: pairedAudio(voice, st.narration),
-      checkAudio: st.check ? { stem: pairedAudio(voice, st.check.stem), explanation: pairedAudio(voice, st.check.explanation) } : undefined,
+      audio: pairedAudio(voice, st.narration, english),
+      checkAudio: st.check ? { stem: pairedAudio(voice, st.check.stem, english), explanation: pairedAudio(voice, st.check.explanation, english) } : undefined,
     })),
   });
   return {
@@ -119,20 +123,24 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
       load();
       const l = byKey.get(key({ board, classLevel, subject, chapter, topic }));
       if (!l) return null;
-      const minReady = Math.max(1, Math.ceil(l.steps.length * 0.7));
-      const ready: string[] = [];
       const voicesReadyByLanguage = { en: [] as string[], ta: [] as string[], hi: [] as string[] };
-      for (const teacher of audio?.teachers() ?? []) {
-        if (audio?.hasVoice && !audio.hasVoice(teacher.id)) continue;
-        const clips = l.steps.map(st => audio?.refs(teacher.id, st.narration));
-        if (clips.filter(Boolean).length >= minReady) ready.push(teacher.id);
-        for (const lang of teacher.langs) {
-          if (clips.some(clip => clip?.[lang])) voicesReadyByLanguage[lang].push(teacher.id);
+      const englishSteps = l.steps.filter(step => step.narration.en.trim());
+      for (const teacher of FOUNDATION_ENGLISH) {
+        if (englishSteps.length && englishSteps.every(step => audio?.ref(teacher, "en", step.narration.en))) {
+          voicesReadyByLanguage.en.push(teacher);
         }
       }
-      const pref = perf().defaultAudioVoice || "maya";
-      const use = voice && Object.values(voicesReadyByLanguage).some(ids => ids.includes(voice)) ? voice : (([...new Set([pref, "maya", "kani", "priya2", DEFAULT_VOICE])].find((v) => ready.includes(v)) ?? ready[0]) ?? DEFAULT_VOICE);
-      return { ...withAudio(l, use), voicesReady: ready, voicesReadyByLanguage, voiceUsed: use };
+      for (const teacher of audio?.teachers() ?? []) {
+        for (const lang of teacher.langs) {
+          if (lang === "en") continue;
+          if (l.steps.some(step => audio?.ref(teacher.id, lang, step.narration[lang]))) voicesReadyByLanguage[lang].push(teacher.id);
+        }
+      }
+      const englishDefault = voicesReadyByLanguage.en.includes("maya") ? "maya" : FOUNDATION_FALLBACK;
+      const english = voice && voicesReadyByLanguage.en.includes(voice) ? voice : englishDefault;
+      const use = voice && (voicesReadyByLanguage.ta.includes(voice) || voicesReadyByLanguage.hi.includes(voice)) ? voice : english;
+      const voicesReady = [...new Set(Object.values(voicesReadyByLanguage).flat())];
+      return { ...withAudio(l, use, english), voicesReady, voicesReadyByLanguage, voiceUsed: use };
     },
     attachModel3Audio(lesson: Model3Lesson, voice?: string): Model3Lesson {
       if (!audio) return lesson;

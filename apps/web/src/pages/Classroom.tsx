@@ -167,7 +167,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
   const secondaryLang: "en" | "ta" | "hi" | null = related ? null : (langMode === "ta-en" || langMode === "hi-en") ? "en" : langMode === "both" ? "ta" : null;
   const recordedVoices = lessonIn.voicesReadyByLanguage?.[narrationLang] ?? lessonIn.voicesReady ?? [];
   const onlyRecorded = s.get("classroom.voicePicker.onlyRecorded") !== false;
-  const pickable = voices.filter(v => v.langs.includes(narrationLang) && (!onlyRecorded || recordedVoices.includes(v.id)));
+  const pickable = voices.filter(v => v.langs.includes(narrationLang) && ((narrationLang !== "en" && !onlyRecorded) || recordedVoices.includes(v.id)));
 
   const cur = lesson.steps[step]!;
   const text = cur.narration[narrationLang] ?? cur.narration.en;
