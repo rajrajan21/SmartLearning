@@ -96,6 +96,7 @@ describe("tier 2 screens", () => {
     expect(readNotebook()["w1"]?.href).toBe("/cbse/3/evs/water/saving-water/learn");
     cleanup();
     mount("/notebook");
+    fireEvent.click(await screen.findByRole("tab", { name: /Saved & Learned/ }));
     expect(await screen.findByRole("link", { name: /Saving water/ })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Remove from notebook/ }));
     expect(await screen.findByText(/Nothing saved yet/)).toBeTruthy();
