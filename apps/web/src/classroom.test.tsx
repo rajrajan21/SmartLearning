@@ -179,7 +179,7 @@ describe("classroom", () => {
   it("combines Classroom filters and restores results when cleared", async () => {
     mount("/classroom");
     await screen.findByText("Halves and quarters");
-    fireEvent.click(within(screen.getByRole("group", { name: "Class" })).getByRole("button", { name: "3", exact: true }));
+    fireEvent.click(within(screen.getByRole("group", { name: "Class" })).getByRole("button", { name: "3" }));
     fireEvent.change(screen.getByRole("combobox", { name: "Subject" }), { target: { value: "maths" } });
     const search = screen.getByRole("searchbox", { name: "Find a Classroom lesson" });
     fireEvent.change(search, { target: { value: "fair share" } });
