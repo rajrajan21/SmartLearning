@@ -66,7 +66,6 @@ export async function importReviewed({ dir, values = {}, initial = false, fetche
   const max = initial ? 11 : Math.min(500, Math.max(1, consider("library.job.perRun", 11)));
   const perSite = Math.max(0, consider("library.job.perSiteMax", 0));
   const bands = parseList(values["library.job.ageBands"]);
-  const langs = parseList(values["library.job.languages"]);
   const disabled = parseList(values["library.job.disabledSites"]);
   const include = parseList(values["library.job.onlyTags"]);
   const exclude = parseList(values["library.job.skipTags"]);

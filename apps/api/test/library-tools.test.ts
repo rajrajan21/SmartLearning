@@ -96,18 +96,18 @@ describe("library tool: a harvest run", () => {
     const { cfg, statePath } = setup();
     const cands = [cand(1), cand(2, { licence: lic("nd") }), cand(3, { licence: lic("by-nc") }), cand(4, { language: "fr" }), cand(5), cand(6, { bytes: 99_000_000 }), cand(7), cand(8), cand(9)];
     const adapters = { fake: { id: "fake", async *candidates({ cursor }: { cursor: { i?: number } }) { for (let i = cursor.i ?? 0; i < cands.length; i++) { cursor.i = i + 1; yield cands[i]; } } } };
-    const r1 = await runHarvest({ cfg, sites, adapters, fetchImpl: fakeFetch(), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath });
+    const r1 = await runHarvest({ cfg, sites, adapters, fetchImpl: fakeFetch(), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath });
     expect(r1.added.map((b: { title: string }) => b.title)).toEqual(["Story 1", "Story 5", "Story 7"]);
     expect(r1.stoppedBecause).toMatch(/reached 3/);
     const cat = JSON.parse(readFileSync(cfg.catalog, "utf8"));
     expect(cat.books).toHaveLength(3);
     expect(cat.books[0]).toMatchObject({ id: "fake-b1", language: "en", ageBand: "4-6", ageSource: "source", licence: { code: "by" }, source: { site: "fake" } });
     expect(existsSync(join(cfg.libraryDir, "pdf", "fake-b1.pdf"))).toBe(true);
-    const r2 = await runHarvest({ cfg, sites, adapters, fetchImpl: fakeFetch(), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath });
+    const r2 = await runHarvest({ cfg, sites, adapters, fetchImpl: fakeFetch(), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath });
     expect(r2.added.map((b: { title: string }) => b.title)).toEqual(["Story 8", "Story 9"]);
     expect(r2.sitesDone).toEqual(["fake"]);
     // a finished site rests; nothing is fetched again
-    const r3 = await runHarvest({ cfg, sites, adapters, fetchImpl: fakeFetch(), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath });
+    const r3 = await runHarvest({ cfg, sites, adapters, fetchImpl: fakeFetch(), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath });
     expect(r3.added).toHaveLength(0);
     expect(JSON.parse(readFileSync(cfg.catalog, "utf8")).books).toHaveLength(5);
   });
@@ -115,7 +115,7 @@ describe("library tool: a harvest run", () => {
     const { cfg, statePath } = setup({ perRun: 20, skipTags: "horror", onlyTags: "", ageBands: "4-6" });
     const cands = [cand(1), cand(2, { pdfUrl: "https://fake.test/1.pdf" }) /* same bytes as 1 */, cand(3, { subjects: ["horror stories"] }), cand(4, { subjects: ["young adult"] }), cand(5, { pdfUrl: "https://fake.test/html.pdf" })];
     const f = (async (url: string) => (url.includes("html") ? new Response("<html>login</html>", { status: 200 }) : fakeFetch()(url))) as unknown as typeof fetch;
-    const r = await runHarvest({ cfg, sites, adapters: { fake: adapterOf(cands) }, fetchImpl: f, tools: noTools, log: () => {}, pauseFn: async () => {}, statePath });
+    const r = await runHarvest({ cfg, sites, adapters: { fake: adapterOf(cands) }, fetchImpl: f, tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath });
     expect(r.added.map((b: { title: string }) => b.title)).toEqual(["Story 1"]);
     expect(existsSync(join(cfg.libraryDir, "pdf", "fake-b4.pdf"))).toBe(false); // wrong age: removed again
     expect(existsSync(join(cfg.libraryDir, "pdf", "fake-b5.pdf"))).toBe(false);
@@ -123,24 +123,32 @@ describe("library tool: a harvest run", () => {
   it("stops at the space cap, respects the per-site limit and the blocklist, and moves on when blocked", async () => {
     const full = setup({ maxGB: 1 });
     mkdirSync(join(full.cfg.libraryDir, "pdf"), { recursive: true });
-    const r0 = await runHarvest({ cfg: { ...full.cfg, maxGB: 0.000001 }, sites, adapters: { fake: adapterOf([cand(1)]) }, fetchImpl: fakeFetch(), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath: full.statePath });
+    const r0 = await runHarvest({ cfg: { ...full.cfg, maxGB: 0.000001 }, sites, adapters: { fake: adapterOf([cand(1)]) }, fetchImpl: fakeFetch(), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath: full.statePath });
     expect(r0.added).toHaveLength(1); // room for the first (cap is checked before each book)
-    const r00 = await runHarvest({ cfg: { ...full.cfg, maxGB: 0.000001 }, sites: [{ ...sites[0], id: "fake" }], adapters: { fake: adapterOf([cand(2)]) }, fetchImpl: fakeFetch(), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath: full.statePath });
+    const r00 = await runHarvest({ cfg: { ...full.cfg, maxGB: 0.000001 }, sites: [{ ...sites[0], id: "fake" }], adapters: { fake: adapterOf([cand(2)]) }, fetchImpl: fakeFetch(), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath: full.statePath });
     expect(r00.stoppedBecause).toMatch(/space cap/);
 
     const lim = setup({ perSiteMax: 1, perRun: 5 });
     const two = [{ id: "fake", name: "A", status: "ready" }, { id: "other", name: "B", status: "ready" }];
-    const r1 = await runHarvest({ cfg: lim.cfg, sites: two, adapters: { fake: adapterOf([cand(1), cand(2)]), other: { id: "other", async *candidates() { yield cand(3); yield cand(4); } } }, fetchImpl: fakeFetch(), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath: lim.statePath });
+    const r1 = await runHarvest({ cfg: lim.cfg, sites: two, adapters: { fake: adapterOf([cand(1), cand(2)]), other: { id: "other", async *candidates() { yield cand(3); yield cand(4); } } }, fetchImpl: fakeFetch(), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath: lim.statePath });
     expect(r1.added.map((b: { site: string }) => b.site)).toEqual(["fake", "other"]);
 
     const blk = setup({ perRun: 5 });
     writeFileSync(join(blk.dir, "x"), "");
-    const r2 = await runHarvest({ cfg: blk.cfg, sites: two, adapters: { fake: adapterOf([cand(1), cand(2)]), other: { id: "other", async *candidates() { yield cand(3); } } }, fetchImpl: fakeFetch(["https://fake.test/1.pdf"]), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath: blk.statePath });
+    const r2 = await runHarvest({ cfg: blk.cfg, sites: two, adapters: { fake: adapterOf([cand(1), cand(2)]), other: { id: "other", async *candidates() { yield cand(3); } } }, fetchImpl: fakeFetch(["https://fake.test/1.pdf"]), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath: blk.statePath });
     expect(r2.blocked).toEqual(["fake"]);
     expect(r2.added.map((b: { site: string }) => b.site)).toEqual(["other"]);
     // a blocked site is left alone for a while
-    const r3 = await runHarvest({ cfg: blk.cfg, sites: two, adapters: { fake: adapterOf([cand(2)]), other: { id: "other", async *candidates() { yield cand(3); } } }, fetchImpl: fakeFetch(), tools: noTools, log: () => {}, pauseFn: async () => {}, statePath: blk.statePath });
+    const r3 = await runHarvest({ cfg: blk.cfg, sites: two, adapters: { fake: adapterOf([cand(2)]), other: { id: "other", async *candidates() { yield cand(3); } } }, fetchImpl: fakeFetch(), tools: noTools, detectLanguage: () => "en", log: () => {}, pauseFn: async () => {}, statePath: blk.statePath });
     expect(r3.blocked).toEqual(["fake"]);
+  });
+  it("holds a mislabeled edition when the PDF cannot be verified as English", async () => {
+    const { cfg, statePath } = setup();
+    const adapters = { fake: adapterOf([cand(1), cand(2)]) };
+    const detectLanguage = (_path: string, title: string) => title === "Story 1" ? "other" : "en";
+    const result = await runHarvest({ cfg, sites, adapters, fetchImpl: fakeFetch(), tools: noTools, detectLanguage, log: () => {}, pauseFn: async () => {}, statePath });
+    expect(result.added.map((b: { title: string }) => b.title)).toEqual(["Story 2"]);
+    expect(existsSync(join(cfg.libraryDir, "pdf", "fake-b1.pdf"))).toBe(false);
   });
   it("Admin commands reset a site and are used once", () => {
     const { cfg } = setup();

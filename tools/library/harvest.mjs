@@ -8,7 +8,7 @@ import { ADAPTERS } from "./adapters/index.mjs";
 import { AGE_BANDS, Blocked, GB, HERE, ROOT, TooBig, ageBand, bookId, capBytes, compressPdf, dirBytes, download, jitter, langCode, licenceAllowed, loadConfig, looksLikePdf, makeCover, pageCount, parseList, pdfTools, readJson, sha256, sleep, writeJsonAtomic } from "./lib.mjs";
 
 
-export async function runHarvest({ cfg, sites, adapters = ADAPTERS, fetchImpl = fetch, tools = pdfTools(), log = console.log, pauseFn = sleep, now = () => new Date(), statePath = join(HERE, "state", "state.json") }) {
+export async function runHarvest({ cfg, sites, adapters = ADAPTERS, fetchImpl = fetch, tools = pdfTools(), detectLanguage = bookLanguage, log = console.log, pauseFn = sleep, now = () => new Date(), statePath = join(HERE, "state", "state.json") }) {
   const result = { added: [], skipped: 0, blocked: [], sitesDone: [], stoppedBecause: "", sites: {} };
   const files = cfg.libraryDir;
   const catalog = readJson(cfg.catalog, { version: 1, books: [] });
@@ -80,7 +80,7 @@ export async function runHarvest({ cfg, sites, adapters = ADAPTERS, fetchImpl = 
         try {
           await download(c.pdfUrl, raw, { maxBytes, fetchImpl });
           if (!looksLikePdf(raw)) { skip("not a pdf"); continue; }
-          if (bookLanguage(raw, c.title) !== "en") { skip("English text could not be verified"); continue; }
+          if (detectLanguage(raw, c.title) !== "en") { skip("English text could not be verified"); continue; }
           const digest = sha256(raw);
           if (hashes.has(digest)) { skip("duplicate file"); continue; }
           const packed = compressPdf(raw, out, tools);
