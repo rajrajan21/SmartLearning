@@ -34,7 +34,7 @@ it("shows prose whole, finishes formulas on narration end, and keeps future line
   ];
   const { hook } = memoryLocation({ path: "/", static: true });
   try {
-    const { container } = render(<Router hook={hook}><SettingsProvider override={{}}>
+    const { container } = render(<Router hook={hook}><SettingsProvider override={{"classroom.model3.navigation": "menus"}}>
       <TextbookPlayer lesson={lesson} back="/" review={{ questions: null }} />
     </SettingsProvider></Router>);
     fireEvent.click(screen.getByRole("button", { name: /play$/i }));
@@ -58,4 +58,43 @@ it("uses magnetic visuals or the magnet exercise throughout Exploring Magnets", 
     expect(step.visual?.kind).not.toBe("circuit");
     if (step.kind === "interactive-lab") expect(step.labType).toBe("magnet-prediction");
   }
+});
+
+it("opens Contents on first Play and resumes when it closes", () => {
+  const showModal = vi.fn(function (this: HTMLDialogElement) { this.open = true; });
+  const close = vi.fn(function (this: HTMLDialogElement) {
+    if (!this.open) return;
+    this.open = false;
+    this.dispatchEvent(new Event("close"));
+  });
+  const lesson = Model3Lesson.parse(magnets);
+  const { hook } = memoryLocation({ path: "/", static: true });
+  const { container } = render(<Router hook={hook}><SettingsProvider override={{}}>
+    <TextbookPlayer lesson={lesson} back="/" review={{ questions: null }} />
+  </SettingsProvider></Router>);
+  const drawer = container.querySelector("dialog")!;
+  drawer.showModal = showModal;
+  drawer.close = close;
+  fireEvent.click(screen.getByRole("button", { name: /play$/i }));
+  expect(drawer.open).toBe(true);
+  expect(screen.getByRole("dialog", { name: "Lesson contents" })).toBe(drawer);
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(drawer.open).toBe(false);
+  fireEvent.click(screen.getByRole("button", { name: /pause$/i }));
+  fireEvent.click(screen.getByRole("button", { name: /play$/i }));
+  expect(showModal).toHaveBeenCalledTimes(1);
+});
+
+it("uses the section and step menus when selected in Admin", () => {
+  const lesson = Model3Lesson.parse(magnets);
+  lesson.levels["1"][0]!.section = "example";
+  lesson.levels["1"][0]!.sectionTitle = "Example section";
+  const { hook } = memoryLocation({ path: "/", static: true });
+  render(<Router hook={hook}><SettingsProvider override={{"classroom.model3.navigation": "menus"}}>
+    <TextbookPlayer lesson={lesson} back="/" review={{ questions: null }} />
+  </SettingsProvider></Router>);
+  expect(screen.getByRole("combobox", { name: "Section" })).toBeTruthy();
+  const steps = screen.getByRole("combobox", { name: "Step" }) as HTMLSelectElement;
+  fireEvent.change(steps, { target: { value: "1" } });
+  expect(steps.value).toBe("1");
 });

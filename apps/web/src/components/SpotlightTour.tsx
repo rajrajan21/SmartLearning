@@ -81,6 +81,7 @@ function measureTarget(el: HTMLElement): Rect | null {
 
 export function usePageTour(config: PageTourConfig | null) {
   const ctx = useContext(SpotlightContext);
+  const { register, unregister } = ctx ?? {};
   const idRef = useRef(`pt-${Math.random().toString(36).slice(2)}`);
   const key = config
     ? [
@@ -94,16 +95,16 @@ export function usePageTour(config: PageTourConfig | null) {
   latest.current = config;
 
   useEffect(() => {
-    if (!ctx) return;
+    if (!register || !unregister) return;
     const id = idRef.current;
     if (!latest.current) {
-      ctx.unregister(id);
+      unregister(id);
       return;
     }
-    ctx.register(id, latest.current);
-    return () => ctx.unregister(id);
+    register(id, latest.current);
+    return () => unregister(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ctx, key]);
+  }, [register, unregister, key]);
 }
 
 export function SpotlightProvider({ children, board = "CBSE" }: { children: ReactNode; board?: string }) {
@@ -222,6 +223,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
 
   // Reset overlays when switching pages
   useEffect(() => {
+    if (playback.current) return;
     setOpen(false);
     setHelpOpen(false);
     setStepIndex(0);
