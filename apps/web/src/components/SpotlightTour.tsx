@@ -15,11 +15,13 @@ import {
   type TourPageType,
   type TourStep,
 } from "../lib/spotlightTour";
+import { claimPlaybackTour, playbackSteps, playbackTourEvent, type PlaybackTourRequest } from "../lib/lessonPlaybackTour";
 import "./spotlight-tour.css";
 
 export interface PageTourConfig {
   pageType: TourPageType;
   tourActive?: boolean;
+  autoOnEntry?: boolean;
   steps?: TourStep[];
   quickJumps?: HelpQuickJump[];
 }
@@ -115,6 +117,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
   const [rect, setRect] = useState<Rect | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
+  const playback = useRef<PlaybackTourRequest | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLDivElement>(null);
 
@@ -152,13 +155,16 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
 
   const closeTour = useCallback(
     (persist: boolean) => {
-      if (persist && pageType) {
+      const request = playback.current;
+      playback.current = null;
+      if (!request && persist && pageType) {
         markTourDismissed(pageType);
       }
       setOpen(false);
       setStepIndex(0);
       setResolved([]);
       setRect(null);
+      if (request && !request.signal.aborted) request.resume();
     },
     [pageType],
   );
@@ -197,6 +203,23 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
     launchTour(false);
   }, [launchTour]);
 
+  useEffect(() => {
+    function handle(event: Event) {
+      const request = (event as CustomEvent<PlaybackTourRequest>).detail;
+      if (!tourEnabled || s.get("ux.spotlightTour.pages.lesson") === false || maintenance || isPreview) return;
+      const found = resolveSteps(playbackSteps).filter(({el}) => el.getClientRects().length > 0);
+      if (!found.length || (!request.manual && (!autoOpen || !claimPlaybackTour(request.profile, Number(s.get("ux.spotlightTour.playbackPerDay") ?? 1))))) return;
+      event.preventDefault();
+      playback.current = request;
+      request.signal.addEventListener("abort", () => {
+        if (playback.current === request) { playback.current = null; setOpen(false); }
+      }, { once: true });
+      setHelpOpen(false); setResolved(found); setStepIndex(0); setOpen(true);
+    }
+    window.addEventListener(playbackTourEvent, handle);
+    return () => window.removeEventListener(playbackTourEvent, handle);
+  }, [tourEnabled, autoOpen, maintenance, isPreview, s]);
+
   // Reset overlays when switching pages
   useEffect(() => {
     setOpen(false);
@@ -206,7 +229,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
 
   // Smart first-visit auto-open with anti-fatigue rules
   useEffect(() => {
-    if (!pageType || !tourActive || open) return;
+    if (!pageType || !tourActive || open || activeEntry?.autoOnEntry === false) return;
     if (
       !canAutoOpenTour({
         pageType,
@@ -239,7 +262,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
       main?.removeEventListener("click", cancel);
       window.removeEventListener("keydown", cancel);
     };
-  }, [autoDelayMs, autoOpen, isPreview, launchTour, maintenance, maxAuto, open, pageEnabled, pageType, tourActive, tourEnabled]);
+  }, [activeEntry?.autoOnEntry, autoDelayMs, autoOpen, isPreview, launchTour, maintenance, maxAuto, open, pageEnabled, pageType, tourActive, tourEnabled]);
 
   // Measure target rect & scroll smoothly into view on step change
   const current = resolved[stepIndex];
@@ -278,6 +301,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === " " && playback.current && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); e.stopPropagation(); return; }
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();

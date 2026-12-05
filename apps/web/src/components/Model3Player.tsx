@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import type { Model3Lesson, Model3Step } from "@studysmart/shared";
+import { useLessonPlaybackTour } from "../lib/lessonPlaybackTour";
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
 import { isCbseClassSix } from "../lib/classroom";
@@ -170,8 +171,30 @@ export function TextbookPlayer({
   const [done, setDone] = useState(false);
   const [lightBoard, setLightBoard] = useState(s.get("classroom.model3.darkBoard") === false);
   const [wide, setWide] = useState(false);
-  const [showTour, setShowTour] = useState(false);
-  const [tourIdx, setTourIdx] = useState(0);
+  const showPlaybackTour = useLessonPlaybackTour();
+  const drawerLayout = s.get<string>("classroom.model3.navigation") !== "menus";
+  const drawer = useRef<HTMLDialogElement>(null);
+  const firstPlay = useRef(true);
+  const resumeOnClose = useRef(false);
+  useEffect(() => {
+    firstPlay.current = true;
+    resumeOnClose.current = false;
+    drawer.current?.close();
+  }, [lesson]);
+  function playLesson() {
+    showPlaybackTour(() => {
+      setDone(false);
+      if (drawerLayout && firstPlay.current && drawer.current) {
+        firstPlay.current = false;
+        resumeOnClose.current = true;
+        drawer.current.showModal();
+      } else {
+        firstPlay.current = false;
+        setPlaying(true);
+      }
+    });
+  }
+
   const defaultSpeed = Number(s.get<number>("classroom.model3.defaultSpeed")) || 0.78;
   const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v3")) || defaultSpeed);
   const [speedSaved, setSpeedSaved] = useState(false);
@@ -386,7 +409,7 @@ export function TextbookPlayer({
         <div className="m3-top-left">
           <Link href={back} className="m3-back">{review ? "← Pilot chapters" : (backLabel ?? "← Topic")}</Link>
           <span className="m3-crumb">{lesson.board.toUpperCase()} Class {lesson.classLevel} · {lesson.subject}</span>
-          <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
+          <div data-playback-tour="model" className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
             {onSwitchModel1 && <button type="button" className="m3-mode-btn" disabled={foundationLoading} onClick={() => { stopSpeech(); setPlaying(false); onSwitchModel1(); }}>
               {foundationLoading ? "Loading Foundation…" : foundationUnavailable ? "Retry Foundation" : "📚 Foundation"}
             </button>}
@@ -448,7 +471,7 @@ export function TextbookPlayer({
                 }
               });
             }
-            if (allSections.length === 0) return null;
+
             const jumpSection = (sec: typeof allSections[number] | null) => {
               stopSpeech();
               const targetLvl: LevelKey = sec ? sec.level : "1";
@@ -466,38 +489,51 @@ export function TextbookPlayer({
                 window.history.replaceState({}, "", u.pathname + u.search);
               }
             };
+            const selectStep = (idx: number) => {
+              resumeOnClose.current = false;
+              drawer.current?.close();
+              jumpTo(idx, 0, true);
+            };
+            const selectSection = (id: string) => {
+              resumeOnClose.current = false;
+              drawer.current?.close();
+              jumpSection(allSections.find(sec => sec.section === id) ?? null);
+            };
+            if (!drawerLayout) return (
+              <nav className="m3-contents-bar" aria-label="Lesson navigation">
+                {allSections.length > 0 && <label>Section <select value={step.section ?? ""} onChange={e => selectSection(e.target.value)}>
+                  <option value="">Whole Chapter</option>
+                  {allSections.map(sec => <option key={sec.section} value={sec.section}>{sec.title}</option>)}
+                </select></label>}
+                <label>Step <select value={stepIdx} onChange={e => selectStep(Number(e.target.value))}>
+                  {steps.map((st, idx) => <option key={st.id} value={idx}>{st.pill}</option>)}
+                </select></label>
+              </nav>
+            );
             return (
-              <nav className="m3-phases m3-sections-nav" aria-label="NCERT Textbook Sections" style={{ marginBottom: "0.45rem" }}>
-                <button
-                  type="button"
-                  className={`m3-phase-pill${level === "1" && stepIdx === 0 ? " active" : ""}`}
-                  onClick={() => jumpSection(null)}
-                >
-                  📖 Whole Chapter
-                </button>
-                {allSections.map((sec) => (
-                  <button
-                    key={sec.section}
-                    type="button"
-                    className={`m3-phase-pill${step.section === sec.section ? " active" : ""}`}
-                    onClick={() => jumpSection(sec)}
-                    title={sec.title}
-                  >
-                    {sec.title}
-                  </button>
-                ))}
+              <nav className="m3-contents-bar" aria-label="Lesson navigation">
+                <button className="btn ghost" type="button" aria-haspopup="dialog" onClick={() => {
+                  resumeOnClose.current = playing;
+                  if (playing) { stopSpeech(); setPlaying(false); }
+                  drawer.current?.showModal();
+                }}>☰ Contents</button>
+                <span>{step.pill} · Step {stepIdx + 1} of {steps.length}</span>
+                <dialog ref={drawer} className="m3-contents-drawer" aria-label="Lesson contents" onClose={() => {
+                  if (resumeOnClose.current) setPlaying(true);
+                  resumeOnClose.current = false;
+                }}>
+                  <header><h2>Contents</h2><button type="button" className="btn ghost" onClick={() => drawer.current?.close()}>Close</button></header>
+                  {allSections.length > 0 && <section><h3>Sections</h3>
+                    <button type="button" onClick={() => selectSection("")}>Whole Chapter</button>
+                    {allSections.map(sec => <button type="button" key={sec.section} aria-current={sec.section === step.section || undefined} onClick={() => selectSection(sec.section)}>{sec.title}</button>)}
+                  </section>}
+                  <section><h3>Level {level} steps</h3>
+                    {steps.map((st, idx) => <button type="button" key={st.id} aria-current={idx === stepIdx ? "step" : undefined} onClick={() => selectStep(idx)}>{st.pill}</button>)}
+                  </section>
+                </dialog>
               </nav>
             );
           })()}
-
-          <nav className="m3-phases" aria-label="Lesson steps">
-            {steps.map((st, idx) => (
-              <button key={st.id} type="button" className={`m3-phase-pill${idx === stepIdx ? " active" : idx < stepIdx ? " done" : ""}`} onClick={() => jumpTo(idx, 0, true)}>
-                {idx < stepIdx ? "✓ " : ""}{st.pill}
-              </button>
-            ))}
-          </nav>
-
           <div className="m3-stage-grid">
             <section className="m3-board-window" aria-label="Live Chalkboard">
               <div className="m3-window-bar">
@@ -508,8 +544,8 @@ export function TextbookPlayer({
                 </div>
                 <div className="m3-win-right">
                   <button type="button" className="m3-win-btn" onClick={() => jumpTo(stepIdx, 0, true)}>↺ Replay Chalk</button>
-                  <button type="button" className="m3-win-btn" onClick={() => setLightBoard((x) => !x)}>{lightBoard ? "🌙 Chalkboard" : "☀️ Light Board"}</button>
-                  <button type="button" className="m3-win-btn" onClick={() => setWide((x) => !x)}>{wide ? "⊟ Restore" : "⛶ Expand"}</button>
+                  <button type="button" className="m3-win-btn" data-playback-tour="theme" onClick={() => setLightBoard((x) => !x)}>{lightBoard ? "🌙 Chalkboard" : "☀️ Light Board"}</button>
+                  <button type="button" className="m3-win-btn" data-playback-tour="expand" onClick={() => setWide((x) => !x)}>{wide ? "⊟ Restore" : "⛶ Expand"}</button>
                 </div>
               </div>
 
@@ -604,7 +640,7 @@ export function TextbookPlayer({
           </div>
 
           <div className="m3-controls no-print">
-            <button type="button" className="btn" onClick={() => { if (playing) { stopSpeech(); setPlaying(false); } else { setDone(false); setPlaying(true); } }}>
+            <button type="button" className="btn" data-playback-tour="play" onClick={() => { if (playing) { stopSpeech(); setPlaying(false); } else { playLesson(); } }}>
               {playing ? "⏸ Pause" : "▶ Play"}
             </button>
             <button type="button" className="btn ghost" onClick={() => jumpTo(stepIdx, beatIdx, true)}>↺ Replay Beat</button>
@@ -612,7 +648,7 @@ export function TextbookPlayer({
             <button type="button" className="btn ghost" disabled={stepIdx + 1 >= steps.length} onClick={() => jumpTo(stepIdx + 1, 0, playing)}>Next →</button>
             <button type="button" className="btn ghost" onClick={() => jumpTo(0, 0, true)}>⟳ Restart</button>
             <label className="m3-ctrl">Speed
-              <select value={String(speed)} onChange={(e) => { setSpeed(Number(e.target.value)); setSpeedSaved(false); }}>
+              <select data-playback-tour="speed" value={String(speed)} onChange={(e) => { setSpeed(Number(e.target.value)); setSpeedSaved(false); }}>
                 <option value="0.7">0.7× Very Slow</option>
                 <option value="0.78">0.78× Calm Teacher</option>
                 <option value="0.85">0.85× Steady</option>
@@ -632,34 +668,21 @@ export function TextbookPlayer({
                 <option value="ta">Tamil Only</option>
               </select>
             </label>}
-            {classSixTextbook && recordedClip && <div className="m3-ctrl">
+            {classSixTextbook && recordedClip && <div data-playback-tour="teacher" className="m3-ctrl">
               Teacher <strong>{recordedTeacher}</strong>{mixedTamilRecording && <span>Tamil + English recording</span>}
             </div>}
             {tamilRecordingUnavailable && <span className="m3-ctrl" role="status">Tamil recording unavailable for this step</span>}
             {!classSixTamil && !(classSixTextbook && recordedClip) && voices.length > 0 && (
               <label className="m3-ctrl">{classSixTextbook ? "Browser voice (recording unavailable)" : "Teacher"}
-                <select value={voiceUri} onChange={(e) => { stopSpeech(); setVoiceUri(e.target.value); }}>
+                <select data-playback-tour="teacher" value={voiceUri} onChange={(e) => { stopSpeech(); setVoiceUri(e.target.value); }}>
                   {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
                 </select>
               </label>
             )}
             <button type="button" className="btn ghost" onClick={() => { stopSpeech(); setMute((m) => !m); }}>{mute ? "🔇 Voice Off" : "🔊 Voice On"}</button>
-            <button type="button" className="btn ghost m3-help-fab" title="Lesson Help Tour" onClick={() => { setShowTour((x) => !x); setTourIdx(0); }}>?</button>
+            <button type="button" className="btn ghost m3-help-fab" title="Lesson Help Tour" onClick={() => { stopSpeech(); setPlaying(false); showPlaybackTour(() => {}, true); }}>?</button>
           </div>
-          {showTour && (
-            <div className="m3-tour-pop no-print" role="dialog" aria-label="Classroom Quick Tour">
-              <strong>
-                {tourIdx === 0 && "1/4 · Step Pills & Timeline: Jump directly to any concept, worked example, or interactive lab."}
-                {tourIdx === 1 && "2/4 · Dark & Light Board: Switch between Chalkboard and Light Board anytime using the top-right board button."}
-                {tourIdx === 2 && "3/4 · Calm Pace & Sync: Default is 0.78× Calm Teacher. Adjust speed and click 'Set as default' to save."}
-                {tourIdx === 3 && "4/4 · Level 1 & Level 2: Master Core Concepts in Level 1, then switch to Level 2 Advanced + Practice & Chapter Test."}
-              </strong>
-              <div className="m3-tour-actions">
-                <button type="button" className="btn ghost" onClick={() => setTourIdx((i) => Math.max(0, i - 1))} disabled={tourIdx === 0}>Previous</button>
-                <button type="button" className="btn ghost" onClick={() => tourIdx < 3 ? setTourIdx((i) => i + 1) : setShowTour(false)}>{tourIdx < 3 ? "Next →" : "Done"}</button>
-              </div>
-            </div>
-          )}
+
         </>
       )}
     </div>

@@ -1,5 +1,6 @@
 import { AskTeacher } from "../components/AskTeacher";
 import { LessonCompletionHub, Timeline } from "../components/LessonFlow";
+import { useLessonPlaybackTour } from "../lib/lessonPlaybackTour";
 import { usePageTour } from "../components/SpotlightTour";
 import { setClassroomAudioPlaying, type HelpQuickJump } from "../lib/spotlightTour";
 import { ReportProblem } from "../components/ReportProblem";
@@ -319,7 +320,9 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
   useEffect(() => () => { run.current++; stopVoice(); clearTimer(); }, [stopVoice]);
 
   const frame = useRef<HTMLDivElement>(null);
-  const play = () => {
+  const showPlaybackTour = useLessonPlaybackTour();
+  const play = () => showPlaybackTour(startPlayback);
+  const startPlayback = () => {
     const view = frame.current;
     if (view && view.getBoundingClientRect().top < 0) view.scrollIntoView({ block: "start", behavior: "auto" });
     if (phase === "idle" || phase === "done") { begin(0); return; }
@@ -400,7 +403,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
     }
     return items;
   }, [topicHref, chapterHref, lang, nextHref, nextLabel, routeBoard, routeChapter, routeCls, routeSubject, s]);
-  usePageTour({ pageType: "lesson", tourActive: phase === "idle", quickJumps });
+  usePageTour({ pageType: "lesson", tourActive: phase === "idle", autoOnEntry: false, quickJumps });
   const sections = lesson.steps.reduce<{ name: string; first: number }[]>((acc, st, i) => { const n = st.section ?? ""; if (n && acc[acc.length - 1]?.name !== n) acc.push({ name: n, first: i }); return acc; }, []);
   const curSection = lesson.steps[step]?.section;
   const notes = useNotebook(), noteOn = s.get("notebook.enabled") === true;
@@ -430,7 +433,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
       <div className="lesson-title-row no-print">
         <h1>{s.name(related ? sample.title : lesson.title)}</h1>
         {hasTextbook && s.get("classroom.model3.enabled") !== false && !related && onSwitchTextbook && (
-          <div className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
+          <div data-playback-tour="model" className="m3-mode-switch" role="group" aria-label="Lesson teaching mode">
             <button type="button" className="m3-mode-btn active" aria-current="true">📚 Foundation</button>
             <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchTextbook(); }}>📖 Model 2.0 · Textbook</button>
           </div>
@@ -500,7 +503,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
             <div className="class-start-wrap">
               <button type="button" className="class-start" onClick={play}><span aria-hidden>▶</span> {L("classroomStart")}</button>
               {hasTextbook && s.get("classroom.model3.enabled") !== false && !related && onSwitchTextbook && (
-                <div className="m3-mode-switch" role="group" aria-label="Choose teaching mode before starting">
+                <div data-playback-tour="model" className="m3-mode-switch" role="group" aria-label="Choose teaching mode before starting">
                   <button type="button" className="m3-mode-btn active" aria-current="true">📚 Foundation</button>
                   <button type="button" className="m3-mode-btn" onClick={() => { stopVoice(); onSwitchTextbook(); }}>📖 Model 2.0 · Textbook</button>
                 </div>
@@ -538,13 +541,13 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
         describe={at => `${lesson.steps[locate(at)]?.section ?? L("stepOf") + " " + (locate(at) + 1)} · ${timelineTime(at)} / ${timelineTime(timeline.total)}`}
         onSeek={seek} />
       <div className="class-controls" role="group" aria-label={L("classroomControls")} data-tour="lesson-controls">
-        {playing ? <button type="button" className="btn" onClick={pause}>⏸ {L("classroomPause")}</button> : <button type="button" className="btn" onClick={play} disabled={phase === "check" || phase === "feedback"}>▶ {started ? L("classroomResume") : L("classroomStart")}</button>}
+        {playing ? <button type="button" className="btn" onClick={pause}>⏸ {L("classroomPause")}</button> : <button type="button" className="btn" data-playback-tour="play" onClick={play} disabled={phase === "check" || phase === "feedback"}>▶ {started ? L("classroomResume") : L("classroomStart")}</button>}
         <button type="button" className="btn ghost" onClick={() => begin(step)} disabled={!started}>↺ {L("classroomReplay")}</button>
         <button type="button" className="btn ghost" onClick={() => go(step - 1)} disabled={!started || step === 0}>← {L("back")}</button>
         <button type="button" className="btn ghost" onClick={() => go(step + 1)} disabled={!started || step + 1 >= lesson.steps.length}>{L("next")} →</button>
         <button type="button" className="btn ghost" onClick={() => go(0)} disabled={!started}>⟲ {L("classroomRestart")}</button>
         <label className="class-rate">{L("classroomSpeed")}
-          <select value={rate} onChange={(e) => {
+          <select data-playback-tour="speed" value={rate} onChange={(e) => {
             const nextRate = Number(e.target.value);
             const restartSpeech = !speechDone.current && !audioEl.current;
             R.current.rate = nextRate;
@@ -558,7 +561,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
           </select>
         </label>
         {!malarPilot && <button type="button" className="btn ghost" onClick={() => { store.set("ss_class_speed", String(rate)); setRateSaved(true); }}>{rateSaved ? "✓ Default speed" : "Set default"}</button>}
-        <button type="button" className="btn ghost" onClick={() => setDarkBoard((d) => !d)}>{darkBoard ? "☀️ Light board" : "🌙 Dark board"}</button>
+        <button type="button" className="btn ghost" data-playback-tour="theme" onClick={() => setDarkBoard((d) => !d)}>{darkBoard ? "☀️ Light board" : "🌙 Dark board"}</button>
         <label className="class-rate">{L("classroomLanguage")}
           <select value={langMode} onChange={(e) => setLangMode(e.target.value as ClassLangMode)}>
             {isHindiLesson ? (
@@ -580,7 +583,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
         {malarPilot && <span className="class-rate">Teacher · Malar</span>}
         {!related && s.get("classroom.voicePicker") === true && (
           <label className="class-rate">{L("classroomTeacher")}
-            <select value={pickable.some(v => v.id === voice && recordedVoices.includes(v.id)) ? voice : ""} onChange={(e) => { stopVoice(); setPhase((p) => (p === "playing" ? "paused" : p)); onVoice(e.target.value); }}>
+            <select data-playback-tour="teacher" value={pickable.some(v => v.id === voice && recordedVoices.includes(v.id)) ? voice : ""} onChange={(e) => { stopVoice(); setPhase((p) => (p === "playing" ? "paused" : p)); onVoice(e.target.value); }}>
               <option value="">{recordedVoices.length ? L("classroomVoiceAuto") : L("classroomVoicePending")}</option>
               {pickable.map(v => <option key={v.id} value={v.id} disabled={!recordedVoices.includes(v.id)}>{v.label}</option>)}
             </select>

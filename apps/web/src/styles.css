@@ -1422,3 +1422,16 @@ html .home-top .hero .lead, .hero .lead { max-width: none; }
 .m3-help-fab { margin-left: auto; border-radius: 999px; font-weight: 800; min-width: 34px; justify-content: center; }
 .m3-tour-pop { margin-top: 8px; background: #111827; color: #f8fafc; border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.88rem; }
 .m3-tour-actions { display: flex; gap: 8px; }
+
+html .page .m3-shell .lesson-title-row h1, .m3-shell .lesson-title-row h1 { font-size: clamp(1.55rem, 3vw, 2.2rem); }
+.m3-shell .m3-stage-grid { min-height: calc(380px + .48rem); }
+.m3-contents-bar { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin:.45rem 0; }
+.m3-contents-bar label { display:flex; align-items:center; gap:.4rem; max-width:100%; }
+.m3-contents-bar select { min-width:0; max-width:24rem; }
+.m3-contents-drawer { position:fixed; inset:0 auto 0 0; margin:0; height:100dvh; max-height:none; width:min(25rem,90vw); max-width:100%; box-sizing:border-box; background:var(--surface,white); color:var(--ink); padding:1.1rem; border:1px solid var(--line); overflow:auto; }
+.m3-contents-drawer::backdrop { background:rgb(13 22 27 / 35%); }
+.m3-contents-drawer header { display:flex; align-items:center; justify-content:space-between; }
+.m3-contents-drawer section { display:grid; gap:.3rem; margin-top:1rem; }
+.m3-contents-drawer section button { text-align:start; padding:.55rem .7rem; background:transparent; color:inherit; border:1px solid var(--line); border-radius:.45rem; cursor:pointer; }
+.m3-contents-drawer section button[aria-current], .m3-contents-drawer section button:hover { background:var(--brand); color:white; }
+@media(max-width:600px){ .m3-contents-bar select { max-width:70vw; } }
