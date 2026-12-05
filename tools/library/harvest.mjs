@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, rmSync, statSync, statfsSync, writeFileSync, appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { bookLanguage } from "./english-book.mjs";
 import { ADAPTERS } from "./adapters/index.mjs";
 import { AGE_BANDS, Blocked, GB, HERE, ROOT, TooBig, ageBand, bookId, capBytes, compressPdf, dirBytes, download, jitter, langCode, licenceAllowed, loadConfig, looksLikePdf, makeCover, pageCount, parseList, pdfTools, readJson, sha256, sleep, writeJsonAtomic } from "./lib.mjs";
 
@@ -26,7 +27,6 @@ export async function runHarvest({ cfg, sites, adapters = ADAPTERS, fetchImpl = 
   sites = [...sites].sort((a, b) => { const ia = order.indexOf(a.id), ib = order.indexOf(b.id); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
   const perSiteMax = Math.max(0, Math.floor(Number(cfg.perSiteMax) || 0));
   applyCommands(cfg.commandsFile, state, log);
-  const wantLang = new Set(parseList(cfg.languages));
   const maxBytes = Math.round(Number(cfg.maxBookMB) * 1024 * 1024);
   const perRun = Math.max(1, Math.floor(Number(cfg.perRun) || 10));
   const pause = () => pauseFn(jitter(Number(cfg.pauseSeconds) * 1000));
@@ -69,8 +69,7 @@ export async function runHarvest({ cfg, sites, adapters = ADAPTERS, fetchImpl = 
         if (c.skip) { skip(c.skip); continue; }
         if (!licenceAllowed(c.licence, cfg.licences)) { skip(`licence ${c.licence?.code ?? "unclear"} not allowed`); continue; }
         const lang = c.language || "";
-        if (wantLang.size && lang && !wantLang.has(lang)) { skip(`language ${lang}`); continue; }
-        if (wantLang.size && !lang && !wantLang.has("en")) { skip("language unknown"); continue; }
+        if (lang && lang !== "en") { skip(`language ${lang}`); continue; }
         if (maxBytes && c.bytes > maxBytes) { skip("too big"); continue; }
         const words = [...(c.subjects ?? []), c.title, c.description ?? ""].join(" | ").toLowerCase();
         if (onlyTags.length && !hasWord(onlyTags, words)) { skip("not in the wanted subjects"); continue; }
@@ -81,6 +80,7 @@ export async function runHarvest({ cfg, sites, adapters = ADAPTERS, fetchImpl = 
         try {
           await download(c.pdfUrl, raw, { maxBytes, fetchImpl });
           if (!looksLikePdf(raw)) { skip("not a pdf"); continue; }
+          if (bookLanguage(raw, c.title) !== "en") { skip("English text could not be verified"); continue; }
           const digest = sha256(raw);
           if (hashes.has(digest)) { skip("duplicate file"); continue; }
           const packed = compressPdf(raw, out, tools);
@@ -90,7 +90,7 @@ export async function runHarvest({ cfg, sites, adapters = ADAPTERS, fetchImpl = 
           if (pages && (pages < Number(cfg.minPages) || pages > Number(cfg.maxPages))) { skip(`${pages} pages is outside the allowed range`); rmSync(out, { force: true }); rmSync(join(files, "cover", `${id}.jpg`), { force: true }); continue; }
           if (wantBands.size && !wantBands.has(age.band)) { skip(`age range ${age.band} not wanted`); rmSync(out, { force: true }); rmSync(join(files, "cover", `${id}.jpg`), { force: true }); continue; }
           catalog.books.push({
-            id, title: c.title.slice(0, 200), authors: (c.authors ?? []).slice(0, 6), language: lang || "en", ageBand: age.band, ageSource: age.source, pages, bytes: packed.bytes, originalBytes: statSync(raw).size, sha256: digest,
+            id, title: c.title.slice(0, 200), authors: (c.authors ?? []).slice(0, 6), language: "en", ageBand: age.band, ageSource: age.source, pages, bytes: packed.bytes, originalBytes: statSync(raw).size, sha256: digest,
             licence: c.licence, source: { site: site.id, siteName: site.name, url: c.sourceUrl }, tags: (c.subjects ?? []).slice(0, 8).map((t) => String(t).slice(0, 40)), addedAt: now().toISOString(), cover: coverOk, packed: packed.steps,
           });
           have.add(id); hashes.add(digest); st.added++; siteAdded++;
@@ -153,7 +153,7 @@ async function main() {
   const { runReviewed } = await import("./reviewed.mjs");
   const values = {
     "feature.library": true, "library.job.enabled": cfg.enabled === true, "library.job.perRun": cfg.perRun,
-    "library.job.languages": cfg.languages, "library.job.ageBands": cfg.ageBands, "library.job.disabledSites": cfg.disabledSites,
+    "library.job.languages": "en", "library.job.ageBands": cfg.ageBands, "library.job.disabledSites": cfg.disabledSites,
     "library.job.licences": cfg.licences, "library.job.pauseSeconds": cfg.pauseSeconds, "library.job.perSiteMax": cfg.perSiteMax,
     "library.job.minPages": cfg.minPages, "library.job.maxPages": cfg.maxPages, "library.job.maxBookMB": cfg.maxBookMB,
     "library.job.onlyTags": cfg.onlyTags, "library.job.skipTags": cfg.skipTags, "library.job.minFreeDiskGB": cfg.minFreeDiskGB,

@@ -6,10 +6,10 @@
  * - Generates at most MAX_PER_RUN (default 25) new clips per gentle run, sleeping 1.5s between clips.
  * - Writes MP3s into ${AUDIO_DIR}/ebook-malar/<key>.mp3 using the exact audioKey + speechText as /api/v1/audio/speak-malar.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { loadavg } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { audioKey, speechText } from "../../apps/api/src/modules/audio/manifest.js";
 
 const LIBRARY_PDF_DIR = process.env.LIBRARY_PDF_DIR || "/opt/studysmart/data/library/pdf";
@@ -73,7 +73,13 @@ async function main() {
     return;
   }
   mkdirSync(CACHE_DIR, { recursive: true });
-  const pdfs = readdirSync(LIBRARY_PDF_DIR).filter((f) => f.endsWith(".pdf")).sort();
+  const catalogPath = join(dirname(LIBRARY_PDF_DIR), "collector", "catalog.json");
+  const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as { books: { id: string; language: string }[] };
+  const pdfs = catalog.books
+    .filter(book => book.language === "en" && /^[a-z0-9][a-z0-9._-]*$/i.test(book.id))
+    .map(book => book.id + ".pdf")
+    .filter(file => existsSync(join(LIBRARY_PDF_DIR, file)))
+    .sort();
   let generated = 0;
   let skipped = 0;
 

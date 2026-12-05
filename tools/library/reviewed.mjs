@@ -81,8 +81,8 @@ export async function importReviewed({ dir, values = {}, initial = false, fetche
       b.pages >= consider("library.job.minPages", 4) && b.pages <= consider("library.job.maxPages", 400);
   });
   try {
-    if (disabled.includes(site.id) || (langs.length && !langs.includes("en")) || !licenses.includes("by")) {
-      run.stoppedBecause = "Source, English or CC BY is disabled.";
+    if (disabled.includes(site.id) || !licenses.includes("by")) {
+      run.stoppedBecause = "Source or CC BY is disabled.";
       return run;
     }
     const commands = join(dir, "commands.json");
