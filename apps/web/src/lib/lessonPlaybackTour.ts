@@ -11,8 +11,8 @@ export interface PlaybackTourRequest {
   signal: AbortSignal;
 }
 const viewed = new Map<string, {day:string; count:number}>();
-export function claimPlaybackTour(profile:string, limit:number, date=new Date()) {
-  const key="ss.lesson.playback.tour."+profile;
+export function claimPlaybackTour(profile:string, limit:number, date=new Date(), feature = "tour") {
+  const key="ss.lesson.playback."+feature+"."+profile;
   const day=[date.getFullYear(),date.getMonth()+1,date.getDate()].join("-");
   const saved=store.getJson<{day:string;count:number}>(key);
   const previous=viewed.get(key);
@@ -51,4 +51,3 @@ const controls=[
 export const playbackSteps:TourStep[]=controls.map(([id,en,body,ta,tamil])=>({
   id:"playback-"+id,selector:'[data-playback-tour="'+id+'"]',title:{en:en!,ta},body:{en:body!,ta:tamil}
 }));
-

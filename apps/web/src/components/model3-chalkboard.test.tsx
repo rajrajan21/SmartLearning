@@ -14,6 +14,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
   if (originalScroll) Object.defineProperty(HTMLElement.prototype, "scrollIntoView", originalScroll);
   else Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
 });
@@ -69,31 +70,47 @@ it("uses magnetic visuals or the magnet exercise throughout Exploring Magnets", 
   }
 });
 
-it("opens Contents on first Play and resumes when it closes", () => {
+it("opens Contents on the first playback each local day across lessons", () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(2026, 11, 5, 10));
   const showModal = vi.fn(function (this: HTMLDialogElement) { this.open = true; });
   const close = vi.fn(function (this: HTMLDialogElement) {
     if (!this.open) return;
     this.open = false;
     this.dispatchEvent(new Event("close"));
   });
-  const lesson = Model3Lesson.parse(magnets);
-  const { hook } = memoryLocation({ path: "/", static: true });
-  const { container } = render(<Router hook={hook}><SettingsProvider override={{}}>
-    <TextbookPlayer lesson={lesson} back="/" review={{ questions: null }} />
-  </SettingsProvider></Router>);
-  const drawer = container.querySelector("dialog")!;
-  drawer.showModal = showModal;
-  drawer.close = close;
-  fireEvent.click(screen.getByRole("button", { name: /play$/i }));
-  expect(drawer.open).toBe(true);
-  expect(screen.getByRole("dialog", { name: "Lesson contents" })).toBe(drawer);
-  fireEvent.click(screen.getByRole("button", { name: "Close" }));
-  expect(drawer.open).toBe(false);
-  fireEvent.click(screen.getByRole("button", { name: /pause$/i }));
-  fireEvent.click(screen.getByRole("button", { name: /play$/i }));
-  expect(showModal).toHaveBeenCalledTimes(1);
-});
+  function visit() {
+    const lesson = Model3Lesson.parse(magnets);
+    const { hook } = memoryLocation({ path: "/", static: true });
+    const { container } = render(<Router hook={hook}><SettingsProvider override={{}}>
+      <TextbookPlayer lesson={lesson} back="/" review={{ questions: null }} />
+    </SettingsProvider></Router>);
+    const drawer = container.querySelector("dialog")!;
+    drawer.showModal = showModal;
+    drawer.close = close;
+    return drawer;
+  }
 
+  const first = visit();
+  expect(first.open).toBe(false);
+  fireEvent.click(screen.getByRole("button", { name: /play$/i }));
+  expect(screen.getByRole("dialog", { name: "Lesson contents" })).toBe(first);
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(first.open).toBe(false);
+  expect(screen.getByRole("button", { name: /pause$/i })).toBeTruthy();
+  cleanup();
+
+  const sameDay = visit();
+  fireEvent.click(screen.getByRole("button", { name: /play$/i }));
+  expect(sameDay.open).toBe(false);
+  cleanup();
+
+  vi.setSystemTime(new Date(2026, 11, 6, 10));
+  const nextDay = visit();
+  fireEvent.click(screen.getByRole("button", { name: /replay chalk/i }));
+  expect(nextDay.open).toBe(true);
+  expect(showModal).toHaveBeenCalledTimes(2);
+});
 it("uses the section and step menus when selected in Admin", () => {
   const lesson = Model3Lesson.parse(magnets);
   lesson.levels["1"][0]!.section = "example";

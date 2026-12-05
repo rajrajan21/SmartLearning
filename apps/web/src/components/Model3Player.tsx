@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import type { Model3Lesson, Model3Step } from "@studysmart/shared";
-import { useLessonPlaybackTour } from "../lib/lessonPlaybackTour";
+import { useAccountOptional } from "../lib/account";
+import { claimPlaybackTour, useLessonPlaybackTour } from "../lib/lessonPlaybackTour";
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
 import { isCbseClassSix } from "../lib/classroom";
@@ -174,27 +175,26 @@ export function TextbookPlayer({
   const showPlaybackTour = useLessonPlaybackTour();
   const drawerLayout = s.get<string>("classroom.model3.navigation") !== "menus";
   const drawer = useRef<HTMLDialogElement>(null);
-  const firstPlay = useRef(true);
+  const profile = useAccountOptional()?.me?.activeProfileId ?? "guest";
   const resumeOnClose = useRef(false);
   useEffect(() => {
-    firstPlay.current = true;
     resumeOnClose.current = false;
     if (drawer.current?.open) drawer.current.close();
   }, [lesson]);
-  function playLesson() {
-    showPlaybackTour(() => {
-      setDone(false);
-      if (drawerLayout && firstPlay.current && drawer.current) {
-        firstPlay.current = false;
+
+  function startPlayback(contentsAlreadyOpen = false) {
+    setDone(false);
+    const resume = () => {
+      if (drawerLayout && drawer.current && claimPlaybackTour(profile, 1, new Date(), "contents") && !contentsAlreadyOpen) {
         resumeOnClose.current = true;
         drawer.current.showModal();
       } else {
-        firstPlay.current = false;
         setPlaying(true);
       }
-    });
+    };
+    if (contentsAlreadyOpen) resume();
+    else showPlaybackTour(resume);
   }
-
   const defaultSpeed = Number(s.get<number>("classroom.model3.defaultSpeed")) || 0.78;
   const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v3")) || defaultSpeed);
   const [speedSaved, setSpeedSaved] = useState(false);
@@ -254,7 +254,7 @@ export function TextbookPlayer({
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
   }, []);
 
-  const jumpTo = useCallback((nextStep: number, nextBeat = 0, autoPlay = false) => {
+  function jumpTo(nextStep: number, nextBeat = 0, autoPlay = false, contentsAlreadyOpen = false) {
     stopSpeech();
     if (nextStep >= steps.length) {
       setDone(true);
@@ -266,8 +266,9 @@ export function TextbookPlayer({
     setBeatIdx(nextBeat);
     setBeatProg(autoPlay ? 0 : 1);
     setDone(false);
-    setPlaying(autoPlay);
-  }, [steps.length, stopSpeech]);
+    if (!autoPlay || !playing) setPlaying(false);
+    if (autoPlay && !playing) startPlayback(contentsAlreadyOpen);
+  }
 
   useEffect(() => {
     const vp = viewportRef.current;
@@ -472,7 +473,7 @@ export function TextbookPlayer({
               });
             }
 
-            const jumpSection = (sec: typeof allSections[number] | null) => {
+            const jumpSection = (sec: typeof allSections[number] | null, contentsAlreadyOpen: boolean) => {
               stopSpeech();
               const targetLvl: LevelKey = sec ? sec.level : "1";
               const targetIdx = sec ? sec.idx : 0;
@@ -481,7 +482,7 @@ export function TextbookPlayer({
               setBeatIdx(0);
               setBeatProg(0);
               setDone(false);
-              setPlaying(true);
+              if (!playing) startPlayback(contentsAlreadyOpen);
               if (typeof window !== "undefined") {
                 const u = new URL(window.location.href);
                 if (sec) u.searchParams.set("section", sec.section);
@@ -491,13 +492,15 @@ export function TextbookPlayer({
             };
             const selectStep = (idx: number) => {
               resumeOnClose.current = false;
-              if (drawer.current?.open) drawer.current.close();
-              jumpTo(idx, 0, true);
+              const wasOpen = drawer.current?.open === true;
+              if (wasOpen) drawer.current?.close();
+              jumpTo(idx, 0, true, wasOpen);
             };
             const selectSection = (id: string) => {
               resumeOnClose.current = false;
-              if (drawer.current?.open) drawer.current.close();
-              jumpSection(allSections.find(sec => sec.section === id) ?? null);
+              const wasOpen = drawer.current?.open === true;
+              if (wasOpen) drawer.current?.close();
+              jumpSection(allSections.find(sec => sec.section === id) ?? null, wasOpen);
             };
             if (!drawerLayout) return (
               <nav className="m3-contents-bar" aria-label="Lesson navigation">
@@ -640,7 +643,7 @@ export function TextbookPlayer({
           </div>
 
           <div className="m3-controls no-print">
-            <button type="button" className="btn" data-playback-tour="play" onClick={() => { if (playing) { stopSpeech(); setPlaying(false); } else { playLesson(); } }}>
+            <button type="button" className="btn" data-playback-tour="play" onClick={() => { if (playing) { stopSpeech(); setPlaying(false); } else { startPlayback(); } }}>
               {playing ? "⏸ Pause" : "▶ Play"}
             </button>
             <button type="button" className="btn ghost" onClick={() => jumpTo(stepIdx, beatIdx, true)}>↺ Replay Beat</button>
