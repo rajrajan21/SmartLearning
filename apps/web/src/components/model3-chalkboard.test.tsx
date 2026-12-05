@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { Model3Lesson } from "@studysmart/shared";
@@ -7,7 +7,16 @@ import { TextbookPlayer } from "./Model3Player";
 import { SettingsProvider } from "../lib/settings";
 import magnets from "../../../../content/model3/cbse-6-science-exploring-magnets.json";
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+const originalScroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollIntoView");
+beforeEach(() => {
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  if (originalScroll) Object.defineProperty(HTMLElement.prototype, "scrollIntoView", originalScroll);
+  else Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+});
 
 it("shows prose whole, finishes formulas on narration end, and keeps future lines hidden", async () => {
   let utterance: { onend?: () => void } | undefined;
