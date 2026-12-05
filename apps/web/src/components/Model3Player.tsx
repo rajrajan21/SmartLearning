@@ -179,7 +179,7 @@ export function TextbookPlayer({
   useEffect(() => {
     firstPlay.current = true;
     resumeOnClose.current = false;
-    drawer.current?.close();
+    if (drawer.current?.open) drawer.current.close();
   }, [lesson]);
   function playLesson() {
     showPlaybackTour(() => {
@@ -491,12 +491,12 @@ export function TextbookPlayer({
             };
             const selectStep = (idx: number) => {
               resumeOnClose.current = false;
-              drawer.current?.close();
+              if (drawer.current?.open) drawer.current.close();
               jumpTo(idx, 0, true);
             };
             const selectSection = (id: string) => {
               resumeOnClose.current = false;
-              drawer.current?.close();
+              if (drawer.current?.open) drawer.current.close();
               jumpSection(allSections.find(sec => sec.section === id) ?? null);
             };
             if (!drawerLayout) return (
