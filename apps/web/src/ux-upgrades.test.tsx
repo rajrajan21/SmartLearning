@@ -295,16 +295,16 @@ describe("in-canvas lesson completion hub UI", () => {
 });
 
 describe("spotlight navigation tour & persistent ? help hub", () => {
-  it("opens the Foundation guide on Play, starts on Skip, and respects the daily cap on another visit", async () => {
+  it("opens the Foundation guide on entry and respects the daily cap on another visit", async () => {
     const rects = vi.spyOn(HTMLElement.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
     try {
       const path = "/classroom/cbse/3/maths/fair-share/halves-and-quarters";
       mount(path);
       const play = (await screen.findAllByRole("button", { name: /Start the lesson/ }))[0]!;
-      expect(screen.queryByRole("dialog", { name: "Play and pause" })).toBeNull();
-      fireEvent.click(play);
       await screen.findByRole("dialog", { name: "Play and pause" });
       fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+      expect(screen.queryByRole("button", { name: /Pause/ })).toBeNull();
+      fireEvent.click(play);
       await screen.findByRole("button", { name: /Pause/ });
       cleanup();
       mount(path);

@@ -1,6 +1,6 @@
 import { AskTeacher } from "../components/AskTeacher";
 import { LessonCompletionHub, Timeline } from "../components/LessonFlow";
-import { useLessonPlaybackTour } from "../lib/lessonPlaybackTour";
+import { playbackSteps } from "../lib/lessonPlaybackTour";
 import { usePageTour } from "../components/SpotlightTour";
 import { setClassroomAudioPlaying, type HelpQuickJump } from "../lib/spotlightTour";
 import { ReportProblem } from "../components/ReportProblem";
@@ -320,9 +320,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
   useEffect(() => () => { run.current++; stopVoice(); clearTimer(); }, [stopVoice]);
 
   const frame = useRef<HTMLDivElement>(null);
-  const showPlaybackTour = useLessonPlaybackTour();
-  const play = () => showPlaybackTour(startPlayback);
-  const startPlayback = () => {
+  const play = () => {
     const view = frame.current;
     if (view && view.getBoundingClientRect().top < 0) view.scrollIntoView({ block: "start", behavior: "auto" });
     if (phase === "idle" || phase === "done") { begin(0); return; }
@@ -403,7 +401,7 @@ function Player({ lesson: lessonIn, back, backLabel, topicHref, initialTab = "le
     }
     return items;
   }, [topicHref, chapterHref, lang, nextHref, nextLabel, routeBoard, routeChapter, routeCls, routeSubject, s]);
-  usePageTour({ pageType: "lesson", tourActive: phase === "idle", autoOnEntry: false, quickJumps });
+  usePageTour({ pageType: "lesson", tourActive: phase === "idle", dailyLessonGuide: true, steps: playbackSteps, quickJumps });
   const sections = lesson.steps.reduce<{ name: string; first: number }[]>((acc, st, i) => { const n = st.section ?? ""; if (n && acc[acc.length - 1]?.name !== n) acc.push({ name: n, first: i }); return acc; }, []);
   const curSection = lesson.steps[step]?.section;
   const notes = useNotebook(), noteOn = s.get("notebook.enabled") === true;

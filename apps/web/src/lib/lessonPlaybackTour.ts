@@ -1,15 +1,6 @@
-import { useEffect, useRef } from "react";
-import { useAccountOptional } from "./account";
 import { store } from "./storage";
 import type { TourStep } from "./spotlightTour";
 
-export const playbackTourEvent = "sharpstudy:lesson-playback-tour";
-export interface PlaybackTourRequest {
-  profile: string;
-  manual: boolean;
-  resume: () => void;
-  signal: AbortSignal;
-}
 const viewed = new Map<string, {day:string; count:number}>();
 export function claimPlaybackTour(profile:string, limit:number, date=new Date(), feature = "tour") {
   const key="ss.lesson.playback."+feature+"."+profile;
@@ -22,23 +13,6 @@ export function claimPlaybackTour(profile:string, limit:number, date=new Date(),
   viewed.set(key,next);
   store.setJson(key,next);
   return true;
-}
-export function useLessonPlaybackTour() {
-  const profile=useAccountOptional()?.me?.activeProfileId ?? "guest";
-  const pending=useRef<AbortController | null>(null);
-  const lastDay=useRef("");
-  useEffect(()=>()=>pending.current?.abort(),[profile]);
-  return (resume:()=>void,manual=false)=>{
-    const day=new Date().toDateString();
-    if(!manual && lastDay.current===day){resume();return;}
-    pending.current?.abort();
-    const controller=new AbortController();
-    pending.current=controller;
-    const request:PlaybackTourRequest={profile,manual,resume,signal:controller.signal};
-    const handled=!window.dispatchEvent(new CustomEvent(playbackTourEvent,{detail:request,cancelable:true}));
-    if(!manual) lastDay.current=day;
-    if(!handled) resume();
-  };
 }
 const controls=[
   ["play","Play and pause","Start the teacher’s explanation, or pause here to work through a step.","பாடத்தை இயக்கவும் நிறுத்தவும்","விளக்கத்தைக் கேட்க இயக்கவும். சிந்திக்க நேரம் தேவைப்பட்டால் இடைநிறுத்தவும்."],

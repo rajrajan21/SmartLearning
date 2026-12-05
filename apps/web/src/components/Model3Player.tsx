@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Link } from "wouter";
 import type { Model3Lesson, Model3Step } from "@studysmart/shared";
 import { useAccountOptional } from "../lib/account";
-import { claimPlaybackTour, useLessonPlaybackTour } from "../lib/lessonPlaybackTour";
+import { claimPlaybackTour, playbackSteps } from "../lib/lessonPlaybackTour";
+import { usePageTour } from "./SpotlightTour";
 import { useSettings } from "../lib/settings";
 import { store } from "../lib/storage";
 import { isCbseClassSix } from "../lib/classroom";
@@ -172,7 +173,7 @@ export function TextbookPlayer({
   const [done, setDone] = useState(false);
   const [lightBoard, setLightBoard] = useState(s.get("classroom.model3.darkBoard") === false);
   const [wide, setWide] = useState(false);
-  const showPlaybackTour = useLessonPlaybackTour();
+  const openLessonGuide = usePageTour(tab === "lesson" ? { pageType: "lesson", tourActive: !playing, dailyLessonGuide: true, steps: playbackSteps } : null);
   const drawerLayout = s.get<string>("classroom.model3.navigation") !== "menus";
   const drawer = useRef<HTMLDialogElement>(null);
   const profile = useAccountOptional()?.me?.activeProfileId ?? "guest";
@@ -184,16 +185,12 @@ export function TextbookPlayer({
 
   function startPlayback(contentsAlreadyOpen = false) {
     setDone(false);
-    const resume = () => {
-      if (drawerLayout && drawer.current && claimPlaybackTour(profile, 1, new Date(), "contents") && !contentsAlreadyOpen) {
-        resumeOnClose.current = true;
-        drawer.current.showModal();
-      } else {
-        setPlaying(true);
-      }
-    };
-    if (contentsAlreadyOpen) resume();
-    else showPlaybackTour(resume);
+    if (drawerLayout && drawer.current && claimPlaybackTour(profile, 1, new Date(), "contents") && !contentsAlreadyOpen) {
+      resumeOnClose.current = true;
+      drawer.current.showModal();
+    } else {
+      setPlaying(true);
+    }
   }
   const defaultSpeed = Number(s.get<number>("classroom.model3.defaultSpeed")) || 0.78;
   const [speed, setSpeed] = useState(() => Number(store.get("ss_class_speed_v3")) || defaultSpeed);
@@ -683,7 +680,7 @@ export function TextbookPlayer({
               </label>
             )}
             <button type="button" className="btn ghost" onClick={() => { stopSpeech(); setMute((m) => !m); }}>{mute ? "🔇 Voice Off" : "🔊 Voice On"}</button>
-            <button type="button" className="btn ghost m3-help-fab" title="Lesson Help Tour" onClick={() => { stopSpeech(); setPlaying(false); showPlaybackTour(() => {}, true); }}>?</button>
+            <button type="button" className="btn ghost m3-help-fab" title="Lesson Help Tour" onClick={() => { stopSpeech(); setPlaying(false); openLessonGuide?.(); }}>?</button>
           </div>
 
         </>

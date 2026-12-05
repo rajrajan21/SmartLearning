@@ -88,6 +88,18 @@ describe("classroom", () => {
     }
   });
 
+  it("opens the Textbook guide on entry before Play", async () => {
+    settings["ux.spotlightTour.autoDelayMs"] = 10;
+    const rects = vi.spyOn(HTMLElement.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
+    try {
+      mount("/classroom/cbse/6/science/exploring-magnets/poles-of-a-magnet", target =>
+        target.includes("/classroom/textbook/cbse/6/science/exploring-magnets") ? Response.json(sampleModel) : undefined);
+      await screen.findByRole("dialog", { name: "Play and pause" });
+      fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+      expect(screen.getByRole("button", { name: /play$/i })).toBeTruthy();
+      expect(screen.queryByRole("dialog", { name: "Play and pause" })).toBeNull();
+    } finally { rects.mockRestore(); }
+  });
   it("keeps Textbook visible while Foundation loads and switches when it is ready", async () => {
     const path = "/classroom/cbse/6/science/exploring-magnets/poles-of-a-magnet";
     const textbook = "/api/v1/classroom/textbook/cbse/6/science/exploring-magnets?topic=poles-of-a-magnet";

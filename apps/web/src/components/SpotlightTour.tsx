@@ -15,13 +15,14 @@ import {
   type TourPageType,
   type TourStep,
 } from "../lib/spotlightTour";
-import { claimPlaybackTour, playbackSteps, playbackTourEvent, type PlaybackTourRequest } from "../lib/lessonPlaybackTour";
+import { claimPlaybackTour } from "../lib/lessonPlaybackTour";
+import { useAccountOptional } from "../lib/account";
 import "./spotlight-tour.css";
 
 export interface PageTourConfig {
   pageType: TourPageType;
   tourActive?: boolean;
-  autoOnEntry?: boolean;
+  dailyLessonGuide?: boolean;
   steps?: TourStep[];
   quickJumps?: HelpQuickJump[];
 }
@@ -86,6 +87,7 @@ export function usePageTour(config: PageTourConfig | null) {
   const key = config
     ? [
         config.pageType,
+        config.dailyLessonGuide ? "daily" : "standard",
         config.tourActive !== false ? "1" : "0",
         (config.steps ?? []).map((s) => s.id).join(","),
         (config.quickJumps ?? []).map((q) => `${q.id}:${q.href}:${q.label}`).join(","),
@@ -105,6 +107,7 @@ export function usePageTour(config: PageTourConfig | null) {
     return () => unregister(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [register, unregister, key]);
+  return ctx?.startTour;
 }
 
 export function SpotlightProvider({ children, board = "CBSE" }: { children: ReactNode; board?: string }) {
@@ -118,7 +121,8 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
   const [rect, setRect] = useState<Rect | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
-  const playback = useRef<PlaybackTourRequest | null>(null);
+  const attemptedDailyGuide = useRef(false);
+  const profile = useAccountOptional()?.me?.activeProfileId ?? "guest";
   const cardRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLDivElement>(null);
 
@@ -135,6 +139,8 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
 
   const activeEntry = entries.length > 0 ? entries[entries.length - 1]!.config : null;
   const pageType = activeEntry?.pageType;
+  const dailyLessonGuide = activeEntry?.dailyLessonGuide === true;
+  const dailyLimit = Number(s.get("ux.spotlightTour.playbackPerDay") ?? 1);
   const tourActive = activeEntry ? activeEntry.tourActive !== false : false;
   const configuredSteps = useMemo(
     () => (activeEntry ? (activeEntry.steps ?? getTourSteps(activeEntry.pageType)) : []),
@@ -156,26 +162,26 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
 
   const closeTour = useCallback(
     (persist: boolean) => {
-      const request = playback.current;
-      playback.current = null;
-      if (!request && persist && pageType) {
+      if (!dailyLessonGuide && persist && pageType) {
         markTourDismissed(pageType);
       }
       setOpen(false);
       setStepIndex(0);
       setResolved([]);
       setRect(null);
-      if (request && !request.signal.aborted) request.resume();
     },
-    [pageType],
+    [dailyLessonGuide, pageType],
   );
 
   const launchTour = useCallback(
     (isAuto: boolean): boolean => {
       if (!pageType || !tourEnabled || !pageEnabled) return false;
-      const found = resolveSteps(configuredSteps);
+      const anchors = resolveSteps(configuredSteps);
+      const found = dailyLessonGuide ? anchors.filter(({ el }) => el.getClientRects().length > 0) : anchors;
       if (found.length === 0) return false;
-      if (isAuto) {
+      if (isAuto && dailyLessonGuide) {
+        if (!autoOpen || isPreview || maintenance || !claimPlaybackTour(profile, dailyLimit, new Date(), "entry")) return false;
+      } else if (isAuto) {
         if (
           !canAutoOpenTour({
             pageType,
@@ -197,43 +203,30 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
       setOpen(true);
       return true;
     },
-    [autoOpen, configuredSteps, isPreview, maintenance, maxAuto, pageEnabled, pageType, tourEnabled],
+    [autoOpen, configuredSteps, dailyLessonGuide, dailyLimit, isPreview, maintenance, maxAuto, pageEnabled, pageType, profile, tourEnabled],
   );
 
   const startTour = useCallback(() => {
     launchTour(false);
   }, [launchTour]);
 
-  useEffect(() => {
-    function handle(event: Event) {
-      const request = (event as CustomEvent<PlaybackTourRequest>).detail;
-      if (!tourEnabled || s.get("ux.spotlightTour.pages.lesson") === false || maintenance || isPreview) return;
-      const found = resolveSteps(playbackSteps).filter(({el}) => el.getClientRects().length > 0);
-      if (!found.length || (!request.manual && (!autoOpen || !claimPlaybackTour(request.profile, Number(s.get("ux.spotlightTour.playbackPerDay") ?? 1))))) return;
-      event.preventDefault();
-      playback.current = request;
-      request.signal.addEventListener("abort", () => {
-        if (playback.current === request) { playback.current = null; setOpen(false); }
-      }, { once: true });
-      setHelpOpen(false); setResolved(found); setStepIndex(0); setOpen(true);
-    }
-    window.addEventListener(playbackTourEvent, handle);
-    return () => window.removeEventListener(playbackTourEvent, handle);
-  }, [tourEnabled, autoOpen, maintenance, isPreview, s]);
-
   // Reset overlays when switching pages
   useEffect(() => {
-    if (playback.current) return;
     setOpen(false);
     setHelpOpen(false);
     setStepIndex(0);
   }, [pageType]);
+  useEffect(() => {
+    attemptedDailyGuide.current = false;
+    setOpen(false);
+  }, [path, profile]);
 
   // Smart first-visit auto-open with anti-fatigue rules
   useEffect(() => {
-    if (!pageType || !tourActive || open || activeEntry?.autoOnEntry === false) return;
+    if (!pageType || !tourActive || open) return;
+    if (dailyLessonGuide && (attemptedDailyGuide.current || dailyLimit <= 0 || !tourEnabled || !pageEnabled || !autoOpen || isPreview || maintenance)) return;
     if (
-      !canAutoOpenTour({
+      !dailyLessonGuide && !canAutoOpenTour({
         pageType,
         tourEnabled,
         pageEnabled,
@@ -248,10 +241,12 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
     let cancelled = false;
     const cancel = () => {
       cancelled = true;
+      if (dailyLessonGuide) attemptedDailyGuide.current = true;
       window.clearTimeout(timer);
     };
     const timer = window.setTimeout(() => {
       if (cancelled || isClassroomAudioPlaying()) return;
+      if (dailyLessonGuide) attemptedDailyGuide.current = true;
       launchTour(true);
     }, Math.max(0, autoDelayMs));
     const main = typeof document !== "undefined" ? document.getElementById("main") : null;
@@ -264,7 +259,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
       main?.removeEventListener("click", cancel);
       window.removeEventListener("keydown", cancel);
     };
-  }, [activeEntry?.autoOnEntry, autoDelayMs, autoOpen, isPreview, launchTour, maintenance, maxAuto, open, pageEnabled, pageType, tourActive, tourEnabled]);
+  }, [autoDelayMs, autoOpen, dailyLessonGuide, dailyLimit, isPreview, launchTour, maintenance, maxAuto, open, pageEnabled, pageType, path, tourActive, tourEnabled]);
 
   // Measure target rect & scroll smoothly into view on step change
   const current = resolved[stepIndex];
@@ -303,7 +298,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-      if (e.key === " " && playback.current && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); e.stopPropagation(); return; }
+      if (e.key === " " && dailyLessonGuide && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); e.stopPropagation(); return; }
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
@@ -321,7 +316,7 @@ export function SpotlightProvider({ children, board = "CBSE" }: { children: Reac
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [closeTour, open, resolved.length, stepIndex]);
+  }, [closeTour, dailyLessonGuide, open, resolved.length, stepIndex]);
 
   useEffect(() => { setAiOpen(false); }, [path]);
 
