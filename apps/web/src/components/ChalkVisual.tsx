@@ -37,6 +37,15 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
       {title && <div className="m3-visual-title">{title}</div>}
       <svg viewBox="0 0 720 210" className="m3-chalk-svg" role="img" aria-label={title || visual.kind}>
         <defs>
+          <style>{`
+            @keyframes m3Twinkle { 0%,100% { opacity: 0.45; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.22); } }
+            @keyframes m3Halo { 0%,100% { opacity: 0.25; } 50% { opacity: 0.58; } }
+            @keyframes m3DashFlow { to { stroke-dashoffset: -24; } }
+            .m3-twinkle { transform-box: fill-box; transform-origin: center; animation: m3Twinkle 2.4s ease-in-out infinite; }
+            .m3-halo { animation: m3Halo 2.8s ease-in-out infinite; }
+            .m3-flow-dash { animation: m3DashFlow 1.2s linear infinite; }
+            @media (prefers-reduced-motion: reduce) { .m3-twinkle, .m3-halo, .m3-flow-dash { animation: none !important; } }
+          `}</style>
           <radialGradient id="m3StageGlow" cx="50%" cy="48%" r="60%">
             <stop offset="0%" stopColor={lightBoard ? "#0ea5e9" : "#38bdf8"} stopOpacity={lightBoard ? "0.06" : "0.10"} />
             <stop offset="100%" stopColor={lightBoard ? "#0ea5e9" : "#0f172a"} stopOpacity="0" />
@@ -391,8 +400,13 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
                 const ang = prog * Math.PI * 2 - Math.PI / 2;
                 const tipX = m.x + Math.cos(ang) * m.r;
                 const tipY = m.y + Math.sin(ang) * m.r;
+                const isStar = m.r <= 6;
+                const isRadiant = m.r >= 18 && (m.color === "yellow" || m.color === "cyan");
                 return (
-                  <g key={idx} filter={activeGlow}>
+                  <g key={idx} filter={activeGlow} className={isStar && playing ? "m3-twinkle" : undefined}>
+                    {isRadiant && prog > 0.5 && (
+                      <circle cx={m.x} cy={m.y} r={m.r + 7} fill="none" stroke={col} strokeWidth="2" strokeDasharray="4 6" className={playing ? "m3-halo" : undefined} opacity={0.35 * prog} />
+                    )}
                     <circle cx={m.x} cy={m.y} r={m.r} fill={gradFill} fillOpacity={prog} stroke={col} strokeWidth={isActiveBeat ? "3.8" : "3.2"} {...dash(prog, Math.max(40, m.r * 6.5))} />
                     {isActiveBeat && prog > 0.04 && prog < 0.96 && (
                       <circle cx={tipX} cy={tipY} r="4.2" fill={col} />
@@ -404,9 +418,17 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
                 const len = Math.hypot(m.x2 - m.x, m.y2 - m.y) + 10;
                 const tipX = m.x + (m.x2 - m.x) * prog;
                 const tipY = m.y + (m.y2 - m.y) * prog;
+                // Detect if this line is a motion arrow (endpoint touches a polygon arrowhead in the same beat)
+                const isArrowShaft = visual.marks!.some((other) =>
+                  other.shape === "polygon" && other.beat === m.beat &&
+                  other.points.some(([px, py]) => Math.hypot(px - m.x2, py - m.y2) <= 14)
+                );
                 return (
                   <g key={idx} filter={activeGlow}>
                     <line x1={m.x} y1={m.y} x2={m.x2} y2={m.y2} stroke={col} strokeWidth={isActiveBeat ? "3.8" : "3.2"} strokeLinecap="round" {...dash(prog, len)} />
+                    {isArrowShaft && prog >= 0.95 && playing && (
+                      <line x1={m.x} y1={m.y} x2={m.x2} y2={m.y2} stroke="#ffffff" strokeWidth="2" strokeDasharray="4 20" strokeLinecap="round" opacity="0.7" className="m3-flow-dash" />
+                    )}
                     {isActiveBeat && prog > 0.04 && prog < 0.96 && (
                       <circle cx={tipX} cy={tipY} r="4.2" fill={col} />
                     )}
@@ -430,10 +452,15 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
               } else if (tx + estW > 712) {
                 tx = Math.max(8, 712 - estW);
               }
+              const pillX = anchor === "middle" ? tx - estW / 2 - 5 : tx - 5;
+              const labelY = Math.max(16, Math.min(204, m.y));
               return (
-                <text key={idx} x={tx} y={Math.max(16, Math.min(204, m.y))} textAnchor={anchor} fill={col} fontSize={fontSize} fontWeight="700" className="m3-svg-chalk" opacity={prog}>
-                  {m.text}
-                </text>
+                <g key={idx} opacity={prog}>
+                  <rect x={Math.max(4, pillX)} y={labelY - fontSize + 1} width={Math.min(712, estW + 10)} height={fontSize + 5} rx="5" fill={lightBoard ? "rgba(255,255,255,0.78)" : "rgba(15,28,22,0.72)"} />
+                  <text x={tx} y={labelY} textAnchor={anchor} fill={col} fontSize={fontSize} fontWeight="700" className="m3-svg-chalk">
+                    {m.text}
+                  </text>
+                </g>
               );
             })}
           </g>
