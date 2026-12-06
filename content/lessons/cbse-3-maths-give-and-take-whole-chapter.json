@@ -64,8 +64,8 @@
                 "op": "clear"
               },
               {
-                "op": "write",
-                "text": "Adding bigger numbers"
+                "op": "rupee_place_value",
+                "stage": "saplings"
               }
             ]
           },
@@ -74,7 +74,15 @@
             "text": {
               "en": "We draw a box diagram. The whole is the long box, and the two parts are 364 and 52."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "rupee_place_value",
+                "stage": "parts"
+              }
+            ]
           },
           {
             "id": "t3",
@@ -88,14 +96,40 @@
             "text": {
               "en": "So 364 + 52 = 416 saplings, which is 4 hundreds, 1 ten and 6 ones."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "places",
+                  "value": 416
+                }
+              }
+            ]
           },
           {
             "id": "t5",
             "text": {
               "en": "On a number line we can also jump 50 from 364 to 414, and then 2 more to 416."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    364,
+                    414,
+                    416
+                  ]
+                }
+              }
+            ]
           },
           {
             "id": "t6",
@@ -267,8 +301,14 @@
                 "op": "clear"
               },
               {
-                "op": "write",
-                "text": "198 + 2 = 200"
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    198,
+                    200
+                  ]
+                }
               }
             ]
           },
@@ -279,8 +319,18 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "200 + 25 = 225"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    198,
+                    200,
+                    225
+                  ]
+                }
               }
             ]
           },
@@ -319,8 +369,18 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "₹2 + ₹30 = ₹32"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    68,
+                    70,
+                    100
+                  ]
+                }
               }
             ]
           },

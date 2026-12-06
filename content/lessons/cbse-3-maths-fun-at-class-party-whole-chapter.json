@@ -72,7 +72,15 @@
             "text": {
               "en": "Leena and Adi measure the same table with their hand spans, but they may get different numbers, because their hands are of different sizes."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "length_comparison",
+                "stage": "spans"
+              }
+            ]
           },
           {
             "id": "t3",
@@ -112,7 +120,15 @@
             "text": {
               "en": "If a thread matches the length of something, we can carry the thread to the other object. A thread is a tool for comparing things that cannot be placed side by side."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "length_comparison",
+                "stage": "door"
+              }
+            ]
           },
           {
             "id": "t8",
@@ -145,7 +161,20 @@
             "text": {
               "en": "A shopkeeper measures cloth with a metre rod. A metre is a standard unit for length, and it is the same for everyone everywhere."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "measure",
+                  "value": 100,
+                  "scale": 100,
+                  "unit": "cm"
+                }
+              }
+            ]
           },
           {
             "id": "t12",
@@ -292,8 +321,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Check the clear doorway with an adult"
+                "op": "clear"
+              },
+              {
+                "op": "length_comparison",
+                "stage": "door"
               }
             ]
           },

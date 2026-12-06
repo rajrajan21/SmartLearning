@@ -51,8 +51,11 @@
         "op": "clear"
        },
        {
-        "op": "write",
-        "text": "toy"
+        "op": "maths_example",
+        "example": {
+         "kind": "toy_engine",
+         "tally": false
+        }
        }
       ]
      },
@@ -63,8 +66,14 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "shape"
+        "op": "clear"
+       },
+       {
+        "op": "maths_example",
+        "example": {
+         "kind": "toy_engine",
+         "tally": false
+        }
        }
       ]
      },
@@ -75,8 +84,14 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "count"
+        "op": "clear"
+       },
+       {
+        "op": "maths_example",
+        "example": {
+         "kind": "toy_engine",
+         "tally": true
+        }
        }
       ]
      },
@@ -109,7 +124,15 @@
       "text": {
        "en": "Try this activity: find objects in the classroom that look like a cylinder, a sphere, a cube, a cuboid or a cone."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "everyday_solids",
+        "stage": "intro"
+       }
+      ]
      },
      {
       "id": "t7",

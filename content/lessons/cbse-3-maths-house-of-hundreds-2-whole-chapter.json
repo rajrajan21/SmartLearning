@@ -63,8 +63,11 @@
                 "op": "clear"
               },
               {
-                "op": "write",
-                "text": "Reading and writing numbers up to 1000"
+                "op": "maths_example",
+                "example": {
+                  "kind": "places",
+                  "value": 832
+                }
               }
             ]
           },
@@ -73,7 +76,18 @@
             "text": {
               "en": "A number like 504 has 5 hundreds, no tens and 4 ones. The zero tells us there are no tens."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "places",
+                  "value": 504
+                }
+              }
+            ]
           },
           {
             "id": "t3",
@@ -127,7 +141,21 @@
             "text": {
               "en": "On the number line from 650, a crane that starts at 667 reaches 650 by taking 17 steps back, and reaches 700 by taking 33 steps forward."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    667,
+                    650
+                  ]
+                }
+              }
+            ]
           },
           {
             "id": "t10",
@@ -136,8 +164,14 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Writing numbers in many ways"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "places",
+                  "value": 368
+                }
               }
             ]
           },
@@ -146,7 +180,22 @@
             "text": {
               "en": "368 is also 68 more than 300, and it is 32 less than 400, because 400 - 32 = 368."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    300,
+                    368,
+                    400
+                  ]
+                }
+              }
+            ]
           },
           {
             "id": "t12",
@@ -270,8 +319,14 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "6 hundreds + 0 tens + 8 ones"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "places",
+                  "value": 608
+                }
               }
             ]
           },
@@ -321,8 +376,18 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "17 + 33 = 50"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    650,
+                    667,
+                    700
+                  ]
+                }
               }
             ]
           },
@@ -333,8 +398,14 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "700 + 3 = 703"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "places",
+                  "value": 703
+                }
               }
             ]
           }

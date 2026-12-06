@@ -62,8 +62,8 @@
                 "op": "clear"
               },
               {
-                "op": "write",
-                "text": "Halves"
+                "op": "share_paratha",
+                "stage": "equal"
               }
             ]
           },
@@ -72,21 +72,45 @@
             "text": {
               "en": "For a share to be a half, the two parts must be exactly equal. If one part is bigger, it is not a half."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "share_paratha",
+                "stage": "unequal"
+              }
+            ]
           },
           {
             "id": "t3",
             "text": {
               "en": "We can fold a rectangular sheet in half in more than one way: along the middle from top to bottom, from side to side, or along a diagonal. All the ways give two matching parts."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "paper_folds",
+                "stage": "middle"
+              }
+            ]
           },
           {
             "id": "t4",
             "text": {
               "en": "When part of a chikki has been eaten, look at what is left. It may be less than half, exactly half or more than half of the whole piece."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "write",
+                "text": "Less than half · Exactly half · More than half"
+              }
+            ]
           },
           {
             "id": "t5",
@@ -101,6 +125,9 @@
               "en": "Amit shared a mango tree, a lamp and a blanket with his brother by taking the fruit, the night and the winter for himself. That was not fair even though it sounded equal."
             },
             "board": [
+              {
+                "op": "clear"
+              },
               {
                 "op": "write",
                 "text": "Fair sharing"
@@ -128,6 +155,9 @@
             },
             "board": [
               {
+                "op": "clear"
+              },
+              {
                 "op": "write",
                 "text": "Half and double"
               }
@@ -145,7 +175,16 @@
             "text": {
               "en": "To find half of a number we share it equally into two. To find double we add the number to itself. Half of 14 is 7 and double of 7 is 14."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "fraction_groups",
+                "groups": 2,
+                "groupSize": 7
+              }
+            ]
           },
           {
             "id": "t12",
@@ -185,14 +224,31 @@
             "text": {
               "en": "A quarter of 16 flowers is 4, and half of 16 flowers is 8. Half is double a quarter, because 8 is double of 4."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "fraction_groups",
+                "groups": 4,
+                "groupSize": 4
+              }
+            ]
           },
           {
             "id": "t17",
             "text": {
               "en": "We can make quarters by folding a paper twice, and the folds can be in different directions as long as the four parts match exactly."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "paper_folds",
+                "stage": "quarters"
+              }
+            ]
           },
           {
             "id": "t18",
@@ -201,8 +257,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Sharing the paratha"
+                "op": "clear"
+              },
+              {
+                "op": "share_paratha",
+                "stage": "unequal"
               }
             ]
           },
@@ -211,21 +270,45 @@
             "text": {
               "en": "To check whether two parts are equal, we fold one part over the other and see if the edges match."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "share_paratha",
+                "stage": "fold"
+              }
+            ]
           },
           {
             "id": "t20",
             "text": {
               "en": "Shabnam folds the paratha over itself so that both sides fit exactly on each other."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "share_paratha",
+                "stage": "matched"
+              }
+            ]
           },
           {
             "id": "t21",
             "text": {
               "en": "Only a paratha that has been cut into two equal parts is shared fairly."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "share_paratha",
+                "stage": "equal"
+              }
+            ]
           },
           {
             "id": "t22",
@@ -234,8 +317,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Halves"
+                "op": "clear"
+              },
+              {
+                "op": "share_paratha",
+                "stage": "equal"
               }
             ]
           },
@@ -244,7 +330,15 @@
             "text": {
               "en": "Two halves make one whole, and we can check this with paper halves."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "paper_folds",
+                "stage": "middle"
+              }
+            ]
           },
           {
             "id": "t24",
@@ -273,6 +367,9 @@
               "en": "The old man gave his sons Amit and Bala a mango tree, a solar lamp and a woollen blanket to share."
             },
             "board": [
+              {
+                "op": "clear"
+              },
               {
                 "op": "write",
                 "text": "Fair sharing stories"
@@ -307,6 +404,9 @@
             },
             "board": [
               {
+                "op": "clear"
+              },
+              {
                 "op": "write",
                 "text": "Half and double"
               }
@@ -317,14 +417,32 @@
             "text": {
               "en": "4 marbles are half of 8 marbles, and 8 marbles are double of 4 marbles."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "fraction_groups",
+                "groups": 2,
+                "groupSize": 4
+              }
+            ]
           },
           {
             "id": "t33",
             "text": {
               "en": "10 marbles are double of 5 marbles, and 5 marbles are half of 10 marbles."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "fraction_groups",
+                "groups": 2,
+                "groupSize": 5
+              }
+            ]
           },
           {
             "id": "t34",
@@ -340,8 +458,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Quarters"
+                "op": "clear"
+              },
+              {
+                "op": "paper_folds",
+                "stage": "quarters"
               }
             ]
           },
@@ -364,7 +485,16 @@
             "text": {
               "en": "If 16 flowers are shared, a quarter is 4 flowers and a half is 8 flowers, so the half is double the quarter."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "fraction_groups",
+                "groups": 4,
+                "groupSize": 4
+              }
+            ]
           }
         ]
       },

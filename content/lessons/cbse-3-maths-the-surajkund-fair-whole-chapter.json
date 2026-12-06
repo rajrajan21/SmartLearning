@@ -79,21 +79,57 @@
             "text": {
               "en": "A mala with red, red, blue, blue, blue, blue, red, red is symmetrical, because the left half is the mirror of the right half."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "beads",
+                  "colors": "rrbbbbrr",
+                  "mirror": true
+                }
+              }
+            ]
           },
           {
             "id": "t4",
             "text": {
               "en": "A mala with red, blue, blue, red, red, blue, red, red is not symmetrical, because the two halves are different."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "beads",
+                  "colors": "rbbrrbrr",
+                  "mirror": true
+                }
+              }
+            ]
           },
           {
             "id": "t5",
             "text": {
               "en": "We can make a symmetrical mala with six beads of one colour and two of another. Place the two different beads the same distance from the middle, one on each side."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "beads",
+                  "colors": "rbrrrrbr",
+                  "mirror": true
+                }
+              }
+            ]
           },
           {
             "id": "t6",
@@ -204,8 +240,12 @@
                 "op": "clear"
               },
               {
-                "op": "write",
-                "text": "Positions: 1 2 3 4 | 5 6 7 8"
+                "op": "maths_example",
+                "example": {
+                  "kind": "beads",
+                  "colors": "rrbbbbrr",
+                  "mirror": true
+                }
               }
             ]
           },
@@ -229,8 +269,15 @@
             "pauseAfterMs": 2500,
             "board": [
               {
-                "op": "write",
-                "text": "Blue beads at 2 and 6"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "beads",
+                  "colors": "rbrrrbrr",
+                  "mirror": true
+                }
               }
             ]
           },
@@ -241,8 +288,15 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Move blue from 6 to 7"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "beads",
+                  "colors": "rbrrrrbr",
+                  "mirror": true
+                }
               }
             ]
           },
@@ -268,8 +322,14 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Right: 2 squares, same row"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "mirror",
+                  "line": false
+                }
               }
             ]
           },
@@ -293,8 +353,14 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Find the endpoints, then join"
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "mirror",
+                  "line": true
+                }
               }
             ]
           },
@@ -320,8 +386,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "A square can match on more than one fold"
+                "op": "clear"
+              },
+              {
+                "op": "paper_folds",
+                "stage": "quarters"
               }
             ]
           },
@@ -332,8 +401,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Try a corner-to-corner fold"
+                "op": "clear"
+              },
+              {
+                "op": "paper_folds",
+                "stage": "diagonal"
               }
             ]
           },

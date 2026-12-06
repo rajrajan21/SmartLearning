@@ -50,8 +50,8 @@
                 "op": "clear"
               },
               {
-                "op": "write",
-                "text": "Counting without numbers"
+                "op": "cow_marks",
+                "stage": "leave"
               }
             ]
           },
@@ -60,14 +60,30 @@
             "text": {
               "en": "When all marks are struck out, every cow has come home. If two marks are left, two cows are still missing, so they went to search for them and found them in a field."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "cow_marks",
+                "stage": "found"
+              }
+            ]
           },
           {
             "id": "t3",
             "text": {
               "en": "Tally marks keep track of a count without using number names. We can match one mark with one cow. This idea is called one-to-one matching."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "cow_marks",
+                "stage": "match"
+              }
+            ]
           },
           {
             "id": "t4",
@@ -107,7 +123,15 @@
             "text": {
               "en": "56 is fifty-six, and it has 8 letters. Other numbers between 1 and 99 that also have 8 letters are 13, 14, 18, 19, 41, 42, 46, 51, 52, 61, 62 and 66."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "number_name_cards",
+                "stage": "count56"
+              }
+            ]
           },
           {
             "id": "t9",
@@ -189,8 +213,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Which cows came home"
+                "op": "clear"
+              },
+              {
+                "op": "cow_marks",
+                "stage": "leave"
               }
             ]
           },
@@ -199,7 +226,15 @@
             "text": {
               "en": "Later they had many more cows, so the wall had many marks, and at night two marks were still left, so two cows were missing."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "cow_marks",
+                "stage": "missing"
+              }
+            ]
           },
           {
             "id": "t20",
@@ -281,8 +316,11 @@
             },
             "board": [
               {
-                "op": "write",
-                "text": "Number cards and letters"
+                "op": "clear"
+              },
+              {
+                "op": "number_name_cards",
+                "stage": "pair"
               }
             ]
           },
@@ -298,7 +336,15 @@
             "text": {
               "en": "Fifty-six has 8 letters, and we can look for other numbers with 8 letters and see what they have in common."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "number_name_cards",
+                "stage": "count56"
+              }
+            ]
           },
           {
             "id": "t32",
