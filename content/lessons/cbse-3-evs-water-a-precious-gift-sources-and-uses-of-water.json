@@ -63,8 +63,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "rain"
+        "op": "clear"
+       },
+       {
+        "op": "evs_nature",
+        "scene": "rain"
        }
       ]
      },
@@ -130,7 +133,15 @@
       "text": {
        "en": "Is it heavy or light?"
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "evs_nature",
+        "scene": "rain_compare"
+       }
+      ]
      },
      {
       "id": "t10",
@@ -172,8 +183,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "water"
+        "op": "clear"
+       },
+       {
+        "op": "evs_nature",
+        "scene": "sources"
        }
       ]
      },

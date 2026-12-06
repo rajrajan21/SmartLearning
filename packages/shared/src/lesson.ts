@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { LocalizedText } from "./curriculum.js";
+import { natureScenes } from "./drawEvsNature.js";
+import { practicalScenes } from "./drawEvsPractical.js";
+import { communityScenes } from "./drawEvsCommunity.js";
 
 export const Provenance = z.enum([
   "original",
@@ -16,6 +19,9 @@ const base = {
 };
 
 export const BoardAction = z.discriminatedUnion("op", [
+  z.object({ op: z.literal("evs_nature"), scene: z.enum(natureScenes) }),
+  z.object({ op: z.literal("evs_practical"), scene: z.enum(practicalScenes) }),
+  z.object({ op: z.literal("evs_community"), scene: z.enum(communityScenes) }),
   z.object({ op: z.literal("write"), text: z.string() }),
   z.object({
     op: z.literal("draw"),
