@@ -48,6 +48,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "toy_place_value",
+        "stage": "collection"
        }
       ]
      },
@@ -58,8 +62,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "ones"
+        "op": "clear"
+       },
+       {
+        "op": "toy_place_value",
+        "stage": "one_ten"
        }
       ]
      },
@@ -68,14 +75,30 @@
       "text": {
        "en": "Tie ten toys together as one bundle."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "toy_place_value",
+        "stage": "bundle"
+       }
+      ]
      },
      {
       "id": "t4",
       "text": {
        "en": "If you have 3 bundles and 4 loose toys, you have 34 toys."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "toy_place_value",
+        "stage": "34"
+       }
+      ]
      },
      {
       "id": "t5",
@@ -83,6 +106,9 @@
        "en": "Counting in tens first and then ones is faster than counting one by one."
       },
       "board": [
+       {
+        "op": "clear"
+       },
        {
         "op": "write",
         "text": "tens"

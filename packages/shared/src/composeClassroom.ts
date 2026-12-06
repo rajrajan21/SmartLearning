@@ -1,3 +1,20 @@
+import { drawFractionGroups, drawPaperFolds } from "./drawFairShareExamples.js";
+import { drawCapacityAndWeight } from "./drawCapacityAndWeight.js";
+import { drawClass3MathsExample } from "./drawClass3MathsExamples.js";
+import { drawTimeLesson } from "./drawTimeLesson.js";
+import { drawNaniNumberStories } from "./drawNaniNumberStories.js";
+import { drawToyPlaceValue } from "./drawToyPlaceValue.js";
+import { drawFairPatterns } from "./drawFairPatterns.js";
+import { drawFlatShapeExample } from "./drawFlatShapeExample.js";
+import { drawEverydaySolids } from "./drawEverydaySolids.js";
+import { drawRupeePlaceValue } from "./drawRupeePlaceValue.js";
+import { drawGroceryChange } from "./drawGroceryChange.js";
+import { drawRegroupedSum } from "./drawRegroupedSum.js";
+import { drawThreeDigitIntro } from "./drawThreeDigitIntro.js";
+import { drawDoubleCenturyChapter } from "./drawDoubleCenturyChapter.js";
+import { drawSkipCounting } from "./drawSkipCounting.js";
+import { drawDoubleCentury } from "./drawDoubleCentury.js";
+import { drawGroupsOfTen } from "./drawGroupsOfTen.js";
 import { drawNumberNames } from "./drawNumberNames.js";
 import { drawCowMarks } from "./drawCowMarks.js";
 import { drawNameCounts } from "./drawNameCounts.js";
@@ -343,6 +360,42 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
                 : op.shape === "arrow" ? { kind: "arrow", id: sid, x1: cx - 55, y1: cy, x2: cx + 55, y2: cy, stroke: "ink", width: 5 } : { kind: "line", id: sid, x1: cx - 55, y1: cy, x2: cx + 55, y2: cy, stroke: "ink", width: 5 };
               objects.push(o as BoardObject); acts.push({ do: "draw", target: sid, at: 0.1, ms: 900 });
               if (op.label) { const lid = id("c"); objects.push({ kind: "text", id: lid, x: cx, y: cy + 78, text: short(tamilBoardText(op.label), 18), size: 22, color: "warm", anchor: "middle" }); acts.push({ do: "write", target: lid, at: 0.5, ms: 500 }); }
+            } else if (op.op === "fraction_groups") {
+              drawFractionGroups(op.groups, op.groupSize, objects, acts, id);
+            } else if (op.op === "paper_folds") {
+              drawPaperFolds(op.stage, objects, acts, id);
+            } else if (op.op === "capacity_weight") {
+              drawCapacityAndWeight(op.example, objects, acts, id);
+            } else if (op.op === "maths_example") {
+              drawClass3MathsExample(op.example, objects, acts, id);
+            } else if (op.op === "time_lesson") {
+              drawTimeLesson(op.stage, objects, acts, id);
+            } else if (op.op === "nani_number_story") {
+              drawNaniNumberStories(op.stage, objects, acts, id);
+            } else if (op.op === "toy_place_value") {
+              drawToyPlaceValue(op.stage, objects, acts, id);
+            } else if (op.op === "fair_patterns") {
+              drawFairPatterns(op.stage, objects, acts, id);
+            } else if (op.op === "flat_shape_example") {
+              drawFlatShapeExample(op.stage, objects, acts, id);
+            } else if (op.op === "everyday_solids") {
+              drawEverydaySolids(op.stage, objects, acts, id);
+            } else if (op.op === "rupee_place_value") {
+              drawRupeePlaceValue(op.stage, objects, acts, id);
+            } else if (op.op === "grocery_change") {
+              drawGroceryChange(op.stage, objects, acts, id);
+            } else if (op.op === "regrouped_sum") {
+              drawRegroupedSum(op.stage, objects, acts, id);
+            } else if (op.op === "three_digit_intro") {
+              drawThreeDigitIntro(op.stage, objects, acts, id);
+            } else if (op.op === "double_century_chapter") {
+              drawDoubleCenturyChapter(op.stage, objects, acts, id);
+            } else if (op.op === "skip_counting_line") {
+              drawSkipCounting(op.stage, objects, acts, id);
+            } else if (op.op === "double_century") {
+              drawDoubleCentury(op.stage, objects, acts, id);
+            } else if (op.op === "groups_of_ten") {
+              drawGroupsOfTen(op.stage, objects, acts, id);
             } else if (op.op === "number_name_cards") {
               drawNumberNames(op.stage, objects, acts, id);
             } else if (op.op === "cow_marks") {

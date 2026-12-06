@@ -49,6 +49,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "regrouped_sum",
+        "stage": "order"
        }
       ]
      },
@@ -59,8 +63,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "carry"
+        "op": "clear"
+       },
+       {
+        "op": "regrouped_sum",
+        "stage": "regroup"
        }
       ]
      },
@@ -71,8 +78,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "carry"
+        "op": "clear"
+       },
+       {
+        "op": "regrouped_sum",
+        "stage": "ones"
        }
       ]
      },
@@ -83,8 +93,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "carry"
+        "op": "clear"
+       },
+       {
+        "op": "regrouped_sum",
+        "stage": "tens"
        }
       ]
      },
@@ -93,21 +106,45 @@
       "text": {
        "en": "Then hundreds: 3 + 2 + 1 = 6."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "regrouped_sum",
+        "stage": "hundreds"
+       }
+      ]
      },
      {
       "id": "t6",
       "text": {
        "en": "So 345 + 289 = 634."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "regrouped_sum",
+        "stage": "answer"
+       }
+      ]
      },
      {
       "id": "t7",
       "text": {
        "en": "Estimating means finding an answer that is close without exact work."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "write",
+        "text": "Estimate: find a close answer"
+       }
+      ]
      },
      {
       "id": "t8",

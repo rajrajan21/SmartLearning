@@ -51,8 +51,8 @@
         "op": "clear"
        },
        {
-        "op": "write",
-        "text": "fold"
+        "op": "paper_folds",
+        "stage": "whole"
        }
       ]
      },
@@ -63,8 +63,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "fold"
+        "op": "clear"
+       },
+       {
+        "op": "paper_folds",
+        "stage": "middle"
        }
       ]
      },
@@ -73,7 +76,15 @@
       "text": {
        "en": "Take a square sheet."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "paper_folds",
+        "stage": "square"
+       }
+      ]
      },
      {
       "id": "t4",
@@ -82,8 +93,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "fold"
+        "op": "clear"
+       },
+       {
+        "op": "paper_folds",
+        "stage": "diagonal"
        }
       ]
      },
@@ -93,6 +107,9 @@
        "en": "All these give equal halves."
       },
       "board": [
+       {
+        "op": "clear"
+       },
        {
         "op": "write",
         "text": "equal"
@@ -132,8 +149,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "equal"
+        "op": "clear"
+       },
+       {
+        "op": "paper_folds",
+        "stage": "middle"
        }
       ]
      },
@@ -144,8 +164,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "fold"
+        "op": "clear"
+       },
+       {
+        "op": "paper_folds",
+        "stage": "quarters"
        }
       ]
      }

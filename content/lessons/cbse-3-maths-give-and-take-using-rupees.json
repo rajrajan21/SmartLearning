@@ -49,6 +49,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "rupee_place_value",
+        "stage": "intro"
        }
       ]
      },
@@ -59,8 +63,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "saplings"
+        "op": "clear"
+       },
+       {
+        "op": "rupee_place_value",
+        "stage": "saplings"
        }
       ]
      },
@@ -69,7 +76,15 @@
       "text": {
        "en": "We add: 364 + 52."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "write",
+        "text": "364 + 52"
+       }
+      ]
      },
      {
       "id": "t4",
@@ -109,21 +124,45 @@
       "text": {
        "en": "A box diagram helps: draw a box for 364, a box for 52 and a big box for the total."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "rupee_place_value",
+        "stage": "parts"
+       }
+      ]
      },
      {
       "id": "t9",
       "text": {
        "en": "You can also use a number line, jumping from 364 by tens."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "rupee_place_value",
+        "stage": "jump"
+       }
+      ]
      },
      {
       "id": "t10",
       "text": {
        "en": "Money also uses hundreds, tens and ones."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "write",
+        "text": "Hundreds · Tens · Ones"
+       }
+      ]
      },
      {
       "id": "t11",
@@ -132,8 +171,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "note"
+        "op": "clear"
+       },
+       {
+        "op": "rupee_place_value",
+        "stage": "money"
        }
       ]
      },
@@ -144,8 +186,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "note"
+        "op": "clear"
+       },
+       {
+        "op": "rupee_place_value",
+        "stage": "exchange"
        }
       ]
      }

@@ -49,6 +49,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "shop"
        }
       ]
      },
@@ -57,7 +61,15 @@
       "text": {
        "en": "Reena bought groceries for ₹209 and gave a ₹500 note."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "paid"
+       }
+      ]
      },
      {
       "id": "t3",
@@ -66,8 +78,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "change"
+        "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "change"
        }
       ]
      },
@@ -78,8 +93,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "bill"
+        "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "subtract"
        }
       ]
      },
@@ -88,28 +106,60 @@
       "text": {
        "en": "500 - 209 = 291."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "answer"
+       }
+      ]
      },
      {
       "id": "t6",
       "text": {
        "en": "Peter uncle returns ₹291."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "returned"
+       }
+      ]
      },
      {
       "id": "t7",
       "text": {
        "en": "Check by adding: 209 + 291 = 500."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "check"
+       }
+      ]
      },
      {
       "id": "t8",
       "text": {
        "en": "Another way: count up from 209 to 300 which is 91, then to 500 which is 200 more, so 291."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "grocery_change",
+        "stage": "count_up"
+       }
+      ]
      },
      {
       "id": "t9",

@@ -51,8 +51,12 @@
         "op": "clear"
        },
        {
-        "op": "write",
-        "text": "mala"
+        "op": "maths_example",
+        "example": {
+         "kind": "beads",
+         "colors": "rrrrbbbb",
+         "mirror": false
+        }
        }
       ]
      },
@@ -73,7 +77,19 @@
       "text": {
        "en": "You may arrange them as 4 red then 4 blue, or red, blue, red, blue and so on."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "maths_example",
+        "example": {
+         "kind": "beads",
+         "colors": "rbrbrbrb",
+         "mirror": false
+        }
+       }
+      ]
      },
      {
       "id": "t4",
@@ -106,7 +122,23 @@
       "text": {
        "en": "2, 4, 6, 8 grows by 2 each time."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "maths_example",
+        "example": {
+         "kind": "jumps",
+         "values": [
+          2,
+          4,
+          6,
+          8
+         ]
+        }
+       }
+      ]
      },
      {
       "id": "t8",

@@ -49,6 +49,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "flat_shape_example",
+        "stage": "face"
        }
       ]
      },
@@ -57,14 +61,30 @@
       "text": {
        "en": "What is common?"
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "flat_shape_example",
+        "stage": "common"
+       }
+      ]
      },
      {
       "id": "t3",
       "text": {
        "en": "They are all rectangular."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "flat_shape_example",
+        "stage": "rectangle"
+       }
+      ]
      },
      {
       "id": "t4",
@@ -73,8 +93,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "square"
+        "op": "clear"
+       },
+       {
+        "op": "flat_shape_example",
+        "stage": "sides"
        }
       ]
      },
@@ -85,8 +108,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "rectangle"
+        "op": "clear"
+       },
+       {
+        "op": "flat_shape_example",
+        "stage": "sides"
        }
       ]
      },
@@ -96,6 +122,9 @@
        "en": "Draw the outline of a cuboid and you may get a rectangle, or a square if two sides are equal."
       },
       "board": [
+       {
+        "op": "clear"
+       },
        {
         "op": "write",
         "text": "rectangle"
@@ -152,7 +181,15 @@
       "text": {
        "en": "(additional, not in the textbook) If you can fold a shape so that both halves match, it has a line of symmetry."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "flat_shape_example",
+        "stage": "symmetry"
+       }
+      ]
      },
      {
       "id": "t13",
@@ -161,8 +198,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "square"
+        "op": "clear"
+       },
+       {
+        "op": "flat_shape_example",
+        "stage": "symmetry"
        }
       ]
      }
