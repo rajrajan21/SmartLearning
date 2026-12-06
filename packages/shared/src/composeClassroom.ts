@@ -4,6 +4,7 @@ import { drawEvsPractical } from "./drawEvsPractical.js";
 import { drawEvsCommunity } from "./drawEvsCommunity.js";
 import { drawEnglishStory } from "./drawEnglishStories.js";
 import { drawClass3Tamil } from "./drawClass3Tamil.js";
+import { drawClass4Evs } from "./drawClass4Evs.js";
 import { drawClass4Maths } from "./drawClass4Maths.js";
 import { drawCapacityAndWeight } from "./drawCapacityAndWeight.js";
 import { drawClass3MathsExample } from "./drawClass3MathsExamples.js";
@@ -380,6 +381,8 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
               drawEnglishStory(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class3_tamil_scene") {
               drawClass3Tamil(op.scene, evsDrawing(objects, acts, id));
+            } else if (op.op === "class4_evs_visual") {
+              drawClass4Evs(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class4_maths_visual") {
               drawClass4Maths(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "capacity_weight") {
