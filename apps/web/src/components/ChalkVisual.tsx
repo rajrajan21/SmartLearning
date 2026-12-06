@@ -36,6 +36,40 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
     <div className="m3-visual-wrap">
       {title && <div className="m3-visual-title">{title}</div>}
       <svg viewBox="0 0 720 210" className="m3-chalk-svg" role="img" aria-label={title || visual.kind}>
+        <defs>
+          <radialGradient id="m3StageGlow" cx="50%" cy="48%" r="60%">
+            <stop offset="0%" stopColor={lightBoard ? "#0ea5e9" : "#38bdf8"} stopOpacity={lightBoard ? "0.06" : "0.10"} />
+            <stop offset="100%" stopColor={lightBoard ? "#0ea5e9" : "#0f172a"} stopOpacity="0" />
+          </radialGradient>
+          <filter id="m3ChalkGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="m3GradGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={cGreen} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={cGreen} stopOpacity="0.06" />
+          </linearGradient>
+          <linearGradient id="m3GradYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={cYellow} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={cYellow} stopOpacity="0.06" />
+          </linearGradient>
+          <linearGradient id="m3GradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={cCyan} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={cCyan} stopOpacity="0.06" />
+          </linearGradient>
+          <linearGradient id="m3GradPink" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={cPink} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={cPink} stopOpacity="0.06" />
+          </linearGradient>
+          <linearGradient id="m3GradWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={cInk} stopOpacity="0.18" />
+            <stop offset="100%" stopColor={cInk} stopOpacity="0.04" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="720" height="210" fill="url(#m3StageGlow)" pointerEvents="none" />
         {visual.kind === "shapes-gallery" && (
           <g>
             {/* Triangle */}
@@ -248,12 +282,15 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
                 {items.slice(0, 3).map((label, i) => {
                   const x = 42 + i * 230;
                   const colors = [cGreen, cYellow, cCyan];
+                  const grads = ["url(#m3GradGreen)", "url(#m3GradYellow)", "url(#m3GradCyan)"];
                   const col = colors[i % colors.length]!;
+                  const grad = grads[i % grads.length]!;
                   // For 4+ beat lessons (Beat 0 = intro, Beats 1-3 = Steps 1-3), align Step 1/2/3 with Beats 1/2/3 so visuals never run ahead of audio
                   const targetBeat = beatCount >= 4 ? i + 1 : i;
+                  const isActive = beatIdx === targetBeat && playing;
                   const op = beatIdx > targetBeat ? 1
                     : beatIdx === targetBeat ? (!playing && beatProg <= 0.01 ? 1 : Math.min(1, beatProg * 1.9))
-                    : (!playing && beatProg >= 1 ? 1 : 0.16);
+                    : (!playing && beatProg >= 1 ? 1 : 0.18);
                   const words = label.trim().split(/\s+/);
                   let line1 = "", line2 = "";
                   for (const w of words) {
@@ -261,16 +298,24 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
                     else line2 = (line2 + " " + w).trim();
                   }
                   if (line2.length > 21) line2 = line2.slice(0, 20) + "…";
+                  const arrowProg = beatIdx > targetBeat ? 1 : isActive ? Math.min(1, beatProg * 1.25) : 0;
+                  const pulseX = x + 190 + 34 * arrowProg;
                   return (
-                    <g key={i} opacity={op > 0.2 ? 1 : 0.22}>
-                      <rect x={x} y="50" width="185" height="104" rx="14" fill="rgba(56,189,248,0.1)" stroke={col} strokeWidth="3" {...dash(op, 580)} />
-                      <text x={x + 92} y="76" textAnchor="middle" fill={col} fontSize="13" fontWeight="800">STEP {i + 1}</text>
-                      <text x={x + 92} y={line2 ? "104" : "114"} textAnchor="middle" fill={cInk} fontSize="13" fontWeight="700">{line1}</text>
-                      {line2 && <text x={x + 92} y="124" textAnchor="middle" fill={cInk} fontSize="13" fontWeight="700">{line2}</text>}
+                    <g key={i} opacity={op > 0.2 ? 1 : 0.24}>
+                      <rect x={x} y="44" width="186" height="116" rx="16" fill={grad} stroke={col} strokeWidth={isActive ? "3.6" : "2.8"} filter={isActive && !lightBoard ? "url(#m3ChalkGlow)" : undefined} {...dash(op, 620)} />
+                      <circle cx={x + 26} cy="68" r="13" fill={col} fillOpacity="0.22" stroke={col} strokeWidth="2.2" />
+                      <text x={x + 26} y="73" textAnchor="middle" fill={col} fontSize="12" fontWeight="800">{i + 1}</text>
+                      <text x={x + 48} y="72" textAnchor="start" fill={col} fontSize="11.5" fontWeight="800" letterSpacing="0.06em">MOTION STEP</text>
+                      <text x={x + 93} y={line2 ? "106" : "116"} textAnchor="middle" fill={cInk} fontSize="13.5" fontWeight="700">{line1}</text>
+                      {line2 && <text x={x + 93} y="126" textAnchor="middle" fill={cInk} fontSize="13.5" fontWeight="700">{line2}</text>}
+                      <line x1={x + 18} y1="146" x2={x + 18 + 150 * op} y2="146" stroke={col} strokeWidth="3" strokeLinecap="round" opacity="0.65" />
                       {i < 2 && (
                         <g opacity={op > 0.2 ? 1 : 0.2}>
-                          <line x1={x + 190} y1="102" x2={x + 224} y2="102" stroke={col} strokeWidth="3" />
+                          <line x1={x + 190} y1="102" x2={x + 224} y2="102" stroke={col} strokeWidth="3.2" strokeDasharray="6 4" />
                           <polygon points={`${x + 216},95 ${x + 228},102 ${x + 216},109`} fill={col} />
+                          {isActive && arrowProg > 0.05 && arrowProg < 0.98 && (
+                            <circle cx={pulseX} cy="102" r="5" fill={col} filter={!lightBoard ? "url(#m3ChalkGlow)" : undefined} />
+                          )}
                         </g>
                       )}
                     </g>
@@ -311,8 +356,17 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
           <g>
             {visual.marks.map((m, idx) => {
               const colMap = { green: cGreen, yellow: cYellow, cyan: cCyan, pink: cPink, white: cInk } as const;
+              const gradMap = {
+                green: "url(#m3GradGreen)",
+                yellow: "url(#m3GradYellow)",
+                cyan: "url(#m3GradCyan)",
+                pink: "url(#m3GradPink)",
+                white: "url(#m3GradWhite)",
+              } as const;
               const col = colMap[m.color];
+              const gradFill = gradMap[m.color];
               const isPast = m.beat < beatIdx || (!playing && (beatProg >= 1 || (beatProg <= 0.01 && m.beat === beatIdx)));
+              const isActiveBeat = m.beat === beatIdx && playing;
               if (m.beat > beatIdx && !isPast) return null;
               // Draw each mark smoothly across the full spoken beat so chalk stays in lockstep with the voice
               const sameBeat = visual.marks!.filter((x) => x.beat === m.beat);
@@ -322,18 +376,45 @@ export function ChalkVisual({ visual, beatIdx, beatCount = 3, beatProg, playing,
               const sliceSpan = Math.max(0.24, 0.36 / Math.sqrt(totalInBeat));
               const prog = isPast ? 1 : Math.max(0, Math.min(1, (beatProg - sliceStart) / sliceSpan));
               if (!isPast && prog <= 0.01) return null;
+              const activeGlow = isActiveBeat && !lightBoard ? "url(#m3ChalkGlow)" : undefined;
               if (m.shape === "rect") {
-                return <rect key={idx} x={m.x} y={m.y} width={m.width} height={m.height} rx="6" fill={col} fillOpacity={0.14 * prog} stroke={col} strokeWidth="3" {...dash(prog, (m.width + m.height) * 2.2)} />;
+                return (
+                  <g key={idx} filter={activeGlow}>
+                    <rect x={m.x} y={m.y} width={m.width} height={m.height} rx="8" fill={gradFill} fillOpacity={prog} stroke={col} strokeWidth={isActiveBeat ? "3.4" : "2.8"} {...dash(prog, (m.width + m.height) * 2.2)} />
+                    {prog > 0.4 && m.height >= 24 && (
+                      <line x1={m.x + 8} y1={m.y + 4} x2={m.x + Math.max(12, m.width - 8)} y2={m.y + 4} stroke={col} strokeWidth="1.2" opacity={0.35 * prog} strokeLinecap="round" />
+                    )}
+                  </g>
+                );
               }
               if (m.shape === "circle") {
-                return <circle key={idx} cx={m.x} cy={m.y} r={m.r} fill={col} fillOpacity={0.14 * prog} stroke={col} strokeWidth="3.5" {...dash(prog, Math.max(40, m.r * 6.5))} />;
+                const ang = prog * Math.PI * 2 - Math.PI / 2;
+                const tipX = m.x + Math.cos(ang) * m.r;
+                const tipY = m.y + Math.sin(ang) * m.r;
+                return (
+                  <g key={idx} filter={activeGlow}>
+                    <circle cx={m.x} cy={m.y} r={m.r} fill={gradFill} fillOpacity={prog} stroke={col} strokeWidth={isActiveBeat ? "3.8" : "3.2"} {...dash(prog, Math.max(40, m.r * 6.5))} />
+                    {isActiveBeat && prog > 0.04 && prog < 0.96 && (
+                      <circle cx={tipX} cy={tipY} r="4.2" fill={col} />
+                    )}
+                  </g>
+                );
               }
               if (m.shape === "line") {
                 const len = Math.hypot(m.x2 - m.x, m.y2 - m.y) + 10;
-                return <line key={idx} x1={m.x} y1={m.y} x2={m.x2} y2={m.y2} stroke={col} strokeWidth="3.5" strokeLinecap="round" {...dash(prog, len)} />;
+                const tipX = m.x + (m.x2 - m.x) * prog;
+                const tipY = m.y + (m.y2 - m.y) * prog;
+                return (
+                  <g key={idx} filter={activeGlow}>
+                    <line x1={m.x} y1={m.y} x2={m.x2} y2={m.y2} stroke={col} strokeWidth={isActiveBeat ? "3.8" : "3.2"} strokeLinecap="round" {...dash(prog, len)} />
+                    {isActiveBeat && prog > 0.04 && prog < 0.96 && (
+                      <circle cx={tipX} cy={tipY} r="4.2" fill={col} />
+                    )}
+                  </g>
+                );
               }
               if (m.shape === "polygon") {
-                return <polygon key={idx} points={m.points.map((pt) => pt.join(",")).join(" ")} fill={col} fillOpacity={0.15 * prog} stroke={col} strokeWidth="3.5" strokeLinejoin="round" {...dash(prog, 900)} />;
+                return <polygon key={idx} points={m.points.map((pt) => pt.join(",")).join(" ")} fill={gradFill} fillOpacity={prog} stroke={col} strokeWidth={isActiveBeat ? "3.8" : "3.2"} strokeLinejoin="round" filter={activeGlow} {...dash(prog, 900)} />;
               }
               // Auto-center labels placed at a rect's horizontal midpoint or canvas title center, and prevent right-edge clipping
               const rects = visual.marks!.filter((r): r is Extract<NonNullable<Model3Visual["marks"]>[number], { shape: "rect" }> => r.shape === "rect");

@@ -13,7 +13,7 @@ import { Model3Lesson } from "../../packages/shared/src/model3.ts";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const M3_DIR = join(ROOT, "content", "model3");
-const files = readdirSync(M3_DIR).filter((f) => f.startsWith("cbse-6-") && f.endsWith(".json")).sort();
+const files = readdirSync(M3_DIR).filter((f) => f.startsWith(process.env.M3_PREFIX || "cbse-6-") && f.endsWith(".json")).sort();
 
 function shortPhrase(text, max = 56) {
   const clean = String(text || "").replace(/\s+/g, " ").trim();

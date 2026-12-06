@@ -17,8 +17,9 @@ const clamp = (n, lo = 0, hi = 720) => Math.max(lo, Math.min(hi, Number.isFinite
 function normalizeMark(m, maxBeat) {
   const color = VALID_COLORS.has(m.color) ? m.color : "yellow";
   const beat = Math.max(0, Math.min(maxBeat, Math.round(Number(m.beat) || 0)));
-  if (m.shape === "rect") {
-    return {
+  const sh = String(m.shape || m.type || "").toLowerCase();
+  if (sh === "rect") {
+    return [{
       shape: "rect",
       x: clamp(m.x ?? m.x1 ?? 0),
       y: clamp(m.y ?? m.y1 ?? 0),
@@ -26,20 +27,20 @@ function normalizeMark(m, maxBeat) {
       height: clamp(m.height ?? m.h ?? 40),
       beat,
       color,
-    };
+    }];
   }
-  if (m.shape === "circle") {
-    return {
+  if (sh === "circle") {
+    return [{
       shape: "circle",
       x: clamp(m.x ?? m.cx ?? 100),
       y: clamp(m.y ?? m.cy ?? 100),
       r: clamp(m.r ?? 24, 1, 720),
       beat,
       color,
-    };
+    }];
   }
-  if (m.shape === "line") {
-    return {
+  if (sh === "line") {
+    return [{
       shape: "line",
       x: clamp(m.x ?? m.x1 ?? 0),
       y: clamp(m.y ?? m.y1 ?? 0),
@@ -47,24 +48,41 @@ function normalizeMark(m, maxBeat) {
       y2: clamp(m.y2 ?? (Number(m.y ?? m.y1 ?? 0))),
       beat,
       color,
-    };
+    }];
   }
-  if (m.shape === "polygon") {
+  if (sh === "arrow") {
+    const x = clamp(m.x ?? m.x1 ?? 0);
+    const y = clamp(m.y ?? m.y1 ?? 0);
+    const x2 = clamp(m.x2 ?? (x + 60));
+    const y2 = clamp(m.y2 ?? y);
+    const ang = Math.atan2(y2 - y, x2 - x);
+    const headLen = 10;
+    const spread = Math.PI / 6;
+    const ax1 = Math.round(clamp(x2 - headLen * Math.cos(ang - spread)));
+    const ay1 = Math.round(clamp(y2 - headLen * Math.sin(ang - spread)));
+    const ax2 = Math.round(clamp(x2 - headLen * Math.cos(ang + spread)));
+    const ay2 = Math.round(clamp(y2 - headLen * Math.sin(ang + spread)));
+    return [
+      { shape: "line", x, y, x2, y2, beat, color },
+      { shape: "polygon", points: [[Math.round(x2), Math.round(y2)], [ax1, ay1], [ax2, ay2]], beat, color },
+    ];
+  }
+  if (sh === "polygon") {
     const pts = (Array.isArray(m.points) ? m.points : [[10, 10], [60, 10], [35, 50]])
       .slice(0, 24)
       .map((p) => [clamp(p[0]), clamp(p[1])]);
     while (pts.length < 3) pts.push([clamp(pts[0]?.[0] ?? 10), clamp(pts[0]?.[1] ?? 10)]);
-    return { shape: "polygon", points: pts, beat, color };
+    return [{ shape: "polygon", points: pts, beat, color }];
   }
   const text = String(m.text ?? "Note").trim().slice(0, 90) || "Note";
-  return {
+  return [{
     shape: "label",
     x: clamp(m.x ?? 20),
     y: clamp(m.y ?? 30),
     text,
     beat,
     color,
-  };
+  }];
 }
 
 function normalizeCue(c, idx, maxBeat) {
@@ -108,7 +126,7 @@ function normalizeStep(st) {
     delete v.type;
     if (v.kind === "board-scene") {
       const rawMarks = v.marks || v.shapes || [];
-      v.marks = rawMarks.slice(0, 150).map((m) => normalizeMark(m, maxBeat));
+      v.marks = rawMarks.slice(0, 150).flatMap((m) => normalizeMark(m, maxBeat));
       delete v.shapes;
     }
     if (Array.isArray(v.items)) {
@@ -137,7 +155,7 @@ function normalizeStep(st) {
   return out;
 }
 
-const files = readdirSync(M3_DIR).filter((f) => f.startsWith("cbse-6-") && f.endsWith(".json")).sort();
+const files = readdirSync(M3_DIR).filter((f) => f.startsWith(process.env.M3_PREFIX || "cbse-6-") && f.endsWith(".json")).sort();
 let passed = 0;
 let updated = 0;
 let failed = 0;
