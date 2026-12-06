@@ -49,6 +49,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "survey"
        }
       ]
      },
@@ -59,8 +63,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "tally mark"
+        "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "tally"
        }
       ]
      },
@@ -69,14 +76,30 @@
       "text": {
        "en": "Make one stroke for each child."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "strokes"
+       }
+      ]
      },
      {
       "id": "t4",
       "text": {
        "en": "Four strokes and then a fifth stroke across them makes a group of 5."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "five"
+       }
+      ]
      },
      {
       "id": "t5",
@@ -85,8 +108,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "count"
+        "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "count"
        }
       ]
      },
@@ -97,8 +123,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "table"
+        "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "table"
        }
       ]
      },
@@ -109,8 +138,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "picture graph"
+        "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "pictures"
        }
       ]
      },
@@ -119,7 +151,15 @@
       "text": {
        "en": "The longest row is the most liked item."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "party_tallies",
+        "stage": "longest"
+       }
+      ]
      }
     ]
    },

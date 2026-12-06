@@ -178,6 +178,84 @@
    "size": 24,
    "color": "ink",
    "anchor": "middle"
+  },
+  {
+   "id": "treeTitle",
+   "kind": "text",
+   "x": 450,
+   "y": 48,
+   "text": "Saving trees and helping birds",
+   "size": 34,
+   "color": "ink",
+   "anchor": "middle"
+  },
+  {
+   "id": "tree",
+   "kind": "path",
+   "d": "M 365 417 Q 388 379 378 277 L 333 232 L 350 222 L 389 250 L 402 177 L 425 182 L 418 254 L 492 202 L 504 217 L 422 286 Q 419 374 441 417 Z",
+   "stroke": "earth",
+   "width": 4,
+   "fill": "#926240"
+  },
+  {
+   "id": "crown",
+   "kind": "path",
+   "d": "M 238 224 Q 164 184 229 132 Q 228 71 313 89 Q 365 37 427 84 Q 515 56 544 116 Q 610 136 573 198 Q 552 235 494 218 Q 420 249 366 219 Q 291 255 238 224 Z",
+   "stroke": "good",
+   "width": 4,
+   "fill": "#65B888"
+  },
+  {
+   "id": "branch",
+   "kind": "path",
+   "d": "M 418 286 Q 478 299 554 250",
+   "stroke": "earth",
+   "width": 8
+  },
+  {
+   "id": "nest",
+   "kind": "path",
+   "d": "M 488 262 Q 509 268 542 252 Q 532 290 502 280 Z",
+   "stroke": "earth",
+   "width": 5,
+   "fill": "#BB8858"
+  },
+  {
+   "id": "bird",
+   "kind": "text",
+   "x": 514,
+   "y": 256,
+   "text": "🐦",
+   "size": 48,
+   "color": "ink",
+   "anchor": "middle"
+  },
+  {
+   "id": "treeLabel",
+   "kind": "text",
+   "x": 398,
+   "y": 458,
+   "text": "Mango tree",
+   "size": 28,
+   "color": "ink",
+   "anchor": "middle"
+  },
+  {
+   "id": "nestLabel",
+   "kind": "text",
+   "x": 662,
+   "y": 275,
+   "text": "Bird’s nest",
+   "size": 28,
+   "color": "ink",
+   "anchor": "middle"
+  },
+  {
+   "id": "pointer",
+   "kind": "path",
+   "d": "M 558 261 L 588 261",
+   "stroke": "soft",
+   "width": 2
   }
  ],
  "steps": [
@@ -276,10 +354,62 @@
    },
    "actions": [
     {
-     "do": "pulse",
-     "target": "cn",
-     "at": 0.2,
-     "color": "accent"
+     "do": "clear",
+     "at": 0
+    },
+    {
+     "do": "show",
+     "target": "treeTitle",
+     "at": 0.02,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "tree",
+     "at": 0.075,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "crown",
+     "at": 0.13,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "branch",
+     "at": 0.185,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "treeLabel",
+     "at": 0.24,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "nest",
+     "at": 0.29500000000000004,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "bird",
+     "at": 0.35000000000000003,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "pointer",
+     "at": 0.45,
+     "ms": 220
+    },
+    {
+     "do": "show",
+     "target": "nestLabel",
+     "at": 0.47,
+     "ms": 220
     }
    ]
   },
@@ -291,9 +421,13 @@
    "actions": [
     {
      "do": "pulse",
-     "target": "cn",
-     "at": 0.2,
-     "color": "accent"
+     "target": "tree",
+     "at": 0.12
+    },
+    {
+     "do": "pulse",
+     "target": "nest",
+     "at": 0.45
     }
    ]
   }

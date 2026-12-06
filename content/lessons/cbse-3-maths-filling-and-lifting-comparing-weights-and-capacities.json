@@ -49,6 +49,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "compare_milk",
+        "stage": "visit"
        }
       ]
      },
@@ -57,21 +61,45 @@
       "text": {
        "en": "Ritu's mother gives each of them milk in a different glass."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "compare_milk",
+        "stage": "different"
+       }
+      ]
      },
      {
       "id": "t3",
       "text": {
        "en": "Who got the most milk?"
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "compare_milk",
+        "stage": "wonder"
+       }
+      ]
      },
      {
       "id": "t4",
       "text": {
        "en": "You cannot tell by looking at the glass shape."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "compare_milk",
+        "stage": "compare"
+       }
+      ]
      },
      {
       "id": "t5",
@@ -80,8 +108,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "same-sized glasses"
+        "op": "clear"
+       },
+       {
+        "op": "compare_milk",
+        "stage": "pour"
        }
       ]
      },
@@ -92,8 +123,11 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "more"
+        "op": "clear"
+       },
+       {
+        "op": "compare_milk",
+        "stage": "method"
        }
       ]
      },
@@ -103,6 +137,9 @@
        "en": "To compare weights use a balance."
       },
       "board": [
+       {
+        "op": "clear"
+       },
        {
         "op": "write",
         "text": "balance"

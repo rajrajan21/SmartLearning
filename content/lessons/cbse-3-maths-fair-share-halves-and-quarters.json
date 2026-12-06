@@ -49,6 +49,10 @@
       "board": [
        {
         "op": "clear"
+       },
+       {
+        "op": "share_paratha",
+        "stage": "whole"
        }
       ]
      },
@@ -57,28 +61,60 @@
       "text": {
        "en": "Sharing fairly means the parts are equal."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "share_paratha",
+        "stage": "equal"
+       }
+      ]
      },
      {
       "id": "t3",
       "text": {
        "en": "If one part is bigger it is not fair."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "share_paratha",
+        "stage": "unequal"
+       }
+      ]
      },
      {
       "id": "t4",
       "text": {
        "en": "To check, fold the paratha over itself."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "share_paratha",
+        "stage": "fold"
+       }
+      ]
      },
      {
       "id": "t5",
       "text": {
        "en": "If the two parts match exactly, they are equal."
       },
-      "board": []
+      "board": [
+       {
+        "op": "clear"
+       },
+       {
+        "op": "share_paratha",
+        "stage": "matched"
+       }
+      ]
      },
      {
       "id": "t6",
@@ -86,6 +122,9 @@
        "en": "When 1 whole is shared equally between 2 people, each share is called a half."
       },
       "board": [
+       {
+        "op": "clear"
+       },
        {
         "op": "write",
         "text": "half"

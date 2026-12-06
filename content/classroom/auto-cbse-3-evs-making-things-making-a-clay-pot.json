@@ -10,163 +10,142 @@
  },
  "objects": [
   {
+   "id": "wet",
    "kind": "text",
-   "id": "ttl",
    "x": 450,
-   "y": 44,
-   "text": "Making a clay pot",
-   "size": 34,
-   "color": "accent",
-   "anchor": "middle"
+   "y": 80,
+   "anchor": "middle",
+   "text": "Wet clay",
+   "size": 32,
+   "color": "ink"
   },
   {
-   "kind": "circle",
-   "id": "b0",
-   "cx": 150,
-   "cy": 260,
-   "r": 52,
-   "fill": "#FFF3D6",
-   "stroke": "warm",
-   "width": 4
-  },
-  {
+   "id": "shaping",
    "kind": "text",
-   "id": "e0",
-   "x": 150,
-   "y": 280,
-   "text": "🟤",
-   "size": 56,
-   "color": "ink",
-   "anchor": "middle"
+   "x": 450,
+   "y": 80,
+   "anchor": "middle",
+   "text": "Shaping clay on the wheel",
+   "size": 32,
+   "color": "ink"
   },
   {
+   "id": "dry",
    "kind": "text",
-   "id": "l0",
-   "x": 150,
-   "y": 344,
-   "text": "Clay",
-   "size": 22,
-   "color": "ink",
-   "anchor": "middle"
+   "x": 450,
+   "y": 80,
+   "anchor": "middle",
+   "text": "Drying the pot",
+   "size": 32,
+   "color": "ink"
   },
   {
-   "kind": "circle",
-   "id": "b1",
-   "cx": 350,
-   "cy": 260,
-   "r": 52,
-   "fill": "#FFF3D6",
-   "stroke": "warm",
-   "width": 4
-  },
-  {
+   "id": "firing",
    "kind": "text",
-   "id": "e1",
-   "x": 350,
-   "y": 280,
-   "text": "🛞",
-   "size": 56,
-   "color": "ink",
-   "anchor": "middle"
+   "x": 450,
+   "y": 80,
+   "anchor": "middle",
+   "text": "Firing the pot in a kiln",
+   "size": 32,
+   "color": "ink"
   },
   {
+   "id": "ready",
    "kind": "text",
-   "id": "l1",
-   "x": 350,
-   "y": 344,
-   "text": "Shaping",
-   "size": 22,
-   "color": "ink",
-   "anchor": "middle"
+   "x": 450,
+   "y": 80,
+   "anchor": "middle",
+   "text": "The finished clay pot",
+   "size": 32,
+   "color": "ink"
   },
   {
-   "kind": "circle",
-   "id": "b2",
-   "cx": 550,
-   "cy": 260,
-   "r": 52,
-   "fill": "#FFF3D6",
-   "stroke": "warm",
-   "width": 4
-  },
-  {
-   "kind": "text",
-   "id": "e2",
-   "x": 550,
-   "y": 280,
-   "text": "☀️",
-   "size": 56,
-   "color": "ink",
-   "anchor": "middle"
-  },
-  {
-   "kind": "text",
-   "id": "l2",
-   "x": 550,
-   "y": 344,
-   "text": "Drying",
-   "size": 22,
-   "color": "ink",
-   "anchor": "middle"
-  },
-  {
-   "kind": "circle",
-   "id": "b3",
-   "cx": 750,
-   "cy": 260,
-   "r": 52,
-   "fill": "#FFF3D6",
-   "stroke": "warm",
-   "width": 4
-  },
-  {
-   "kind": "text",
-   "id": "e3",
-   "x": 750,
-   "y": 280,
-   "text": "🔥",
-   "size": 56,
-   "color": "ink",
-   "anchor": "middle"
-  },
-  {
-   "kind": "text",
-   "id": "l3",
-   "x": 750,
-   "y": 344,
-   "text": "Baking",
-   "size": 22,
-   "color": "ink",
-   "anchor": "middle"
-  },
-  {
-   "kind": "arrow",
-   "id": "a0",
-   "x1": 212,
-   "y1": 260,
-   "x2": 288,
-   "y2": 260,
-   "stroke": "accent",
+   "id": "clay",
+   "kind": "path",
+   "d": "M 357 351 Q 345 324 378 306 Q 388 272 425 281 Q 452 257 480 282 Q 522 277 532 311 Q 559 330 543 352 Z",
+   "fill": "#957562",
+   "stroke": "earth",
    "width": 5
   },
   {
-   "kind": "arrow",
-   "id": "a1",
-   "x1": 412,
-   "y1": 260,
-   "x2": 488,
-   "y2": 260,
-   "stroke": "accent",
+   "id": "table",
+   "kind": "path",
+   "d": "M 285 360 L 615 360",
+   "stroke": "soft",
+   "width": 8
+  },
+  {
+   "id": "stand",
+   "kind": "path",
+   "d": "M 423 375 L 418 408 L 482 408 L 477 375 Z",
+   "fill": "#956B4B",
+   "stroke": "earth",
    "width": 5
   },
   {
-   "kind": "arrow",
-   "id": "a2",
-   "x1": 612,
-   "y1": 260,
-   "x2": 688,
-   "y2": 260,
-   "stroke": "accent",
+   "id": "wheel",
+   "kind": "path",
+   "d": "M 320 360 C 320 324 580 324 580 360 C 580 397 320 397 320 360 Z",
+   "fill": "#CE9871",
+   "stroke": "earth",
+   "width": 5
+  },
+  {
+   "id": "turn",
+   "kind": "orbit",
+   "cx": 450,
+   "cy": 362,
+   "r": 119,
+   "tilt": 0.2,
+   "period": 2,
+   "size": 5,
+   "color": "ink"
+  },
+  {
+   "id": "kiln",
+   "kind": "path",
+   "d": "M 275 373 L 275 237 Q 277 127 389 117 L 389 98 L 436 98 L 436 116 Q 617 112 625 238 L 625 373 Z",
+   "fill": "#B56645",
+   "stroke": "earth",
+   "width": 5
+  },
+  {
+   "id": "opening",
+   "kind": "path",
+   "d": "M 325 374 L 325 267 Q 330 164 450 166 Q 571 166 575 267 L 575 374 Z",
+   "fill": "#503F3A",
+   "stroke": "earth",
+   "width": 5
+  },
+  {
+   "id": "pot",
+   "kind": "path",
+   "d": "M 395 214 Q 406 235 386 253 C 343 305 379 350 420 356 L 480 356 C 526 348 554 307 514 253 Q 494 234 505 214 Z",
+   "fill": "#B5896C",
+   "stroke": "earth",
+   "width": 5
+  },
+  {
+   "id": "hardPot",
+   "kind": "path",
+   "d": "M 395 214 Q 406 235 386 253 C 343 305 379 350 420 356 L 480 356 C 526 348 554 307 514 253 Q 494 234 505 214 Z",
+   "fill": "#C76B44",
+   "stroke": "earth",
+   "width": 5
+  },
+  {
+   "id": "rim",
+   "kind": "path",
+   "d": "M 395 214 C 396 200 503 200 505 214 C 503 228 396 228 395 214 Z",
+   "fill": "#734B34",
+   "stroke": "earth",
+   "width": 5
+  },
+  {
+   "id": "heat",
+   "kind": "path",
+   "d": "M 348 324 Q 358 310 349 300 Q 340 289 351 276 M 551 324 Q 561 310 552 300 Q 543 289 554 276",
+   "stroke": "sun",
    "width": 5
   }
  ],
@@ -178,24 +157,26 @@
    },
    "actions": [
     {
-     "do": "show",
-     "target": "ttl",
-     "at": 0.1
-    },
-    {
-     "do": "draw",
-     "target": "b0",
-     "at": 0.4
+     "do": "clear",
+     "at": 0
     },
     {
      "do": "show",
-     "target": "e0",
-     "at": 0.45
+     "target": "wet",
+     "at": 0.02,
+     "ms": 150
     },
     {
-     "do": "write",
-     "target": "l0",
-     "at": 0.5
+     "do": "show",
+     "target": "table",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "clay",
+     "at": 0.02,
+     "ms": 150
     }
    ]
   },
@@ -206,24 +187,55 @@
    },
    "actions": [
     {
-     "do": "draw",
-     "target": "a0",
-     "at": 0.15
-    },
-    {
-     "do": "draw",
-     "target": "b1",
-     "at": 0.35
+     "do": "clear",
+     "at": 0
     },
     {
      "do": "show",
-     "target": "e1",
+     "target": "shaping",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "stand",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "wheel",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "turn",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "clay",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "hide",
+     "target": "clay",
      "at": 0.4
     },
     {
-     "do": "write",
-     "target": "l1",
-     "at": 0.5
+     "do": "draw",
+     "target": "pot",
+     "at": 0.4,
+     "ms": 550
+    },
+    {
+     "do": "show",
+     "target": "rim",
+     "at": 0.55,
+     "ms": 150
     }
    ]
   },
@@ -234,24 +246,32 @@
    },
    "actions": [
     {
-     "do": "draw",
-     "target": "a1",
-     "at": 0.15
-    },
-    {
-     "do": "draw",
-     "target": "b2",
-     "at": 0.35
+     "do": "clear",
+     "at": 0
     },
     {
      "do": "show",
-     "target": "e2",
-     "at": 0.4
+     "target": "dry",
+     "at": 0.02,
+     "ms": 150
     },
     {
-     "do": "write",
-     "target": "l2",
-     "at": 0.5
+     "do": "show",
+     "target": "table",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "pot",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "rim",
+     "at": 0.02,
+     "ms": 150
     }
    ]
   },
@@ -262,24 +282,44 @@
    },
    "actions": [
     {
-     "do": "draw",
-     "target": "a2",
-     "at": 0.15
-    },
-    {
-     "do": "draw",
-     "target": "b3",
-     "at": 0.35
+     "do": "clear",
+     "at": 0
     },
     {
      "do": "show",
-     "target": "e3",
-     "at": 0.4
+     "target": "firing",
+     "at": 0.02,
+     "ms": 150
     },
     {
-     "do": "write",
-     "target": "l3",
-     "at": 0.5
+     "do": "show",
+     "target": "kiln",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "opening",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "pot",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "rim",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "draw",
+     "target": "heat",
+     "at": 0.25,
+     "ms": 420
     }
    ]
   },
@@ -290,10 +330,32 @@
    },
    "actions": [
     {
-     "do": "pulse",
-     "target": "b0",
-     "at": 0.3,
-     "color": "good"
+     "do": "clear",
+     "at": 0
+    },
+    {
+     "do": "show",
+     "target": "ready",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "table",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "hardPot",
+     "at": 0.02,
+     "ms": 150
+    },
+    {
+     "do": "show",
+     "target": "rim",
+     "at": 0.02,
+     "ms": 150
     }
    ]
   }

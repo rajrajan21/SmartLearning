@@ -1,3 +1,11 @@
+import { drawNumberNames } from "./drawNumberNames.js";
+import { drawCowMarks } from "./drawCowMarks.js";
+import { drawNameCounts } from "./drawNameCounts.js";
+import { drawPartyTallies } from "./drawPartyTallies.js";
+import { drawLengthComparison } from "./drawLengthComparison.js";
+import { drawJuiceChallenge } from "./drawJuiceChallenge.js";
+import { drawMilkComparison } from "./drawMilkComparison.js";
+import { drawSharedParatha } from "./drawSharedParatha.js";
 import type { ClassroomLesson, ClassroomStep, BoardObject, ClassAction } from "./classroom.js";
 import type { TopicLesson } from "./lesson.js";
 import type { Question } from "./question.js";
@@ -335,6 +343,22 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
                 : op.shape === "arrow" ? { kind: "arrow", id: sid, x1: cx - 55, y1: cy, x2: cx + 55, y2: cy, stroke: "ink", width: 5 } : { kind: "line", id: sid, x1: cx - 55, y1: cy, x2: cx + 55, y2: cy, stroke: "ink", width: 5 };
               objects.push(o as BoardObject); acts.push({ do: "draw", target: sid, at: 0.1, ms: 900 });
               if (op.label) { const lid = id("c"); objects.push({ kind: "text", id: lid, x: cx, y: cy + 78, text: short(tamilBoardText(op.label), 18), size: 22, color: "warm", anchor: "middle" }); acts.push({ do: "write", target: lid, at: 0.5, ms: 500 }); }
+            } else if (op.op === "number_name_cards") {
+              drawNumberNames(op.stage, objects, acts, id);
+            } else if (op.op === "cow_marks") {
+              drawCowMarks(op.stage, objects, acts, id);
+            } else if (op.op === "name_counts") {
+              drawNameCounts(op.stage, objects, acts, id);
+            } else if (op.op === "party_tallies") {
+              drawPartyTallies(op.stage, objects, acts, id);
+            } else if (op.op === "length_comparison") {
+              drawLengthComparison(op.stage, objects, acts, id);
+            } else if (op.op === "juice_challenge") {
+              drawJuiceChallenge(op.stage, objects, acts, id);
+            } else if (op.op === "compare_milk") {
+              drawMilkComparison(op.stage, objects, acts, id);
+            } else if (op.op === "share_paratha") {
+              drawSharedParatha(op.stage, objects, acts, id);
             } else if (op.op === "point" && lastShape) acts.push({ do: "pulse", target: lastShape, at: 0.4, color: "accent" });
           }
         }, { fresh });
@@ -402,7 +426,17 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
         en: "Let us remember what we learned.",
         ...(hasTa ? { ta: "நாம் கற்ற முக்கியக் கருத்துகளை நினைவுகூர்வோம்." } : {}),
         ...(hasHi ? { hi: "आइए मुख्य बिंदुओं को दोहराएँ।" } : {}),
-      }, [], undefined, { fresh: true });
+      }, [], (actions) => {
+        const heading = `recap${steps.length}`;
+        objects.push({ kind: "text", id: heading, x: 450, y: 170, size: 32, anchor: "middle", color: "accent",
+          text: isTamilSubject ? "நினைவுகூர்வோம்" : isHindiSubject ? "आइए याद करें" : "Let’s remember" });
+        actions.push({ do: "show", target: heading, at: 0 });
+        for (const [i, line] of wrap(short(boardTitle, 84), 32).entries()) {
+          const oid = `${heading}line${i}`;
+          objects.push({ kind: "text", id: oid, x: 450, y: 245 + i * 44, size: 32, anchor: "middle", color: "ink", text: line });
+          actions.push({ do: "show", target: oid, at: 0 });
+        }
+      }, { fresh: true });
       for (const p of b.points) emit("Remember", "Let us remember", { en: p.en, ...(p.ta?.trim() ? { ta: p.ta.trim() } : {}), ...(p.hi?.trim() ? { hi: p.hi.trim() } : {}) }, [], scene(p.en, "Remember", [], p.en, p.ta ?? p.hi), { fresh: true });
     } else if (b.type === "quiz") {
       for (const key of b.questionIds) {
