@@ -74,8 +74,19 @@
                 "op": "clear"
               },
               {
-                "op": "write",
-                "text": "Jumping in equal steps"
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    0,
+                    3,
+                    6,
+                    9,
+                    12,
+                    15,
+                    18
+                  ]
+                }
               }
             ]
           },
@@ -91,7 +102,24 @@
             "text": {
               "en": "The squirrel jumps 4 steps at a time, so it lands on 4, 8, 12 and 16, which are multiples of 4, and it needs 15 jumps to reach 60."
             },
-            "board": []
+            "board": [
+              {
+                "op": "clear"
+              },
+              {
+                "op": "maths_example",
+                "example": {
+                  "kind": "jumps",
+                  "values": [
+                    0,
+                    4,
+                    8,
+                    12,
+                    16
+                  ]
+                }
+              }
+            ]
           },
           {
             "id": "t4",
