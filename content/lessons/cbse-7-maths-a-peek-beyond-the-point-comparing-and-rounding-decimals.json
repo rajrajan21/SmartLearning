@@ -62,8 +62,16 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "hundredths"
+        "op": "clear"
+       },
+       {
+        "op": "class7_maths_visual",
+        "visual": {
+         "kind": "hundredths",
+         "filled": 50,
+         "caption": "The whole parts are both 12. Compare 0.50 and 0.45.",
+         "compare": 45
+        }
        }
       ]
      },
@@ -86,8 +94,22 @@
       },
       "board": [
        {
-        "op": "write",
-        "text": "tenths"
+        "op": "clear"
+       },
+       {
+        "op": "class7_maths_visual",
+        "visual": {
+         "kind": "number_line",
+         "title": "Round 12.45 to the nearest tenth",
+         "start": 12.45,
+         "hops": [
+          0.05
+         ],
+         "min": 12.4,
+         "max": 12.5,
+         "tick": 0.01,
+         "caption": "12.45 is halfway, so it rounds to 12.5."
+        }
        }
       ]
      }
