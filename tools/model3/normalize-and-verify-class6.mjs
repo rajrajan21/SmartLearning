@@ -14,9 +14,32 @@ const VALID_COLORS = new Set(["green", "yellow", "cyan", "pink", "white"]);
 const CUE_COLORS = new Set(["green", "yellow", "cyan", "pink", "red", "white"]);
 const clamp = (n, lo = 0, hi = 720) => Math.max(lo, Math.min(hi, Number.isFinite(Number(n)) ? Number(n) : 0));
 
+function mapColor(c) {
+  if (VALID_COLORS.has(c)) return c;
+  const s = String(c || "").toLowerCase();
+  if (s.includes("4ade80") || s.includes("22c55e") || s.includes("10b981") || s.includes("green")) return "green";
+  if (s.includes("38bdf8") || s.includes("0ea5e9") || s.includes("06b6d4") || s.includes("60a5fa") || s.includes("cyan") || s.includes("blue")) return "cyan";
+  if (s.includes("fb7185") || s.includes("f472b6") || s.includes("c084fc") || s.includes("ef4444") || s.includes("pink") || s.includes("purple") || s.includes("red")) return "pink";
+  if (s.includes("f8fafc") || s.includes("ffffff") || s.includes("e2e8f0") || s.includes("white")) return "white";
+  return "yellow";
+}
+
+function parsePoints(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map((p) => Array.isArray(p) ? [clamp(p[0]), clamp(p[1])] : [clamp(p?.x), clamp(p?.y)]).filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+  }
+  if (typeof raw === "string") {
+    const nums = raw.match(/-?\d+(?:\.\d+)?/g)?.map(Number) || [];
+    const pts = [];
+    for (let i = 0; i + 1 < nums.length; i += 2) pts.push([clamp(nums[i]), clamp(nums[i + 1])]);
+    return pts;
+  }
+  return [];
+}
+
 function normalizeMark(m, maxBeat) {
-  const color = VALID_COLORS.has(m.color) ? m.color : "yellow";
-  const beat = Math.max(0, Math.min(maxBeat, Math.round(Number(m.beat) || 0)));
+  const color = mapColor(m.color);
+  const beat = Math.max(0, Math.min(maxBeat, Math.round(Number(m.beat ?? m.at) || 0)));
   const sh = String(m.shape || m.type || "").toLowerCase();
   if (sh === "rect") {
     return [{
@@ -38,6 +61,18 @@ function normalizeMark(m, maxBeat) {
       beat,
       color,
     }];
+  }
+  if (sh === "ellipse") {
+    const cx = clamp(m.cx ?? m.x ?? 100);
+    const cy = clamp(m.cy ?? m.y ?? 100);
+    const rx = clamp(m.rx ?? m.r ?? 30, 2, 360);
+    const ry = clamp(m.ry ?? m.r ?? 18, 2, 360);
+    const pts = [];
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      pts.push([Math.round(clamp(cx + rx * Math.cos(a))), Math.round(clamp(cy + ry * Math.sin(a)))]);
+    }
+    return [{ shape: "polygon", points: pts, beat, color }];
   }
   if (sh === "line") {
     return [{
@@ -67,10 +102,21 @@ function normalizeMark(m, maxBeat) {
       { shape: "polygon", points: [[Math.round(x2), Math.round(y2)], [ax1, ay1], [ax2, ay2]], beat, color },
     ];
   }
+  if (sh === "polyline" || sh === "path") {
+    const pts = sh === "polyline" ? parsePoints(m.points) : parsePoints(m.d || m.points);
+    if (pts.length >= 2) {
+      const segs = [];
+      const limit = Math.min(pts.length - 1, 10);
+      for (let i = 0; i < limit; i++) {
+        segs.push({ shape: "line", x: pts[i][0], y: pts[i][1], x2: pts[i + 1][0], y2: pts[i + 1][1], beat, color });
+      }
+      return segs;
+    }
+    return [];
+  }
   if (sh === "polygon") {
-    const pts = (Array.isArray(m.points) ? m.points : [[10, 10], [60, 10], [35, 50]])
-      .slice(0, 24)
-      .map((p) => [clamp(p[0]), clamp(p[1])]);
+    const pts = parsePoints(m.points).slice(0, 24);
+    if (pts.length === 0) pts.push([10, 10], [60, 10], [35, 50]);
     while (pts.length < 3) pts.push([clamp(pts[0]?.[0] ?? 10), clamp(pts[0]?.[1] ?? 10)]);
     return [{ shape: "polygon", points: pts, beat, color }];
   }
