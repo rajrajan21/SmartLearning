@@ -5,6 +5,7 @@ import { drawEvsCommunity } from "./drawEvsCommunity.js";
 import { drawEnglishStory } from "./drawEnglishStories.js";
 import { drawClass3Tamil } from "./drawClass3Tamil.js";
 import { drawClass7Maths } from "./drawClass7Maths.js";
+import { drawClass6Tamil } from "./drawClass6Tamil.js";
 import { drawClass6Hindi } from "./drawClass6Hindi.js";
 import { drawClass6English } from "./drawClass6English.js";
 import { drawClass6Social } from "./drawClass6Social.js";
@@ -407,6 +408,8 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
               drawClass3Tamil(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class7_maths_visual") {
               drawClass7Maths(op.visual, evsDrawing(objects, acts, id));
+            } else if (op.op === "class6_tamil_visual") {
+              drawClass6Tamil(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class6_hindi_visual") {
               drawClass6Hindi(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class6_english_visual") {
