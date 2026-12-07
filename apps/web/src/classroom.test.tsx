@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -112,7 +112,9 @@ describe("classroom", () => {
       return undefined;
     });
     const switchButton = await screen.findByRole("button", { name: /^📚 Foundation$/ });
-    expect(vi.mocked(fetch).mock.calls.filter(([target]) => target === "/api/v1" + path)).toHaveLength(1);
+    await waitFor(() => {
+      expect(vi.mocked(fetch).mock.calls.filter(([target]) => target === "/api/v1" + path)).toHaveLength(1);
+    });
     fireEvent.click(switchButton);
     expect(screen.getByText(/Model 2\.0 · Textbook/)).toBeTruthy();
     expect((screen.getByRole("button", { name: /Loading Foundation/ }) as HTMLButtonElement).disabled).toBe(true);
