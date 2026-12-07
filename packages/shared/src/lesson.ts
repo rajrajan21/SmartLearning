@@ -6,6 +6,7 @@ import { communityScenes } from "./drawEvsCommunity.js";
 import { englishStoryScenes } from "./drawEnglishStories.js";
 import { class3TamilScenes } from "./drawClass3Tamil.js";
 import { class7MathsVisual } from "./drawClass7Maths.js";
+import { class9MathsScenes } from "./drawClass9Maths.js";
 import { class7SocialScenes } from "./drawClass7Social.js";
 import { class7TamilScenes } from "./drawClass7Tamil.js";
 import { class7EnglishScenes } from "./drawClass7English.js";
@@ -33,6 +34,7 @@ const base = {
 
 export const BoardAction = z.discriminatedUnion("op", [
   z.object({ op: z.literal("class7_maths_visual"), visual: class7MathsVisual }),
+  z.object({ op: z.literal("class9_maths_visual"), scene: z.enum(class9MathsScenes) }),
   z.object({ op: z.literal("class7_social_visual"), scene: z.enum(class7SocialScenes) }),
   z.object({ op: z.literal("class7_tamil_visual"), scene: z.enum(class7TamilScenes) }),
   z.object({ op: z.literal("class7_english_visual"), scene: z.enum(class7EnglishScenes) }),
