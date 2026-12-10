@@ -1,3 +1,4 @@
+import { class5EvsFollowupScenes } from "./drawClass5EvsFollowup.js";
 import { class5MathsFollowupScenes } from "./drawClass5MathsFollowup.js";
 import { cbse10PeScenes } from "./drawCbse10Pe.js";
 import { cbse10EnglishScenes } from "./drawCbse10English.js";
@@ -100,6 +101,7 @@ export const BoardAction = z.discriminatedUnion("op", [
   z.object({ op: z.literal("cbse10_english_visual"), scene: z.enum(cbse10EnglishScenes) }),
   z.object({ op: z.literal("cbse10_pe_visual"), scene: z.enum(cbse10PeScenes) }),
   z.object({ op: z.literal("class5_maths_followup"), scene: z.enum(class5MathsFollowupScenes) }),
+  z.object({ op: z.literal("class5_evs_followup"), scene: z.enum(class5EvsFollowupScenes) }),
   z.object({ op: z.literal("class5_maths_visual"), scene: z.enum(class5MathsScenes) }),
   z.object({ op: z.literal("class6_maths_visual"), scene: z.enum(class6MathsScenes) }),
   z.object({ op: z.literal("class6_science_visual"), scene: z.enum(class6ScienceScenes) }),
