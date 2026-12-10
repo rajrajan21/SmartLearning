@@ -1,3 +1,4 @@
+import { drawCbse10Pe } from "./drawCbse10Pe.js";
 import { drawCbse10English } from "./drawCbse10English.js";
 import { drawCbse10Science } from "./drawCbse10Science.js";
 import { drawCbse10Maths } from "./drawCbse10Maths.js";
@@ -473,6 +474,8 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
               drawCbse10Science(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "cbse10_english_visual") {
               drawCbse10English(op.scene, evsDrawing(objects, acts, id));
+            } else if (op.op === "cbse10_pe_visual") {
+              drawCbse10Pe(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class5_maths_visual") {
               drawClass5Maths(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class6_maths_visual") {
