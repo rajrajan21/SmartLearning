@@ -1,3 +1,4 @@
+import { class8SocialScenes } from "./drawClass8Social.js";
 import { class8ScienceScenes } from "./drawClass8Science.js";
 import { class8MathsScenes } from "./drawClass8Maths.js";
 import { class5PeScenes } from "./drawClass5Pe.js";
@@ -74,6 +75,7 @@ export const BoardAction = z.discriminatedUnion("op", [
   z.object({ op: z.literal("class5_pe_visual"), scene: z.enum(class5PeScenes) }),
   z.object({ op: z.literal("class8_maths_visual"), scene: z.enum(class8MathsScenes) }),
   z.object({ op: z.literal("class8_science_visual"), scene: z.enum(class8ScienceScenes) }),
+  z.object({ op: z.literal("class8_social_visual"), scene: z.enum(class8SocialScenes) }),
   z.object({ op: z.literal("class5_maths_visual"), scene: z.enum(class5MathsScenes) }),
   z.object({ op: z.literal("class6_maths_visual"), scene: z.enum(class6MathsScenes) }),
   z.object({ op: z.literal("class6_science_visual"), scene: z.enum(class6ScienceScenes) }),
