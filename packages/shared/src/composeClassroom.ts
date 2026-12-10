@@ -1,3 +1,4 @@
+import { drawClass5Maths } from "./drawClass5Maths.js";
 import { drawFractionGroups, drawPaperFolds } from "./drawFairShareExamples.js";
 import { drawEvsNature, evsDrawing } from "./drawEvsNature.js";
 import { drawEvsPractical } from "./drawEvsPractical.js";
@@ -418,6 +419,8 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
               drawClass6Social(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class6_science_visual") {
               drawClass6Science(op.scene, evsDrawing(objects, acts, id));
+            } else if (op.op === "class5_maths_visual") {
+              drawClass5Maths(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class6_maths_visual") {
               drawClass6Maths(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class10_tamil_visual") {
