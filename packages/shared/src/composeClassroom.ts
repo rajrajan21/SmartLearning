@@ -1,3 +1,4 @@
+import { drawClass8Science } from "./drawClass8Science.js";
 import { drawClass8Maths } from "./drawClass8Maths.js";
 import { drawClass5Pe } from "./drawClass5Pe.js";
 import { drawClass5Tamil } from "./drawClass5Tamil.js";
@@ -437,6 +438,8 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
               drawClass5Pe(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class8_maths_visual") {
               drawClass8Maths(op.scene, evsDrawing(objects, acts, id));
+            } else if (op.op === "class8_science_visual") {
+              drawClass8Science(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class5_maths_visual") {
               drawClass5Maths(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class6_maths_visual") {
