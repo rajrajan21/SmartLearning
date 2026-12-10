@@ -1,3 +1,4 @@
+import { class5EvsScenes } from "./drawClass5Evs.js";
 import { class5MathsScenes } from "./drawClass5Maths.js";
 import { z } from "zod";
 import { LocalizedText } from "./curriculum.js";
@@ -60,6 +61,7 @@ export const BoardAction = z.discriminatedUnion("op", [
   z.object({ op: z.literal("class6_hindi_visual"), scene: z.enum(class6HindiScenes) }),
   z.object({ op: z.literal("class6_english_visual"), scene: z.enum(class6EnglishScenes) }),
   z.object({ op: z.literal("class6_social_visual"), scene: z.enum(class6SocialScenes) }),
+  z.object({ op: z.literal("class5_evs_visual"), scene: z.enum(class5EvsScenes) }),
   z.object({ op: z.literal("class5_maths_visual"), scene: z.enum(class5MathsScenes) }),
   z.object({ op: z.literal("class6_maths_visual"), scene: z.enum(class6MathsScenes) }),
   z.object({ op: z.literal("class6_science_visual"), scene: z.enum(class6ScienceScenes) }),
