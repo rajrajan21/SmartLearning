@@ -1,3 +1,4 @@
+import { drawClass5EvsFollowup } from "./drawClass5EvsFollowup.js";
 import { drawClass5MathsFollowup } from "./drawClass5MathsFollowup.js";
 import { drawCbse10Pe } from "./drawCbse10Pe.js";
 import { drawCbse10English } from "./drawCbse10English.js";
@@ -479,6 +480,8 @@ export function composeClassroom(inp: ComposeInput): ClassroomLesson {
               drawCbse10Pe(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class5_maths_followup") {
               drawClass5MathsFollowup(op.scene, evsDrawing(objects, acts, id));
+            } else if (op.op === "class5_evs_followup") {
+              drawClass5EvsFollowup(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class5_maths_visual") {
               drawClass5Maths(op.scene, evsDrawing(objects, acts, id));
             } else if (op.op === "class6_maths_visual") {
