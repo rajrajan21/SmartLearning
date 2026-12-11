@@ -19,6 +19,43 @@ afterEach(() => {
   else Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
 });
 
+it("switches Class 3 Tamil recordings and resumes a paused beat", async () => {
+  const played: FakeAudio[] = [];
+  class FakeAudio {
+    currentTime = 0;
+    duration = 10;
+    ended = false;
+    paused = false;
+    constructor(public src: string) { played.push(this); }
+    async play() { this.paused = false; }
+    pause() { this.paused = true; }
+  }
+  vi.stubGlobal("Audio", FakeAudio);
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ values: {} })));
+  const valluvar = { url: "/api/v1/audio/1111111111111111.mp3", teacher: "valluvar" as const };
+  const pallavi = { url: "/api/v1/audio/2222222222222222.mp3", teacher: "pallavi" as const };
+  const lesson = Model3Lesson.parse(magnets);
+  lesson.classLevel = 3;
+  lesson.subject = "tamil";
+  for (const step of Object.values(lesson.levels).flat()) {
+    for (const beat of step.beats) beat.audio = { en: valluvar, ta: valluvar, bilingual: { valluvar, pallavi } };
+  }
+  const { hook } = memoryLocation({ path: "/", static: true });
+  render(<Router hook={hook}><SettingsProvider override={{"classroom.model3.navigation": "menus"}}>
+    <TextbookPlayer lesson={lesson} back="/" />
+  </SettingsProvider></Router>);
+  expect(screen.queryByRole("combobox", { name: "Mode" })).toBeNull();
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: /play$/i })));
+  expect(played.at(-1)?.src).toBe(valluvar.url);
+  await act(async () => fireEvent.change(screen.getByRole("combobox", { name: "Bilingual teacher" }), { target: { value: "pallavi" } }));
+  expect(played.at(-1)?.src).toBe(pallavi.url);
+  played.at(-1)!.currentTime = 3;
+  fireEvent.click(screen.getByRole("button", { name: /pause$/i }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: /play$/i })));
+  expect(played.at(-1)?.src).toBe(pallavi.url);
+  expect(played.at(-1)?.currentTime).toBe(3);
+});
+
 it("shows prose whole, finishes formulas on narration end, and keeps future lines hidden", async () => {
   let utterance: { onend?: () => void } | undefined;
   vi.stubGlobal("SpeechSynthesisUtterance", class {});

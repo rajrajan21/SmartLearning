@@ -7,6 +7,8 @@ import { createApp } from "../src/app.js";
 import { buildAudio, readWav, wavToMp3, type Speak } from "../src/modules/audio/build.js";
 import { audioKey, createAudioStore } from "../src/modules/audio/manifest.js";
 import { createLessonService } from "../src/modules/lessons/service.js";
+import { createClassroomService } from "../src/modules/classroom/service.js";
+import { Model3Lesson } from "@studysmart/shared";
 import { makeRepo } from "./helpers.js";
 
 /** A real 16-bit mono WAV (a quiet tone) like the speech engine returns. */
@@ -34,6 +36,34 @@ const setup = () => {
   writeFileSync(join(audio, "voices.json"), JSON.stringify({ malar: { en: { voice: "af_heart", speed: 1 } } }));
   return { dir, lessons, audio };
 };
+
+it("attaches the Class 3 Maya batch only when its recording matches the current spoken beat", () => {
+  const { lessons, audio } = setup();
+  mkdirSync(join(audio, "files"));
+  const voice = "edge:en-US-AvaMultilingualNeural";
+  writeFileSync(join(audio, "voices.json"), JSON.stringify({ maya: { en: { voice, speed: 0.92 } } }));
+  const id = "cbse-3-english-audio-test";
+  const step = { id: "s1", pill: "Narration", kind: "chalkboard", beats: [
+    { en: "Count 6 × 4" },
+    { en: "The old script has changed." },
+  ] };
+  const saved = { file: "1212121212121212.mp3", text: "Count 6 times 4.", voice, lang: "en", durationMs: 4000, bytes: 1, words: [] };
+  writeFileSync(join(audio, "files", saved.file), "x");
+  writeFileSync(join(audio, "foundation-manifest.json"), JSON.stringify({ version: 1, entries: {
+    [`m3:${id}:s1:0:en`]: saved,
+    [`m3:${id}:s1:1:en`]: saved,
+  } }));
+  const lesson = Model3Lesson.parse({
+    id, model: "3.0", board: "cbse", classLevel: 3, subject: "english",
+    chapter: "audio-test", title: "Audio test", textbookRef: "Fixture", levels: { "1": [step], "2": [{ ...step, id: "s2" }] },
+  });
+  const audioStore = createAudioStore({ manifestPath: join(audio, "manifest.json"), voicesPath: join(audio, "voices.json"), phrasesPath: join(audio, "phrases.json"), filesDir: join(audio, "files") });
+  const classroom = createClassroomService({ lessonsDir: lessons }, audioStore);
+  expect(classroom.attachModel3Audio?.(lesson).levels["1"][0]?.beats[0]?.audio?.en)
+    .toEqual({ url: "/api/v1/audio/" + saved.file, ms: saved.durationMs, teacher: "maya" });
+  expect(classroom.attachModel3Audio?.(lesson).levels["1"][0]?.beats[1]?.audio).toBeUndefined();
+  expect(classroom.attachModel3Audio?.({ ...lesson, classLevel: 4 }).levels["1"][0]?.beats[0]?.audio).toBeUndefined();
+});
 
 describe("audio encoding", () => {
   it("turns a WAV into a small MP3 with the right length", () => {

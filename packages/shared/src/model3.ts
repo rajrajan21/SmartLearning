@@ -16,6 +16,10 @@ export const Model3Beat = z.object({
   audio: z.object({
     en: Model3AudioClip.optional(),
     ta: Model3AudioClip.optional(),
+    bilingual: z.object({
+      valluvar: Model3AudioClip.optional(),
+      pallavi: Model3AudioClip.optional(),
+    }).optional(),
   }).optional(),
 });
 export type Model3Beat = z.infer<typeof Model3Beat>;
