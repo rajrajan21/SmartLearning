@@ -197,10 +197,16 @@ export function TextbookPlayer({
   const [speedSaved, setSpeedSaved] = useState(false);
   const stepPauseMs = Math.max(2200, s.get<number>("classroom.stepPauseMs") || 2200);
   const beatPauseMs = 1400;
+  const classThreeTextbook = lesson.board.toLowerCase() === "cbse" && lesson.classLevel === 3;
+  const classThreeTamil = classThreeTextbook && lesson.subject === "tamil";
   const classSixTextbook = isCbseClassSix(lesson.board, lesson.classLevel);
   const classSixTamil = classSixTextbook && lesson.subject === "tamil";
-  const canChooseMode = !review?.tamil && (!classSixTextbook || (!classSixTamil && Object.values(lesson.levels).some((level) => level.some((step) => step.beats.some((b) => b.ta || b.audio?.ta)))));
+  const hasTamil = Object.values(lesson.levels).some((level) => level.some((step) => step.beats.some((b) => b.ta || b.audio?.ta)));
+  const canChooseMode = !review?.tamil && !classThreeTamil &&
+    ((!classSixTextbook && !classThreeTextbook) || (!classSixTamil && hasTamil));
   const [voiceMode, setVoiceMode] = useState<VoiceMode>(review?.tamil || classSixTamil ? "ta" : "en");
+  const [bilingualTeacher, setBilingualTeacher] = useState<"valluvar" | "pallavi" | "">("");
+  const [recordingError, setRecordingError] = useState("");
   const [mute, setMute] = useState(false);
   const [beatProg, setBeatProg] = useState(0);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -209,13 +215,21 @@ export function TextbookPlayer({
   const runRef = useRef(0);
   const rafRef = useRef<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const pausedRecording = useRef<{ url: string; seconds: number } | null>(null);
 
   const steps = useMemo(() => lesson.levels[level].map(prepareLessonReview), [lesson, level]);
   const step = steps[stepIdx] ?? steps[0]!;
   const beat = step.beats[beatIdx];
   const motion = lessonMotion(lesson, step.id, beatIdx);
-  const recordedClip = voiceMode === "ta" ? beat?.audio?.ta : beat?.audio?.en;
-  const tamilRecordingUnavailable = classSixTamil && !recordedClip;
+  const selectedBilingual = classThreeTamil && bilingualTeacher ? beat?.audio?.bilingual?.[bilingualTeacher] : undefined;
+  const recordedClip = classThreeTamil
+    ? selectedBilingual ?? beat?.audio?.en ?? beat?.audio?.ta
+    : voiceMode === "ta" ? beat?.audio?.ta : beat?.audio?.en;
+  const availableBilingual = useMemo(() => !classThreeTamil ? [] :
+    (["valluvar", "pallavi"] as const).filter(teacher =>
+      Object.values(lesson.levels).every(level => level.every(step => step.beats.every(beat => beat.audio?.bilingual?.[teacher])))),
+  [classThreeTamil, lesson]);
+  const tamilRecordingUnavailable = (classSixTamil || classThreeTamil) && !recordedClip;
   const recordedTeacher = recordedClip?.teacher ? recordingTeachers[recordedClip.teacher] : "Recorded teacher";
   const mixedTamilRecording = classSixTamil && recordedClip && (recordedClip.url === beat?.audio?.en?.url || !beat?.ta);
   const spokenText = !beat ? "" : voiceMode === "ta" && beat.ta ? beat.speakTa ?? beat.ta
@@ -240,7 +254,8 @@ export function TextbookPlayer({
     return undefined;
   }, [voiceUri, review?.tamil]);
 
-  const stopSpeech = useCallback(() => {
+  const stopSpeech = useCallback((keepRecordingPosition = false) => {
+    if (!keepRecordingPosition) pausedRecording.current = null;
     runRef.current++;
     if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
     if (audioRef.current) {
@@ -277,9 +292,11 @@ export function TextbookPlayer({
     if (!playing || tab !== "lesson" || done) return;
     if (!spokenText) return;
     const myRun = ++runRef.current;
-    setBeatProg(0);
+    if (classThreeTextbook) setRecordingError("");
+    if (!pausedRecording.current) setBeatProg(0);
 
-    const started = performance.now();
+    let started = performance.now();
+    let fallbackTimer: number | undefined;
     let speechDone = mute || tamilRecordingUnavailable || typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined";
     let animDone = false;
     let advanced = false;
@@ -304,17 +321,19 @@ export function TextbookPlayer({
       }
     };
 
-    const clipUrl = !mute
-      ? (voiceMode === "ta" ? beat?.audio?.ta?.url : beat?.audio?.en?.url)
-      : undefined;
+    const clipUrl = mute ? undefined : recordedClip?.url;
 
     if (clipUrl && typeof Audio !== "undefined") {
       const a = new Audio(clipUrl);
       audioRef.current = a;
       a.playbackRate = speed;
+      const resume = pausedRecording.current;
+      pausedRecording.current = null;
+      if (resume?.url === clipUrl && resume.seconds > 0) a.currentTime = resume.seconds;
+      let fellBack = false;
       const syncAudio = () => {
         if (runRef.current !== myRun) return;
-        const dur = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : (beat?.audio?.en?.ms || estimatedBeatMs) / 1000;
+        const dur = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : (recordedClip?.ms || estimatedBeatMs) / 1000;
         setBeatProg(Math.min(1, a.currentTime / Math.max(0.2, dur)));
         if (!a.ended && !a.paused) rafRef.current = requestAnimationFrame(syncAudio);
       };
@@ -326,18 +345,36 @@ export function TextbookPlayer({
         tryAdvance();
       };
       a.onended = doneClip;
-      a.onerror = doneClip;
-      a.play().then(() => {
-        if (runRef.current === myRun) rafRef.current = requestAnimationFrame(syncAudio);
-      }).catch(doneClip);
-      return () => {
+      const failClip = () => {
+        if (runRef.current !== myRun || fellBack || advanced) return;
+        if (!classThreeTextbook) { doneClip(); return; }
+        fellBack = true;
+        a.pause();
         if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
+        if (classThreeTamil || speechDone) {
+          setRecordingError("Recording could not play. Try replaying this beat.");
+          setPlaying(false);
+          return;
+        }
+        setRecordingError("Recording could not play. Using browser narration.");
+        setBeatProg(0);
+        started = performance.now();
+        startBrowserNarration();
+      };
+      a.onerror = failClip;
+      a.play().then(() => {
+        if (runRef.current === myRun && !fellBack) rafRef.current = requestAnimationFrame(syncAudio);
+      }).catch(failClip);
+      return () => {
+        window.clearTimeout(fallbackTimer);
+        if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
+        a.onended = a.onerror = null;
         a.pause();
         a.src = "";
       };
     }
 
-    const tick = (now: number) => {
+    function tick(now: number) {
       if (runRef.current !== myRun) return;
       const p = Math.min(1, (now - started) / estimatedBeatMs);
       setBeatProg((prev) => Math.max(prev, p));
@@ -348,13 +385,15 @@ export function TextbookPlayer({
         animDone = true;
         tryAdvance();
       }
-    };
-    rafRef.current = requestAnimationFrame(tick);
+    }
 
-    let fallbackTimer: number | undefined;
-    if (!speechDone) {
+    function startBrowserNarration() {
+      rafRef.current = requestAnimationFrame(tick);
+      if (speechDone) return;
       const u = new SpeechSynthesisUtterance(spokenText);
-      const pickedVoice = voices.find((v) => v.voiceURI === voiceUri);
+      const language = voiceMode === "ta" ? "ta" : "en";
+      const pickedVoice = voices.find((v) => v.voiceURI === voiceUri && (!classThreeTextbook || v.lang.startsWith(language))) ??
+        (classThreeTextbook ? voices.find((v) => v.lang.startsWith(language)) : undefined);
       if (pickedVoice) u.voice = pickedVoice;
       u.lang = voiceMode === "ta" ? "ta-IN" : "en-IN";
       u.rate = speed;
@@ -377,12 +416,13 @@ export function TextbookPlayer({
       // Safety fallback if a browser TTS engine silently drops onend
       fallbackTimer = window.setTimeout(markSpeechDone, estimatedBeatMs + 4000);
     }
+    startBrowserNarration();
 
     return () => {
       window.clearTimeout(fallbackTimer);
       if (rafRef.current !== null) { cancelAnimationFrame(rafRef.current); rafRef.current = null; }
     };
-  }, [playing, tab, done, stepIdx, beatIdx, step, steps.length, speed, voiceMode, mute, voices, voiceUri, stepPauseMs, spokenText, estimatedBeatMs, tamilRecordingUnavailable]);
+  }, [playing, tab, done, stepIdx, beatIdx, step, steps.length, speed, voiceMode, mute, voices, voiceUri, stepPauseMs, spokenText, estimatedBeatMs, tamilRecordingUnavailable, recordedClip, classThreeTextbook, classThreeTamil]);
 
   useEffect(() => () => stopSpeech(), [stopSpeech]);
 
@@ -640,7 +680,15 @@ export function TextbookPlayer({
           </div>
 
           <div className="m3-controls no-print">
-            <button type="button" className="btn" data-playback-tour="play" onClick={() => { if (playing) { stopSpeech(); setPlaying(false); } else { startPlayback(); } }}>
+            <button type="button" className="btn" data-playback-tour="play" onClick={() => {
+              if (!playing) { startPlayback(); return; }
+              const seconds = audioRef.current?.currentTime ?? 0;
+              if (classThreeTextbook && recordedClip && seconds > 0 && !audioRef.current?.ended) {
+                pausedRecording.current = { url: recordedClip.url, seconds };
+              }
+              stopSpeech(Boolean(pausedRecording.current));
+              setPlaying(false);
+            }}>
               {playing ? "⏸ Pause" : "▶ Play"}
             </button>
             <button type="button" className="btn ghost" onClick={() => jumpTo(stepIdx, beatIdx, true)}>↺ Replay Beat</button>
@@ -671,9 +719,24 @@ export function TextbookPlayer({
             {classSixTextbook && recordedClip && <div data-playback-tour="teacher" className="m3-ctrl">
               Teacher <strong>{recordedTeacher}</strong>{mixedTamilRecording && <span>Tamil + English recording</span>}
             </div>}
+            {classThreeTamil && availableBilingual.length > 0 && <label className="m3-ctrl">
+              Bilingual teacher
+              <select data-playback-tour="teacher" value={bilingualTeacher || beat?.audio?.en?.teacher || availableBilingual[0]}
+                onChange={(event) => {
+                  const teacher = availableBilingual.find(value => value === event.target.value);
+                  if (teacher) { stopSpeech(); setBilingualTeacher(teacher); }
+                }}>
+                {availableBilingual.map(teacher => <option key={teacher} value={teacher}>{recordingTeachers[teacher]}</option>)}
+              </select>
+            </label>}
+            {classThreeTextbook && recordedClip && (!classThreeTamil || availableBilingual.length === 0) &&
+              <div data-playback-tour="teacher" className="m3-ctrl">Teacher <strong>{recordedTeacher}</strong>
+                {classThreeTamil && <span>Tamil + English recording</span>}
+              </div>}
             {tamilRecordingUnavailable && <span className="m3-ctrl" role="status">Tamil recording unavailable for this step</span>}
-            {!classSixTamil && !(classSixTextbook && recordedClip) && voices.length > 0 && (
-              <label className="m3-ctrl">{classSixTextbook ? "Browser voice (recording unavailable)" : "Teacher"}
+            {recordingError && <span className="m3-ctrl" role="status">{recordingError}</span>}
+            {!classSixTamil && !classThreeTamil && !((classSixTextbook || classThreeTextbook) && recordedClip) && voices.length > 0 && (
+              <label className="m3-ctrl">{classSixTextbook || classThreeTextbook ? "Browser voice (recording unavailable)" : "Teacher"}
                 <select data-playback-tour="teacher" value={voiceUri} onChange={(e) => { stopSpeech(); setVoiceUri(e.target.value); }}>
                   {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
                 </select>

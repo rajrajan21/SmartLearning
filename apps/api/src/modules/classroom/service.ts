@@ -149,12 +149,22 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
       const maleVoices = new Set(["valluvar", "arul", "arun", "kumar", "ravi2", "kiran", "murali", "madhur"]);
       const preferValluvar = voice ? maleVoices.has(voice) : (perf().defaultTamilVoice || "valluvar") === "valluvar";
       const tamilVoiceOrder = preferValluvar ? ["valluvar", "pallavi"] as const : ["pallavi", "valluvar"] as const;
+      const classThreeTextbook = lesson.classLevel === 3 && lesson.board.toLowerCase() === "cbse";
       const classSixTextbook = lesson.classLevel === 6 && lesson.board.toLowerCase() === "cbse";
       const mapSteps = (steps: Model3Lesson["levels"]["1"]) =>
         steps.map((st) => ({
           ...st,
-          beats: st.beats.map((b) => {
+          beats: st.beats.map((b, i) => {
             if (isTamilSubject) {
+              if (classThreeTextbook) {
+                const bilingual: NonNullable<NonNullable<typeof b.audio>["bilingual"]> = {};
+                for (const teacher of tamilVoiceOrder) {
+                  const clip = audio.ref(teacher, "en", b.en);
+                  if (clip) bilingual[teacher] = { url: clip.url, ms: clip.durationMs, teacher };
+                }
+                const selected = bilingual[tamilVoiceOrder[0]] ?? bilingual[tamilVoiceOrder[1]];
+                if (selected) return { ...b, audio: { en: selected, ta: selected, bilingual } };
+              }
               for (const tv of tamilVoiceOrder) {
                 const bilingual = audio.refs(tv, { en: b.en, ta: b.ta ?? b.en });
                 const enClip = bilingual?.en;
@@ -171,7 +181,10 @@ export function createClassroomService(dirs: ClassroomDirs, audio?: AudioStore):
               }
             }
             const enText = b.speakEn ?? b.en;
-            const maya = classSixTextbook && !isTamilSubject && !voice ? audio.ref("maya", "en", enText) : undefined;
+            const classThreeMaya = classThreeTextbook && !isTamilSubject && (!voice || voice === "maya");
+            const maya = classThreeMaya
+              ? audio.model3MayaRef?.(lesson.id, st.id, i, enText) ?? audio.ref("maya", "en", enText)
+              : classSixTextbook && !isTamilSubject && !voice ? audio.ref("maya", "en", enText) : undefined;
             const refs = pairedAudio(use, { en: maya ? undefined : enText, ta: b.speakTa ?? b.ta });
             const enClip = maya ?? refs?.en;
             if (!enClip && !refs?.ta) return b;

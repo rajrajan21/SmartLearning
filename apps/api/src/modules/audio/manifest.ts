@@ -64,6 +64,7 @@ export function speechText(text: string, lang: Lang = "en"): string {
 export interface AudioStore {
   /** Recording for any one piece of text (question stems, explanations, phrases); undefined when none exists yet. */
   ref(teacher: string, lang: Lang, text: string | undefined): AudioRef | undefined;
+  model3MayaRef?(lessonId: string, stepId: string, beatIndex: number, text: string): AudioRef | undefined;
   refs(teacher: string, text: { en?: string; ta?: string; hi?: string } | undefined): LangAudio | undefined;
   /** Checks the Admin default natural voice first, then fallback teachers, returning the best recorded clip per language. */
   refsPreferred?(fallbackTeacher: string, text: { en?: string; ta?: string; hi?: string } | undefined): LangAudio | undefined;
@@ -184,6 +185,14 @@ export function createAudioStore(opts: { manifestPath: string; voicesPath: strin
   return {
     version() { fresh(); return `${mTime}:${fTime}:${vTime}`; },
     ref: lookup,
+    model3MayaRef(lessonId, stepId, beatIndex, text) {
+      fresh();
+      const key = `m3:${lessonId}:${stepId}:${beatIndex}:en`;
+      const entry = ManifestEntry.safeParse(supplemental[key]).data;
+      if (!entry || entry.lang !== "en" || entry.voice !== voices.maya?.en?.voice ||
+          speechText(entry.text, "en") !== speechText(text, "en") || !hasFile(entry.file)) return undefined;
+      return { url: `${base}/${entry.file}`, durationMs: entry.durationMs, words: entry.words };
+    },
     refs,
     refsPreferred,
     hasVoice(teacher: string) {
