@@ -47,11 +47,16 @@ it("attaches the Class 3 Maya batch only when its recording matches the current 
     { en: "Count 6 × 4" },
     { en: "The old script has changed." },
   ] };
-  const saved = { file: "1212121212121212.mp3", text: "Count 6 times 4.", voice, lang: "en", durationMs: 4000, bytes: 1, words: [] };
+  const beatFile = (index: number) => process.platform === "win32"
+    ? String(index + 1).padStart(16, "0") + ".mp3"
+    : `m3:${id}:s1:${index}:en.mp3`;
+  const saved = { file: beatFile(0), text: "Count 6 times 4.", voice, lang: "en", durationMs: 4000, bytes: 1, words: [] };
+  const stale = { ...saved, file: beatFile(1) };
   writeFileSync(join(audio, "files", saved.file), "x");
+  writeFileSync(join(audio, "files", stale.file), "x");
   writeFileSync(join(audio, "foundation-manifest.json"), JSON.stringify({ version: 1, entries: {
     [`m3:${id}:s1:0:en`]: saved,
-    [`m3:${id}:s1:1:en`]: saved,
+    [`m3:${id}:s1:1:en`]: stale,
   } }));
   const lesson = Model3Lesson.parse({
     id, model: "3.0", board: "cbse", classLevel: 3, subject: "english",
@@ -60,9 +65,11 @@ it("attaches the Class 3 Maya batch only when its recording matches the current 
   const audioStore = createAudioStore({ manifestPath: join(audio, "manifest.json"), voicesPath: join(audio, "voices.json"), phrasesPath: join(audio, "phrases.json"), filesDir: join(audio, "files") });
   const classroom = createClassroomService({ lessonsDir: lessons }, audioStore);
   expect(classroom.attachModel3Audio?.(lesson).levels["1"][0]?.beats[0]?.audio?.en)
-    .toEqual({ url: "/api/v1/audio/" + saved.file, ms: saved.durationMs, teacher: "maya" });
+    .toEqual({ url: "/api/v1/audio/" + encodeURIComponent(saved.file), ms: saved.durationMs, teacher: "maya" });
   expect(classroom.attachModel3Audio?.(lesson).levels["1"][0]?.beats[1]?.audio).toBeUndefined();
   expect(classroom.attachModel3Audio?.({ ...lesson, classLevel: 4 }).levels["1"][0]?.beats[0]?.audio).toBeUndefined();
+  expect(audioStore.filePath(saved.file)).toBe(join(audio, "files", saved.file));
+  expect(audioStore.filePath(`m3:${id}:s1:2:en.mp3`)).toBeNull();
 });
 
 describe("audio encoding", () => {

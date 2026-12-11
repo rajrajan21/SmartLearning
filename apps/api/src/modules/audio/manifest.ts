@@ -24,6 +24,9 @@ export const ManifestEntry = z.object({
 export const Manifest = z.object({ version: z.literal(1), entries: z.record(z.string(), ManifestEntry) });
 export type Manifest = z.infer<typeof Manifest>;
 export const emptyManifest = (): Manifest => ({ version: 1, entries: {} });
+const classThreeBeatFile = /^m3:cbse-3-(?:maths|evs|english)-[a-z0-9-]+:[a-z0-9-]+:[0-9]+:en\.mp3$/;
+const hashedClipFile = /^[a-f0-9]{16}\.mp3$/;
+const classThreeBeatEntry = ManifestEntry.extend({ file: z.union([z.string().regex(hashedClipFile), z.string().regex(classThreeBeatFile)]) });
 
 // Keep the runtime index in its original JSON representation. Parsing the full
 // schema would copy every word-timing array before the first clip could play.
@@ -115,6 +118,12 @@ export function createAudioStore(opts: { manifestPath: string; voicesPath: strin
   };
   const present = new Set<string>(); // a recording that was seen once stays on the list (files are only ever added)
   const hasFile = (file: string) => present.has(file) || (existsSync(join(opts.filesDir, file)) && (present.add(file), true));
+  const classThreeEntry = (file: string) => {
+    if (!classThreeBeatFile.test(file)) return undefined;
+    const entry = classThreeBeatEntry.safeParse(supplemental[file.slice(0, -4)]).data;
+    if (!entry || entry.lang !== "en" || entry.voice !== voices.maya?.en?.voice) return undefined;
+    return entry.file === file || hashedClipFile.test(entry.file) ? entry : undefined;
+  };
   const lookup = (teacher: string, lang: Lang, text: string | undefined): AudioRef | undefined => {
     fresh();
     const cfg = voices[teacher]?.[lang];
@@ -187,11 +196,9 @@ export function createAudioStore(opts: { manifestPath: string; voicesPath: strin
     ref: lookup,
     model3MayaRef(lessonId, stepId, beatIndex, text) {
       fresh();
-      const key = `m3:${lessonId}:${stepId}:${beatIndex}:en`;
-      const entry = ManifestEntry.safeParse(supplemental[key]).data;
-      if (!entry || entry.lang !== "en" || entry.voice !== voices.maya?.en?.voice ||
-          speechText(entry.text, "en") !== speechText(text, "en") || !hasFile(entry.file)) return undefined;
-      return { url: `${base}/${entry.file}`, durationMs: entry.durationMs, words: entry.words };
+      const entry = classThreeEntry(`m3:${lessonId}:${stepId}:${beatIndex}:en.mp3`);
+      if (!entry || speechText(entry.text, "en") !== speechText(text, "en") || !hasFile(entry.file)) return undefined;
+      return { url: `${base}/${encodeURIComponent(entry.file)}`, durationMs: entry.durationMs, words: entry.words };
     },
     refs,
     refsPreferred,
@@ -234,7 +241,11 @@ export function createAudioStore(opts: { manifestPath: string; voicesPath: strin
       };
     },
     filePath(file) {
-      if (!/^[a-f0-9]{16}\.mp3$/.test(file)) return null;
+      if (!hashedClipFile.test(file)) {
+        if (!classThreeBeatFile.test(file)) return null;
+        fresh();
+        if (classThreeEntry(file)?.file !== file) return null;
+      }
       const p = join(opts.filesDir, file);
       return existsSync(p) ? p : null;
     },
