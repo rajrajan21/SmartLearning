@@ -1,0 +1,3196 @@
+{
+ "id": "tn-6-science-parts-of-computer",
+ "model": "3.0",
+ "board": "tn",
+ "classLevel": 6,
+ "subject": "science",
+ "chapter": "parts-of-computer",
+ "title": "Parts of Computer",
+ "textbookRef": "Samacheer Kalvi Class 6 Science · Parts of Computer",
+ "levels": {
+  "1": [
+   {
+    "id": "s1",
+    "title": "What Is a Computer System?",
+    "beats": [
+     {
+      "en": "A computer is an electronic machine that works in three steps: Input, Process, and Output.",
+      "speakEn": "Welcome to Parts of Computer! Have you ever wondered how a computer turns a key press into words on a screen? Every computer works as a team of three main units: the Input Unit, the Central Processing Unit, and the Output Unit.",
+      "cue": "Highlight Input Unit node"
+     },
+     {
+      "en": "The Input Unit feeds raw data and instructions into the computer.",
+      "speakEn": "First comes the Input Unit. Devices like the keyboard, mouse, and scanner send raw data, numbers, text, or pictures into the computer so it knows what task to perform.",
+      "cue": "Animate Raw Data arrow to CPU"
+     },
+     {
+      "en": "The CPU processes the data and coordinates with the Memory Unit to store and fetch information.",
+      "speakEn": "Next, the Central Processing Unit acts like the brain. It calculates answers, controls every part, and works hand in hand with the Memory Unit to save and recall data whenever needed.",
+      "cue": "Highlight CPU and Memory Unit cycle"
+     },
+     {
+      "en": "The Output Unit displays or prints the final processed result for us to use.",
+      "speakEn": "Finally, the Output Unit delivers the finished result back to us—whether it is text on a monitor, a printed worksheet, or music from speakers. Together, this is called the IPO cycle!",
+      "cue": "Highlight Output Unit node"
+     }
+    ],
+    "visual": {
+     "title": "Computer System IPO Cycle",
+     "direction": "horizontal",
+     "nodes": [
+      {
+       "id": "input",
+       "label": "Input Unit",
+       "sublabel": "Keyboard, Mouse, Scanner",
+       "color": "#4fc3f7",
+       "beat": 0
+      },
+      {
+       "id": "cpu",
+       "label": "CPU",
+       "sublabel": "ALU + Control Unit",
+       "color": "#ffd54f",
+       "beat": 1
+      },
+      {
+       "id": "memory",
+       "label": "Memory Unit",
+       "sublabel": "RAM, ROM & Storage",
+       "color": "#ce93d8",
+       "beat": 2
+      },
+      {
+       "id": "output",
+       "label": "Output Unit",
+       "sublabel": "Monitor, Printer, Speakers",
+       "color": "#81c784",
+       "beat": 3
+      }
+     ],
+     "edges": [
+      {
+       "from": "input",
+       "to": "cpu",
+       "label": "Raw Data",
+       "color": "#4fc3f7",
+       "beat": 1
+      },
+      {
+       "from": "cpu",
+       "to": "memory",
+       "label": "Store",
+       "color": "#ce93d8",
+       "beat": 2
+      },
+      {
+       "from": "memory",
+       "to": "cpu",
+       "label": "Fetch",
+       "color": "#ce93d8",
+       "beat": 2
+      },
+      {
+       "from": "cpu",
+       "to": "output",
+       "label": "Result",
+       "color": "#81c784",
+       "beat": 3
+      }
+     ],
+     "kind": "flow-diagram"
+    },
+    "pill": "What Is a Computer System?",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "A computer is an electronic machine that works in three…",
+       "A computer is an electronic machine that works in three…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "The Input Unit feeds raw data and instructions into the…",
+       "The Input Unit feeds raw data and instructions into the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The CPU processes the data and coordinates with the…",
+       "The CPU processes the data and coordinates with the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "The Output Unit displays or prints the final processed…",
+       "The Output Unit displays or prints the final processed…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Input Unit: Keyboard & Mouse",
+    "beats": [
+     {
+      "en": "Input devices help users enter letters, numbers, commands, and selections into the computer.",
+      "speakEn": "Let us explore the Input Unit up close! Without input devices, a computer would just sit idle waiting for instructions. The two most common input devices you use in your school lab are the keyboard and the mouse.",
+      "cue": "Draw Input Unit frame"
+     },
+     {
+      "en": "The keyboard has alphabet, number, function, and special keys like Enter, Spacebar, and Backspace.",
+      "speakEn": "Look at the keyboard on our board. It is arranged into rows of alphabet keys, number keys, function keys at the top, and special keys like the long Spacebar and Enter key. Keyboards can be wired or wireless.",
+      "cue": "Sketch keyboard keys and spacebar"
+     },
+     {
+      "en": "The mouse is a pointing device with left button, right button, and a scroll wheel.",
+      "speakEn": "Beside it is the computer mouse—a handy pointing device. You move it to glide the cursor on screen, click the left button to select, right-click for menus, and roll the scroll wheel to move up and down pages.",
+      "cue": "Sketch mouse buttons and scroll wheel"
+     },
+     {
+      "en": "Both keyboard and mouse convert your physical actions into electrical signals for the CPU.",
+      "speakEn": "Every time you press a key or click the mouse, it converts your finger movement into tiny electrical signals that race directly into the CPU for processing.",
+      "cue": "Animate signal arrows to CPU"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "INPUT UNIT: KEYBOARD & MOUSE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 42,
+       "width": 512,
+       "height": 256,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 44,
+       "y": 72,
+       "width": 276,
+       "height": 122,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 58,
+       "y": 86,
+       "width": 248,
+       "height": 18,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 58,
+       "y": 112,
+       "width": 248,
+       "height": 18,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 58,
+       "y": 138,
+       "width": 248,
+       "height": 18,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 110,
+       "y": 164,
+       "width": 144,
+       "height": 16,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 182,
+       "y": 212,
+       "text": "Keyboard (Text & Commands)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         470,
+         138
+        ],
+        [
+         464,
+         169
+        ],
+        [
+         448,
+         192
+        ],
+        [
+         426,
+         200
+        ],
+        [
+         404,
+         192
+        ],
+        [
+         388,
+         169
+        ],
+        [
+         382,
+         138
+        ],
+        [
+         388,
+         107
+        ],
+        [
+         404,
+         84
+        ],
+        [
+         426,
+         76
+        ],
+        [
+         448,
+         84
+        ],
+        [
+         464,
+         107
+        ]
+       ],
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 426,
+       "y": 76,
+       "x2": 426,
+       "y2": 126,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 382,
+       "y": 126,
+       "x2": 470,
+       "y2": 126,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 420,
+       "y": 94,
+       "width": 12,
+       "height": 22,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 426,
+       "y": 76,
+       "x2": 426,
+       "y2": 50,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 426,
+       "y": 50,
+       "x2": 366,
+       "y2": 56,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 426,
+       "y": 220,
+       "text": "Mouse (Point & Click)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 182,
+       "y": 224,
+       "x2": 274,
+       "y2": 272,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         274,
+         272
+        ],
+        [
+         264,
+         272
+        ],
+        [
+         269,
+         264
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 426,
+       "y": 232,
+       "x2": 294,
+       "y2": 272,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         294,
+         272
+        ],
+        [
+         301,
+         265
+        ],
+        [
+         304,
+         274
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 284,
+       "y": 286,
+       "text": "Electrical Signals -> CPU",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Input Unit: Keyboard & Mouse",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Input devices help users enter letters, numbers,…",
+       "Input devices help users enter letters, numbers,…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "The keyboard has alphabet, number, function, and special…",
+       "The keyboard has alphabet, number, function, and special…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The mouse is a pointing device with left button, right…",
+       "The mouse is a pointing device with left button, right…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Both keyboard and mouse convert your physical actions…",
+       "Both keyboard and mouse convert your physical actions…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "More Input Devices: Scanner, Mic & Webcam",
+    "beats": [
+     {
+      "en": "A scanner reads printed text or photographs on paper and converts them into digital images.",
+      "speakEn": "Keyboards and mice are not the only way to enter data! Look at the flatbed scanner. When you place a printed page or photo on its glass bed, a bright light beam scans it and turns it into a digital copy inside the computer.",
+      "cue": "Draw flatbed scanner and scan beam"
+     },
+     {
+      "en": "A microphone captures sound waves from your voice and converts them into audio data.",
+      "speakEn": "Next is the microphone. When you speak during an online class or record a song, the microphone captures the vibrations of your voice and converts them into digital audio signals.",
+      "cue": "Draw microphone and sound arcs"
+     },
+     {
+      "en": "A webcam captures live video and still photos directly into the computer.",
+      "speakEn": "On the right is a webcam—a small digital camera mounted on top of a monitor or built into a laptop. It lets you capture live video for video calls and online learning.",
+      "cue": "Draw webcam lens and stand"
+     },
+     {
+      "en": "All input devices translate real-world images, sound, or touch into binary data for the CPU.",
+      "speakEn": "Whether it is a scanner reading paper, a barcode reader at a supermarket, a mic hearing your voice, or a webcam seeing your face, every input device translates the real world into digital data the CPU understands.",
+      "cue": "Connect all three devices to CPU"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "OTHER INPUT DEVICES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 42,
+       "y": 68,
+       "width": 154,
+       "height": 124,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 56,
+       "y": 82,
+       "width": 126,
+       "height": 96,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 56,
+       "y": 130,
+       "x2": 182,
+       "y2": 130,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 119,
+       "y": 212,
+       "text": "Scanner (Paper -> Digital)",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 284,
+       "y": 106,
+       "r": 22,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 276,
+       "y": 128,
+       "width": 16,
+       "height": 44,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 256,
+       "y": 172,
+       "x2": 312,
+       "y2": 172,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 250,
+       "y": 92,
+       "x2": 240,
+       "y2": 106,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 240,
+       "y": 106,
+       "x2": 250,
+       "y2": 120,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 284,
+       "y": 212,
+       "text": "Microphone (Voice)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 444,
+       "y": 116,
+       "r": 34,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 444,
+       "y": 116,
+       "r": 16,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         418,
+         154
+        ],
+        [
+         470,
+         154
+        ],
+        [
+         458,
+         178
+        ],
+        [
+         430,
+         178
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 444,
+       "y": 212,
+       "text": "Webcam (Live Video)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 119,
+       "y": 224,
+       "x2": 270,
+       "y2": 274,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         270,
+         274
+        ],
+        [
+         260,
+         276
+        ],
+        [
+         263,
+         267
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 284,
+       "y": 224,
+       "x2": 284,
+       "y2": 274,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         284,
+         274
+        ],
+        [
+         279,
+         265
+        ],
+        [
+         289,
+         265
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 444,
+       "y": 224,
+       "x2": 298,
+       "y2": 274,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         298,
+         274
+        ],
+        [
+         305,
+         266
+        ],
+        [
+         308,
+         276
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 284,
+       "y": 296,
+       "text": "Digital Data Sent to CPU",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "More Input Devices: Scanner, Mic & Webcam",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "A scanner reads printed text or photographs on paper and…",
+       "A scanner reads printed text or photographs on paper and…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "A microphone captures sound waves from your voice and…",
+       "A microphone captures sound waves from your voice and…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "A webcam captures live video and still photos directly…",
+       "A webcam captures live video and still photos directly…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "All input devices translate real-world images, sound, or…",
+       "All input devices translate real-world images, sound, or…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "Inside the CPU: The Brain of the Computer",
+    "beats": [
+     {
+      "en": "The CPU (Central Processing Unit) is the brain of the computer, made of three parts: ALU, CU, and MU.",
+      "speakEn": "Now let us open up the brain of the computer—the Central Processing Unit, or CPU! Everything a computer thinks and calculates happens inside this powerhouse, which has three key units working together.",
+      "cue": "Draw CPU box outline"
+     },
+     {
+      "en": "The ALU (Arithmetic Logic Unit) performs math (+, -, ×, ÷) and logical comparisons (<, >, =).",
+      "speakEn": "First is the ALU, or Arithmetic Logic Unit. It is the math whiz! It handles all addition, subtraction, multiplication, division, and logical comparisons like deciding if one number is greater than another.",
+      "cue": "Highlight ALU block"
+     },
+     {
+      "en": "The Control Unit (CU) acts like a traffic police officer, directing data between all parts.",
+      "speakEn": "Second is the Control Unit, or CU. Think of it as the conductor of an orchestra or a traffic officer. It does not do the math itself, but it tells the input unit, ALU, memory, and output unit exactly when and what to do.",
+      "cue": "Highlight Control Unit and signal arrow"
+     },
+     {
+      "en": "The Memory Unit (MU) stores instructions and data in Primary Memory (RAM, ROM) and Secondary Storage.",
+      "speakEn": "Third is the Memory Unit, or MU. It stores raw data, active programs in primary memory like RAM and ROM, and keeps files safe on secondary storage like hard disks until the Output Unit sends out the final result.",
+      "cue": "Highlight Memory Unit and I/O flow arrows"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 22,
+       "text": "CPU: CENTRAL PROCESSING UNIT",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 116,
+       "y": 38,
+       "width": 328,
+       "height": 248,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 58,
+       "text": "Brain of the Computer",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 140,
+       "y": 76,
+       "width": 126,
+       "height": 78,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 203,
+       "y": 102,
+       "text": "ALU",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 203,
+       "y": 126,
+       "text": "Math & Logic",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 294,
+       "y": 76,
+       "width": 126,
+       "height": 78,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 357,
+       "y": 102,
+       "text": "Control Unit",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 357,
+       "y": 126,
+       "text": "Directs Flow",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 294,
+       "y": 115,
+       "x2": 266,
+       "y2": 115,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         266,
+         115
+        ],
+        [
+         275,
+         110
+        ],
+        [
+         275,
+         120
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 166,
+       "y": 186,
+       "width": 228,
+       "height": 78,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 212,
+       "text": "Memory Unit (MU)",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 238,
+       "text": "RAM / ROM & Storage",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 203,
+       "y": 154,
+       "x2": 203,
+       "y2": 186,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         203,
+         186
+        ],
+        [
+         198,
+         177
+        ],
+        [
+         208,
+         177
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 357,
+       "y": 154,
+       "x2": 357,
+       "y2": 186,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         357,
+         186
+        ],
+        [
+         352,
+         177
+        ],
+        [
+         362,
+         177
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 22,
+       "y": 154,
+       "x2": 116,
+       "y2": 154,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         116,
+         154
+        ],
+        [
+         107,
+         159
+        ],
+        [
+         107,
+         149
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 444,
+       "y": 154,
+       "x2": 538,
+       "y2": 154,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         538,
+         154
+        ],
+        [
+         529,
+         159
+        ],
+        [
+         529,
+         149
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Inside the CPU: The Brain of the Computer",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "The CPU (Central Processing Unit) is the brain of the…",
+       "The CPU (Central Processing Unit) is the brain of the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "The ALU (Arithmetic Logic Unit) performs math (+, -, ×,…",
+       "The ALU (Arithmetic Logic Unit) performs math (+, -, ×,…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The Control Unit (CU) acts like a traffic police…",
+       "The Control Unit (CU) acts like a traffic police…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "The Memory Unit (MU) stores instructions and data in…",
+       "The Memory Unit (MU) stores instructions and data in…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "Output Unit: Monitor & Speakers",
+    "beats": [
+     {
+      "en": "The Output Unit presents processed information from the CPU in a form humans can see or hear.",
+      "speakEn": "Once the CPU finishes processing, how do we see or hear the answer? That is the job of the Output Unit! Let us look at the two everyday output devices on every computer desk: the monitor and speakers.",
+      "cue": "Draw monitor frame and stand"
+     },
+     {
+      "en": "A monitor displays text, images, and videos as soft copy using millions of glowing LED or LCD pixels.",
+      "speakEn": "The monitor looks like a television screen. It displays letters, pictures, and videos using millions of tiny glowing dots called pixels. Because you can see it on screen but cannot hold it in your hand, it is called a soft copy.",
+      "cue": "Draw on-screen content and label soft copy"
+     },
+     {
+      "en": "Speakers convert electrical audio signals from the computer into audible sound waves.",
+      "speakEn": "Next to the monitor are speakers! Inside each speaker is a vibrating cone that turns electrical signals from the CPU into clear sound waves for music, alerts, and lesson narrations.",
+      "cue": "Draw left and right speaker cabinets"
+     },
+     {
+      "en": "Projectors and headphones are also output devices that share visuals or audio with users.",
+      "speakEn": "Just like monitors and speakers, classroom projectors throw big images onto a wall screen, and headphones deliver private sound straight to your ears. All of them belong to the Output Unit!",
+      "cue": "Animate sound waves and label audio output"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "OUTPUT UNIT: MONITOR & SPEAKERS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 40,
+       "y": 58,
+       "width": 244,
+       "height": 150,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 54,
+       "y": 72,
+       "width": 216,
+       "height": 122,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         142,
+         208
+        ],
+        [
+         182,
+         208
+        ],
+        [
+         202,
+         240
+        ],
+        [
+         122,
+         240
+        ]
+       ],
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 162,
+       "y": 262,
+       "text": "Monitor (Visual Soft Copy)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 76,
+       "y": 90,
+       "width": 152,
+       "height": 16,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 76,
+       "y": 116,
+       "width": 108,
+       "height": 14,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 224,
+       "y": 148,
+       "r": 18,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 134,
+       "y": 166,
+       "text": "LED / LCD Pixels",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 346,
+       "y": 84,
+       "width": 66,
+       "height": 126,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 379,
+       "y": 118,
+       "r": 14,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 379,
+       "y": 168,
+       "r": 22,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 434,
+       "y": 84,
+       "width": 66,
+       "height": 126,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 467,
+       "y": 118,
+       "r": 14,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 467,
+       "y": 168,
+       "r": 22,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 510,
+       "y": 116,
+       "x2": 528,
+       "y2": 144,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 528,
+       "y": 144,
+       "x2": 510,
+       "y2": 172,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 522,
+       "y": 102,
+       "x2": 546,
+       "y2": 144,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 546,
+       "y": 144,
+       "x2": 522,
+       "y2": 186,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 423,
+       "y": 262,
+       "text": "Speakers (Audio Output)",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Output Unit: Monitor & Speakers",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "The Output Unit presents processed information from the…",
+       "The Output Unit presents processed information from the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "A monitor displays text, images, and videos as soft copy…",
+       "A monitor displays text, images, and videos as soft copy…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Speakers convert electrical audio signals from the…",
+       "Speakers convert electrical audio signals from the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Projectors and headphones are also output devices that…",
+       "Projectors and headphones are also output devices that…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "Output Unit: Printers (Hard Copy)",
+    "beats": [
+     {
+      "en": "A printer is an output device that transfers digital text and images onto physical paper.",
+      "speakEn": "Sometimes you need to hold your work in your hand—like a science worksheet or a greeting card. That is when you use a printer! A printer takes digital pages from the computer and prints them onto real paper.",
+      "cue": "Draw printer body and paper input tray"
+     },
+     {
+      "en": "Printed output on paper is called a hard copy, unlike the soft copy shown on a monitor.",
+      "speakEn": "Remember this important difference for your exams: what you see on a monitor is a soft copy, while what comes out of a printer on paper is called a hard copy.",
+      "cue": "Draw printed paper emerging with text lines"
+     },
+     {
+      "en": "Common printers include Inkjet printers (spraying liquid ink) and Laser printers (using toner powder).",
+      "speakEn": "Printers come in different types. Inkjet printers spray microscopic droplets of colored liquid ink, making them great for photos. Laser printers use a laser beam and fine toner powder to print crisp pages very fast.",
+      "cue": "Highlight print head slot and status lights"
+     },
+     {
+      "en": "The CPU sends page data through a USB cable or Wi-Fi so the printer produces exact copies.",
+      "speakEn": "When you click Print, the CPU sends page instructions through a USB cable or Wi-Fi right into the printer, turning digital files into neat hard copies in seconds!",
+      "cue": "Animate CPU-to-printer data arrow"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "OUTPUT UNIT: PRINTER (HARD COPY)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 178,
+       "y": 104,
+       "width": 224,
+       "height": 96,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 216,
+       "y": 52,
+       "width": 148,
+       "height": 52,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 290,
+       "y": 82,
+       "text": "Blank Paper Tray",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 216,
+       "y": 200,
+       "width": 148,
+       "height": 68,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 234,
+       "y": 218,
+       "x2": 346,
+       "y2": 218,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 234,
+       "y": 234,
+       "x2": 326,
+       "y2": 234,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 234,
+       "y": 250,
+       "x2": 338,
+       "y2": 250,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 372,
+       "y": 126,
+       "r": 6,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 352,
+       "y": 126,
+       "r": 6,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 204,
+       "y": 146,
+       "width": 172,
+       "height": 16,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 290,
+       "y": 182,
+       "text": "Inkjet / Laser Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 116,
+       "width": 102,
+       "height": 66,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 75,
+       "y": 152,
+       "text": "CPU Data",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 126,
+       "y": 149,
+       "x2": 178,
+       "y2": 149,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         178,
+         149
+        ],
+        [
+         169,
+         154
+        ],
+        [
+         169,
+         144
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 474,
+       "y": 149,
+       "text": "Hard Copy Out",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 290,
+       "y": 292,
+       "text": "Monitor = Soft Copy  |  Printer = Hard Copy",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Output Unit: Printers (Hard Copy)",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "A printer is an output device that transfers digital…",
+       "A printer is an output device that transfers digital…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Printed output on paper is called a hard copy, unlike…",
+       "Printed output on paper is called a hard copy, unlike…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Common printers include Inkjet printers (spraying liquid…",
+       "Common printers include Inkjet printers (spraying liquid…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "The CPU sends page data through a USB cable or Wi-Fi so…",
+       "The CPU sends page data through a USB cable or Wi-Fi so…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "Interactive Lab: Computer System & Cable Simulator",
+    "beats": [
+     {
+      "en": "Experiment with CPU speed, RAM memory, and cable types to see how computer performance changes.",
+      "speakEn": "Time to get hands-on in our interactive computer lab! Try picking a preset like School Lab PC or HD Multimedia PC, or slide the controls yourself to test how each computer part affects speed.",
+      "cue": "Introduce interactive presets"
+     },
+     {
+      "en": "Raising CPU ALU speed and RAM Memory boosts processing throughput and responsiveness.",
+      "speakEn": "Watch what happens to CPU Throughput and System Responsiveness when you increase the CPU clock speed and Memory Unit RAM. More active input devices need stronger processing power to stay smooth!",
+      "cue": "Adjust CPU and RAM sliders"
+     },
+     {
+      "en": "Switching from VGA to HDMI increases display bandwidth and carries digital audio over one cable.",
+      "speakEn": "Now flip the HDMI toggle! Notice how switching from an older analog VGA cable to a digital HDMI cable jumps display bandwidth from 1.5 to 18 gigabits per second—and sends audio on the very same wire!",
+      "cue": "Toggle HDMI cable option"
+     },
+     {
+      "en": "Enabling USB 3.0 and Ethernet cable delivers faster file transfers and steady wired internet.",
+      "speakEn": "Finally, test the USB 3.0 and Ethernet toggles. You can immediately see why schools and offices use Ethernet cables for fast 1000 Mbps networks and USB 3.0 for super-quick file transfers.",
+      "cue": "Toggle USB 3.0 and Ethernet"
+     }
+    ],
+    "visual": {
+     "title": "Computer System & Cable Simulator",
+     "description": "Test how CPU speed, Memory Unit RAM, Input Devices, and Connecting Cables affect computer performance.",
+     "presets": [
+      {
+       "id": "school-pc",
+       "label": "School Lab PC",
+       "values": {
+        "cpuClock": 2.4,
+        "ramGb": 4,
+        "inputTasks": 2,
+        "hdmi": false,
+        "ethernet": true,
+        "usb3": false
+       }
+      },
+      {
+       "id": "hd-studio",
+       "label": "HD Multimedia PC",
+       "values": {
+        "cpuClock": 3.8,
+        "ramGb": 16,
+        "inputTasks": 4,
+        "hdmi": true,
+        "ethernet": true,
+        "usb3": true
+       }
+      },
+      {
+       "id": "basic-home",
+       "label": "Basic Home Setup",
+       "values": {
+        "cpuClock": 1.8,
+        "ramGb": 2,
+        "inputTasks": 3,
+        "hdmi": false,
+        "ethernet": false,
+        "usb3": false
+       }
+      }
+     ],
+     "controls": [
+      {
+       "id": "cpuClock",
+       "type": "slider",
+       "label": "CPU ALU Speed",
+       "min": 1.2,
+       "max": 4.8,
+       "step": 0.2,
+       "default": 2.4,
+       "unit": "GHz"
+      },
+      {
+       "id": "ramGb",
+       "type": "slider",
+       "label": "Memory Unit RAM",
+       "min": 2,
+       "max": 32,
+       "step": 2,
+       "default": 8,
+       "unit": "GB"
+      },
+      {
+       "id": "inputTasks",
+       "type": "slider",
+       "label": "Active Input Devices",
+       "min": 1,
+       "max": 6,
+       "step": 1,
+       "default": 3,
+       "unit": "devices"
+      },
+      {
+       "id": "hdmi",
+       "type": "toggle",
+       "label": "HDMI Cable (Off = VGA)",
+       "default": true
+      },
+      {
+       "id": "ethernet",
+       "type": "toggle",
+       "label": "Ethernet Cable (Off = Basic Wi-Fi)",
+       "default": true
+      },
+      {
+       "id": "usb3",
+       "type": "toggle",
+       "label": "High-Speed USB 3.0 Port",
+       "default": true
+      }
+     ],
+     "readout": {
+      "metrics": [
+       {
+        "id": "processingScore",
+        "label": "CPU Throughput",
+        "unit": "MIPS",
+        "formula": "Math.round(cpuClock * 1000 + ramGb * 45)"
+       },
+       {
+        "id": "videoBandwidth",
+        "label": "Display Signal Bandwidth",
+        "unit": "Gbps",
+        "formula": "hdmi ? 18.0 : 1.5"
+       },
+       {
+        "id": "audioIncluded",
+        "label": "Single-Cable Audio",
+        "unit": "",
+        "formula": "hdmi ? 'Yes (HDMI Digital)' : 'No (Needs 3.5mm Audio)'"
+       },
+       {
+        "id": "dataTransfer",
+        "label": "USB Transfer Speed",
+        "unit": "Mbps",
+        "formula": "usb3 ? 5000 : 480"
+       },
+       {
+        "id": "networkSpeed",
+        "label": "Internet Link Speed",
+        "unit": "Mbps",
+        "formula": "ethernet ? 1000 : 150"
+       },
+       {
+        "id": "systemLoad",
+        "label": "System Responsiveness",
+        "unit": "%",
+        "formula": "Math.min(100, Math.max(15, Math.round(cpuClock * 20 + ramGb * 2 - inputTasks * 4)))"
+       }
+      ]
+     },
+     "kind": "concept-map",
+     "items": [
+      "Computer System & Cable Simulator"
+     ]
+    },
+    "pill": "Interactive Lab: Computer System & Cable Simulator",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Experiment with CPU speed, RAM memory, and cable types…",
+       "Experiment with CPU speed, RAM memory, and cable types…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Raising CPU ALU speed and RAM Memory boosts processing…",
+       "Raising CPU ALU speed and RAM Memory boosts processing…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Switching from VGA to HDMI increases display bandwidth…",
+       "Switching from VGA to HDMI increases display bandwidth…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Enabling USB 3",
+       "Enabling USB 3",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "Connecting Cables: VGA & HDMI",
+    "beats": [
+     {
+      "en": "Connecting cables link the CPU to monitors, keyboards, printers, and power—acting like nerve pathways.",
+      "speakEn": "How do all the parts of a computer talk to one another? Through connecting cables! Let us start with the two most important display cables that connect your CPU to a monitor or projector: VGA and HDMI.",
+      "cue": "Draw split comparison board"
+     },
+     {
+      "en": "VGA (Video Graphics Array) has a blue 15-pin trapezoid connector and carries only analog video signals.",
+      "speakEn": "On the left is the VGA cable—short for Video Graphics Array. You can spot it right away by its blue D-shaped plug with 15 tiny metal pins in three rows. VGA carries only analog video, so it does not carry sound.",
+      "cue": "Draw 15-pin VGA plug"
+     },
+     {
+      "en": "HDMI (High-Definition Multimedia Interface) has a sleek flat connector carrying HD digital video and audio.",
+      "speakEn": "On the right is the modern HDMI cable—High-Definition Multimedia Interface. It has a neat flat plug with no bending pins, and it sends crystal-clear high-definition digital video AND audio together in a single cable!",
+      "cue": "Draw flat HDMI connector"
+     },
+     {
+      "en": "Use VGA for older monitors and projectors; choose HDMI for modern HD displays and smart TVs.",
+      "speakEn": "So whenever you connect a laptop to a smart classroom TV or HD monitor, HDMI is the easiest choice because one cable brings both sharp pictures and clear sound.",
+      "cue": "Highlight video-only vs video+audio"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "DISPLAY CABLES: VGA vs HDMI",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 280,
+       "y": 44,
+       "x2": 280,
+       "y2": 298,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         56,
+         84
+        ],
+        [
+         224,
+         84
+        ],
+        [
+         206,
+         154
+        ],
+        [
+         74,
+         154
+        ]
+       ],
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 94,
+       "y": 106,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 124,
+       "y": 106,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 154,
+       "y": 106,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 184,
+       "y": 106,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 110,
+       "y": 132,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 140,
+       "y": 132,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 170,
+       "y": 132,
+       "r": 5,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 182,
+       "text": "VGA (15-Pin Blue Plug)",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 208,
+       "text": "Analog Signal",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         336,
+         92
+        ],
+        [
+         504,
+         92
+        ],
+        [
+         504,
+         130
+        ],
+        [
+         486,
+         152
+        ],
+        [
+         354,
+         152
+        ],
+        [
+         336,
+         130
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 358,
+       "y": 116,
+       "width": 124,
+       "height": 12,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 182,
+       "text": "HDMI (Digital Plug)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 208,
+       "text": "High-Definition Digital",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 140,
+       "y": 226,
+       "x2": 140,
+       "y2": 258,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         140,
+         258
+        ],
+        [
+         135,
+         249
+        ],
+        [
+         145,
+         249
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 280,
+       "text": "Video ONLY (No Audio)",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 420,
+       "y": 226,
+       "x2": 420,
+       "y2": 258,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         420,
+         258
+        ],
+        [
+         415,
+         249
+        ],
+        [
+         425,
+         249
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 280,
+       "text": "HD Video + Audio Together",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Connecting Cables: VGA & HDMI",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Connecting cables link the CPU to monitors, keyboards,…",
+       "Connecting cables link the CPU to monitors, keyboards,…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "VGA (Video Graphics Array) has a blue 15-pin trapezoid…",
+       "VGA (Video Graphics Array) has a blue 15-pin trapezoid…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "HDMI (High-Definition Multimedia Interface) has a sleek…",
+       "HDMI (High-Definition Multimedia Interface) has a sleek…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Use VGA for older monitors and projectors; choose HDMI…",
+       "Use VGA for older monitors and projectors; choose HDMI…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "s9",
+    "title": "Connecting Cables: USB & Data Cables",
+    "beats": [
+     {
+      "en": "USB stands for Universal Serial Bus—the most common cable for connecting peripherals to a computer.",
+      "speakEn": "Welcome to Level 2! Let us explore the superstar of computer cables: USB, which stands for Universal Serial Bus. Look at the classic rectangular USB Type-A plug used on desktops and laptops.",
+      "cue": "Draw USB Type-A connector"
+     },
+     {
+      "en": "USB Type-C is a newer reversible oval connector that plugs in either way and transfers data quickly.",
+      "speakEn": "Today, smartphones, tablets, and modern laptops also use USB Type-C. Its smooth oval shape is reversible—meaning you never plug it in upside down—and it charges devices while transferring data super fast!",
+      "cue": "Draw USB Type-C connector"
+     },
+     {
+      "en": "The three-pronged trident USB symbol represents one universal port serving many different devices.",
+      "speakEn": "Have you seen this trident-like symbol printed on USB cables? The circle, triangle, and square tips stand for how one single USB port can connect completely different gadgets seamlessly.",
+      "cue": "Draw USB trident symbol"
+     },
+     {
+      "en": "USB cables carry both data and electrical power for keyboards, mice, printers, scanners, and pen drives.",
+      "speakEn": "Best of all, USB is Plug-and-Play! It carries both data and power at once, so you can plug in a keyboard, mouse, printer, scanner, or pen drive and start using it right away.",
+      "cue": "Highlight Plug-and-Play summary box"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "USB: UNIVERSAL SERIAL BUS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 46,
+       "y": 80,
+       "width": 96,
+       "height": 54,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 142,
+       "y": 90,
+       "width": 46,
+       "height": 34,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 156,
+       "y": 96,
+       "width": 10,
+       "height": 8,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 156,
+       "y": 110,
+       "width": 10,
+       "height": 8,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 116,
+       "y": 160,
+       "text": "USB Type-A",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 244,
+       "y": 88,
+       "width": 86,
+       "height": 38,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 330,
+       "y": 96,
+       "width": 42,
+       "height": 22,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 308,
+       "y": 160,
+       "text": "USB Type-C (Reversible)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 432,
+       "y": 106,
+       "x2": 518,
+       "y2": 106,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 424,
+       "y": 106,
+       "r": 8,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 456,
+       "y": 106,
+       "x2": 486,
+       "y2": 78,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         486,
+         78
+        ],
+        [
+         483,
+         88
+        ],
+        [
+         476,
+         80
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 492,
+       "y": 74,
+       "r": 6,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 106,
+       "x2": 498,
+       "y2": 134,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         498,
+         134
+        ],
+        [
+         488,
+         132
+        ],
+        [
+         495,
+         124
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 498,
+       "y": 128,
+       "width": 12,
+       "height": 12,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 474,
+       "y": 160,
+       "text": "USB Symbol",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 46,
+       "y": 202,
+       "width": 468,
+       "height": 80,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 230,
+       "text": "Connects: Keyboard, Mouse, Printer, Scanner, Pen Drive",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 258,
+       "text": "Carries BOTH Data + Electrical Power (Plug & Play)",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Connecting Cables: USB & Data Cables",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "USB stands for Universal Serial Bus",
+       "USB stands for Universal Serial Bus",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "USB Type-C is a newer reversible oval connector that…",
+       "USB Type-C is a newer reversible oval connector that…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The three-pronged trident USB symbol represents one…",
+       "The three-pronged trident USB symbol represents one…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "USB cables carry both data and electrical power for…",
+       "USB cables carry both data and electrical power for…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "title": "Connecting Cables: Ethernet, Power & Audio",
+    "beats": [
+     {
+      "en": "Three essential cables keep a desktop running: Ethernet for internet, Power cord for electricity, and Audio for sound.",
+      "speakEn": "Beyond display and USB cables, three more cables keep every desktop computer alive, connected, and loud! Let us examine Ethernet, Power, and Audio cables side by side.",
+      "cue": "Show chapter header"
+     },
+     {
+      "en": "An Ethernet cable uses a clear clip-in RJ45 connector to deliver fast, stable wired internet and LAN access.",
+      "speakEn": "First is the Ethernet cable. It has a clear plastic RJ45 plug with a tiny locking tab that clicks neatly into the back of the CPU. It connects your computer to a router or school network for fast, reliable internet.",
+      "cue": "Draw Ethernet RJ45 connector"
+     },
+     {
+      "en": "The 3-pin Power Cord carries AC electricity safely from the wall socket to the CPU SMPS and monitor.",
+      "speakEn": "In the middle is the thick 3-pin Power Cord. It supplies electricity from the wall outlet to the CPU power supply unit and the monitor. Always make sure power switches are off before unplugging it!",
+      "cue": "Draw 3-pin power plug"
+     },
+     {
+      "en": "A 3.5 mm Audio Cable carries analog sound signals from the computer to speakers, headphones, or from a mic.",
+      "speakEn": "On the right is the 3.5 millimeter Audio Jack—a slim round metal pin with dark insulating rings. You plug it into the green port for speakers or headphones, and the pink port for a microphone.",
+      "cue": "Draw 3.5mm audio jack and summary"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "ETHERNET, POWER & AUDIO CABLES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 38,
+       "y": 78,
+       "width": 120,
+       "height": 78,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 76,
+       "y": 58,
+       "width": 44,
+       "height": 20,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 58,
+       "y": 156,
+       "x2": 58,
+       "y2": 122,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 84,
+       "y": 156,
+       "x2": 84,
+       "y2": 122,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 110,
+       "y": 156,
+       "x2": 110,
+       "y2": 122,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 136,
+       "y": 156,
+       "x2": 136,
+       "y2": 122,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 98,
+       "y": 186,
+       "text": "Ethernet (RJ45 LAN)",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 218,
+       "y": 78,
+       "width": 124,
+       "height": 78,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 280,
+       "y": 98,
+       "r": 8,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 252,
+       "y": 132,
+       "r": 8,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 308,
+       "y": 132,
+       "r": 8,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 186,
+       "text": "Power Cord (AC Mains)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 402,
+       "y": 96,
+       "width": 44,
+       "height": 36,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 446,
+       "y": 106,
+       "width": 68,
+       "height": 16,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 472,
+       "y": 106,
+       "x2": 472,
+       "y2": 122,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 494,
+       "y": 106,
+       "x2": 494,
+       "y2": 122,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 460,
+       "y": 186,
+       "text": "Audio Jack (3.5 mm)",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 262,
+       "text": "Ethernet = Internet  |  Power = Electricity  |  Audio = Sound",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Connecting Cables: Ethernet, Power & Audio",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Three essential cables keep a desktop running: Ethernet…",
+       "Three essential cables keep a desktop running: Ethernet…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "An Ethernet cable uses a clear clip-in RJ45 connector to…",
+       "An Ethernet cable uses a clear clip-in RJ45 connector to…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The 3-pin Power Cord carries AC electricity safely from…",
+       "The 3-pin Power Cord carries AC electricity safely from…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "A 3",
+       "A 3",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "title": "Wired vs Wireless Connections",
+    "beats": [
+     {
+      "en": "Wired connections use physical cables like USB, HDMI, and Ethernet for fast, interference-free transfer.",
+      "speakEn": "Does every device today need a physical cable? Not always! Let us compare Wired and Wireless connections. Wired links use copper cables like USB and Ethernet, giving steady speed and zero battery worries.",
+      "cue": "Draw wired connection box"
+     },
+     {
+      "en": "Wireless connections transmit data through invisible radio waves without tangled wires.",
+      "speakEn": "Wireless connections, on the other hand, send data right through the air using radio waves! That keeps your desk neat and lets you move freely around the room with laptops and tablets.",
+      "cue": "Draw wireless connection box"
+     },
+     {
+      "en": "Bluetooth connects nearby devices like wireless mice, keyboards, headphones, and speakers over short distances.",
+      "speakEn": "Bluetooth is great for short-range pairing—usually within about 10 meters. You use Bluetooth to pair wireless keyboards, mice, headphones, or portable speakers without plugging in a single cord.",
+      "cue": "Draw Bluetooth symbol"
+     },
+     {
+      "en": "Wi-Fi connects computers, phones, and printers to the internet and local networks across rooms without cables.",
+      "speakEn": "Wi-Fi covers a wider area across classrooms or homes, linking laptops, smartphones, and even printers to the internet wirelessly. Both wired and wireless tools make modern computing flexible!",
+      "cue": "Draw Wi-Fi arcs and comparison footer"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "WIRED vs WIRELESS CONNECTIONS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 36,
+       "y": 62,
+       "width": 224,
+       "height": 184,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 148,
+       "y": 88,
+       "text": "Wired (Physical Cables)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 68,
+       "y": 144,
+       "x2": 228,
+       "y2": 144,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 68,
+       "y": 144,
+       "r": 12,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 228,
+       "y": 144,
+       "r": 12,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 148,
+       "y": 196,
+       "text": "Fast, Stable & Direct",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 300,
+       "y": 62,
+       "width": 224,
+       "height": 184,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 412,
+       "y": 88,
+       "text": "Wireless (Radio Waves)",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 354,
+       "y": 124,
+       "x2": 386,
+       "y2": 156,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 386,
+       "y": 156,
+       "x2": 370,
+       "y2": 172,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 370,
+       "y": 172,
+       "x2": 370,
+       "y2": 108,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 370,
+       "y": 108,
+       "x2": 386,
+       "y2": 124,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 386,
+       "y": 124,
+       "x2": 354,
+       "y2": 156,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 196,
+       "text": "Bluetooth",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 434,
+       "y": 142,
+       "x2": 462,
+       "y2": 114,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 462,
+       "y": 114,
+       "x2": 490,
+       "y2": 142,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 444,
+       "y": 156,
+       "x2": 462,
+       "y2": 136,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 462,
+       "y": 136,
+       "x2": 480,
+       "y2": 156,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 462,
+       "y": 170,
+       "r": 6,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 462,
+       "y": 196,
+       "text": "Wi-Fi",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 282,
+       "text": "Bluetooth = Short Range Devices  |  Wi-Fi = Wireless Internet",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Wired vs Wireless Connections",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Wired connections use physical cables like USB, HDMI,…",
+       "Wired connections use physical cables like USB, HDMI,…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Wireless connections transmit data through invisible…",
+       "Wireless connections transmit data through invisible…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Bluetooth connects nearby devices like wireless mice,…",
+       "Bluetooth connects nearby devices like wireless mice,…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Wi-Fi connects computers, phones, and printers to the…",
+       "Wi-Fi connects computers, phones, and printers to the…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "title": "CPU Back Panel & Chapter Revision",
+    "beats": [
+     {
+      "en": "Every port on the back of a CPU tower is shaped uniquely so each cable plugs into the right spot.",
+      "speakEn": "Let us put everything we learned together by looking at the back panel of a real CPU tower! Notice how every single port has its own distinct shape and color so you never plug a cable into the wrong socket.",
+      "cue": "Draw CPU tower back panel"
+     },
+     {
+      "en": "At the top sit the 3-pin Power socket, the blue 15-pin VGA port, and the slim digital HDMI port.",
+      "speakEn": "Near the top, the power socket feeds electricity into the computer, while the VGA and HDMI ports send crisp visuals out to your monitor or classroom projector.",
+      "cue": "Highlight Power, VGA, and HDMI ports"
+     },
+     {
+      "en": "Below them sit USB ports for input/output devices, the Ethernet port for internet, and 3.5 mm audio jacks.",
+      "speakEn": "Right below are multiple USB ports for your keyboard, mouse, scanner, and printer, the square Ethernet port for wired internet, and round 3.5 millimeter audio jacks for speakers and microphones.",
+      "cue": "Highlight USB, Ethernet, and Audio ports"
+     },
+     {
+      "en": "Remember the big picture: Input Unit -> CPU (ALU, CU, MU) -> Output Unit, linked by cables or wireless!",
+      "speakEn": "Congratulations! You now know all major parts of a computer—the Input Unit, the CPU with its ALU, Control Unit, and Memory Unit, the Output Unit, and every cable that brings the whole system to life.",
+      "cue": "Draw external connection arrows"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 22,
+       "text": "CPU BACK PANEL: COMPLETE REVISION",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 166,
+       "y": 44,
+       "width": 228,
+       "height": 252,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 188,
+       "y": 72,
+       "width": 78,
+       "height": 40,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 227,
+       "y": 96,
+       "text": "Power",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         290,
+         72
+        ],
+        [
+         370,
+         72
+        ],
+        [
+         362,
+         110
+        ],
+        [
+         298,
+         110
+        ]
+       ],
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 330,
+       "y": 95,
+       "text": "VGA",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 290,
+       "y": 124,
+       "width": 80,
+       "height": 24,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 330,
+       "y": 140,
+       "text": "HDMI",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 188,
+       "y": 132,
+       "width": 74,
+       "height": 44,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 225,
+       "y": 158,
+       "text": "USB Ports",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 298,
+       "y": 166,
+       "width": 62,
+       "height": 42,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 329,
+       "y": 191,
+       "text": "Ethernet",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 210,
+       "y": 236,
+       "r": 12,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 246,
+       "y": 236,
+       "r": 12,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 228,
+       "y": 270,
+       "text": "Audio (Spk / Mic)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 96,
+       "y": 154,
+       "x2": 188,
+       "y2": 154,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         188,
+         154
+        ],
+        [
+         179,
+         159
+        ],
+        [
+         179,
+         149
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 54,
+       "y": 154,
+       "text": "Input / USB",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 370,
+       "y": 136,
+       "x2": 462,
+       "y2": 136,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         462,
+         136
+        ],
+        [
+         453,
+         141
+        ],
+        [
+         453,
+         131
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 508,
+       "y": 136,
+       "text": "Output / Display",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "CPU Back Panel & Chapter Revision",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Every port on the back of a CPU tower is shaped uniquely…",
+       "Every port on the back of a CPU tower is shaped uniquely…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "At the top sit the 3-pin Power socket, the blue 15-pin…",
+       "At the top sit the 3-pin Power socket, the blue 15-pin…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Below them sit USB ports for input/output devices, the…",
+       "Below them sit USB ports for input/output devices, the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Remember the big picture: Input Unit -> CPU (ALU, CU,…",
+       "Remember the big picture: Input Unit -> CPU (ALU, CU,…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   }
+  ]
+ }
+}

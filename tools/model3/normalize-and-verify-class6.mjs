@@ -173,6 +173,11 @@ function normalizeStep(st) {
     if (v.kind === "board-scene") {
       const rawMarks = v.marks || v.shapes || [];
       v.marks = rawMarks.slice(0, 150).flatMap((m) => normalizeMark(m, maxBeat));
+      if (v.marks.length === 0) {
+        v.kind = "concept-map";
+        delete v.marks;
+        v.items = Array.isArray(v.items) && v.items.length > 0 ? v.items : [out.sectionTitle || out.pill || v.title || "Key Concept"];
+      }
       delete v.shapes;
     }
     if (Array.isArray(v.items)) {
@@ -195,6 +200,7 @@ function normalizeStep(st) {
         return [String(p ?? ""), ""];
       });
     }
+    if (Array.isArray(v.marks) && v.marks.length === 0) delete v.marks;
     out.visual = v;
   }
   out.cues = (out.cues || []).map((c, i) => normalizeCue(c, i, maxBeat));

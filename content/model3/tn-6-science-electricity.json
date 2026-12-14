@@ -1,0 +1,3260 @@
+{
+ "id": "tn-6-science-electricity",
+ "model": "3.0",
+ "board": "tn",
+ "classLevel": 6,
+ "subject": "science",
+ "chapter": "electricity",
+ "title": "Electricity",
+ "textbookRef": "Samacheer Kalvi Class 6 Science · Electricity",
+ "levels": {
+  "1": [
+   {
+    "id": "s1",
+    "title": "Sources of Electricity",
+    "beats": [
+     {
+      "en": "Electricity is a vital form of energy generated in power stations.",
+      "speakEn": "Welcome to Electricity! Almost every modern appliance around us needs electricity. Large power stations produce electricity for entire cities using coal in thermal plants or falling dam water in hydel plants.",
+      "cue": "Highlight thermal and hydel power nodes"
+     },
+     {
+      "en": "Windmills and atomic power stations also generate electricity cleanly.",
+      "speakEn": "In Tamil Nadu, we also harness strong winds at Muppandal wind farms and nuclear energy at Kudankulam and Kalpakkam atomic power stations to spin giant turbines.",
+      "cue": "Reveal wind and atomic power node"
+     },
+     {
+      "en": "Power grids supply homes, while electric cells power portable devices.",
+      "speakEn": "Electricity from power stations travels through long overhead cables to our wall sockets. For small portable gadgets like torches and wristwatches, we use compact electric cells instead.",
+      "cue": "Connect grid and electric cells"
+     },
+     {
+      "en": "Electricity turns into light, heat, sound, and motion in our daily life.",
+      "speakEn": "Inside our homes, this electrical energy transforms into light in bulbs, cool breeze in fans, heat in irons, and sound in televisions!",
+      "cue": "Light up daily devices node"
+     }
+    ],
+    "visual": {
+     "title": "How Electricity Reaches Us",
+     "nodes": [
+      {
+       "id": "n1",
+       "label": "Thermal Power",
+       "sub": "Coal heats water into steam",
+       "beat": 0,
+       "color": "#ff8a65"
+      },
+      {
+       "id": "n2",
+       "label": "Hydel Power",
+       "sub": "Dam water turns turbines",
+       "beat": 0,
+       "color": "#4fc3f7"
+      },
+      {
+       "id": "n3",
+       "label": "Wind & Atomic",
+       "sub": "Windmills & nuclear reactors",
+       "beat": 1,
+       "color": "#81c784"
+      },
+      {
+       "id": "n4",
+       "label": "Power Grid",
+       "sub": "Cables carry AC mains to homes",
+       "beat": 2,
+       "color": "#ffd54f"
+      },
+      {
+       "id": "n5",
+       "label": "Electric Cells",
+       "sub": "Portable chemical DC source",
+       "beat": 2,
+       "color": "#ce93d8"
+      },
+      {
+       "id": "n6",
+       "label": "Daily Devices",
+       "sub": "Bulbs, fans, torches & clocks",
+       "beat": 3,
+       "color": "#ffffff"
+      }
+     ],
+     "edges": [
+      {
+       "from": "n1",
+       "to": "n4",
+       "label": "Mains",
+       "beat": 2
+      },
+      {
+       "from": "n2",
+       "to": "n4",
+       "label": "Mains",
+       "beat": 2
+      },
+      {
+       "from": "n3",
+       "to": "n4",
+       "label": "Mains",
+       "beat": 2
+      },
+      {
+       "from": "n4",
+       "to": "n6",
+       "label": "Wall Sockets",
+       "beat": 3
+      },
+      {
+       "from": "n5",
+       "to": "n6",
+       "label": "Portable Power",
+       "beat": 3
+      }
+     ],
+     "kind": "flow-diagram"
+    },
+    "pill": "Sources of Electricity",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Electricity is a vital form of energy generated in power…",
+       "Electricity is a vital form of energy generated in power…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Windmills and atomic power stations also generate…",
+       "Windmills and atomic power stations also generate…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Power grids supply homes, while electric cells power…",
+       "Power grids supply homes, while electric cells power…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Electricity turns into light, heat, sound, and motion in…",
+       "Electricity turns into light, heat, sound, and motion in…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Inside an Electric Cell",
+    "beats": [
+     {
+      "en": "An electric cell has a cylindrical zinc body and a raised metal cap.",
+      "speakEn": "Let us look closely at a common 1.5 volt dry cell used in torches and clocks. It has an outer zinc container and a small shiny metal cap on top.",
+      "cue": "Draw dry cell body and cap"
+     },
+     {
+      "en": "Inside lies a central carbon rod surrounded by moist chemical paste.",
+      "speakEn": "If we could peek inside, we would see a black carbon rod right down the middle, packed tightly with a moist chemical paste, and a flat metal disc at the bottom.",
+      "cue": "Reveal carbon rod and chemical paste"
+     },
+     {
+      "en": "The top metal cap is the positive (+) terminal of the dry cell.",
+      "speakEn": "Every electric cell has two terminals. The raised metal cap at the top connected to the carbon rod is always marked with a plus sign—that is the positive terminal.",
+      "cue": "Point to positive terminal, carbon rod, and paste"
+     },
+     {
+      "en": "The flat bottom disc is the negative (-) terminal; chemicals produce electricity.",
+      "speakEn": "The flat zinc disc at the base is the negative terminal. Inside the cell, chemical energy slowly converts into electrical energy whenever the cell is connected in a circuit.",
+      "cue": "Point to negative terminal and energy equation"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 26,
+       "text": "DRY CELL (1.5 V)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 220,
+       "y": 75,
+       "width": 120,
+       "height": 190,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 255,
+       "y": 52,
+       "width": 50,
+       "height": 23,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 44,
+       "text": "+",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 268,
+       "y": 75,
+       "width": 24,
+       "height": 170,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 228,
+       "y": 95,
+       "width": 36,
+       "height": 155,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 296,
+       "y": 95,
+       "width": 36,
+       "height": 155,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 220,
+       "y": 265,
+       "width": 120,
+       "height": 12,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 62,
+       "x2": 310,
+       "y2": 62,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         310,
+         62
+        ],
+        [
+         319,
+         57
+        ],
+        [
+         319,
+         67
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 452,
+       "y": 66,
+       "text": "Positive Terminal (+)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 155,
+       "x2": 296,
+       "y2": 155,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         296,
+         155
+        ],
+        [
+         305,
+         150
+        ],
+        [
+         305,
+         160
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 432,
+       "y": 159,
+       "text": "Carbon Rod",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 185,
+       "y": 185,
+       "x2": 232,
+       "y2": 185,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         232,
+         185
+        ],
+        [
+         223,
+         190
+        ],
+        [
+         223,
+         180
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 105,
+       "y": 189,
+       "text": "Chemical Paste",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 271,
+       "x2": 344,
+       "y2": 271,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         344,
+         271
+        ],
+        [
+         353,
+         266
+        ],
+        [
+         353,
+         276
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 452,
+       "y": 275,
+       "text": "Negative Terminal (-)",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 306,
+       "text": "Chemical Energy --> Electrical Energy",
+       "beat": 3,
+       "color": "white"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Inside an Electric Cell",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "An electric cell has a cylindrical zinc body and a…",
+       "An electric cell has a cylindrical zinc body and a…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Inside lies a central carbon rod surrounded by moist…",
+       "Inside lies a central carbon rod surrounded by moist…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The top metal cap is the positive (+) terminal of the…",
+       "The top metal cap is the positive (+) terminal of the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "The flat bottom disc is the negative (-) terminal;…",
+       "The flat bottom disc is the negative (-) terminal;…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Primary and Secondary Cells",
+    "beats": [
+     {
+      "en": "Electric cells are classified into two types: Primary and Secondary cells.",
+      "speakEn": "Not all electric cells behave the same way once they run out of power. Scientists divide them into two main groups: primary cells and secondary cells.",
+      "cue": "Split board into primary and secondary"
+     },
+     {
+      "en": "Primary cells cannot be recharged once their chemicals are used up.",
+      "speakEn": "Primary cells are single-use cells. Once the chemicals inside finish reacting, they cannot be recharged. Common examples are dry cells in wall clocks and tiny button cells in wristwatches.",
+      "cue": "Show dry cell and button cell examples"
+     },
+     {
+      "en": "Secondary cells can be recharged and reused many times.",
+      "speakEn": "Secondary cells are rechargeable! When they run low, we plug them into a charger. Mobile phone lithium-ion batteries and heavy car batteries are secondary cells.",
+      "cue": "Draw mobile battery and car battery"
+     },
+     {
+      "en": "Recharging reverses the chemical reaction inside a secondary cell.",
+      "speakEn": "Passing electricity back into a secondary cell reverses its internal chemical reaction, restoring its stored energy so we can use it again and again.",
+      "cue": "Show reversible reaction arc"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "line",
+       "x": 280,
+       "y": 24,
+       "x2": 280,
+       "y2": 300,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 32,
+       "text": "PRIMARY CELLS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 32,
+       "text": "SECONDARY CELLS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 54,
+       "text": "Single-use (Not rechargeable)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 65,
+       "y": 85,
+       "width": 50,
+       "height": 95,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 80,
+       "y": 73,
+       "width": 20,
+       "height": 12,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 195,
+       "y": 132,
+       "r": 26,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 212,
+       "text": "Dry Cell & Button Cell",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 238,
+       "text": "Torch, Wall Clock, Remote",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 54,
+       "text": "Rechargeable & Reusable",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 325,
+       "y": 90,
+       "width": 65,
+       "height": 92,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 425,
+       "y": 104,
+       "width": 95,
+       "height": 74,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 438,
+       "y": 92,
+       "width": 14,
+       "height": 12,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 492,
+       "y": 92,
+       "width": 14,
+       "height": 12,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 212,
+       "text": "Li-ion & Lead-Acid Battery",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 238,
+       "text": "Mobiles, Laptops, Cars",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 370,
+       "y": 272,
+       "x2": 420,
+       "y2": 250,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 420,
+       "y": 250,
+       "x2": 470,
+       "y2": 272,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 296,
+       "text": "Reversible Chemical Reaction",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Primary and Secondary Cells",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Electric cells are classified into two types: Primary…",
+       "Electric cells are classified into two types: Primary…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Primary cells cannot be recharged once their chemicals…",
+       "Primary cells cannot be recharged once their chemicals…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Secondary cells can be recharged and reused many times",
+       "Secondary cells can be recharged and reused many times",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Recharging reverses the chemical reaction inside a…",
+       "Recharging reverses the chemical reaction inside a…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "Simple Electric Circuit",
+    "beats": [
+     {
+      "en": "A simple circuit needs a source of electricity such as an electric cell.",
+      "speakEn": "How do we make a tiny bulb light up? We build a simple electric circuit! First, we place an electric cell to provide the electrical push from its positive and negative terminals.",
+      "cue": "Draw dry cell on left"
+     },
+     {
+      "en": "An electric bulb has a thin glowing wire inside called a filament.",
+      "speakEn": "Next, we place an electric bulb. Inside its clear glass case sits a very thin coil of tungsten wire called the filament. When current passes through it, it gets hot and glows brightly.",
+      "cue": "Draw bulb and filament on right"
+     },
+     {
+      "en": "Connecting copper wires link both terminals of the cell to the bulb.",
+      "speakEn": "Now we connect two copper wires: one wire from the positive cap of the cell to one terminal of the bulb, and a second wire from the bulb back to the negative base of the cell.",
+      "cue": "Connect top and bottom wires"
+     },
+     {
+      "en": "Electric current flows continuously around the closed loop from + to -.",
+      "speakEn": "Aha! Because there is an unbroken loop, electric current flows smoothly out of the positive terminal, through the glowing filament, and back to the negative terminal.",
+      "cue": "Animate current arrows and bulb glow"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 26,
+       "text": "SIMPLE ELECTRIC CIRCUIT",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 80,
+       "y": 125,
+       "width": 48,
+       "height": 85,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 94,
+       "y": 113,
+       "width": 20,
+       "height": 12,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 62,
+       "y": 125,
+       "text": "+",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 62,
+       "y": 210,
+       "text": "-",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 435,
+       "y": 148,
+       "r": 30,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 421,
+       "y": 178,
+       "width": 28,
+       "height": 22,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 426,
+       "y": 178,
+       "x2": 430,
+       "y2": 150,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 430,
+       "y": 150,
+       "x2": 435,
+       "y2": 140,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 435,
+       "y": 140,
+       "x2": 440,
+       "y2": 150,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 440,
+       "y": 150,
+       "x2": 444,
+       "y2": 178,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 435,
+       "y": 220,
+       "text": "Bulb & Filament",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 104,
+       "y": 113,
+       "x2": 104,
+       "y2": 70,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 104,
+       "y": 70,
+       "x2": 435,
+       "y2": 70,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 435,
+       "y": 70,
+       "x2": 435,
+       "y2": 118,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 104,
+       "y": 210,
+       "x2": 104,
+       "y2": 260,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 104,
+       "y": 260,
+       "x2": 435,
+       "y2": 260,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 435,
+       "y": 260,
+       "x2": 435,
+       "y2": 200,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 270,
+       "y": 54,
+       "text": "Connecting Wires",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 215,
+       "y": 70,
+       "x2": 315,
+       "y2": 70,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         315,
+         70
+        ],
+        [
+         306,
+         75
+        ],
+        [
+         306,
+         65
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 315,
+       "y": 260,
+       "x2": 215,
+       "y2": 260,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         215,
+         260
+        ],
+        [
+         224,
+         255
+        ],
+        [
+         224,
+         265
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 435,
+       "y": 102,
+       "x2": 435,
+       "y2": 112,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 472,
+       "y": 132,
+       "x2": 484,
+       "y2": 124,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 296,
+       "text": "Closed Loop: Current flows from + to -",
+       "beat": 3,
+       "color": "white"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Simple Electric Circuit",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "A simple circuit needs a source of electricity such as…",
+       "A simple circuit needs a source of electricity such as…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "An electric bulb has a thin glowing wire inside called a…",
+       "An electric bulb has a thin glowing wire inside called a…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Connecting copper wires link both terminals of the cell…",
+       "Connecting copper wires link both terminals of the cell…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Electric current flows continuously around the closed…",
+       "Electric current flows continuously around the closed…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "Open and Closed Switch",
+    "beats": [
+     {
+      "en": "An electric switch is a device used to turn a circuit ON or OFF safely.",
+      "speakEn": "We cannot keep pulling wires off a cell every time we want to turn off a bulb! Instead, we add a simple device called a switch to control the flow of current.",
+      "cue": "Divide board into open and closed circuits"
+     },
+     {
+      "en": "When the switch is OPEN, an air gap breaks the circuit and the bulb stays OFF.",
+      "speakEn": "Look at the left circuit. The switch lever is lifted up, creating an air gap. Because the path is broken, we call this an open circuit—no current can jump across, so the bulb stays off.",
+      "cue": "Highlight open switch gap on left"
+     },
+     {
+      "en": "When the switch is CLOSED, the metal contacts touch to complete the loop.",
+      "speakEn": "Now press the switch down on the right! The metal lever bridges the gap tightly, joining both ends of the wire into one unbroken closed circuit.",
+      "cue": "Close switch lever on right"
+     },
+     {
+      "en": "Current flows immediately in a closed circuit, making the bulb glow.",
+      "speakEn": "As soon as the switch closes, electricity rushes around the closed path and the bulb lights up instantly. Open means OFF; closed means ON!",
+      "cue": "Show current flow and glowing bulb"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "line",
+       "x": 280,
+       "y": 22,
+       "x2": 280,
+       "y2": 300,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 140,
+       "y": 30,
+       "text": "OPEN CIRCUIT (OFF)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 30,
+       "text": "CLOSED CIRCUIT (ON)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 45,
+       "y": 120,
+       "width": 32,
+       "height": 62,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 220,
+       "y": 145,
+       "r": 22,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 61,
+       "y": 120,
+       "x2": 61,
+       "y2": 80,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 61,
+       "y": 80,
+       "x2": 220,
+       "y2": 80,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 220,
+       "y": 80,
+       "x2": 220,
+       "y2": 123,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 61,
+       "y": 182,
+       "x2": 61,
+       "y2": 235,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 61,
+       "y": 235,
+       "x2": 115,
+       "y2": 235,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 175,
+       "y": 235,
+       "x2": 220,
+       "y2": 235,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 220,
+       "y": 235,
+       "x2": 220,
+       "y2": 167,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 115,
+       "y": 235,
+       "x2": 168,
+       "y2": 204,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 142,
+       "y": 270,
+       "text": "Air gap stops current",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 325,
+       "y": 120,
+       "width": 32,
+       "height": 62,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 500,
+       "y": 145,
+       "r": 22,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 341,
+       "y": 120,
+       "x2": 341,
+       "y2": 80,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 341,
+       "y": 80,
+       "x2": 500,
+       "y2": 80,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 500,
+       "y": 80,
+       "x2": 500,
+       "y2": 123,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 341,
+       "y": 182,
+       "x2": 341,
+       "y2": 235,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 341,
+       "y": 235,
+       "x2": 395,
+       "y2": 235,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 455,
+       "y": 235,
+       "x2": 500,
+       "y2": 235,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 500,
+       "y": 235,
+       "x2": 500,
+       "y2": 167,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 395,
+       "y": 235,
+       "x2": 455,
+       "y2": 235,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 390,
+       "y": 80,
+       "x2": 460,
+       "y2": 80,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         460,
+         80
+        ],
+        [
+         451,
+         85
+        ],
+        [
+         451,
+         75
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 420,
+       "y": 270,
+       "text": "Complete path: Bulb glows!",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Open and Closed Switch",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "An electric switch is a device used to turn a circuit ON…",
+       "An electric switch is a device used to turn a circuit ON…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "When the switch is OPEN, an air gap breaks the circuit…",
+       "When the switch is OPEN, an air gap breaks the circuit…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "When the switch is CLOSED, the metal contacts touch to…",
+       "When the switch is CLOSED, the metal contacts touch to…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Current flows immediately in a closed circuit, making…",
+       "Current flows immediately in a closed circuit, making…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "Interactive Circuit & Conductivity Lab",
+    "beats": [
+     {
+      "en": "Toggle the switch between OPEN and CLOSED to control current flow.",
+      "speakEn": "Now it is your turn to experiment in our virtual circuit lab! Try flipping the switch toggle between open and closed and watch the live readout change from zero to glowing.",
+      "cue": "Highlight switch toggle control"
+     },
+     {
+      "en": "Slide the cell count from 1 to 3 cells to boost voltage and brightness.",
+      "speakEn": "Each dry cell gives 1.5 volts. Move the cell slider from 1 up to 3 cells and watch the total voltage climb to 4.5 volts, making the bulb glow much brighter!",
+      "cue": "Adjust dry cell slider"
+     },
+     {
+      "en": "Place different materials in the test gap to find conductors and insulators.",
+      "speakEn": "Now test different objects in the circuit gap! Try copper wire, an iron nail, and pencil graphite—then compare them against a rubber eraser, plastic scale, and dry wooden stick.",
+      "cue": "Switch material dropdown options"
+     },
+     {
+      "en": "Use presets to compare a closed copper loop, open switch, and insulator test.",
+      "speakEn": "Tap the quick presets to verify your predictions. Notice that even with 3 cells and a closed switch, an insulator completely blocks current!",
+      "cue": "Explore presets and live metrics"
+     }
+    ],
+    "visual": {
+     "labId": "circuit-material-tester",
+     "title": "Virtual Circuit & Conductivity Lab",
+     "description": "Toggle the switch, adjust 1.5V dry cells, and insert different materials to test live voltage, current, and bulb brightness.",
+     "controls": [
+      {
+       "id": "switchClosed",
+       "type": "toggle",
+       "label": "Circuit Switch",
+       "default": true,
+       "onLabel": "Closed (ON)",
+       "offLabel": "Open (OFF)"
+      },
+      {
+       "id": "cells",
+       "type": "slider",
+       "label": "Number of 1.5V Dry Cells",
+       "min": 1,
+       "max": 3,
+       "step": 1,
+       "default": 2,
+       "unit": "cells"
+      },
+      {
+       "id": "material",
+       "type": "select",
+       "label": "Object in Test Gap",
+       "default": "copper",
+       "options": [
+        {
+         "value": "copper",
+         "label": "Copper Wire (Conductor)",
+         "conductivity": 1
+        },
+        {
+         "value": "iron",
+         "label": "Iron Nail (Conductor)",
+         "conductivity": 0.85
+        },
+        {
+         "value": "graphite",
+         "label": "Pencil Lead / Graphite (Conductor)",
+         "conductivity": 0.6
+        },
+        {
+         "value": "rubber",
+         "label": "Rubber Eraser (Insulator)",
+         "conductivity": 0
+        },
+        {
+         "value": "plastic",
+         "label": "Plastic Scale (Insulator)",
+         "conductivity": 0
+        },
+        {
+         "value": "wood",
+         "label": "Dry Wood Stick (Insulator)",
+         "conductivity": 0
+        }
+       ]
+      }
+     ],
+     "presets": [
+      {
+       "label": "Copper Closed (3V)",
+       "values": {
+        "switchClosed": true,
+        "cells": 2,
+        "material": "copper"
+       }
+      },
+      {
+       "label": "Open Switch",
+       "values": {
+        "switchClosed": false,
+        "cells": 2,
+        "material": "copper"
+       }
+      },
+      {
+       "label": "Rubber Insulator",
+       "values": {
+        "switchClosed": true,
+        "cells": 2,
+        "material": "rubber"
+       }
+      },
+      {
+       "label": "Bright 3-Cell Torch",
+       "values": {
+        "switchClosed": true,
+        "cells": 3,
+        "material": "copper"
+       }
+      }
+     ],
+     "readout": {
+      "metrics": [
+       {
+        "id": "voltage",
+        "label": "Total Voltage",
+        "unit": "V",
+        "formula": "cells * 1.5"
+       },
+       {
+        "id": "current",
+        "label": "Electric Current",
+        "unit": "A",
+        "formula": "switchClosed && conductivity > 0 ? round(cells * 0.25 * conductivity, 2) : 0"
+       },
+       {
+        "id": "brightness",
+        "label": "Bulb Brightness",
+        "unit": "%",
+        "formula": "switchClosed && conductivity > 0 ? round((cells / 3) * 100 * conductivity, 0) : 0"
+       },
+       {
+        "id": "state",
+        "label": "Circuit Readout",
+        "unit": "",
+        "formula": "!switchClosed ? 'OPEN SWITCH - Bulb OFF' : (conductivity > 0 ? 'CONDUCTOR - Bulb Glows!' : 'INSULATOR - Current Blocked')"
+       }
+      ]
+     },
+     "kind": "concept-map",
+     "items": [
+      "Virtual Circuit & Conductivity Lab"
+     ]
+    },
+    "pill": "Interactive Circuit & Conductivity Lab",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Toggle the switch between OPEN and CLOSED to control…",
+       "Toggle the switch between OPEN and CLOSED to control…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Slide the cell count from 1 to 3 cells to boost voltage…",
+       "Slide the cell count from 1 to 3 cells to boost voltage…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Place different materials in the test gap to find…",
+       "Place different materials in the test gap to find…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Use presets to compare a closed copper loop, open…",
+       "Use presets to compare a closed copper loop, open…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "Conductors and Insulators",
+    "beats": [
+     {
+      "en": "Materials are grouped into conductors and insulators based on current flow.",
+      "speakEn": "In our lab, some objects lit the bulb while others blocked electricity completely. That gives us two super important categories in science: conductors and insulators.",
+      "cue": "Display conductors and insulators columns"
+     },
+     {
+      "en": "Conductors allow electricity to pass through easily—like copper, iron, and graphite.",
+      "speakEn": "Conductors let electric charges move freely. Metals such as copper, iron, steel, and aluminium—and even non-metal graphite inside a pencil—are good conductors.",
+      "cue": "Reveal conductor examples"
+     },
+     {
+      "en": "Insulators block electric current—like plastic, rubber, dry wood, and glass.",
+      "speakEn": "Insulators stop electricity in its tracks. Materials like plastic, rubber, dry wood, glass, and cotton do not let electric current pass through them.",
+      "cue": "Reveal insulator examples"
+     },
+     {
+      "en": "Electrical wires use a copper core wrapped in plastic for safety.",
+      "speakEn": "We actually need both! Electrical cables have a copper conductor inside to carry current, wrapped in a thick plastic insulator outside so we never get an electric shock when touching the wire.",
+      "cue": "Draw insulated copper wire at bottom"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 145,
+       "y": 28,
+       "text": "CONDUCTORS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 145,
+       "y": 48,
+       "text": "Allow current to pass",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 415,
+       "y": 28,
+       "text": "INSULATORS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 415,
+       "y": 48,
+       "text": "Block electric current",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 280,
+       "y": 20,
+       "x2": 280,
+       "y2": 190,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 40,
+       "y": 72,
+       "width": 95,
+       "height": 34,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 87,
+       "y": 94,
+       "text": "Copper",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 152,
+       "y": 72,
+       "width": 102,
+       "height": 34,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 203,
+       "y": 94,
+       "text": "Iron & Steel",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 68,
+       "y": 124,
+       "width": 156,
+       "height": 34,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 146,
+       "y": 146,
+       "text": "Aluminium, Graphite",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 306,
+       "y": 72,
+       "width": 96,
+       "height": 34,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 354,
+       "y": 94,
+       "text": "Plastic",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 420,
+       "y": 72,
+       "width": 98,
+       "height": 34,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 469,
+       "y": 94,
+       "text": "Rubber",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 342,
+       "y": 124,
+       "width": 146,
+       "height": 34,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 415,
+       "y": 146,
+       "text": "Dry Wood, Glass",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 105,
+       "y": 226,
+       "width": 235,
+       "height": 34,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 340,
+       "y": 235,
+       "width": 115,
+       "height": 16,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 292,
+       "text": "Insulator (Plastic Coat) + Conductor (Copper Core)",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Conductors and Insulators",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Materials are grouped into conductors and insulators…",
+       "Materials are grouped into conductors and insulators…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Conductors allow electricity to pass through easily",
+       "Conductors allow electricity to pass through easily",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Insulators block electric current",
+       "Insulators block electric current",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Electrical wires use a copper core wrapped in plastic…",
+       "Electrical wires use a copper core wrapped in plastic…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "Inside an Electric Torch",
+    "beats": [
+     {
+      "en": "An electric torch has a plastic insulator body and a curved reflector.",
+      "speakEn": "Have you ever wondered how a handheld torch works? Its outer casing is made of insulating plastic so it is safe to hold, and its front holds a shiny curved reflector to focus light forward.",
+      "cue": "Draw torch body and reflector"
+     },
+     {
+      "en": "Two dry cells are placed head-to-tail (+ terminal touching - terminal).",
+      "speakEn": "Inside the cylinder sit two dry cells arranged in a line, with the positive cap of the first cell firmly touching the negative base of the second cell, pushed forward by a metal spring.",
+      "cue": "Place two dry cells and spring"
+     },
+     {
+      "en": "Sliding the switch pushes a metal strip to touch the bulb base.",
+      "speakEn": "When you slide the switch button forward, a hidden metal strip slides into contact with the bulb's side terminal, closing the internal circuit!",
+      "cue": "Draw bulb, sliding switch, and metal strips"
+     },
+     {
+      "en": "Current flows through the bulb filament and the reflector beams out bright light.",
+      "speakEn": "With the circuit closed, 3 volts of electricity flow through the bulb filament. The glowing bulb reflects off the curved mirror to cast a bright beam into the dark.",
+      "cue": "Show light beam arrows and summary"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 26,
+       "text": "INSIDE AN ELECTRIC TORCH",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 70,
+       "y": 115,
+       "width": 330,
+       "height": 105,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         400,
+         115
+        ],
+        [
+         475,
+         78
+        ],
+        [
+         475,
+         256
+        ],
+        [
+         400,
+         220
+        ]
+       ],
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 475,
+       "y": 78,
+       "x2": 475,
+       "y2": 256,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 112,
+       "y": 136,
+       "width": 102,
+       "height": 62,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 214,
+       "y": 155,
+       "width": 12,
+       "height": 24,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 230,
+       "y": 136,
+       "width": 102,
+       "height": 62,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 332,
+       "y": 155,
+       "width": 12,
+       "height": 24,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 74,
+       "y": 167,
+       "x2": 84,
+       "y2": 152,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 84,
+       "y": 152,
+       "x2": 94,
+       "y2": 182,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 94,
+       "y": 182,
+       "x2": 104,
+       "y2": 152,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 104,
+       "y": 152,
+       "x2": 112,
+       "y2": 167,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 392,
+       "y": 167,
+       "r": 22,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 210,
+       "y": 95,
+       "width": 65,
+       "height": 20,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 74,
+       "y": 167,
+       "x2": 74,
+       "y2": 212,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 74,
+       "y": 212,
+       "x2": 374,
+       "y2": 212,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 374,
+       "y": 212,
+       "x2": 374,
+       "y2": 184,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 215,
+       "y": 115,
+       "x2": 374,
+       "y2": 115,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 485,
+       "y": 140,
+       "x2": 538,
+       "y2": 120,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         538,
+         120
+        ],
+        [
+         532,
+         128
+        ],
+        [
+         528,
+         118
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 485,
+       "y": 167,
+       "x2": 542,
+       "y2": 167,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         542,
+         167
+        ],
+        [
+         533,
+         172
+        ],
+        [
+         533,
+         162
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 485,
+       "y": 194,
+       "x2": 538,
+       "y2": 214,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         538,
+         214
+        ],
+        [
+         528,
+         216
+        ],
+        [
+         532,
+         206
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 275,
+       "y": 288,
+       "text": "Cells (+ to -) + Sliding Switch + Bulb + Reflector",
+       "beat": 3,
+       "color": "white"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Inside an Electric Torch",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "An electric torch has a plastic insulator body and a…",
+       "An electric torch has a plastic insulator body and a…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Two dry cells are placed head-to-tail (+ terminal…",
+       "Two dry cells are placed head-to-tail (+ terminal…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Sliding the switch pushes a metal strip to touch the…",
+       "Sliding the switch pushes a metal strip to touch the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Current flows through the bulb filament and the…",
+       "Current flows through the bulb filament and the…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "s9",
+    "title": "Standard Circuit Symbols",
+    "beats": [
+     {
+      "en": "Scientists use standard symbols to draw neat circuit diagrams quickly.",
+      "speakEn": "Drawing realistic bulbs and cells every time takes too long! In science, we use universal circuit symbols. A single electric cell is shown by one long thin line for positive and one short thick line for negative.",
+      "cue": "Draw single cell symbol"
+     },
+     {
+      "en": "A battery is a combination of two or more cells joined together.",
+      "speakEn": "When we join two or more cells together—positive of one to negative of the next—we get a battery. Its symbol simply repeats the long-and-short parallel line pairs.",
+      "cue": "Draw multi-cell battery symbol"
+     },
+     {
+      "en": "A lifted line represents an open switch; a flat bridge shows a closed switch.",
+      "speakEn": "To show a switch, we draw two dots with a small line between them. If the line is tilted upward, it represents an open switch—current is OFF.",
+      "cue": "Draw open switch symbol"
+     },
+     {
+      "en": "A circle with a tiny looped filament inside represents an electric bulb.",
+      "speakEn": "Finally, an electric bulb is drawn as a circle with a neat little curly filament inside. Using these four symbols, anyone in the world can read your circuit diagram!",
+      "cue": "Draw electric bulb symbol"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 26,
+       "text": "STANDARD CIRCUIT SYMBOLS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 60,
+       "y": 95,
+       "x2": 115,
+       "y2": 95,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 115,
+       "y": 72,
+       "x2": 115,
+       "y2": 118,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 128,
+       "y": 84,
+       "x2": 128,
+       "y2": 106,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 128,
+       "y": 95,
+       "x2": 185,
+       "y2": 95,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 122,
+       "y": 142,
+       "text": "Electric Cell (+ / -)",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 320,
+       "y": 95,
+       "x2": 365,
+       "y2": 95,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 365,
+       "y": 72,
+       "x2": 365,
+       "y2": 118,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 378,
+       "y": 84,
+       "x2": 378,
+       "y2": 106,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 395,
+       "y": 72,
+       "x2": 395,
+       "y2": 118,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 408,
+       "y": 84,
+       "x2": 408,
+       "y2": 106,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 408,
+       "y": 95,
+       "x2": 455,
+       "y2": 95,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 388,
+       "y": 142,
+       "text": "Battery (2+ Cells)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 60,
+       "y": 225,
+       "x2": 105,
+       "y2": 225,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 105,
+       "y": 225,
+       "x2": 148,
+       "y2": 198,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 150,
+       "y": 225,
+       "x2": 195,
+       "y2": 225,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 262,
+       "text": "Open Switch (OFF)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 390,
+       "y": 220,
+       "r": 24,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 374,
+       "y": 220,
+       "x2": 382,
+       "y2": 204,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 382,
+       "y": 204,
+       "x2": 390,
+       "y2": 220,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 390,
+       "y": 220,
+       "x2": 406,
+       "y2": 220,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 390,
+       "y": 264,
+       "text": "Electric Bulb",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Standard Circuit Symbols",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Scientists use standard symbols to draw neat circuit…",
+       "Scientists use standard symbols to draw neat circuit…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "A battery is a combination of two or more cells joined…",
+       "A battery is a combination of two or more cells joined…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "A lifted line represents an open switch; a flat bridge…",
+       "A lifted line represents an open switch; a flat bridge…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "A circle with a tiny looped filament inside represents…",
+       "A circle with a tiny looped filament inside represents…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "title": "Series Circuit",
+    "beats": [
+     {
+      "en": "In a series circuit, components are connected end-to-end in one single loop.",
+      "speakEn": "What happens when we connect more than one bulb to a battery? One way is a series circuit, where all components are linked end-to-end along one single path.",
+      "cue": "Draw battery and series header"
+     },
+     {
+      "en": "Bulb 1 and Bulb 2 sit one after another on the exact same wire loop.",
+      "speakEn": "Here, the wire goes from the battery to Bulb 1, then straight from Bulb 1 into Bulb 2, and finally back to the battery. There are no forks or branches anywhere.",
+      "cue": "Add Bulb 1 and Bulb 2 on single loop"
+     },
+     {
+      "en": "The same current passes through both bulbs, so they share voltage and glow dimmer.",
+      "speakEn": "Because both bulbs must share the battery's electrical push along the same line, each bulb glows dimmer than a single bulb would on its own.",
+      "cue": "Show current arrows and dim bulb labels"
+     },
+     {
+      "en": "If one bulb fuses or is unscrewed, the whole series circuit breaks and goes OFF.",
+      "speakEn": "Here is the big drawback of a series circuit: if Bulb 1 fuses or comes loose, the single path breaks! Instantly, Bulb 2 turns off too—just like old festival serial lights.",
+      "cue": "Display break warning box"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 26,
+       "text": "SERIES CIRCUIT (Single Path)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 65,
+       "y": 115,
+       "width": 42,
+       "height": 84,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 86,
+       "y": 104,
+       "text": "+",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 86,
+       "y": 215,
+       "text": "-",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 86,
+       "y": 115,
+       "x2": 86,
+       "y2": 68,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 86,
+       "y": 68,
+       "x2": 216,
+       "y2": 68,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 240,
+       "y": 68,
+       "r": 24,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 264,
+       "y": 68,
+       "x2": 366,
+       "y2": 68,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 390,
+       "y": 68,
+       "r": 24,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 414,
+       "y": 68,
+       "x2": 485,
+       "y2": 68,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 485,
+       "y": 68,
+       "x2": 485,
+       "y2": 245,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 485,
+       "y": 245,
+       "x2": 86,
+       "y2": 245,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 86,
+       "y": 245,
+       "x2": 86,
+       "y2": 199,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 240,
+       "y": 108,
+       "text": "Bulb 1 (Dim)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 390,
+       "y": 108,
+       "text": "Bulb 2 (Dim)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 130,
+       "y": 68,
+       "x2": 196,
+       "y2": 68,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         196,
+         68
+        ],
+        [
+         187,
+         73
+        ],
+        [
+         187,
+         63
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 290,
+       "y": 68,
+       "x2": 346,
+       "y2": 68,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         346,
+         68
+        ],
+        [
+         337,
+         73
+        ],
+        [
+         337,
+         63
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 340,
+       "y": 245,
+       "x2": 235,
+       "y2": 245,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         235,
+         245
+        ],
+        [
+         244,
+         240
+        ],
+        [
+         244,
+         250
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 140,
+       "y": 145,
+       "width": 310,
+       "height": 70,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 295,
+       "y": 172,
+       "text": "Only ONE path for current!",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 295,
+       "y": 198,
+       "text": "If Bulb 1 fuses -> Bulb 2 turns OFF",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Series Circuit",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "In a series circuit, components are connected end-to-end…",
+       "In a series circuit, components are connected end-to-end…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Bulb 1 and Bulb 2 sit one after another on the exact…",
+       "Bulb 1 and Bulb 2 sit one after another on the exact…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The same current passes through both bulbs, so they…",
+       "The same current passes through both bulbs, so they…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "If one bulb fuses or is unscrewed, the whole series…",
+       "If one bulb fuses or is unscrewed, the whole series…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "title": "Parallel Circuit",
+    "beats": [
+     {
+      "en": "In a parallel circuit, bulbs are connected across separate branches.",
+      "speakEn": "Now let us see a smarter way to wire multiple bulbs: the parallel circuit! Here, the electricity splits at a junction to travel through two or more independent branches.",
+      "cue": "Draw battery and parallel title"
+     },
+     {
+      "en": "Branch 1 connects Bulb 1 directly across the battery's terminals.",
+      "speakEn": "First, Branch 1 carries current from the battery directly through Bulb 1 and back. Bulb 1 receives the full battery voltage and shines brightly.",
+      "cue": "Draw top Branch 1 with Bulb 1"
+     },
+     {
+      "en": "Branch 2 provides a second separate path for Bulb 2 across the same battery.",
+      "speakEn": "Next, we attach Branch 2 in parallel across the junctions. Bulb 2 gets its very own separate loop and full voltage, so both bulbs shine at full brightness!",
+      "cue": "Draw parallel Branch 2 with junctions"
+     },
+     {
+      "en": "If one bulb fuses in a parallel circuit, the other bulb continues to glow!",
+      "speakEn": "Best of all, if Bulb 1 fuses, current still flows freely through Branch 2, so Bulb 2 stays ON! That is why all lights and fans in our homes are wired in parallel.",
+      "cue": "Show split current arrows and home wiring note"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "PARALLEL CIRCUIT (Multiple Paths)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 65,
+       "y": 122,
+       "width": 42,
+       "height": 84,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 86,
+       "y": 111,
+       "text": "+",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 86,
+       "y": 222,
+       "text": "-",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 86,
+       "y": 122,
+       "x2": 86,
+       "y2": 74,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 86,
+       "y": 74,
+       "x2": 286,
+       "y2": 74,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 310,
+       "y": 74,
+       "r": 24,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 334,
+       "y": 74,
+       "x2": 470,
+       "y2": 74,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 470,
+       "y": 74,
+       "x2": 470,
+       "y2": 255,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 470,
+       "y": 255,
+       "x2": 86,
+       "y2": 255,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 86,
+       "y": 255,
+       "x2": 86,
+       "y2": 206,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 310,
+       "y": 114,
+       "text": "Branch 1: Bulb 1 (Bright)",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 165,
+       "y": 74,
+       "x2": 165,
+       "y2": 178,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 165,
+       "y": 178,
+       "x2": 286,
+       "y2": 178,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 310,
+       "y": 178,
+       "r": 24,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 334,
+       "y": 178,
+       "x2": 470,
+       "y2": 178,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 165,
+       "y": 74,
+       "r": 5,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 470,
+       "y": 178,
+       "r": 5,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 310,
+       "y": 218,
+       "text": "Branch 2: Bulb 2 (Bright)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 198,
+       "y": 74,
+       "x2": 262,
+       "y2": 74,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         262,
+         74
+        ],
+        [
+         253,
+         79
+        ],
+        [
+         253,
+         69
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 198,
+       "y": 178,
+       "x2": 262,
+       "y2": 178,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         262,
+         178
+        ],
+        [
+         253,
+         183
+        ],
+        [
+         253,
+         173
+        ]
+       ],
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 292,
+       "text": "If 1 bulb fuses, the other stays ON! (Home Wiring)",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Parallel Circuit",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "In a parallel circuit, bulbs are connected across…",
+       "In a parallel circuit, bulbs are connected across…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Branch 1 connects Bulb 1 directly across the battery's…",
+       "Branch 1 connects Bulb 1 directly across the battery's…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Branch 2 provides a second separate path for Bulb 2…",
+       "Branch 2 provides a second separate path for Bulb 2…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "If one bulb fuses in a parallel circuit, the other bulb…",
+       "If one bulb fuses in a parallel circuit, the other bulb…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "title": "Series vs Parallel & Electrical Safety",
+    "beats": [
+     {
+      "en": "Let us compare series and parallel circuits side by side.",
+      "speakEn": "You have mastered the essentials of Class 6 Electricity! Let us review the key differences between series and parallel circuits before we lock in our golden safety rules.",
+      "cue": "Display comparison cards"
+     },
+     {
+      "en": "Series circuits have one dim path; parallel circuits have bright independent paths.",
+      "speakEn": "Remember: series circuits share one path, so bulbs glow dimmer and one broken bulb turns all others off. Parallel circuits give every appliance its own bright, independent path—ideal for homes!",
+      "cue": "Fill series and parallel comparison points"
+     },
+     {
+      "en": "Electricity is helpful, but mains power can cause dangerous electric shocks.",
+      "speakEn": "While electricity makes our lives comfortable, high-voltage mains electricity in wall sockets can be very dangerous if handled carelessly.",
+      "cue": "Reveal warning banner"
+     },
+     {
+      "en": "Always keep hands dry, wear rubber footwear, and only experiment with dry cells.",
+      "speakEn": "Follow three golden safety rules: never touch switches with wet hands because water conducts electricity; always use low-voltage dry cells for school experiments—never wall sockets; and wear rubber slippers when handling appliances!",
+      "cue": "Show three golden safety rules"
+     }
+    ],
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 280,
+       "y": 24,
+       "text": "SERIES vs PARALLEL & SAFETY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 25,
+       "y": 42,
+       "width": 245,
+       "height": 122,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 290,
+       "y": 42,
+       "width": 245,
+       "height": 122,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 147,
+       "y": 66,
+       "text": "SERIES CIRCUIT",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 147,
+       "y": 94,
+       "text": "- Single current path",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 147,
+       "y": 118,
+       "text": "- Bulbs glow dimmer",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 147,
+       "y": 142,
+       "text": "Ex: Serial festival lights",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 412,
+       "y": 66,
+       "text": "PARALLEL CIRCUIT",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 412,
+       "y": 94,
+       "text": "- Separate paths per bulb",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 412,
+       "y": 118,
+       "text": "- Full brightness & independent",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 412,
+       "y": 142,
+       "text": "Ex: Home lights & fans",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 25,
+       "y": 182,
+       "width": 510,
+       "height": 120,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         62,
+         208
+        ],
+        [
+         84,
+         252
+        ],
+        [
+         40,
+         252
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 62,
+       "y": 245,
+       "text": "!",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 308,
+       "y": 208,
+       "text": "GOLDEN SAFETY RULES",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 308,
+       "y": 238,
+       "text": "1. Never touch switches with wet hands.",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 308,
+       "y": 262,
+       "text": "2. Use ONLY dry cells for labs - NEVER wall sockets!",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 308,
+       "y": 286,
+       "text": "3. Wear rubber slippers & use insulated tools.",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "pill": "Series vs Parallel & Electrical Safety",
+    "kind": "chalkboard",
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Let us compare series and parallel circuits side by side",
+       "Let us compare series and parallel circuits side by side",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Series circuits have one dim path; parallel circuits…",
+       "Series circuits have one dim path; parallel circuits…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Electricity is helpful, but mains power can cause…",
+       "Electricity is helpful, but mains power can cause…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Always keep hands dry, wear rubber footwear, and only…",
+       "Always keep hands dry, wear rubber footwear, and only…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   }
+  ]
+ }
+}
