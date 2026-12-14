@@ -18,6 +18,7 @@ for (const f of readdirSync(dir).filter((x) => x.startsWith(prefix) && x.endsWit
     if (!st.kind) { st.kind = "chalkboard"; changed = true; fixed++; }
     const v = st.visual;
     if (v && !Array.isArray(v.marks) && Array.isArray(v.elements)) { v.marks = v.elements; delete v.elements; changed = true; fixed++; }
+    if (v && !v.kind && !v.type && Array.isArray(v.marks)) { v.kind = "board-scene"; changed = true; fixed++; }
     const vk = v && (v.kind || v.type);
     if (v && vk === "step-list") { v.kind = "flow-diagram"; delete v.type; v.items = (v.items ?? v.steps ?? []).map(String); delete v.steps; changed = true; fixed++; }
     if (v && vk === "flow-diagram" && Array.isArray(v.marks) && v.marks.length > 0 && !Array.isArray(v.items)) {
