@@ -6,202 +6,157 @@
  "subject": "science",
  "chapter": "measurement",
  "title": "Measurement",
- "textbookRef": "TN Class 9 science · Measurement",
+ "textbookRef": "Samacheer Kalvi Class 9 Science · Measurement",
  "levels": {
   "1": [
    {
-    "id": "l1-overview",
-    "pill": "1. Chapter Overview",
+    "id": "l1-s1",
+    "pill": "Physical Quantities & SI System",
     "kind": "chalkboard",
     "visual": {
-     "kind": "concept-map",
-     "title": "Measurement",
-     "items": [
-      "Measurement"
-     ]
+     "title": "Classification of Physical Quantities & SI System",
+     "nodes": [
+      {
+       "id": "n1",
+       "label": "Physical Quantities",
+       "sub": "Measurable properties of matter & space",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "id": "n2",
+       "label": "Fundamental Quantities (7)",
+       "sub": "Independent base quantities",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "id": "n3",
+       "label": "Derived Quantities",
+       "sub": "Obtained by multiplying or dividing base quantities",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "id": "n4",
+       "label": "7 SI Base Units",
+       "sub": "m, kg, s, K, A, cd, mol",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "id": "n5",
+       "label": "Derived SI Units",
+       "sub": "Area (m^2), Volume (m^3), Speed (m/s), Force (N)",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "id": "n6",
+       "label": "SI Metric Prefixes",
+       "sub": "Powers of 10: nano (10^-9) to tera (10^12)",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "edges": [
+      {
+       "from": "n1",
+       "to": "n2",
+       "label": "Independent",
+       "beat": 1
+      },
+      {
+       "from": "n1",
+       "to": "n3",
+       "label": "Combined",
+       "beat": 1
+      },
+      {
+       "from": "n2",
+       "to": "n4",
+       "label": "Standardized (1960)",
+       "beat": 2
+      },
+      {
+       "from": "n3",
+       "to": "n5",
+       "label": "From base units",
+       "beat": 2
+      },
+      {
+       "from": "n4",
+       "to": "n6",
+       "label": "Scale up or down",
+       "beat": 3
+      }
+     ],
+     "kind": "flow-diagram"
     },
     "textbookBox": {
-     "ref": "TN Class 9 science · Measurement · Chapter Map",
-     "concept": "Let us explore Measurement with real-life examples, drawings, and step-by-step explanations."
+     "ref": "Unit 1 · Section 1.1 – 1.3 (SI System of Units)",
+     "concept": "Every physical measurement consists of a numerical magnitude and a standard unit. The International System of Units (SI) uses seven fundamental base units and decimal prefixes."
     },
-    "tip": "Look at how all parts of Measurement connect together.",
+    "tip": "Memorise all 7 SI base quantities and symbols together: Length (m), Mass (kg), Time (s), Temperature (K), Current (A), Luminous Intensity (cd), Amount of Substance (mol).",
     "beats": [
      {
-      "en": "Welcome to Measurement. Today we will cover the full chapter step by step with visual drawings on the chalkboard.",
-      "speakEn": "Welcome to Measurement. Today we will cover the full chapter step by step with visual drawings on the chalkboard."
+      "en": "Measurement is the comparison of an unknown physical quantity with a known standard quantity called a unit. Without a standard unit, a number like 5 has no physical meaning.",
+      "speakEn": "Measurement is simply comparing an unknown physical quantity with a known fixed standard called a unit. If someone says a table is five long, it means nothing unless we specify five metres or five feet.",
+      "cue": "Quantity = Number × Unit"
      },
      {
-      "en": "Let us explore Measurement with real-life examples, drawings, and step-by-step explanations.",
-      "speakEn": "Let us explore Measurement with real-life examples, drawings, and step-by-step explanations."
+      "en": "Physical quantities are classified into two groups: Fundamental quantities, which cannot be expressed in terms of any other quantities, and Derived quantities, which are formed from combinations of fundamental quantities.",
+      "speakEn": "We divide all physical quantities into two families. Fundamental quantities stand on their own, while derived quantities are built by multiplying or dividing fundamental quantities.",
+      "cue": "Fundamental vs Derived"
+     },
+     {
+      "en": "The SI system adopted in 1960 defines seven base units: metre (m), kilogram (kg), second (s), kelvin (K), ampere (A), candela (cd), and mole (mol). Derived units like speed (m/s) and density (kg/m^3) come from these seven.",
+      "speakEn": "In nineteen sixty, scientists agreed on the SI system with seven base units: metre, kilogram, second, kelvin, ampere, candela, and mole. Every derived unit like square metre or metre per second comes from combining these seven.",
+      "cue": "7 SI Base Units"
+     },
+     {
+      "en": "Because nature spans huge and tiny scales, SI uses decimal prefixes in powers of ten: milli (10^-3), micro (10^-6), nano (10^-9) for small values, and kilo (10^3), mega (10^6), giga (10^9) for large values.",
+      "speakEn": "To avoid writing endless zeroes, SI attaches power-of-ten prefixes. Milli, micro, and nano shrink a unit, while kilo, mega, and giga scale it up cleanly in multiples of ten.",
+      "cue": "Prefixes = Powers of 10"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.12,
+      "at": 0.14,
       "type": [
-       "ov-h",
-       "Topic: Measurement",
-       900
+       "Measurement is the comparison of an unknown physical…",
+       "Measurement is the comparison of an unknown physical…",
+       1400
       ],
       "color": "yellow"
      },
      {
       "b": 1,
-      "at": 0.15,
+      "at": 0.14,
       "type": [
-       "ov-s",
-       "Let us explore Measurement with real-life examples, drawings, and step-by-step explanations.",
-       1200
-      ],
-      "color": "green"
-     }
-    ]
-   },
-   {
-    "id": "l1-core-1",
-    "pill": "2. Core Concepts (1)",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "concept-map",
-     "title": "Measurement",
-     "items": [
-      "Measurement"
-     ]
-    },
-    "textbookBox": {
-     "ref": "TN Class 9 science · Measurement · Textbook Concepts",
-     "concept": "Start with the foundational definition of Measurement and observe every detail carefully."
-    },
-    "tip": "Look closely at the diagram on the board as we explain each property.",
-    "beats": [
-     {
-      "en": "Start with the foundational definition of Measurement and observe every detail carefully.",
-      "speakEn": "Start with the foundational definition of Measurement and observe every detail carefully."
-     },
-     {
-      "en": "Notice how the properties and patterns in Measurement connect together.",
-      "speakEn": "Notice how the properties and patterns in Measurement connect together."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "c1-a",
-       "Key Concept: Start with the foundational definition of Measurement and observe every detail carefully.",
-       1200
-      ],
-      "color": "green"
-     },
-     {
-      "b": 1,
-      "at": 0.2,
-      "type": [
-       "c1-b",
-       "Rule: Notice how the properties and patterns in Measurement connect together.",
-       1200
-      ],
-      "color": "cyan"
-     }
-    ]
-   },
-   {
-    "id": "l1-core-2",
-    "pill": "3. Core Concepts (2)",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "flow-diagram",
-     "title": "Measurement · Step Flow",
-     "items": [
-      "Measurement",
-      "Compare",
-      "Apply"
-     ]
-    },
-    "textbookBox": {
-     "ref": "TN Class 9 science · Measurement · Deeper Textbook Ideas",
-     "concept": "Look at how the textbook applies these ideas to shapes, models, and real objects."
-    },
-    "beats": [
-     {
-      "en": "Look at how the textbook applies these ideas to shapes, models, and real objects.",
-      "speakEn": "Look at how the textbook applies these ideas to shapes, models, and real objects."
-     },
-     {
-      "en": "Always verify your answer step by step using the core rule of Measurement.",
-      "speakEn": "Always verify your answer step by step using the core rule of Measurement."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "c2-a",
-       "Look at how the textbook applies these ideas to shapes, models, and real objects.",
-       1200
+       "Physical quantities are classified into two groups:…",
+       "Physical quantities are classified into two groups:…",
+       1400
       ],
       "color": "yellow"
      },
      {
-      "b": 1,
-      "at": 0.2,
+      "b": 2,
+      "at": 0.14,
       "type": [
-       "c2-b",
-       "Always verify your answer step by step using the core rule of Measurement.",
-       1200
-      ],
-      "color": "green"
-     }
-    ]
-   },
-   {
-    "id": "l1-example",
-    "pill": "4. Worked Example",
-    "kind": "chalkboard",
-    "visual": {
-     "kind": "flow-diagram",
-     "title": "Measurement · Step Flow",
-     "items": [
-      "Read Problem",
-      "Apply Rule",
-      "Verify Answer"
-     ]
-    },
-    "textbookBox": {
-     "ref": "TN Class 9 science · Measurement · Textbook Example 1",
-     "concept": "Apply the core rule of Measurement",
-     "example": "Notice how the properties and patterns in Measurement connect together."
-    },
-    "beats": [
-     {
-      "en": "Let us solve a textbook example carefully: Apply the core rule of Measurement",
-      "speakEn": "Let us solve a textbook example carefully: Apply the core rule of Measurement"
-     },
-     {
-      "en": "Step by step: Notice how the properties and patterns in Measurement connect together.",
-      "speakEn": "Step by step: Notice how the properties and patterns in Measurement connect together."
-     }
-    ],
-    "cues": [
-     {
-      "b": 0,
-      "at": 0.15,
-      "type": [
-       "ex1-q",
-       "Given: Apply the core rule of Measurement",
-       1100
+       "The SI system adopted in 1960 defines seven base units:…",
+       "The SI system adopted in 1960 defines seven base units:…",
+       1400
       ],
       "color": "yellow"
      },
      {
-      "b": 1,
-      "at": 0.2,
+      "b": 3,
+      "at": 0.14,
       "type": [
-       "ex1-s",
-       "Step 1: Notice how the properties and patterns in Measurement connect together.",
+       "Because nature spans huge and tiny scales, SI uses…",
+       "Because nature spans huge and tiny scales, SI uses…",
        1400
       ],
       "color": "green"
@@ -209,98 +164,1965 @@
     ]
    },
    {
-    "id": "l1-lab",
-    "pill": "5. Interactive Lab",
-    "kind": "interactive-lab",
-    "autoStop": true,
-    "confirmPrompt": "Done exploring this Level 1 Interactive Lab?",
-    "labType": "concept-explorer",
-    "labTitle": "Measurement · Live Explorer",
-    "labParams": {
-     "defaultA": 6,
-     "defaultB": 4
+    "id": "l1-s2",
+    "pill": "Astronomical & Sub-atomic Units",
+    "kind": "chalkboard",
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 135,
+       "y": 28,
+       "text": "LENGTH SCALES: COSMIC TO SUB-ATOMIC",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 40,
+       "y": 165,
+       "x2": 520,
+       "y2": 165,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 280,
+       "y": 165,
+       "x2": 525,
+       "y2": 165,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         525,
+         165
+        ],
+        [
+         516,
+         170
+        ],
+        [
+         516,
+         160
+        ]
+       ],
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 280,
+       "y": 165,
+       "x2": 35,
+       "y2": 165,
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         35,
+         165
+        ],
+        [
+         44,
+         160
+        ],
+        [
+         44,
+         170
+        ]
+       ],
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 280,
+       "y": 165,
+       "r": 5,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 264,
+       "y": 188,
+       "text": "1 m",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 355,
+       "y": 100,
+       "r": 14,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 435,
+       "y": 100,
+       "r": 7,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 369,
+       "y": 100,
+       "x2": 428,
+       "y2": 100,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 82,
+       "text": "1 AU = 1.496×10^11 m",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 315,
+       "y": 205,
+       "text": "1 Light Year (ly) = 9.46×10^15 m",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 315,
+       "y": 230,
+       "text": "1 Parsec = 3.26 ly = 3.08×10^16 m",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 125,
+       "y": 100,
+       "r": 22,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 125,
+       "y": 100,
+       "r": 4,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 65,
+       "text": "Atom ~ 1 Angstrom (10^-10 m)",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 205,
+       "text": "1 micron = 10^-6 m | 1 nm = 10^-9 m",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 38,
+       "y": 230,
+       "text": "1 fermi (nucleus) = 10^-15 m",
+       "beat": 3,
+       "color": "pink"
+      }
+     ],
+     "kind": "board-scene"
     },
+    "textbookBox": {
+     "ref": "Unit 1 · Section 1.3.1 (Measurement of Large & Small Distances)",
+     "concept": "Special non-SI units simplify extreme scales: AU, light year, and parsec measure cosmic distances, while micron, nanometre, Angstrom, and fermi measure atomic and nuclear sizes."
+    },
+    "tip": "Remember the order of cosmic units from smallest to largest: AU < Light Year < Parsec (1 Parsec = 3.26 light years).",
     "beats": [
      {
-      "en": "Now try the Interactive Chalkboard Lab! Adjust the sliders or switches yourself to see the rule in action.",
-      "speakEn": "Now try the Interactive Chalkboard Lab! Adjust the sliders or switches yourself to see the rule in action."
+      "en": "A standard metre stick works well for classroom objects, but physics spans from sub-atomic nuclei to distant galaxies. On our number line, 1 metre sits near the middle between tiny atomic scales and huge cosmic scales.",
+      "speakEn": "One metre is convenient for everyday life, yet science measures everything from atomic nuclei to distant stars. Think of one metre sitting right in the middle of a vast scale of lengths.",
+      "cue": "1 m = Everyday Reference"
+     },
+     {
+      "en": "One Astronomical Unit (1 AU) is the mean distance between the centre of the Earth and the centre of the Sun: 1 AU = 1.496 × 10^11 m. Astronomers use AU to describe distances inside our Solar System.",
+      "speakEn": "For distances inside the solar system, we use the Astronomical Unit, written as A U. It is the average distance from the Earth to the Sun, equal to one point four nine six times ten to the power eleven metres.",
+      "cue": "1 AU = 1.496 × 10^11 m"
+     },
+     {
+      "en": "For interstellar distances, we use the Light Year—the distance light travels in vacuum in one year (9.46 × 10^15 m)—and the Parsec, which equals 3.26 light years or 3.08 × 10^16 m.",
+      "speakEn": "Beyond our solar system, even A U is too small. One light year is how far light travels in a full year, nearly nine point four six times ten to the fifteen metres. Even larger is the parsec, equal to three point two six light years.",
+      "cue": "1 ly = 9.46×10^15 m | 1 pc = 3.26 ly"
+     },
+     {
+      "en": "At the microscopic end, cells are measured in microns (10^-6 m), molecules in nanometres (10^-9 m), atoms in Angstroms (1 Å = 10^-10 m), and atomic nuclei in fermis (1 f = 10^-15 m).",
+      "speakEn": "Shrinking down to the microscopic world, we use the micron at ten to the minus six metres, the nanometre at ten to the minus nine, the Angstrom at ten to the minus ten for atoms, and the fermi at ten to the minus fifteen for atomic nuclei.",
+      "cue": "1 Å = 10^-10 m | 1 f = 10^-15 m"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.1,
+      "at": 0.14,
       "type": [
-       "lab1-h",
-       "🧪 Interactive Lab: Measurement",
-       900
+       "A standard metre stick works well for classroom objects,…",
+       "A standard metre stick works well for classroom objects,…",
+       1400
       ],
-      "color": "pink"
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "One Astronomical Unit (1 AU) is the mean distance…",
+       "One Astronomical Unit (1 AU) is the mean distance…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "For interstellar distances, we use the Light Year",
+       "For interstellar distances, we use the Light Year",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "At the microscopic end, cells are measured in microns…",
+       "At the microscopic end, cells are measured in microns…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-s3",
+    "pill": "SI Writing Rules & Conventions",
+    "kind": "chalkboard",
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 135,
+       "y": 28,
+       "text": "RULES FOR WRITING SI UNITS & SYMBOLS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 46,
+       "width": 250,
+       "height": 246,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 286,
+       "y": 46,
+       "width": 250,
+       "height": 246,
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 100,
+       "y": 70,
+       "text": "CORRECT (SI)",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 70,
+       "text": "INCORRECT",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 24,
+       "y": 82,
+       "x2": 274,
+       "y2": 82,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 286,
+       "y": 82,
+       "x2": 536,
+       "y2": 82,
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 112,
+       "text": "1. newton (N), joule (J)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 302,
+       "y": 112,
+       "text": "Newton (n), Joule (j)",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 154,
+       "text": "2. 10 kg  |  5 m",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 302,
+       "y": 154,
+       "text": "10 kgs.  |  5m.",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 198,
+       "text": "3. m s^-1  or  m/s",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 302,
+       "y": 198,
+       "text": "J/K/mol (2 slashes)",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 244,
+       "text": "4. 25 K  (not °K)",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 302,
+       "y": 244,
+       "text": "25°K  or  25K",
+       "beat": 3,
+       "color": "pink"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "textbookBox": {
+     "ref": "Unit 1 · Section 1.4 (Rules and Conventions for Writing SI Units)",
+     "concept": "Standard SI grammar prevents ambiguity worldwide: lowercase full names, uppercase symbols for scientist-named units, no plural 's', no full stops, space between value and symbol, and at most one solidus (/)."
+    },
+    "tip": "In board exams, losing half a mark for writing '10 kgs' or '300 °K' is common—always write '10 kg' and '300 K' with a clean space!",
+    "beats": [
+     {
+      "en": "SI symbols follow strict international grammar so scientists anywhere in the world read a measurement identically. Let us compare the correct SI forms on the left with common exam mistakes on the right.",
+      "speakEn": "Writing SI units correctly is like following grammar rules in science. Let us put the right forms on the left and the common errors to avoid on the right.",
+      "cue": "Universal SI Conventions"
+     },
+     {
+      "en": "Rule 1: Units named after scientists are written in lowercase when spelled in full—like newton, joule, or kelvin—but their symbols start with a capital letter: N, J, K. Other symbols like m, kg, and s stay lowercase.",
+      "speakEn": "First rule: when you spell out a scientist's unit in full, use small letters, such as newton or joule. Only the symbol gets a capital letter, like capital N or capital J.",
+      "cue": "newton -> N | metre -> m"
+     },
+     {
+      "en": "Rule 2: Never add a plural 's' to a symbol, and never place a full stop at the end of a symbol unless it ends a sentence. Always leave a single space between the number and the unit: write 10 kg, not 10kgs or 10 kg.",
+      "speakEn": "Second rule: symbols never become plural and never take a period. Write ten space k g, never k g s with an s or a full stop.",
+      "cue": "No plural 's' · No full stop"
+     },
+     {
+      "en": "Rule 3 & 4: Never use more than one solidus (/) in a compound unit—write J K^-1 mol^-1 instead of J/K/mol. Also, never put a degree sign before kelvin: write 25 K, not 25 °K.",
+      "speakEn": "Finally, use at most one slash in a derived unit, or better yet, use negative exponents like m s to the minus one. And remember, kelvin never takes a degree symbol.",
+      "cue": "One slash max · No ° for K"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "SI symbols follow strict international grammar so…",
+       "SI symbols follow strict international grammar so…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Rule 1: Units named after scientists are written in…",
+       "Rule 1: Units named after scientists are written in…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Rule 2: Never add a plural 's' to a symbol, and never…",
+       "Rule 2: Never add a plural 's' to a symbol, and never…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Rule 3 & 4: Never use more than one solidus (/) in a…",
+       "Rule 3 & 4: Never use more than one solidus (/) in a…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-s4",
+    "pill": "Vernier Caliper: Parts & Least Count",
+    "kind": "chalkboard",
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 130,
+       "y": 26,
+       "text": "VERNIER CALIPER: STRUCTURE & LEAST COUNT",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 90,
+       "y": 105,
+       "width": 410,
+       "height": 34,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         90,
+         139
+        ],
+        [
+         90,
+         225
+        ],
+        [
+         112,
+         205
+        ],
+        [
+         112,
+         139
+        ]
+       ],
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         90,
+         105
+        ],
+        [
+         90,
+         62
+        ],
+        [
+         108,
+         82
+        ],
+        [
+         108,
+         105
+        ]
+       ],
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 155,
+       "y": 99,
+       "width": 115,
+       "height": 46,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         155,
+         145
+        ],
+        [
+         155,
+         225
+        ],
+        [
+         135,
+         205
+        ],
+        [
+         135,
+         145
+        ]
+       ],
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         155,
+         99
+        ],
+        [
+         155,
+         62
+        ],
+        [
+         138,
+         82
+        ],
+        [
+         138,
+         99
+        ]
+       ],
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 500,
+       "y": 122,
+       "x2": 542,
+       "y2": 122,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 35,
+       "y": 244,
+       "text": "Lower Jaws (Outer Dia)",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 24,
+       "y": 54,
+       "text": "Upper Jaws (Inner Dia)",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 458,
+       "y": 96,
+       "text": "Depth Probe",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 165,
+       "y": 120,
+       "x2": 255,
+       "y2": 120,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 285,
+       "y": 126,
+       "text": "Main Scale (1 MSD = 1 mm)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 162,
+       "y": 164,
+       "text": "10 VSD = 9 MSD",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 95,
+       "y": 256,
+       "width": 375,
+       "height": 48,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 112,
+       "y": 276,
+       "text": "LC = 1 MSD / N = 1 mm / 10 = 0.1 mm = 0.01 cm",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 158,
+       "y": 296,
+       "text": "10× more precise than a metre scale!",
+       "beat": 3,
+       "color": "cyan"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "textbookBox": {
+     "ref": "Unit 1 · Section 1.5.1 (Vernier Caliper & Least Count)",
+     "concept": "A Vernier caliper uses a sliding 10-division Vernier scale equal to 9 mm of the main scale, giving a Least Count (LC) of 0.1 mm or 0.01 cm."
+    },
+    "tip": "Always check the unit you want before multiplying: LC = 0.01 cm when MSR is in cm, and LC = 0.1 mm when MSR is in mm.",
+    "beats": [
+     {
+      "en": "An ordinary metre scale can only measure accurately to 1 mm. To measure diameters of cylinders or depths of beakers to 0.1 mm, Pierre Vernier designed the Vernier caliper, built around a fixed metal Main Scale.",
+      "speakEn": "A regular ruler stops at one millimetre accuracy. To measure ten times finer, we use a Vernier caliper, which starts with a fixed metallic Main Scale marked in millimetres and centimetres.",
+      "cue": "Main Scale: 1 MSD = 1 mm"
+     },
+     {
+      "en": "A Vernier scale slides smoothly along the main scale. Its lower jaws grip outer diameters, its upper jaws measure inner diameters of hollow tubes, and the thin rear depth probe measures depth of holes.",
+      "speakEn": "Sliding along the main bar is the Vernier scale. Its lower jaws hold objects for external diameter, the upper jaws fit inside pipes for internal diameter, and the thin strip at the tail measures depth.",
+      "cue": "3 Tools: Outer · Inner · Depth"
+     },
+     {
+      "en": "Look closely at the two scales: 10 divisions on the Vernier scale (10 VSD) exactly span 9 millimetres on the main scale (9 MSD). That tiny 0.1 mm difference between 1 MSD and 1 VSD is the secret to its precision.",
+      "speakEn": "Here is the clever geometry: ten Vernier divisions match exactly nine millimetres on the main scale. So each Vernier division is point nine millimetres—point one millimetre shorter than a main scale division.",
+      "cue": "10 VSD = 9 MSD (9 mm)"
+     },
+     {
+      "en": "The Least Count (LC) is the smallest length an instrument can measure: LC = 1 MSD / Number of Vernier divisions = 1 mm / 10 = 0.1 mm, which equals 0.01 cm.",
+      "speakEn": "We calculate the Least Count by dividing one main scale division by the total Vernier divisions: one millimetre divided by ten gives zero point one millimetre, or zero point zero one centimetre.",
+      "cue": "LC = 0.1 mm = 0.01 cm"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "An ordinary metre scale can only measure accurately to 1…",
+       "An ordinary metre scale can only measure accurately to 1…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "A Vernier scale slides smoothly along the main scale",
+       "A Vernier scale slides smoothly along the main scale",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Look closely at the two scales: 10 divisions on the…",
+       "Look closely at the two scales: 10 divisions on the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "The Least Count (LC) is the smallest length an…",
+       "The Least Count (LC) is the smallest length an…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-s5",
+    "pill": "Vernier Caliper: Zero Error & Reading",
+    "kind": "chalkboard",
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 132,
+       "y": 24,
+       "text": "VERNIER ZERO ERROR & READING FORMULA",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 25,
+       "y": 42,
+       "width": 160,
+       "height": 115,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 54,
+       "y": 62,
+       "text": "NO ZERO ERROR",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 45,
+       "y": 95,
+       "x2": 165,
+       "y2": 95,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 65,
+       "y": 80,
+       "x2": 65,
+       "y2": 112,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 54,
+       "y": 132,
+       "text": "0 of VS = 0 of MS",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 200,
+       "y": 42,
+       "width": 165,
+       "height": 115,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 214,
+       "y": 62,
+       "text": "POSITIVE ZE (+)",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 220,
+       "y": 95,
+       "x2": 345,
+       "y2": 95,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 240,
+       "y": 78,
+       "x2": 240,
+       "y2": 95,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 252,
+       "y": 95,
+       "x2": 252,
+       "y2": 112,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 212,
+       "y": 132,
+       "text": "VS 0 to RIGHT -> -ZC",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 380,
+       "y": 42,
+       "width": 160,
+       "height": 115,
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 392,
+       "y": 62,
+       "text": "NEGATIVE ZE (-)",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 400,
+       "y": 95,
+       "x2": 520,
+       "y2": 95,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 435,
+       "y": 78,
+       "x2": 435,
+       "y2": 95,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 422,
+       "y": 95,
+       "x2": 422,
+       "y2": 112,
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 392,
+       "y": 132,
+       "text": "VS 0 to LEFT -> +ZC",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 40,
+       "y": 182,
+       "width": 480,
+       "height": 114,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 76,
+       "y": 212,
+       "text": "Correct Reading = MSR + (VSC × LC) + ZC",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 62,
+       "y": 244,
+       "text": "Positive ZE = +(n × LC)   =>  ZC = -(n × LC)",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 62,
+       "y": 272,
+       "text": "Negative ZE = -((10-n) × LC) => ZC = +((10-n) × LC)",
+       "beat": 3,
+       "color": "cyan"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "textbookBox": {
+     "ref": "Unit 1 · Section 1.5.1 (Zero Error & Correct Reading)",
+     "concept": "Before measuring, close the jaws to check zero alignment. Positive zero error is subtracted, while negative zero error is added to obtain the true reading."
+    },
+    "tip": "Memory trick: 'Right is Plus, Subtract the Fuss; Left is Minus, Add to Find Us!' Always convert ZE into ZC with the opposite sign.",
+    "beats": [
+     {
+      "en": "Before placing an object between the jaws, close the jaws tightly. If the zero mark of the Vernier scale aligns exactly with the zero mark of the main scale, there is No Zero Error (ZE = 0).",
+      "speakEn": "Always start by closing the jaws gently together. If the Vernier zero lines up straight under the main scale zero, your instrument is perfect and has no zero error.",
+      "cue": "0 matches 0 => No ZE"
+     },
+     {
+      "en": "If the Vernier zero lies to the RIGHT of the main scale zero, the caliper already shows a positive reading before measuring. This is Positive Zero Error: find the coinciding Vernier division n, so ZE = +(n × LC), and Zero Correction ZC = −(n × LC).",
+      "speakEn": "If the Vernier zero shifts to the right of the main zero, it has a positive zero error. Find which Vernier division coincides, multiply by the least count, and subtract that correction from your final reading.",
+      "cue": "Right => +ZE => Subtract ZC"
+     },
+     {
+      "en": "If the Vernier zero lies to the LEFT of the main scale zero, it is a Negative Zero Error. Read the coinciding Vernier division n from zero, then subtract from 10: ZE = −((10 − n) × LC), so ZC = +((10 − n) × LC).",
+      "speakEn": "If the Vernier zero sits to the left of the main zero, that is a negative zero error. Take ten minus the coinciding division, multiply by the least count, and add that zero correction to your reading.",
+      "cue": "Left => -ZE => Add ZC"
+     },
+     {
+      "en": "To measure an object, clamp it lightly, read the Main Scale Reading (MSR) just to the left of the Vernier zero, find the coinciding Vernier Scale division (VSC), and apply: Correct Reading = MSR + (VSC × LC) + ZC.",
+      "speakEn": "Now clamp your object gently. Note the main scale reading just before the Vernier zero, find the best aligned Vernier division, multiply by least count, and apply your zero correction for the exact diameter.",
+      "cue": "CR = MSR + (VSC × LC) + ZC"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Before placing an object between the jaws, close the…",
+       "Before placing an object between the jaws, close the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "If the Vernier zero lies to the RIGHT of the main scale…",
+       "If the Vernier zero lies to the RIGHT of the main scale…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "If the Vernier zero lies to the LEFT of the main scale…",
+       "If the Vernier zero lies to the LEFT of the main scale…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "To measure an object, clamp it lightly, read the Main…",
+       "To measure an object, clamp it lightly, read the Main…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-s6",
+    "pill": "Virtual Vernier Caliper Lab",
+    "kind": "interactive-lab",
+    "visual": {
+     "labId": "vernier-caliper-sim",
+     "title": "Interactive Vernier Caliper Simulator (LC = 0.01 cm)",
+     "description": "Clamp different test objects, adjust zero error, and align the Vernier scale to determine the true diameter.",
+     "controls": [
+      {
+       "id": "objectDiameter",
+       "label": "True Object Diameter (cm)",
+       "type": "slider",
+       "min": 0.5,
+       "max": 4.5,
+       "step": 0.01,
+       "default": 2.36,
+       "unit": "cm"
+      },
+      {
+       "id": "zeroErrorDiv",
+       "label": "Zero Error Shift (Vernier divisions)",
+       "type": "slider",
+       "min": -5,
+       "max": 5,
+       "step": 1,
+       "default": 2,
+       "unit": "div"
+      },
+      {
+       "id": "zoomScale",
+       "label": "Magnify Vernier Coincidence",
+       "type": "toggle",
+       "default": true
+      }
+     ],
+     "readouts": [
+      {
+       "id": "msr",
+       "label": "Main Scale Reading (MSR)",
+       "formula": "floor((objectDiameter + zeroErrorDiv*0.01)10)/10",
+       "unit": "cm"
+      },
+      {
+       "id": "vsc",
+       "label": "Vernier Scale Coincidence (VSC)",
+       "formula": "round(((objectDiameter + zeroErrorDiv0.01)*100) % 10)",
+       "unit": "div"
+      },
+      {
+       "id": "zc",
+       "label": "Zero Correction (ZC)",
+       "formula": "-zeroErrorDiv * 0.01",
+       "unit": "cm"
+      },
+      {
+       "id": "correctReading",
+       "label": "Corrected Diameter",
+       "formula": "MSR + (VSC * 0.01) + ZC",
+       "unit": "cm"
+      }
+     ],
+     "presets": [
+      {
+       "name": "Steel Sphere (No ZE)",
+       "values": {
+        "objectDiameter": 1.84,
+        "zeroErrorDiv": 0
+       }
+      },
+      {
+       "name": "Copper Cylinder (+0.03 cm ZE)",
+       "values": {
+        "objectDiameter": 2.45,
+        "zeroErrorDiv": 3
+       }
+      },
+      {
+       "name": "Glass Marble (-0.02 cm ZE)",
+       "values": {
+        "objectDiameter": 1.68,
+        "zeroErrorDiv": -2
+       }
+      }
+     ],
+     "instructions": "Slide the diameter and zero-error controls, observe MSR and VSC on the magnified Vernier scale, and verify that MSR + (VSC × 0.01) + ZC recovers the exact true diameter.",
+     "kind": "concept-map",
+     "items": [
+      "Virtual Vernier Caliper Lab"
+     ]
+    },
+    "textbookBox": {
+     "ref": "Unit 1 · Activity 2 (Measuring Diameter of a Spherical Body)",
+     "concept": "Practice reading MSR, locating the exact VSC alignment line, and applying positive or negative zero corrections to match the true physical diameter."
+    },
+    "tip": "When zero error is non-zero, notice how the Observed Reading shifts, yet adding ZC brings the Corrected Reading right back to the True Diameter!",
+    "beats": [
+     {
+      "en": "Welcome to the Virtual Vernier Caliper Lab! Start with the Steel Sphere preset where Zero Error is 0. Observe how the Vernier zero mark sits just past 1.8 cm on the Main Scale, making MSR = 1.8 cm.",
+      "speakEn": "Welcome to the virtual Vernier caliper lab. Try the Steel Sphere preset first with zero error set to zero. Notice where the Vernier zero stops—just past one point eight centimetres, giving an M S R of one point eight.",
+      "cue": "Step 1: Read MSR"
+     },
+     {
+      "en": "Toggle the scale magnifier to spot which Vernier division aligns straight with a main scale mark. For 1.84 cm, the 4th Vernier division coincides, so VSC = 4, adding 4 × 0.01 = 0.04 cm.",
+      "speakEn": "Turn on the magnifier to spot the single Vernier line that matches a main scale mark cleanly. Here the fourth line aligns, adding zero point zero four centimetres to give one point eight four centimetres.",
+      "cue": "Step 2: Locate VSC"
+     },
+     {
+      "en": "Now select the Copper Cylinder preset with a Positive Zero Error of +3 divisions (+0.03 cm). Watch the observed reading jump by +0.03 cm above 2.45 cm to 2.48 cm—subtracting ZC = −0.03 cm restores the true 2.45 cm.",
+      "speakEn": "Now switch to the Copper Cylinder preset with a positive zero error of three divisions. The caliper reads two point four eight centimetres, which is too high by zero point zero three. Applying zero correction brings us straight back to two point four five.",
+      "cue": "Step 3: Test +ZE Correction"
+     },
+     {
+      "en": "Finally, test the Glass Marble preset with a Negative Zero Error of −2 divisions (−0.02 cm). Here the observed reading reads 0.02 cm too low, so adding ZC = +0.02 cm recovers the exact 1.68 cm diameter.",
+      "speakEn": "Finally, try the Glass Marble preset with a negative zero error of minus two divisions. Because the observed reading falls short by zero point zero two centimetres, adding the positive zero correction recovers the true diameter of one point six eight centimetres.",
+      "cue": "Step 4: Test -ZE Correction"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Welcome to the Virtual Vernier Caliper Lab",
+       "Welcome to the Virtual Vernier Caliper Lab",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Toggle the scale magnifier to spot which Vernier…",
+       "Toggle the scale magnifier to spot which Vernier…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Now select the Copper Cylinder preset with a Positive…",
+       "Now select the Copper Cylinder preset with a Positive…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Finally, test the Glass Marble preset with a Negative…",
+       "Finally, test the Glass Marble preset with a Negative…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-s7",
+    "pill": "Screw Gauge: Pitch & Least Count",
+    "kind": "chalkboard",
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 135,
+       "y": 24,
+       "text": "SCREW GAUGE: PARTS, PITCH & LEAST COUNT",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 60,
+       "y": 120,
+       "x2": 60,
+       "y2": 225,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 60,
+       "y": 225,
+       "x2": 225,
+       "y2": 225,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 225,
+       "y": 225,
+       "x2": 225,
+       "y2": 120,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 60,
+       "y": 104,
+       "width": 24,
+       "height": 24,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 32,
+       "y": 92,
+       "text": "Anvil",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 145,
+       "y": 106,
+       "width": 85,
+       "height": 20,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 152,
+       "y": 92,
+       "text": "Spindle",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 230,
+       "y": 96,
+       "width": 110,
+       "height": 40,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 238,
+       "y": 116,
+       "x2": 335,
+       "y2": 116,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 240,
+       "y": 84,
+       "text": "Pitch Scale (mm)",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 340,
+       "y": 82,
+       "width": 105,
+       "height": 68,
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 348,
+       "y": 90,
+       "x2": 348,
+       "y2": 142,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 345,
+       "y": 72,
+       "text": "Head Scale (100 div)",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 445,
+       "y": 101,
+       "width": 65,
+       "height": 30,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 452,
+       "y": 90,
+       "text": "Ratchet",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 48,
+       "y": 238,
+       "width": 465,
+       "height": 66,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 76,
+       "y": 262,
+       "text": "Pitch = Distance moved / Rotations = 1 mm",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 68,
+       "y": 288,
+       "text": "LC = Pitch / Head Scale Div = 1 mm / 100 = 0.01 mm",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "textbookBox": {
+     "ref": "Unit 1 · Section 1.5.2 (Screw Gauge Principle, Pitch & LC)",
+     "concept": "A screw gauge converts circular rotation into tiny linear advance. With a 1 mm pitch and 100 head-scale divisions, its Least Count is 0.01 mm (10 times finer than a Vernier caliper)."
+    },
+    "tip": "Always hold and turn the screw gauge by the RATCHET—it clicks and slips once the object is held gently, preventing over-tightening damage!",
+    "beats": [
+     {
+      "en": "To measure the thickness of a thin copper wire, coin, or paper sheet accurately to 0.01 mm, we use a Screw Gauge. Its strong U-shaped metal frame holds a fixed flat stud called the Anvil on the left.",
+      "speakEn": "When even a Vernier caliper is not fine enough—say for measuring a thin copper wire or a sheet of paper—we turn to the screw gauge. Its U-shaped frame carries a fixed anvil on the left side.",
+      "cue": "U-Frame & Fixed Anvil"
+     },
+     {
+      "en": "Opposite the anvil is a movable threaded Spindle that advances forward as you rotate it. Around the spindle sits a cylindrical sleeve marked with a linear Pitch Scale in millimetres along a central base line.",
+      "speakEn": "Facing the anvil is a threaded spindle that moves smoothly in and out. Surrounding it is the sleeve bearing the horizontal pitch scale marked in millimetres along a base line.",
+      "cue": "Spindle & Pitch Scale"
+     },
+     {
+      "en": "Over the sleeve rotates the hollow Thimble (Head Scale) divided into 100 equal circular divisions. At the far right is the Ratchet knob, which prevents applying excess pressure on delicate wires.",
+      "speakEn": "Around the sleeve turns the thimble, carrying a circular head scale with one hundred divisions. At the end sits the ratchet, which slips with a gentle click so you never crush the wire.",
+      "cue": "100-div Head Scale & Ratchet"
+     },
+     {
+      "en": "The Pitch is the linear distance moved by the spindle in one complete rotation—typically 1 mm. Dividing Pitch by 100 head-scale divisions gives the Least Count: LC = 1 mm / 100 = 0.01 mm.",
+      "speakEn": "In one full turn, the spindle advances by one millimetre—that is the pitch. Dividing one millimetre by one hundred circular divisions gives a tiny least count of zero point zero one millimetre.",
+      "cue": "LC = 1 mm / 100 = 0.01 mm"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "To measure the thickness of a thin copper wire, coin, or…",
+       "To measure the thickness of a thin copper wire, coin, or…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Opposite the anvil is a movable threaded Spindle that…",
+       "Opposite the anvil is a movable threaded Spindle that…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Over the sleeve rotates the hollow Thimble (Head Scale)…",
+       "Over the sleeve rotates the hollow Thimble (Head Scale)…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "The Pitch is the linear distance moved by the spindle in…",
+       "The Pitch is the linear distance moved by the spindle in…",
+       1400
+      ],
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "id": "l1-s8",
+    "pill": "Physical Balance & Mass vs Weight",
+    "kind": "chalkboard",
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 138,
+       "y": 24,
+       "text": "PHYSICAL BALANCE & MASS VS WEIGHT",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 145,
+       "y": 72,
+       "x2": 145,
+       "y2": 255,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 85,
+       "y": 255,
+       "width": 120,
+       "height": 14,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 52,
+       "y": 88,
+       "x2": 238,
+       "y2": 88,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 52,
+       "y": 88,
+       "x2": 32,
+       "y2": 162,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 32,
+       "y": 162,
+       "x2": 72,
+       "y2": 162,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 72,
+       "y": 162,
+       "x2": 52,
+       "y2": 88,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 238,
+       "y": 88,
+       "x2": 218,
+       "y2": 162,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 218,
+       "y": 162,
+       "x2": 258,
+       "y2": 162,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 258,
+       "y": 162,
+       "x2": 238,
+       "y2": 88,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 145,
+       "y": 88,
+       "x2": 145,
+       "y2": 195,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 68,
+       "y": 290,
+       "text": "Sensitivity: up to 10 mg",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 285,
+       "y": 52,
+       "width": 255,
+       "height": 115,
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 76,
+       "text": "MASS (m)",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 102,
+       "text": "• Quantity of matter (Scalar)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 126,
+       "text": "• SI unit: kg | Constant everywhere",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 150,
+       "text": "• Measured by Beam / Physical balance",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 285,
+       "y": 180,
+       "width": 255,
+       "height": 118,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 204,
+       "text": "WEIGHT (W = m × g)",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 230,
+       "text": "• Gravitational pull (Vector)",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 254,
+       "text": "• SI unit: newton (N) | Varies with g",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 278,
+       "text": "• Measured by Spring balance",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
+    },
+    "textbookBox": {
+     "ref": "Unit 1 · Section 1.6 (Measurement of Mass & Weight)",
+     "concept": "A physical balance measures mass accurately down to 10 mg by balancing gravitational torques. Mass (kg) is invariant, whereas Weight (W = mg, in N) changes with gravity."
+    },
+    "tip": "On the Moon, g is 1/6th of Earth's g: a 60 kg astronaut still has a mass of 60 kg on the Moon, but their weight drops from 588 N to 98 N!",
+    "beats": [
+     {
+      "en": "In physics laboratories, a Physical Balance measures the mass of chemicals and small bodies far more accurately than a shopkeeper's common beam balance. Its horizontal beam rests delicately on a central agate knife-edge.",
+      "speakEn": "A laboratory physical balance works on the lever principle using a delicate central knife-edge so friction is almost zero, letting us measure mass with high sensitivity.",
+      "cue": "Physical Balance Beam"
+     },
+     {
+      "en": "Two pans hang symmetrically from the ends of the beam while a vertical pointer oscillates over an ivory scale at the base. Using standard gram and milligram weights, a physical balance measures accurately up to 10 mg (0.01 g).",
+      "speakEn": "We place the object in the left pan and standard weights in the right pan until the pointer swings equally on both sides of zero. A good physical balance detects changes as small as ten milligrams.",
+      "cue": "Measures down to 10 mg"
+     },
+     {
+      "en": "Mass is the fundamental quantity of matter in a body. It is a scalar quantity measured in kilograms (kg), never becomes zero, and stays identical on Earth, the Moon, or in deep space.",
+      "speakEn": "Never confuse mass with weight. Mass is simply how much matter is packed inside an object. It is a scalar measured in kilograms and stays constant everywhere in the universe.",
+      "cue": "Mass: kg · Scalar · Constant"
+     },
+     {
+      "en": "Weight is the gravitational force pulling a body downward: W = m × g. It is a vector measured in newtons (N) using a spring balance, and varies from place to place because acceleration due to gravity g changes.",
+      "speakEn": "Weight, on the other hand, is the pull of gravity—mass times g. Measured in newtons using a spring balance, weight changes whenever gravity changes, such as from Earth to the Moon.",
+      "cue": "Weight: W = mg (N) · Varies"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "In physics laboratories, a Physical Balance measures the…",
+       "In physics laboratories, a Physical Balance measures the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Two pans hang symmetrically from the ends of the beam…",
+       "Two pans hang symmetrically from the ends of the beam…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mass is the fundamental quantity of matter in a body",
+       "Mass is the fundamental quantity of matter in a body",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Weight is the gravitational force pulling a body…",
+       "Weight is the gravitational force pulling a body…",
+       1400
+      ],
+      "color": "green"
      }
     ]
    }
   ],
   "2": [
    {
-    "id": "l2-example-2",
-    "pill": "1. Example 2 & Method",
+    "id": "l2-s1",
+    "pill": "Screw Gauge: Zero Error & Wire Problem",
     "kind": "chalkboard",
     "visual": {
-     "kind": "concept-map",
-     "title": "Measurement",
-     "items": [
-      "Identify Data",
-      "Choose Method",
-      "Check Result"
-     ]
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 122,
+       "y": 24,
+       "text": "SCREW GAUGE ZERO ERROR & WORKED EXAMPLE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 42,
+       "width": 160,
+       "height": 112,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 48,
+       "y": 62,
+       "text": "NO ZERO ERROR",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 40,
+       "y": 100,
+       "x2": 125,
+       "y2": 100,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 125,
+       "y": 76,
+       "width": 42,
+       "height": 48,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 134,
+       "y": 104,
+       "text": "0",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 200,
+       "y": 42,
+       "width": 162,
+       "height": 112,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 214,
+       "y": 62,
+       "text": "POSITIVE ZE (+)",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 215,
+       "y": 95,
+       "x2": 300,
+       "y2": 95,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 300,
+       "y": 76,
+       "width": 42,
+       "height": 48,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 308,
+       "y": 114,
+       "text": "0",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 208,
+       "y": 142,
+       "text": "0 BELOW line => -ZC",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 378,
+       "y": 42,
+       "width": 160,
+       "height": 112,
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 392,
+       "y": 62,
+       "text": "NEGATIVE ZE (-)",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 394,
+       "y": 105,
+       "x2": 478,
+       "y2": 105,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 478,
+       "y": 76,
+       "width": 42,
+       "height": 48,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 486,
+       "y": 90,
+       "text": "0",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 386,
+       "y": 142,
+       "text": "0 ABOVE line => +ZC",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 172,
+       "width": 496,
+       "height": 130,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 50,
+       "y": 196,
+       "text": "WORKED EXAMPLE: Wire with PSR = 2 mm, HSC = 45, ZE = +4 div",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 50,
+       "y": 224,
+       "text": "1) ZC = -(4 × 0.01 mm) = -0.04 mm",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 50,
+       "y": 252,
+       "text": "2) Observed = 2 + (45 × 0.01) = 2.45 mm",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 50,
+       "y": 282,
+       "text": "3) True Diameter = 2.45 - 0.04 = 2.41 mm",
+       "beat": 3,
+       "color": "green"
+      }
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
-     "ref": "TN Class 9 science · Measurement · Level 2 Worked Example",
-     "concept": "Solve a multi-step textbook problem in Measurement",
-     "example": "Look at how the textbook applies these ideas to shapes, models, and real objects."
+     "ref": "Unit 1 · Section 1.5.2 (Zero Error in Screw Gauge)",
+     "concept": "When anvil and spindle meet: 0 on base line = No ZE; 0 below base line = Positive ZE (subtract n×LC); 0 above base line = Negative ZE (add (100−n)×LC)."
     },
-    "tip": "Break multi-step textbook problems into small steps on the board.",
+    "tip": "Don't mix up Vernier and Screw Gauge! For Screw Gauge, '0 BELOW the base line' is Positive ZE, and '0 ABOVE the base line' is Negative ZE.",
     "beats": [
      {
-      "en": "Welcome to Level 2 Advanced Mastery for Measurement. Let us work through a deeper textbook problem.",
-      "speakEn": "Welcome to Level 2 Advanced Mastery for Measurement. Let us work through a deeper textbook problem."
+      "en": "Bring the spindle gently into contact with the anvil using the ratchet. If the zero of the circular head scale lies directly on the horizontal pitch-scale base line, the screw gauge has No Zero Error.",
+      "speakEn": "Let us master zero error in a screw gauge. Close the spindle gently onto the anvil. If zero on the circular head scale rests right on the base line, there is no zero error.",
+      "cue": "0 on Base Line => No ZE"
      },
      {
-      "en": "Problem: Solve a multi-step textbook problem in Measurement",
-      "speakEn": "Problem: Solve a multi-step textbook problem in Measurement"
+      "en": "If the zero of the head scale lies BELOW the base line by n divisions, the error is Positive: ZE = +(n × 0.01 mm), so you subtract ZC = −(n × 0.01 mm) from the observed reading.",
+      "speakEn": "When the zero mark sits below the base line, you have a positive zero error. Count how many divisions zero has passed below the line, multiply by zero point zero one millimetre, and subtract that correction.",
+      "cue": "0 Below => +ZE => -ZC"
      },
      {
-      "en": "Solution: Look at how the textbook applies these ideas to shapes, models, and real objects.",
-      "speakEn": "Solution: Look at how the textbook applies these ideas to shapes, models, and real objects."
+      "en": "If the zero of the head scale stays ABOVE the base line so division n (say 96) meets the line, the error is Negative: ZE = −((100 − n) × 0.01 mm), and you add ZC = +((100 − n) × 0.01 mm).",
+      "speakEn": "When zero stops above the base line, say division ninety-six meets the line, you are short by four divisions. That is a negative zero error of minus zero point zero four millimetre, so you add zero point zero four as correction.",
+      "cue": "0 Above => -ZE => +ZC"
+     },
+     {
+      "en": "Let us solve a wire problem: PSR = 2 mm, HSC = 45, and Positive ZE = +4 divisions. First, ZC = −0.04 mm. Observed reading = 2 + (45 × 0.01) = 2.45 mm. True diameter = 2.45 − 0.04 = 2.41 mm.",
+      "speakEn": "Here is a classic exam problem. A copper wire gives pitch scale reading two millimetres, head scale forty-five, with positive zero error of four divisions. Observed reading is two point four five millimetres. Subtracting zero point zero four gives the true diameter: two point four one millimetres.",
+      "cue": "CR = PSR + (HSC×LC) + ZC"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.12,
+      "at": 0.14,
       "type": [
-       "l2-e-h",
-       "Level 2 · Measurement",
-       900
+       "Bring the spindle gently into contact with the anvil…",
+       "Bring the spindle gently into contact with the anvil…",
+       1400
       ],
-      "color": "pink"
+      "color": "yellow"
      },
      {
       "b": 1,
-      "at": 0.15,
+      "at": 0.14,
       "type": [
-       "l2-e-q",
-       "Given: Solve a multi-step textbook problem in Measurement",
-       1100
+       "If the zero of the head scale lies BELOW the base line…",
+       "If the zero of the head scale lies BELOW the base line…",
+       1400
       ],
       "color": "yellow"
      },
      {
       "b": 2,
-      "at": 0.2,
+      "at": 0.14,
       "type": [
-       "l2-e-s",
-       "Step 1: Look at how the textbook applies these ideas to shapes, models, and real objects.",
+       "If the zero of the head scale stays ABOVE the base line…",
+       "If the zero of the head scale stays ABOVE the base line…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Let us solve a wire problem: PSR = 2 mm, HSC = 45, and…",
+       "Let us solve a wire problem: PSR = 2 mm, HSC = 45, and…",
        1400
       ],
       "color": "green"
@@ -308,119 +2130,816 @@
     ]
    },
    {
-    "id": "l2-reverse",
-    "pill": "2. Reverse & Exam Trap",
+    "id": "l2-s2",
+    "pill": "Parallax Error, Accuracy & Precision",
     "kind": "chalkboard",
     "visual": {
-     "kind": "flow-diagram",
-     "title": "Measurement · Step Flow",
-     "items": [
-      "Spot the Trap",
-      "Work Backwards",
-      "Verify"
-     ]
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 122,
+       "y": 24,
+       "text": "PARALLAX ERROR · ACCURACY VS PRECISION",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 26,
+       "y": 52,
+       "width": 215,
+       "height": 240,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 62,
+       "y": 74,
+       "text": "AVOIDING PARALLAX",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 46,
+       "y": 245,
+       "x2": 222,
+       "y2": 245,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 134,
+       "y": 110,
+       "r": 10,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 134,
+       "y": 122,
+       "x2": 134,
+       "y2": 240,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         134,
+         240
+        ],
+        [
+         129,
+         231
+        ],
+        [
+         139,
+         231
+        ]
+       ],
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 114,
+       "y": 94,
+       "text": "90° Eye",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 66,
+       "y": 120,
+       "r": 8,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 72,
+       "y": 128,
+       "x2": 148,
+       "y2": 242,
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 152,
+       "text": "Tilt = Error",
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 335,
+       "y": 115,
+       "r": 44,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 335,
+       "y": 115,
+       "r": 16,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 333,
+       "y": 113,
+       "r": 3,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 338,
+       "y": 116,
+       "r": 3,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 335,
+       "y": 118,
+       "r": 3,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 274,
+       "y": 174,
+       "text": "Accurate & Precise",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 470,
+       "y": 115,
+       "r": 44,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 470,
+       "y": 115,
+       "r": 16,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 492,
+       "y": 96,
+       "r": 3,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 496,
+       "y": 99,
+       "r": 3,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 494,
+       "y": 92,
+       "r": 3,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 402,
+       "y": 174,
+       "text": "Precise, Not Accurate",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 268,
+       "y": 228,
+       "text": "Accuracy = Close to TRUE value",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 268,
+       "y": 258,
+       "text": "Precision = Repeat readings close",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
-     "ref": "TN Class 9 science · Measurement · Exam Challenge",
-     "concept": "Solve a multi-step textbook problem in Measurement",
-     "example": "Look at how the textbook applies these ideas to shapes, models, and real objects."
+     "ref": "Unit 1 · Section 1.7 (Accuracy in Measurements)",
+     "concept": "Parallax error arises from viewing a scale at an oblique angle. Accuracy measures closeness to the true value, while precision measures consistency among repeated measurements."
     },
-    "tip": "Watch out for common exam traps — double-check units, labels, and signs!",
+    "tip": "A digital balance with a zero error can be highly PRECISE (same reading every time) yet NOT ACCURATE (consistently shifted away from the true mass)!",
     "beats": [
      {
-      "en": "Let us test our understanding with a challenge problem: Solve a multi-step textbook problem in Measurement",
-      "speakEn": "Let us test our understanding with a challenge problem: Solve a multi-step textbook problem in Measurement"
+      "en": "Even with a great instrument, careless reading ruins results. Parallax error is the apparent shift in the position of a pointer or scale mark when your eye is not directly perpendicular to the scale.",
+      "speakEn": "Even a high-precision instrument fails if we read it from the wrong angle. Parallax error happens when a pointer appears shifted against the scale simply because you looked sideways.",
+      "cue": "Parallax = Viewing Angle Error"
      },
      {
-      "en": "Check carefully: Look at how the textbook applies these ideas to shapes, models, and real objects.",
-      "speakEn": "Check carefully: Look at how the textbook applies these ideas to shapes, models, and real objects."
+      "en": "To eliminate parallax error, always position your eye vertically at 90 degrees directly above the scale mark or pointer. On analog meters, aligning the pointer with its mirror reflection guarantees a 90-degree view.",
+      "speakEn": "Fix parallax effortlessly: place your eye straight at ninety degrees above the mark you are reading. Looking straight down removes any sideways shift.",
+      "cue": "Keep Eye at 90°"
+     },
+     {
+      "en": "Accuracy tells us how close a measured value is to the true accepted value—like hitting the bull's-eye on a target board. When your darts cluster tightly right inside the centre, you are both Accurate and Precise.",
+      "speakEn": "Now compare accuracy and precision using a target board. Accuracy means hitting near the true bull's-eye. If all your measurements cluster tightly right on the true value, you are both accurate and precise.",
+      "cue": "Accurate = Hits True Value"
+     },
+     {
+      "en": "Precision tells us how closely repeated measurements agree with one another. Look at the right target: all shots are tightly grouped, so the readings are Precise, yet far from the centre—meaning Not Accurate, often caused by systematic zero error!",
+      "speakEn": "Precision is about repeatability—getting nearly the same number each time. On the right target, the shots are tightly packed, so they are precise, but off-centre, so they lack accuracy—just like an uncorrected zero error!",
+      "cue": "Precise = Tightly Grouped"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.15,
+      "at": 0.14,
       "type": [
-       "l2-q",
-       "Challenge: Solve a multi-step textbook problem in Measurement",
-       1200
+       "Even with a great instrument, careless reading ruins…",
+       "Even with a great instrument, careless reading ruins…",
+       1400
       ],
       "color": "yellow"
      },
      {
       "b": 1,
-      "at": 0.2,
+      "at": 0.14,
       "type": [
-       "l2-s",
-       "Step 1: Look at how the textbook applies these ideas to shapes, models, and real objects.",
-       1300
+       "To eliminate parallax error, always position your eye…",
+       "To eliminate parallax error, always position your eye…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Accuracy tells us how close a measured value is to the…",
+       "Accuracy tells us how close a measured value is to the…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Precision tells us how closely repeated measurements…",
+       "Precision tells us how closely repeated measurements…",
+       1400
       ],
       "color": "green"
      }
     ]
    },
    {
-    "id": "l2-recap",
-    "pill": "3. Chapter Recap",
+    "id": "l2-s3",
+    "pill": "Volume of Irregular Solids & Density",
     "kind": "chalkboard",
     "visual": {
-     "kind": "flow-diagram",
-     "title": "Measurement · Step Flow",
-     "items": [
-      "Measurement"
-     ]
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 118,
+       "y": 24,
+       "text": "LIQUID MENISCUS, DISPLACEMENT & DENSITY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 52,
+       "y": 68,
+       "width": 74,
+       "height": 185,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 52,
+       "y": 155,
+       "x2": 89,
+       "y2": 170,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 89,
+       "y": 170,
+       "x2": 126,
+       "y2": 155,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 44,
+       "y": 162,
+       "x2": 145,
+       "y2": 162,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 40,
+       "y": 276,
+       "text": "V1 = 40 mL",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 18,
+       "y": 54,
+       "text": "Lower Meniscus",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 202,
+       "y": 68,
+       "width": 74,
+       "height": 185,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 202,
+       "y": 115,
+       "x2": 239,
+       "y2": 130,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 239,
+       "y": 130,
+       "x2": 276,
+       "y2": 115,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         220,
+         248
+        ],
+        [
+         258,
+         248
+        ],
+        [
+         262,
+         216
+        ],
+        [
+         238,
+         205
+        ],
+        [
+         218,
+         222
+        ]
+       ],
+       "beat": 1,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 239,
+       "y": 68,
+       "x2": 239,
+       "y2": 205,
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 276,
+       "text": "V2 = 65 mL",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 134,
+       "y": 158,
+       "x2": 194,
+       "y2": 158,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         194,
+         158
+        ],
+        [
+         185,
+         163
+        ],
+        [
+         185,
+         153
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 304,
+       "y": 68,
+       "width": 232,
+       "height": 100,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 318,
+       "y": 96,
+       "text": "Volume of Stone:",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 318,
+       "y": 124,
+       "text": "V = V2 - V1 = 65 - 40",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 318,
+       "y": 152,
+       "text": "V = 25 mL = 25 cm^3",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 304,
+       "y": 186,
+       "width": 232,
+       "height": 92,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 318,
+       "y": 214,
+       "text": "If mass m = 75 g:",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 318,
+       "y": 242,
+       "text": "Density = m / V = 75 / 25",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 318,
+       "y": 268,
+       "text": "= 3 g/cm^3 = 3000 kg/m^3",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ],
+     "kind": "board-scene"
     },
     "textbookBox": {
-     "ref": "TN Class 9 science · Measurement · Complete Summary",
-     "concept": "Check units, labels, and conditions carefully before finalizing your solution."
+     "ref": "Unit 1 · Derived Quantities (Volume & Density)",
+     "concept": "Read transparent liquids like water at the bottom of the concave meniscus. The volume of an insoluble irregular solid equals the volume of water it displaces (V = V2 − V1)."
     },
+    "tip": "Remember two golden conversions: 1 mL = 1 cm^3, and to convert density from g/cm^3 to SI unit kg/m^3, multiply by 1000!",
     "beats": [
      {
-      "en": "Let us review the key takeaway from Measurement: Check units, labels, and conditions carefully before finalizing your solution.",
-      "speakEn": "Let us review the key takeaway from Measurement: Check units, labels, and conditions carefully before finalizing your solution."
+      "en": "Regular solids like cubes have geometric volume formulas, but how do we measure liquids or an irregular stone? Pour water into a graduated measuring cylinder and note the initial volume V1 = 40 mL.",
+      "speakEn": "You cannot measure a jagged stone with a ruler, so we use water displacement. Start by pouring water into a measuring cylinder and recording the starting volume V one, here forty millilitres.",
+      "cue": "Initial Volume V1 = 40 mL"
+     },
+     {
+      "en": "Water forms a curved concave surface called a meniscus. Always keep your eye level with the BOTTOM of the concave meniscus (while for convex mercury, read the top). Next, lower the tied stone gently until fully submerged.",
+      "speakEn": "Notice the curved surface of water, called the concave meniscus. Always read the bottom of that curve at eye level. Now tie the stone with a thin thread and submerge it gently without splashing.",
+      "cue": "Read Lower Meniscus"
+     },
+     {
+      "en": "The submerged stone pushes water upward to a new reading V2 = 65 mL. Because the stone displaces its own volume of water, its volume is V = V2 − V1 = 65 − 40 = 25 mL, which equals 25 cm^3.",
+      "speakEn": "The water level rises to V two equals sixty-five millilitres. Subtracting V one from V two gives twenty-five millilitres, which is exactly twenty-five cubic centimetres—the exact volume of the stone.",
+      "cue": "V = V2 - V1 = 25 cm^3"
+     },
+     {
+      "en": "Once we know mass (say m = 75 g from a physical balance) and volume (25 cm^3), we find Density = m / V = 75 / 25 = 3 g/cm^3. Multiplying by 1000 converts it to SI units: 3000 kg/m^3.",
+      "speakEn": "Combine that volume with mass from a physical balance, say seventy-five grams. Dividing seventy-five by twenty-five gives a density of three grams per cubic centimetre, or three thousand kilograms per cubic metre in SI units.",
+      "cue": "Density = m/V (×1000 -> SI)"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.15,
+      "at": 0.14,
       "type": [
-       "l2-recap",
-       "Summary: Check units, labels, and conditions carefully before finalizing your solution.",
-       1200
+       "Regular solids like cubes have geometric volume…",
+       "Regular solids like cubes have geometric volume…",
+       1400
       ],
-      "color": "cyan"
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Water forms a curved concave surface called a meniscus",
+       "Water forms a curved concave surface called a meniscus",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "The submerged stone pushes water upward to a new reading…",
+       "The submerged stone pushes water upward to a new reading…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Once we know mass (say m = 75 g from a physical balance)…",
+       "Once we know mass (say m = 75 g from a physical balance)…",
+       1400
+      ],
+      "color": "green"
      }
     ]
    },
    {
-    "id": "l2-lab",
-    "pill": "4. Level 2 Lab",
-    "kind": "interactive-lab",
-    "autoStop": true,
-    "confirmPrompt": "Done with the Level 2 Interactive Lab? Ready for Practice?",
-    "labType": "concept-explorer",
-    "labTitle": "Measurement · Level 2 Sandbox",
-    "labParams": {
-     "defaultA": 9,
-     "defaultB": 5
+    "id": "l2-s4",
+    "pill": "Samacheer Exam Numericals & Conversions",
+    "kind": "chalkboard",
+    "visual": {
+     "width": 560,
+     "height": 320,
+     "marks": [
+      {
+       "shape": "label",
+       "x": 118,
+       "y": 24,
+       "text": "BOARD EXAM NUMERICALS: RAPID SOLVER",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 22,
+       "y": 42,
+       "width": 252,
+       "height": 122,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 34,
+       "y": 64,
+       "text": "Q1: Vernier (-ZE Problem)",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 34,
+       "y": 88,
+       "text": "MSR=3.2 cm, VSC=6, ZE=-0.02 cm",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 34,
+       "y": 114,
+       "text": "ZC = +0.02 cm",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 34,
+       "y": 142,
+       "text": "CR = 3.2 + 0.06 + 0.02 = 3.28 cm",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 288,
+       "y": 42,
+       "width": 250,
+       "height": 122,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 64,
+       "text": "Q2: Screw Gauge Pitch & LC",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 88,
+       "text": "5 rotations -> 5 mm, HSD=50",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 114,
+       "text": "Pitch = 5/5 = 1 mm",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 300,
+       "y": 142,
+       "text": "LC = 1 / 50 = 0.02 mm",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 22,
+       "y": 180,
+       "width": 516,
+       "height": 118,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 204,
+       "text": "Q3: Unit Conversions to SI (Metres & Seconds)",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 232,
+       "text": "• 500 nm = 500 × 10^-9 m = 5 × 10^-7 m",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 258,
+       "text": "• 2 AU = 2 × 1.496×10^11 m = 2.992 × 10^11 m",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 284,
+       "text": "• 72 km/h = 72 × (5/18) = 20 m s^-1",
+       "beat": 3,
+       "color": "green"
+      }
+     ],
+     "kind": "board-scene"
     },
+    "textbookBox": {
+     "ref": "Unit 1 · Book-Back Numericals & Higher Order Thinking",
+     "concept": "Master exam numericals by writing Given data, Formula, Substitution with consistent units, and Final answer with proper SI unit symbol."
+    },
+    "tip": "Watch out for tricky Screw Gauge questions where Head Scale has 50 divisions instead of 100—always calculate LC = Pitch / N instead of assuming 0.01 mm!",
     "beats": [
      {
-      "en": "Test your mastery in this Level 2 Sandbox before moving on to the Practice, Worksheet, and Chapter Test tabs.",
-      "speakEn": "Test your mastery in this Level 2 Sandbox before moving on to the Practice, Worksheet, and Chapter Test tabs."
+      "en": "Let us sharpen our exam problem-solving skills with three classic Samacheer Kalvi Class 9 numericals. In Question 1, a Vernier caliper gives MSR = 3.2 cm, VSC = 6, and a Negative Zero Error of −0.02 cm.",
+      "speakEn": "Let us finish strong with three classic Samacheer board-style numericals. In question one, a Vernier caliper records M S R three point two centimetres, V S C six, and a negative zero error of minus zero point zero two centimetres.",
+      "cue": "Q1: Identify Given Data"
+     },
+     {
+      "en": "Since ZE = −0.02 cm, Zero Correction is opposite in sign: ZC = +0.02 cm. Substituting into CR = MSR + (VSC × LC) + ZC gives 3.2 + (6 × 0.01) + 0.02 = 3.28 cm.",
+      "speakEn": "Flip the sign of negative zero error to get a positive zero correction of plus zero point zero two centimetres. Adding three point two, zero point zero six, and zero point zero two gives three point two eight centimetres.",
+      "cue": "CR = 3.28 cm"
+     },
+     {
+      "en": "In Question 2, a non-standard screw gauge advances 5 mm in 5 rotations and has only 50 head-scale divisions. First find Pitch = 5 mm / 5 = 1 mm, then LC = Pitch / 50 = 0.02 mm—never blindly assume 0.01 mm!",
+      "speakEn": "Watch out for question two: a screw gauge moves five millimetres in five turns and has only fifty head-scale divisions. Pitch is one millimetre, and dividing by fifty gives a least count of zero point zero two millimetres.",
+      "cue": "Always Compute LC = Pitch/N"
+     },
+     {
+      "en": "In Question 3, practice clean SI conversions: 500 nm becomes 5 × 10^-7 m; 2 AU becomes 2.992 × 10^11 m; and to convert speed from km/h to m s^-1, multiply by 5/18, turning 72 km/h cleanly into 20 m s^-1.",
+      "speakEn": "Finally, master quick conversions to SI: five hundred nanometres simplifies to five times ten to the minus seven metres, two A U is two point nine nine two times ten to the eleven metres, and seventy-two kilometres per hour times five over eighteen equals twenty metres per second.",
+      "cue": "Check Scientific Notation & SI"
      }
     ],
     "cues": [
      {
       "b": 0,
-      "at": 0.1,
+      "at": 0.14,
       "type": [
-       "lab2-h",
-       "🧪 Level 2 Sandbox: Measurement",
-       900
+       "Let us sharpen our exam problem-solving skills with…",
+       "Let us sharpen our exam problem-solving skills with…",
+       1400
       ],
-      "color": "cyan"
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Since ZE = −0",
+       "Since ZE = −0",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "In Question 2, a non-standard screw gauge advances 5 mm…",
+       "In Question 2, a non-standard screw gauge advances 5 mm…",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "In Question 3, practice clean SI conversions: 500 nm…",
+       "In Question 3, practice clean SI conversions: 500 nm…",
+       1400
+      ],
+      "color": "green"
      }
     ]
    }
