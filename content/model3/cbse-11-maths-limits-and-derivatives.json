@@ -1,0 +1,2585 @@
+{
+ "id": "cbse-11-maths-limits-and-derivatives",
+ "model": "3.0",
+ "board": "cbse",
+ "classLevel": 11,
+ "subject": "maths",
+ "chapter": "limits-and-derivatives",
+ "title": "Limits and Derivatives",
+ "textbookRef": "NCERT Class 11 Maths · Chapter 12: Limits and Derivatives",
+ "levels": {
+  "1": [
+   {
+    "id": "s1",
+    "pill": "Core Foundations",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Core Foundations",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 34,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 41,
+       "text": "MATHS CH 12: LIMITS AND DERIVATIVES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 64,
+       "width": 210,
+       "height": 128,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 86,
+       "text": "Core Idea",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 122,
+       "text": "Limits and Derivatives",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 152,
+       "text": "(x^n - a^n)/(x - a) -> n a",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 242,
+       "y": 128,
+       "x2": 266,
+       "y2": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         266,
+         128
+        ],
+        [
+         257,
+         133
+        ],
+        [
+         257,
+         123
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 270,
+       "y": 64,
+       "width": 200,
+       "height": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 86,
+       "text": "Key Law / Rule",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 122,
+       "text": "lim_{x->0} (sin x)/x = 1",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 152,
+       "text": "Limit exists at x = a ON",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 474,
+       "y": 128,
+       "x2": 498,
+       "y2": 128,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         498,
+         128
+        ],
+        [
+         489,
+         133
+        ],
+        [
+         489,
+         123
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 502,
+       "y": 64,
+       "width": 192,
+       "height": 128,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 86,
+       "text": "Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 122,
+       "text": "Differentiate (x^2 + 1)",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 152,
+       "text": "Calculus foundations for",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 133,
+       "y": 174,
+       "r": 5,
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Left & right limits, polynomial/rational limits, standard sin x/x -> 1 & (e^x-1)/x -> 1, First-Principles derivative & Product/Quotient rules."
+    },
+    "tip": "Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv' and Quotient rule (u/v)' = (u'v - uv')/v^2",
+    "beats": [
+     {
+      "en": "Welcome to CBSE Class 11 Maths Chapter 12: Limits and Derivatives.",
+      "speakEn": "Welcome to CBSE Class 11 Maths Chapter 12: Limits and Derivatives."
+     },
+     {
+      "en": "This chapter explores Left & right limits, polynomial/rational limits, standard sin x/x -> 1 & (e^x-1)/x -> 1, First-Principles derivative & Product/Quotient rules.",
+      "speakEn": "This chapter explores Left & right limits, polynomial/rational limits, standard sin x/x -> 1 & (e^x-1)/x -> 1, First-Principles derivative & Product/Quotient rules."
+     },
+     {
+      "en": "Anchor your understanding on: Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv' and Quotient rule (u/v)' = (u'v - uv')/v^2.",
+      "speakEn": "Anchor your understanding on: Limit exists at x equals a ONLY if LHL equals RHL equals finite value; Product rule (uv)' equals u'v plus uv' and Quotient rule (u/v)' equals (u'v - uv')/v^2."
+     },
+     {
+      "en": "In Model 2.0 we master core NCERT concepts and worked examples; Model 3.0 covers deeper derivations and exam questions.",
+      "speakEn": "In Model 2.0 we master core NCERT concepts and worked examples; Model 3.0 covers deeper derivations and exam questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Limits and Derivatives",
+       "Core topic",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "(x^n - a^n)/(x - a) ->",
+       "Key principle",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "lim_{x->0} (sin x)/x =",
+       "Core mechanism",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 -> 3.0",
+       "Step-by-step",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "pill": "Key Facts & Rules",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Key Facts & Rules",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "LIMITS AND DERIVATIVES · KEY RULES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Concept",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 70,
+       "text": "Key Rule / Formula",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 70,
+       "text": "Scope",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 688,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "Core Principle",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 108,
+       "text": "(x^n - a^n)/(x - a) -> n",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 108,
+       "text": "NCERT core",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 688,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 146,
+       "text": "lim_{x->0} (sin x)/x = 1",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 146,
+       "text": "Derivation / Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 688,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "Corollary",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 184,
+       "text": "First principles: f'(x)",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 184,
+       "text": "Extended rule",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 44,
+       "x2": 248,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 44,
+       "x2": 468,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 62,
+       "r": 9,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 100,
+       "r": 9,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 138,
+       "r": 9,
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Essential definitions and formulas in Limits and Derivatives."
+    },
+    "tip": "(x^n - a^n)/(x - a) -> n a^(n-1) as x -> a",
+    "beats": [
+     {
+      "en": "Review three key pillars of Limits and Derivatives.",
+      "speakEn": "Review three key pillars of Limits and Derivatives."
+     },
+     {
+      "en": "First, (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a.",
+      "speakEn": "First, (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a."
+     },
+     {
+      "en": "Second, lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0.",
+      "speakEn": "Second, lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (1 - cos x)/x equals 0."
+     },
+     {
+      "en": "Third, First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h.",
+      "speakEn": "Third, First principles: f'(x) equals lim_{h->0} (f(x plus h) - f(x))/h."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "3 Core Pillars",
+       "Limits and Derivativ",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Point 1",
+       "(x^n - a^n)/(x - a) ->",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Point 2",
+       "lim_{x->0} (sin x)/x =",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Point 3",
+       "First principles: f'(x",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "pill": "Detailed Breakdown",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Detailed Breakdown",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 40,
+       "text": "LIMITS AND DERIVATIVES · STRUCTURE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 84,
+       "text": "Stage 1: Base",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 108,
+       "text": "(x^n - a^n)/(x - a) -> n a^(n-1)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 84,
+       "text": "Stage 2: Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 108,
+       "text": "lim_{x->0} (sin x)/x = 1 and lim",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 156,
+       "text": "Stage 3: Variation",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 180,
+       "text": "First principles: f'(x) = lim_{h",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 156,
+       "text": "Stage 4: Key Rule",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 180,
+       "text": "Limit exists at x = a ONLY if LH",
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Examine the four structural or procedural stages of Limits and Derivatives."
+    },
+    "tip": "lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0",
+    "beats": [
+     {
+      "en": "Let us break Limits and Derivatives into four clean components.",
+      "speakEn": "Let us break Limits and Derivatives into four clean components."
+     },
+     {
+      "en": "Component 1 establishes (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a.",
+      "speakEn": "Component 1 establishes (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a."
+     },
+     {
+      "en": "Components 2 and 3 trace lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0 and First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h.",
+      "speakEn": "Components 2 and 3 trace lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (1 - cos x)/x equals 0 and First principles: f'(x) equals lim_{h->0} (f(x plus h) - f(x))/h."
+     },
+     {
+      "en": "Component 4 keeps the boundary check Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv' and Quotient rule (u/v)' = (u'v - uv')/v^2 in view.",
+      "speakEn": "Component 4 keeps the boundary check Limit exists at x equals a ONLY if LHL equals RHL equals finite value; Product rule (uv)' equals u'v plus uv' and Quotient rule (u/v)' equals (u'v - uv')/v^2 in view."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "4-Part Map",
+       "Limits and Derivativ",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Part 1",
+       "(x^n - a^n)/(x - a) ->",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Parts 2 & 3",
+       "lim_{x->0} (sin x)/x =",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Part 4 Check",
+       "Limit exists at x = a",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "pill": "Worked Example 1",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 1",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE · LIMITS AND DERIVATIVES",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 82,
+       "text": "1. Input",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 122,
+       "text": "Differentiate (x^2 + 1",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 178,
+       "y": 116,
+       "x2": 200,
+       "y2": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         200,
+         116
+        ],
+        [
+         191,
+         121
+        ],
+        [
+         191,
+         111
+        ]
+       ],
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 202,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 82,
+       "text": "2. Rule",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 122,
+       "text": "(x^n - a^n)/(x - a) ->",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 352,
+       "y": 116,
+       "x2": 374,
+       "y2": 116,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         116
+        ],
+        [
+         365,
+         121
+        ],
+        [
+         365,
+         111
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 82,
+       "text": "3. Process",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 122,
+       "text": "lim_{x->0} (sin x)/x =",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 526,
+       "y": 116,
+       "x2": 548,
+       "y2": 116,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         548,
+         116
+        ],
+        [
+         539,
+         121
+        ],
+        [
+         539,
+         111
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 550,
+       "y": 50,
+       "width": 142,
+       "height": 132,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 82,
+       "text": "4. Output",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 122,
+       "text": "Verified result",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Worked Example 1: Differentiate (x^2 + 1) cos x / sin x using product & quotient rules."
+    },
+    "tip": "State definitions and SI units clearly before substituting.",
+    "beats": [
+     {
+      "en": "Apply today's concepts to Worked Example 1: Differentiate (x^2 + 1) cos x / sin x using product & quotient rules.",
+      "speakEn": "Apply today's concepts to Worked Example 1: Differentiate (x^2 plus 1) cos x / sin x using product & quotient rules."
+     },
+     {
+      "en": "Begin by identifying the governing law: (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a.",
+      "speakEn": "Begin by identifying the governing law: (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a."
+     },
+     {
+      "en": "Trace the working step by step via lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0.",
+      "speakEn": "Trace the working step by step via lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (1 - cos x)/x equals 0."
+     },
+     {
+      "en": "Verify the final result cleanly.",
+      "speakEn": "Verify the final result cleanly."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 1",
+       "4-step flow",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Identify Rule",
+       "(x^n - a^n)/(x - a) ->",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Step Through",
+       "lim_{x->0} (sin x)/x =",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Verify Result",
+       "Confirm accuracy",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "pill": "Compare & Contrast",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Compare & Contrast",
+     "marks": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         580,
+         40
+        ],
+        [
+         558,
+         48
+        ],
+        [
+         497,
+         54
+        ],
+        [
+         409,
+         58
+        ],
+        [
+         311,
+         58
+        ],
+        [
+         223,
+         54
+        ],
+        [
+         162,
+         48
+        ],
+        [
+         140,
+         40
+        ],
+        [
+         162,
+         32
+        ],
+        [
+         223,
+         26
+        ],
+        [
+         311,
+         22
+        ],
+        [
+         409,
+         22
+        ],
+        [
+         497,
+         26
+        ],
+        [
+         558,
+         32
+        ]
+       ],
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 46,
+       "text": "LIMITS AND DERIVATIVES · COMPARISON",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 72,
+       "width": 316,
+       "height": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 98,
+       "text": "Standard Mechanism",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 132,
+       "text": "(x^n - a^n)/(x - a) -> n a^(",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 162,
+       "text": "lim_{x->0} (sin x)/x = 1 and",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 350,
+       "y": 130,
+       "x2": 374,
+       "y2": 130,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         130
+        ],
+        [
+         365,
+         135
+        ],
+        [
+         365,
+         125
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 72,
+       "width": 312,
+       "height": 116,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 98,
+       "text": "Exception / Special Case",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 132,
+       "text": "First principles: f'(x) = li",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 162,
+       "text": "Why lim_{x->0} |x|/x does NO",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Contrast normal behaviour with key exceptions in Limits and Derivatives."
+    },
+    "tip": "Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1)",
+    "beats": [
+     {
+      "en": "Compare standard patterns and key exceptions in Limits and Derivatives.",
+      "speakEn": "Compare standard patterns and key exceptions in Limits and Derivatives."
+     },
+     {
+      "en": "Normally, (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a and lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0 describe the main trend.",
+      "speakEn": "Normally, (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a and lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (1 - cos x)/x equals 0 describe the main trend."
+     },
+     {
+      "en": "In special cases, First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h and Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1) explain exceptions tested in CBSE exams.",
+      "speakEn": "In special cases, First principles: f'(x) equals lim_{h->0} (f(x plus h) - f(x))/h and Why lim_{x->0} |x|/x does NOT exist (LHL equals -1, RHL equals plus 1) explain exceptions tested in CBSE exams."
+     },
+     {
+      "en": "Spotting both sides builds crystal-clear understanding.",
+      "speakEn": "Spotting both sides builds crystal-clear understanding."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Compare & Contrast",
+       "Normal vs Exception",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Standard Trend",
+       "(x^n - a^n)/(x - a) ->",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Special Case",
+       "Why lim_{x->0} |x|/x d",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Exam Clarity",
+       "Both mastered",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "pill": "Interactive Lab",
+    "kind": "chalkboard",
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Match the key terms and mechanisms of Limits and Derivatives."
+    },
+    "tip": "Pair every left-hand concept with its exact NCERT definition or example.",
+    "beats": [
+     {
+      "en": "Test your mastery of Limits and Derivatives in this concept matching lab.",
+      "speakEn": "Test your mastery of Limits and Derivatives in this concept matching lab."
+     },
+     {
+      "en": "Match (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a and lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0 cleanly.",
+      "speakEn": "Match (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a and lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0 cleanly."
+     },
+     {
+      "en": "Connect First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h and Differentiate (x^2 + 1) cos x / sin x using product & quotient rules accurately.",
+      "speakEn": "Connect First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h and Differentiate (x^2 + 1) cos x / sin x using product & quotient rules accurately."
+     },
+     {
+      "en": "Confirm all four pairs!",
+      "speakEn": "Confirm all four pairs!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Concept Match",
+       "4 pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Laws 1 & 2",
+       "Match exact",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Scope & Ex",
+       "Verify pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "4/4 Complete",
+       "Next: Ex 2",
+       1400
+      ],
+      "color": "yellow"
+     }
+    ],
+    "visual": {
+     "kind": "concept-map",
+     "title": "Limits and Derivatives · Concept Matcher",
+     "prompt": "Match each NCERT concept on the left with its correct match on the right.",
+     "pairs": [
+      [
+       "Core Principle",
+       "(x^n - a^n)/(x - a) -> n a^(n-1) as x -> a"
+      ],
+      [
+       "Key Mechanism",
+       "lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0"
+      ],
+      [
+       "Important Rule",
+       "Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv' and Quotient rule (u/v)' = (u'v - uv')/v^2"
+      ],
+      [
+       "Worked Case",
+       "Differentiate (x^2 + 1) cos x / sin x using product & quotient rules"
+      ]
+     ],
+     "items": [
+      "Interactive Lab"
+     ]
+    }
+   },
+   {
+    "id": "s7",
+    "pill": "Worked Example 2",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 2",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE 2 · STEP BY STEP",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Phase",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 70,
+       "text": "Exact Working",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 692,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "1. Law / Syntax",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 108,
+       "text": "First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 692,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "2. Application",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 146,
+       "text": "Differentiate (x^2 + 1) cos x / sin x using product & quotient rules",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 692,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "3. Verification",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 184,
+       "text": "Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 44,
+       "x2": 360,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 102,
+       "x2": 366,
+       "y2": 102,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         102
+        ],
+        [
+         357,
+         107
+        ],
+        [
+         357,
+         97
+        ]
+       ],
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 140,
+       "x2": 366,
+       "y2": 140,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         140
+        ],
+        [
+         357,
+         145
+        ],
+        [
+         357,
+         135
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 178,
+       "x2": 366,
+       "y2": 178,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         178
+        ],
+        [
+         357,
+         183
+        ],
+        [
+         357,
+         173
+        ]
+       ],
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Worked Example 2: First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h applied step by step."
+    },
+    "tip": "Include balanced equations, free-body diagrams, or clean Python syntax.",
+    "beats": [
+     {
+      "en": "Work through a second NCERT application using First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h.",
+      "speakEn": "Work through a second NCERT application using First principles: f'(x) equals lim_{h->0} (f(x plus h) - f(x))/h."
+     },
+     {
+      "en": "Step 1: State First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h clearly.",
+      "speakEn": "Step 1: State First principles: f'(x) equals lim_{h->0} (f(x plus h) - f(x))/h clearly."
+     },
+     {
+      "en": "Step 2: Apply it to Differentiate (x^2 + 1) cos x / sin x using product & quotient rules.",
+      "speakEn": "Step 2: Apply it to Differentiate (x^2 plus 1) cos x / sin x using product & quotient rules."
+     },
+     {
+      "en": "Step 3: Check consistency with Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv' and Quotient rule (u/v)' = (u'v - uv')/v^2.",
+      "speakEn": "Step 3: Check consistency with Limit exists at x equals a ONLY if LHL equals RHL equals finite value; Product rule (uv)' equals u'v plus uv' and Quotient rule (u/v)' equals (u'v - uv')/v^2."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 2",
+       "3-mark format",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "State Principle",
+       "First principles: f'(x",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Apply Cleanly",
+       "Differentiate (x^2 + 1",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Sanity Check",
+       "Matches rule",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "pill": "Model 2.0 Recap",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Model 2.0 Recap",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 22,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 44,
+       "text": "LIMITS AND DERIVATIVES · MODEL 2.0 SUMMARY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 120,
+       "y": 122,
+       "r": 54,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 120,
+       "y": 126,
+       "text": "(x^n - a^n)/(x - a",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 176,
+       "y": 122,
+       "x2": 294,
+       "y2": 122,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         294,
+         122
+        ],
+        [
+         285,
+         127
+        ],
+        [
+         285,
+         117
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 360,
+       "y": 122,
+       "r": 54,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "lim_{x->0} (sin x)",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 416,
+       "y": 122,
+       "x2": 534,
+       "y2": 122,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         534,
+         122
+        ],
+        [
+         525,
+         127
+        ],
+        [
+         525,
+         117
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 600,
+       "y": 122,
+       "r": 54,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 600,
+       "y": 126,
+       "text": "Worked Mastery",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Summarize Model 2.0 NCERT core of Limits and Derivatives."
+    },
+    "tip": "Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv' and Quotient rule (u/v)' = (u'v - uv')/v^2",
+    "beats": [
+     {
+      "en": "Summarize the Model 2.0 core of Limits and Derivatives.",
+      "speakEn": "Summarize the Model 2.0 core of Limits and Derivatives."
+     },
+     {
+      "en": "Remember (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a as the anchor.",
+      "speakEn": "Remember (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a as the anchor."
+     },
+     {
+      "en": "Keep lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0 and First principles: f'(x) = lim_{h->0} (f(x+h) - f(x))/h sharp for 2-mark and 3-mark answers.",
+      "speakEn": "Keep lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (1 - cos x)/x equals 0 and First principles: f'(x) equals lim_{h->0} (f(x plus h) - f(x))/h sharp for 2-mark and 3-mark answers."
+     },
+     {
+      "en": "Proceed to Model 3.0 for deeper synthesis and exam mastery.",
+      "speakEn": "Proceed to Model 3.0 for deeper synthesis and exam mastery."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 Recap",
+       "3 core nodes",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Anchor",
+       "(x^n - a^n)/(x - a)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "lim_{x->0} (sin x)/x",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Next",
+       "Deep synthesis",
+       1300
+      ]
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "s9",
+    "pill": "Deep Mechanism",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Deep Mechanism",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · DEEPER MECHANISM",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 74,
+       "text": "Core Statement",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 110,
+       "text": "(x^n - a^n)/(x - a) -> n a^(n-",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 146,
+       "text": "lim_{x->0} (sin x)/x = 1 and l",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 74,
+       "text": "Underlying Cause (Model 3.0)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 110,
+       "text": "Why lim_{x->0} |x|/x does NOT",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 146,
+       "text": "Limit exists at x = a ONLY if",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 48,
+       "x2": 360,
+       "y2": 190,
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Model 3.0 Deep Insight: Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1)."
+    },
+    "tip": "Limit exists at x = a ONLY if LHL = RHL = finite value; Product rule (uv)' = u'v + uv' and Quotient rule (u/v)' = (u'v - uv')/v^2",
+    "beats": [
+     {
+      "en": "In Model 3.0, examine why Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1) occurs at a deeper level.",
+      "speakEn": "In Model 3.0, examine why Why lim_{x->0} |x|/x does NOT exist (LHL equals -1, RHL equals plus 1) occurs at a deeper level."
+     },
+     {
+      "en": "Rather than memorizing (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a blindly, trace the underlying cause-effect chain.",
+      "speakEn": "Rather than memorizing (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a blindly, trace the underlying cause-effect chain."
+     },
+     {
+      "en": "Understanding Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1) helps you ace Assertion-Reason and Case-Study questions.",
+      "speakEn": "Understanding Why lim_{x->0} |x|/x does NOT exist (LHL equals -1, RHL equals plus 1) helps you ace Assertion-Reason and Case-Study questions."
+     },
+     {
+      "en": "Compare the basic textbook statement against this deeper insight.",
+      "speakEn": "Compare the basic textbook statement against this deeper insight."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Deep",
+       "Cause & Effect",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Textbook Base",
+       "(x^n - a^n)/(x - a) ->",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Deeper Why",
+       "Why lim_{x->0} |x|/x d",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Assertion-Reason",
+       "Full marks",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "pill": "Multi-Step Synthesis",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Multi-Step Synthesis",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · MULTI-STEP SYNTHESIS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Stage",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 72,
+       "text": "Key Action",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 72,
+       "text": "Exam Credit",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 688,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "1. Setup",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 110,
+       "text": "(x^n - a^n)/(x - a) ->",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 110,
+       "text": "Core definition",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 688,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "2. Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 148,
+       "text": "lim_{x->0} (sin x)/x =",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 148,
+       "text": "Process marks",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 688,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "3. Synthesis",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 186,
+       "text": "Why lim_{x->0} |x|/x d",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 186,
+       "text": "Deep reasoning",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 46,
+       "x2": 248,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 46,
+       "x2": 468,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 170,
+       "width": 660,
+       "height": 28,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 358,
+       "y": 189,
+       "text": "Key Takeaway: Limit exists at x = a ONLY if LHL = RHL = finite value; Prod",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Multi-step synthesis combining (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a and Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1)."
+    },
+    "tip": "Structure 5-mark answers cleanly with headings and balanced equations/code.",
+    "beats": [
+     {
+      "en": "Tackle a multi-step 5-mark question integrating (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a and Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1).",
+      "speakEn": "Tackle a multi-step 5-mark question integrating (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a and Why lim_{x->0} |x|/x does NOT exist (LHL equals -1, RHL equals plus 1)."
+     },
+     {
+      "en": "Step 1: Define the core concept and write (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a.",
+      "speakEn": "Step 1: Define the core concept and write (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a."
+     },
+     {
+      "en": "Step 2: Explain the intermediate transition via lim_{x->0} (sin x)/x = 1 and lim_{x->0} (1 - cos x)/x = 0.",
+      "speakEn": "Step 2: Explain the intermediate transition via lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (1 - cos x)/x equals 0."
+     },
+     {
+      "en": "Step 3: Conclude with Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1) and real-world impact Calculus foundations for physics & ML.",
+      "speakEn": "Step 3: Conclude with Why lim_{x->0} |x|/x does NOT exist (LHL equals -1, RHL equals plus 1) and real-world impact Calculus foundations for physics & ML."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "5-Mark Synthesis",
+       "3 structured steps",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Define Base",
+       "(x^n - a^n)/(x - a) ->",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "lim_{x->0} (sin x)/x =",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Conclude Impact",
+       "Calculus foundations f",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "pill": "Real-World Link",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Real-World Link",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "REAL-WORLD & CAREER BRIDGE",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 80,
+       "text": "Classroom Core",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 126,
+       "text": "(x^n - a^n)/(x - a) -> n a",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 232,
+       "y": 118,
+       "x2": 256,
+       "y2": 118,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         256,
+         118
+        ],
+        [
+         247,
+         123
+        ],
+        [
+         247,
+         113
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 260,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 80,
+       "text": "Deep Mechanism",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "Why lim_{x->0} |x|/x does",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 464,
+       "y": 118,
+       "x2": 488,
+       "y2": 118,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         488,
+         118
+        ],
+        [
+         479,
+         123
+        ],
+        [
+         479,
+         113
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 492,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 80,
+       "text": "Real Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 126,
+       "text": "Calculus foundations for p",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "Real-world applications of Limits and Derivatives: Calculus foundations for physics & ML."
+    },
+    "tip": "Calculus foundations for physics & ML",
+    "beats": [
+     {
+      "en": "Connect Limits and Derivatives to modern engineering, medicine, data science, or industry.",
+      "speakEn": "Connect Limits and Derivatives to modern engineering, medicine, data science, or industry."
+     },
+     {
+      "en": "In real life, Calculus foundations for physics & ML directly applies today's principles.",
+      "speakEn": "In real life, Calculus foundations for physics & ML directly applies today's principles."
+     },
+     {
+      "en": "Linking classroom theory to practical systems builds lasting mastery.",
+      "speakEn": "Linking classroom theory to practical systems builds lasting mastery."
+     },
+     {
+      "en": "Great preparation for CBSE Class 11 exams and Class 12 / JEE / NEET.",
+      "speakEn": "Great preparation for CBSE Class 11 exams and Class 12 / JEE / NEET."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Real-World Link",
+       "Calculus foundations f",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Industry / Tech",
+       "Direct application",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Stronger Memory",
+       "Purpose-driven",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Foundation Ready",
+       "Class 12 / JEE / NEET",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "pill": "Exam Practice",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Exam Practice",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "CBSE EXAM PRACTICE · LIMITS AND DERIVATIVES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Exam Question",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 72,
+       "text": "High-Scoring Answer Focus",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 692,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "Explain key concept in Limits and Derivatives",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 110,
+       "text": "(x^n - a^n)/(x - a) -> n a^(n-1) as x -> a",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 692,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "Solve / Trace example",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 148,
+       "text": "Differentiate (x^2 + 1) cos x / sin x using product & quotient rules",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 692,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "Assertion-Reason / Deep why",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 186,
+       "text": "Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1)",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 46,
+       "x2": 360,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 198,
+       "x2": 692,
+       "y2": 198,
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 11 Maths · Ch 12",
+     "concept": "High-yield CBSE Class 11 Exam practice for Limits and Derivatives."
+    },
+    "tip": "Highlight key terms, SI units, or Python keywords clearly.",
+    "beats": [
+     {
+      "en": "Rehearse three high-probability CBSE Class 11 exam questions for Limits and Derivatives.",
+      "speakEn": "Rehearse three high-probability CBSE Class 11 exam questions for Limits and Derivatives."
+     },
+     {
+      "en": "Review the exact definition and rule: (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a.",
+      "speakEn": "Review the exact definition and rule: (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a."
+     },
+     {
+      "en": "Practice the standard worked case: Differentiate (x^2 + 1) cos x / sin x using product & quotient rules.",
+      "speakEn": "Practice the standard worked case: Differentiate (x^2 plus 1) cos x / sin x using product & quotient rules."
+     },
+     {
+      "en": "Be ready to explain Why lim_{x->0} |x|/x does NOT exist (LHL = -1, RHL = +1) in Assertion-Reason and Case-Study questions.",
+      "speakEn": "Be ready to explain Why lim_{x->0} |x|/x does NOT exist (LHL equals -1, RHL equals plus 1) in Assertion-Reason and Case-Study questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Exam Prep",
+       "Ch 12",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "2-Mark Core",
+       "(x^n - a^n)/(x - a)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "3-Mark Problem",
+       "Differentiate (x^2 +",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Assertion-Reason",
+       "Why lim_{x->0} |x|/x",
+       1300
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
