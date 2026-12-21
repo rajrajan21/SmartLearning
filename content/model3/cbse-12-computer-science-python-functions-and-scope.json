@@ -1,0 +1,2585 @@
+{
+ "id": "cbse-12-computer-science-python-functions-and-scope",
+ "model": "3.0",
+ "board": "cbse",
+ "classLevel": 12,
+ "subject": "computer-science",
+ "chapter": "python-functions-and-scope",
+ "title": "Python Functions and Scope",
+ "textbookRef": "NCERT Class 12 Computer Science · Chapter 1: Python Functions and Scope",
+ "levels": {
+  "1": [
+   {
+    "id": "s1",
+    "pill": "Core Foundations",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Core Foundations",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 34,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 41,
+       "text": "COMPUTER SCIENCE CH 1: PYTHON FUNCTIONS AND SCOPE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 64,
+       "width": 210,
+       "height": 128,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 86,
+       "text": "Core Idea",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 122,
+       "text": "Python Functions and Sco",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 152,
+       "text": "Default arguments must fol",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 242,
+       "y": 128,
+       "x2": 266,
+       "y2": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         266,
+         128
+        ],
+        [
+         257,
+         133
+        ],
+        [
+         257,
+         123
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 270,
+       "y": 64,
+       "width": 200,
+       "height": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 86,
+       "text": "Key Law / Rule",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 122,
+       "text": "global keyword modifies",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 152,
+       "text": "Python resolves names in",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 474,
+       "y": 128,
+       "x2": 498,
+       "y2": 128,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         498,
+         128
+        ],
+        [
+         489,
+         133
+        ],
+        [
+         489,
+         123
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 502,
+       "y": 64,
+       "width": 192,
+       "height": 128,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 86,
+       "text": "Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 122,
+       "text": "Predict output of list m",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 152,
+       "text": "Modular Python APIs & cl",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 133,
+       "y": 174,
+       "r": 5,
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Built-in/module/user-defined functions, positional/keyword/default arguments, return values, LEGB scope & mutable vs immutable passing."
+    },
+    "tip": "Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally",
+    "beats": [
+     {
+      "en": "Welcome to CBSE Class 12 Computer Science Chapter 1: Python Functions and Scope.",
+      "speakEn": "Welcome to CBSE Class 12 Computer Science Chapter 1: Python Functions and Scope."
+     },
+     {
+      "en": "This chapter covers Built-in/module/user-defined functions, positional/keyword/default arguments, return values, LEGB scope & mutable vs immutable passing.",
+      "speakEn": "This chapter covers Built-in/module/user-defined functions, positional/keyword/default arguments, return values, LEGB scope & mutable vs immutable passing."
+     },
+     {
+      "en": "Anchor your understanding on: Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally.",
+      "speakEn": "Anchor your understanding on: Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally."
+     },
+     {
+      "en": "In Model 2.0 we master core NCERT concepts and worked examples; Model 3.0 covers deeper derivations and board-exam questions.",
+      "speakEn": "In Model 2.0 we master core NCERT concepts and worked examples; Model 3.0 covers deeper derivations and board-exam questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Python Functions and S",
+       "Core topic",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Default arguments must",
+       "Key principle",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "global keyword modifie",
+       "Core mechanism",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 -> 3.0",
+       "Step-by-step",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "pill": "Key Facts & Rules",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Key Facts & Rules",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "PYTHON FUNCTIONS AND SCOPE · KEY RULES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Concept",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 70,
+       "text": "Key Rule / Formula",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 70,
+       "text": "Scope",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 688,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "Core Principle",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 108,
+       "text": "Default arguments must f",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 108,
+       "text": "NCERT core",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 688,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 146,
+       "text": "global keyword modifies",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 146,
+       "text": "Derivation / Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 688,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "Corollary",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 184,
+       "text": "Functions without return",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 184,
+       "text": "Extended rule",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 44,
+       "x2": 248,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 44,
+       "x2": 468,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 62,
+       "r": 9,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 100,
+       "r": 9,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 138,
+       "r": 9,
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Essential definitions and formulas in Python Functions and Scope."
+    },
+    "tip": "Default arguments must follow non-default parameters in def",
+    "beats": [
+     {
+      "en": "Review three key pillars of Python Functions and Scope.",
+      "speakEn": "Review three key pillars of Python Functions and Scope."
+     },
+     {
+      "en": "First, Default arguments must follow non-default parameters in def.",
+      "speakEn": "First, Default arguments must follow non-default parameters in def."
+     },
+     {
+      "en": "Second, global keyword modifies module-level binding inside a function.",
+      "speakEn": "Second, global keyword modifies module-level binding inside a function."
+     },
+     {
+      "en": "Third, Functions without return implicitly return None.",
+      "speakEn": "Third, Functions without return implicitly return None."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "3 Core Pillars",
+       "Python Functions and",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Point 1",
+       "Default arguments must",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Point 2",
+       "global keyword modifie",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Point 3",
+       "Functions without retu",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "pill": "Detailed Breakdown",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Detailed Breakdown",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 40,
+       "text": "PYTHON FUNCTIONS AND SCOPE · STRUCTURE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 84,
+       "text": "Stage 1: Base",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 108,
+       "text": "Default arguments must follow no",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 84,
+       "text": "Stage 2: Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 108,
+       "text": "global keyword modifies module-l",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 156,
+       "text": "Stage 3: Variation",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 180,
+       "text": "Functions without return implici",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 156,
+       "text": "Stage 4: Key Rule",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 180,
+       "text": "Python resolves names in LEGB or",
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Examine the four structural or procedural stages of Python Functions and Scope."
+    },
+    "tip": "global keyword modifies module-level binding inside a function",
+    "beats": [
+     {
+      "en": "Let us break Python Functions and Scope into four clean components.",
+      "speakEn": "Let us break Python Functions and Scope into four clean components."
+     },
+     {
+      "en": "Component 1 establishes Default arguments must follow non-default parameters in def.",
+      "speakEn": "Component 1 establishes Default arguments must follow non-default parameters in def."
+     },
+     {
+      "en": "Components 2 and 3 trace global keyword modifies module-level binding inside a function and Functions without return implicitly return None.",
+      "speakEn": "Components 2 and 3 trace global keyword modifies module-level binding inside a function and Functions without return implicitly return None."
+     },
+     {
+      "en": "Component 4 keeps the boundary check Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally in view.",
+      "speakEn": "Component 4 keeps the boundary check Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally in view."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "4-Part Map",
+       "Python Functions and",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Part 1",
+       "Default arguments must",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Parts 2 & 3",
+       "global keyword modifie",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Part 4 Check",
+       "Python resolves names",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "pill": "Worked Example 1",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 1",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE · PYTHON FUNCTIONS AND SCOPE",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 82,
+       "text": "1. Input",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 122,
+       "text": "Predict output of list",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 178,
+       "y": 116,
+       "x2": 200,
+       "y2": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         200,
+         116
+        ],
+        [
+         191,
+         121
+        ],
+        [
+         191,
+         111
+        ]
+       ],
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 202,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 82,
+       "text": "2. Rule",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 122,
+       "text": "Default arguments must",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 352,
+       "y": 116,
+       "x2": 374,
+       "y2": 116,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         116
+        ],
+        [
+         365,
+         121
+        ],
+        [
+         365,
+         111
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 82,
+       "text": "3. Process",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 122,
+       "text": "global keyword modifie",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 526,
+       "y": 116,
+       "x2": 548,
+       "y2": 116,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         548,
+         116
+        ],
+        [
+         539,
+         121
+        ],
+        [
+         539,
+         111
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 550,
+       "y": 50,
+       "width": 142,
+       "height": 132,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 82,
+       "text": "4. Output",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 122,
+       "text": "Verified result",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Worked Example 1: Predict output of list mutation vs integer reassignment in a function."
+    },
+    "tip": "State definitions and SI units clearly before substituting.",
+    "beats": [
+     {
+      "en": "Apply today's concepts to Worked Example 1: Predict output of list mutation vs integer reassignment in a function.",
+      "speakEn": "Apply today's concepts to Worked Example 1: Predict output of list mutation vs integer reassignment in a function."
+     },
+     {
+      "en": "Begin by identifying the governing law: Default arguments must follow non-default parameters in def.",
+      "speakEn": "Begin by identifying the governing law: Default arguments must follow non-default parameters in def."
+     },
+     {
+      "en": "Trace the working step by step via global keyword modifies module-level binding inside a function.",
+      "speakEn": "Trace the working step by step via global keyword modifies module-level binding inside a function."
+     },
+     {
+      "en": "Verify the final result cleanly.",
+      "speakEn": "Verify the final result cleanly."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 1",
+       "4-step flow",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Identify Rule",
+       "Default arguments must",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Step Through",
+       "global keyword modifie",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Verify Result",
+       "Confirm accuracy",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "pill": "Compare & Contrast",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Compare & Contrast",
+     "marks": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         580,
+         40
+        ],
+        [
+         558,
+         48
+        ],
+        [
+         497,
+         54
+        ],
+        [
+         409,
+         58
+        ],
+        [
+         311,
+         58
+        ],
+        [
+         223,
+         54
+        ],
+        [
+         162,
+         48
+        ],
+        [
+         140,
+         40
+        ],
+        [
+         162,
+         32
+        ],
+        [
+         223,
+         26
+        ],
+        [
+         311,
+         22
+        ],
+        [
+         409,
+         22
+        ],
+        [
+         497,
+         26
+        ],
+        [
+         558,
+         32
+        ]
+       ],
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 46,
+       "text": "PYTHON FUNCTIONS AND SCOPE · COMPARISON",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 72,
+       "width": 316,
+       "height": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 98,
+       "text": "Standard Mechanism",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 132,
+       "text": "Default arguments must follo",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 162,
+       "text": "global keyword modifies modu",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 350,
+       "y": 130,
+       "x2": 374,
+       "y2": 130,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         130
+        ],
+        [
+         365,
+         135
+        ],
+        [
+         365,
+         125
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 72,
+       "width": 312,
+       "height": 116,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 98,
+       "text": "Exception / Special Case",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 132,
+       "text": "Functions without return imp",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 162,
+       "text": "Avoid mutable default argume",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Contrast normal behaviour with key exceptions in Python Functions and Scope."
+    },
+    "tip": "Avoid mutable default argument trap (def f(a=[])) cleanly",
+    "beats": [
+     {
+      "en": "Compare standard patterns and key exceptions in Python Functions and Scope.",
+      "speakEn": "Compare standard patterns and key exceptions in Python Functions and Scope."
+     },
+     {
+      "en": "Normally, Default arguments must follow non-default parameters in def and global keyword modifies module-level binding inside a function describe the main trend.",
+      "speakEn": "Normally, Default arguments must follow non-default parameters in def and global keyword modifies module-level binding inside a function describe the main trend."
+     },
+     {
+      "en": "In special cases, Functions without return implicitly return None and Avoid mutable default argument trap (def f(a=[])) cleanly explain exceptions tested in CBSE board exams.",
+      "speakEn": "In special cases, Functions without return implicitly return None and Avoid mutable default argument trap (def f(a equals [])) cleanly explain exceptions tested in CBSE board exams."
+     },
+     {
+      "en": "Spotting both sides builds crystal-clear understanding.",
+      "speakEn": "Spotting both sides builds crystal-clear understanding."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Compare & Contrast",
+       "Normal vs Exception",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Standard Trend",
+       "Default arguments must",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Special Case",
+       "Avoid mutable default",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Exam Clarity",
+       "Both mastered",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "pill": "Interactive Lab",
+    "kind": "chalkboard",
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Match the key terms and mechanisms of Python Functions and Scope."
+    },
+    "tip": "Pair every left-hand concept with its exact NCERT definition or example.",
+    "beats": [
+     {
+      "en": "Test your mastery of Python Functions and Scope in this concept matching lab.",
+      "speakEn": "Test your mastery of Python Functions and Scope in this concept matching lab."
+     },
+     {
+      "en": "Match Default arguments must follow non-default parameters in def and global keyword modifies module-level binding inside a function cleanly.",
+      "speakEn": "Match Default arguments must follow non-default parameters in def and global keyword modifies module-level binding inside a function cleanly."
+     },
+     {
+      "en": "Connect Functions without return implicitly return None and Predict output of list mutation vs integer reassignment in a function accurately.",
+      "speakEn": "Connect Functions without return implicitly return None and Predict output of list mutation vs integer reassignment in a function accurately."
+     },
+     {
+      "en": "Confirm all four pairs!",
+      "speakEn": "Confirm all four pairs!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Concept Match",
+       "4 pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Laws 1 & 2",
+       "Match exact",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Scope & Ex",
+       "Verify pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "4/4 Complete",
+       "Next: Ex 2",
+       1400
+      ],
+      "color": "yellow"
+     }
+    ],
+    "visual": {
+     "kind": "concept-map",
+     "title": "Python Functions and Scope · Concept Matcher",
+     "prompt": "Match each NCERT concept on the left with its correct match on the right.",
+     "pairs": [
+      [
+       "Core Principle",
+       "Default arguments must follow non-default parameters in def"
+      ],
+      [
+       "Key Mechanism",
+       "global keyword modifies module-level binding inside a function"
+      ],
+      [
+       "Important Rule",
+       "Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally"
+      ],
+      [
+       "Worked Case",
+       "Predict output of list mutation vs integer reassignment in a function"
+      ]
+     ],
+     "items": [
+      "Interactive Lab"
+     ]
+    }
+   },
+   {
+    "id": "s7",
+    "pill": "Worked Example 2",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 2",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE 2 · STEP BY STEP",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Phase",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 70,
+       "text": "Exact Working",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 692,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "1. Law / Syntax",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 108,
+       "text": "Functions without return implicitly return None",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 692,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "2. Application",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 146,
+       "text": "Predict output of list mutation vs integer reassignment in a function",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 692,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "3. Verification",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 184,
+       "text": "Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutab",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 44,
+       "x2": 360,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 102,
+       "x2": 366,
+       "y2": 102,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         102
+        ],
+        [
+         357,
+         107
+        ],
+        [
+         357,
+         97
+        ]
+       ],
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 140,
+       "x2": 366,
+       "y2": 140,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         140
+        ],
+        [
+         357,
+         145
+        ],
+        [
+         357,
+         135
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 178,
+       "x2": 366,
+       "y2": 178,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         178
+        ],
+        [
+         357,
+         183
+        ],
+        [
+         357,
+         173
+        ]
+       ],
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Worked Example 2: Functions without return implicitly return None applied step by step."
+    },
+    "tip": "Include balanced equations, ray diagrams, or clean Python/SQL syntax.",
+    "beats": [
+     {
+      "en": "Work through a second NCERT application using Functions without return implicitly return None.",
+      "speakEn": "Work through a second NCERT application using Functions without return implicitly return None."
+     },
+     {
+      "en": "Step 1: State Functions without return implicitly return None clearly.",
+      "speakEn": "Step 1: State Functions without return implicitly return None clearly."
+     },
+     {
+      "en": "Step 2: Apply it to Predict output of list mutation vs integer reassignment in a function.",
+      "speakEn": "Step 2: Apply it to Predict output of list mutation vs integer reassignment in a function."
+     },
+     {
+      "en": "Step 3: Check consistency with Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally.",
+      "speakEn": "Step 3: Check consistency with Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 2",
+       "3-mark format",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "State Principle",
+       "Functions without retu",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Apply Cleanly",
+       "Predict output of list",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Sanity Check",
+       "Matches rule",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "pill": "Model 2.0 Recap",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Model 2.0 Recap",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 22,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 44,
+       "text": "PYTHON FUNCTIONS AND SCOPE · MODEL 2.0 SUMMARY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 120,
+       "y": 122,
+       "r": 54,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 120,
+       "y": 126,
+       "text": "Default arguments",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 176,
+       "y": 122,
+       "x2": 294,
+       "y2": 122,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         294,
+         122
+        ],
+        [
+         285,
+         127
+        ],
+        [
+         285,
+         117
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 360,
+       "y": 122,
+       "r": 54,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "global keyword mod",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 416,
+       "y": 122,
+       "x2": 534,
+       "y2": 122,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         534,
+         122
+        ],
+        [
+         525,
+         127
+        ],
+        [
+         525,
+         117
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 600,
+       "y": 122,
+       "r": 54,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 600,
+       "y": 126,
+       "text": "Worked Mastery",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Summarize Model 2.0 NCERT core of Python Functions and Scope."
+    },
+    "tip": "Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally",
+    "beats": [
+     {
+      "en": "Summarize the Model 2.0 core of Python Functions and Scope.",
+      "speakEn": "Summarize the Model 2.0 core of Python Functions and Scope."
+     },
+     {
+      "en": "Remember Default arguments must follow non-default parameters in def as the anchor.",
+      "speakEn": "Remember Default arguments must follow non-default parameters in def as the anchor."
+     },
+     {
+      "en": "Keep global keyword modifies module-level binding inside a function and Functions without return implicitly return None sharp for 2-mark and 3-mark answers.",
+      "speakEn": "Keep global keyword modifies module-level binding inside a function and Functions without return implicitly return None sharp for 2-mark and 3-mark answers."
+     },
+     {
+      "en": "Proceed to Model 3.0 for deeper synthesis and CBSE board mastery.",
+      "speakEn": "Proceed to Model 3.0 for deeper synthesis and CBSE board mastery."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 Recap",
+       "3 core nodes",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Anchor",
+       "Default arguments mu",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "global keyword modif",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Next",
+       "Deep synthesis",
+       1300
+      ]
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "s9",
+    "pill": "Deep Mechanism",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Deep Mechanism",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · DEEPER MECHANISM",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 74,
+       "text": "Core Statement",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 110,
+       "text": "Default arguments must follow",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 146,
+       "text": "global keyword modifies module",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 74,
+       "text": "Underlying Cause (Model 3.0)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 110,
+       "text": "Avoid mutable default argument",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 146,
+       "text": "Python resolves names in LEGB",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 48,
+       "x2": 360,
+       "y2": 190,
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Model 3.0 Deep Insight: Avoid mutable default argument trap (def f(a=[])) cleanly."
+    },
+    "tip": "Python resolves names in LEGB order (Local -> Enclosing -> Global -> Built-in); mutable list args change in-place while immutable ints/strings rebind locally",
+    "beats": [
+     {
+      "en": "In Model 3.0, examine why Avoid mutable default argument trap (def f(a=[])) cleanly occurs at a deeper level.",
+      "speakEn": "In Model 3.0, examine why Avoid mutable default argument trap (def f(a equals [])) cleanly occurs at a deeper level."
+     },
+     {
+      "en": "Rather than memorizing Default arguments must follow non-default parameters in def blindly, trace the underlying cause-effect chain.",
+      "speakEn": "Rather than memorizing Default arguments must follow non-default parameters in def blindly, trace the underlying cause-effect chain."
+     },
+     {
+      "en": "Understanding Avoid mutable default argument trap (def f(a=[])) cleanly helps you ace Assertion-Reason and Case-Study questions.",
+      "speakEn": "Understanding Avoid mutable default argument trap (def f(a equals [])) cleanly helps you ace Assertion-Reason and Case-Study questions."
+     },
+     {
+      "en": "Compare the basic textbook statement against this deeper insight.",
+      "speakEn": "Compare the basic textbook statement against this deeper insight."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Deep",
+       "Cause & Effect",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Textbook Base",
+       "Default arguments must",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Deeper Why",
+       "Avoid mutable default",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Assertion-Reason",
+       "Full marks",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "pill": "Multi-Step Synthesis",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Multi-Step Synthesis",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · MULTI-STEP SYNTHESIS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Stage",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 72,
+       "text": "Key Action",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 72,
+       "text": "Exam Credit",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 688,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "1. Setup",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 110,
+       "text": "Default arguments must",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 110,
+       "text": "Core definition",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 688,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "2. Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 148,
+       "text": "global keyword modifie",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 148,
+       "text": "Process marks",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 688,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "3. Synthesis",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 186,
+       "text": "Avoid mutable default",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 186,
+       "text": "Deep reasoning",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 46,
+       "x2": 248,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 46,
+       "x2": 468,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 170,
+       "width": 660,
+       "height": 28,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 358,
+       "y": 189,
+       "text": "Key Takeaway: Python resolves names in LEGB order (Local -> Enclosing -> G",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Multi-step synthesis combining Default arguments must follow non-default parameters in def and Avoid mutable default argument trap (def f(a=[])) cleanly."
+    },
+    "tip": "Structure 5-mark answers cleanly with headings and balanced equations/code.",
+    "beats": [
+     {
+      "en": "Tackle a multi-step 5-mark question integrating Default arguments must follow non-default parameters in def and Avoid mutable default argument trap (def f(a=[])) cleanly.",
+      "speakEn": "Tackle a multi-step 5-mark question integrating Default arguments must follow non-default parameters in def and Avoid mutable default argument trap (def f(a equals [])) cleanly."
+     },
+     {
+      "en": "Step 1: Define the core concept and write Default arguments must follow non-default parameters in def.",
+      "speakEn": "Step 1: Define the core concept and write Default arguments must follow non-default parameters in def."
+     },
+     {
+      "en": "Step 2: Explain the intermediate transition via global keyword modifies module-level binding inside a function.",
+      "speakEn": "Step 2: Explain the intermediate transition via global keyword modifies module-level binding inside a function."
+     },
+     {
+      "en": "Step 3: Conclude with Avoid mutable default argument trap (def f(a=[])) cleanly and real-world impact Modular Python APIs & clean libraries.",
+      "speakEn": "Step 3: Conclude with Avoid mutable default argument trap (def f(a equals [])) cleanly and real-world impact Modular Python APIs & clean libraries."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "5-Mark Synthesis",
+       "3 structured steps",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Define Base",
+       "Default arguments must",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "global keyword modifie",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Conclude Impact",
+       "Modular Python APIs &",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "pill": "Real-World Link",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Real-World Link",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "REAL-WORLD & CAREER BRIDGE",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 80,
+       "text": "Classroom Core",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 126,
+       "text": "Default arguments must fol",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 232,
+       "y": 118,
+       "x2": 256,
+       "y2": 118,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         256,
+         118
+        ],
+        [
+         247,
+         123
+        ],
+        [
+         247,
+         113
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 260,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 80,
+       "text": "Deep Mechanism",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "Avoid mutable default argu",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 464,
+       "y": 118,
+       "x2": 488,
+       "y2": 118,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         488,
+         118
+        ],
+        [
+         479,
+         123
+        ],
+        [
+         479,
+         113
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 492,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 80,
+       "text": "Real Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 126,
+       "text": "Modular Python APIs & clea",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "Real-world applications of Python Functions and Scope: Modular Python APIs & clean libraries."
+    },
+    "tip": "Modular Python APIs & clean libraries",
+    "beats": [
+     {
+      "en": "Connect Python Functions and Scope to modern engineering, medicine, data science, or industry.",
+      "speakEn": "Connect Python Functions and Scope to modern engineering, medicine, data science, or industry."
+     },
+     {
+      "en": "In real life, Modular Python APIs & clean libraries directly applies today's principles.",
+      "speakEn": "In real life, Modular Python APIs & clean libraries directly applies today's principles."
+     },
+     {
+      "en": "Linking classroom theory to practical systems builds lasting mastery.",
+      "speakEn": "Linking classroom theory to practical systems builds lasting mastery."
+     },
+     {
+      "en": "Great preparation for CBSE Board exams and CUET / JEE / NEET.",
+      "speakEn": "Great preparation for CBSE Board exams and CUET / JEE / NEET."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Real-World Link",
+       "Modular Python APIs &",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Industry / Tech",
+       "Direct application",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Stronger Memory",
+       "Purpose-driven",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Entrance Ready",
+       "CUET / JEE / NEET",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "pill": "Board Exam Practice",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Board Exam Practice",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "CBSE BOARD PRACTICE · PYTHON FUNCTIONS AND SCOPE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Exam Question",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 72,
+       "text": "High-Scoring Answer Focus",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 692,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "Explain key concept in Python Functions and Scope",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 110,
+       "text": "Default arguments must follow non-default parameters in def",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 692,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "Solve / Trace example",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 148,
+       "text": "Predict output of list mutation vs integer reassignment in a function",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 692,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "Assertion-Reason / Deep why",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 186,
+       "text": "Avoid mutable default argument trap (def f(a=[])) cleanly",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 46,
+       "x2": 360,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 198,
+       "x2": 692,
+       "y2": 198,
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "NCERT Class 12 Computer Science · Ch 1",
+     "concept": "High-yield CBSE Class 12 Board Exam practice for Python Functions and Scope."
+    },
+    "tip": "Highlight key terms, SI units, or code keywords clearly.",
+    "beats": [
+     {
+      "en": "Rehearse three high-probability CBSE Class 12 board questions for Python Functions and Scope.",
+      "speakEn": "Rehearse three high-probability CBSE Class 12 board questions for Python Functions and Scope."
+     },
+     {
+      "en": "Review the exact definition and rule: Default arguments must follow non-default parameters in def.",
+      "speakEn": "Review the exact definition and rule: Default arguments must follow non-default parameters in def."
+     },
+     {
+      "en": "Practice the standard worked case: Predict output of list mutation vs integer reassignment in a function.",
+      "speakEn": "Practice the standard worked case: Predict output of list mutation vs integer reassignment in a function."
+     },
+     {
+      "en": "Be ready to explain Avoid mutable default argument trap (def f(a=[])) cleanly in Assertion-Reason and Case-Study questions.",
+      "speakEn": "Be ready to explain Avoid mutable default argument trap (def f(a equals [])) cleanly in Assertion-Reason and Case-Study questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Board Exam Prep",
+       "Ch 1",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "2-Mark Core",
+       "Default arguments mu",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "3-Mark Problem",
+       "Predict output of li",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Assertion-Reason",
+       "Avoid mutable defaul",
+       1300
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
