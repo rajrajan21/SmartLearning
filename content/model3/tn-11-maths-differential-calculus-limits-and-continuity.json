@@ -1,0 +1,2585 @@
+{
+ "id": "tn-11-maths-differential-calculus-limits-and-continuity",
+ "model": "3.0",
+ "board": "tn",
+ "classLevel": 11,
+ "subject": "maths",
+ "chapter": "differential-calculus-limits-and-continuity",
+ "title": "Differential Calculus: Limits and Continuity",
+ "textbookRef": "Samacheer Kalvi Class 11 Maths · Chapter 9: Differential Calculus: Limits and Continuity",
+ "levels": {
+  "1": [
+   {
+    "id": "s1",
+    "pill": "Core Foundations",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Core Foundations",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 34,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 41,
+       "text": "MATHS CH 9: DIFFERENTIAL CALCULUS: LIMITS AND CONTINUITY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 64,
+       "width": 210,
+       "height": 128,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 86,
+       "text": "Core Idea",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 122,
+       "text": "Differential Calculus: L",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 152,
+       "text": "Left-hand limit (LHL) = Ri",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 242,
+       "y": 128,
+       "x2": 266,
+       "y2": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         266,
+         128
+        ],
+        [
+         257,
+         133
+        ],
+        [
+         257,
+         123
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 270,
+       "y": 64,
+       "width": 200,
+       "height": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 86,
+       "text": "Key Law / Rule",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 122,
+       "text": "Continuity: lim_{x->a} f",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 152,
+       "text": "lim_{x->0} (sin x)/x = 1",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 474,
+       "y": 128,
+       "x2": 498,
+       "y2": 128,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         498,
+         128
+        ],
+        [
+         489,
+         133
+        ],
+        [
+         489,
+         123
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 502,
+       "y": 64,
+       "width": 192,
+       "height": 128,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 86,
+       "text": "Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 122,
+       "text": "Evaluate lim_{x->0} (1 -",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 152,
+       "text": "Control-system stability",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 133,
+       "y": 174,
+       "r": 5,
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "One-sided limits, standard trigonometric/exponential limits, sandwich theorem & continuity at a point."
+    },
+    "tip": "lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1",
+    "beats": [
+     {
+      "en": "Welcome to Class 11 Maths Chapter 9: Differential Calculus: Limits and Continuity.",
+      "speakEn": "Welcome to Class 11 Maths Chapter 9: Differential Calculus: Limits and Continuity."
+     },
+     {
+      "en": "This chapter explores One-sided limits, standard trigonometric/exponential limits, sandwich theorem & continuity at a point.",
+      "speakEn": "This chapter explores One-sided limits, standard trigonometric/exponential limits, sandwich theorem & continuity at a point."
+     },
+     {
+      "en": "Anchor your understanding on: lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1.",
+      "speakEn": "Anchor your understanding on: lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (e^x - 1)/x equals 1."
+     },
+     {
+      "en": "In Model 2.0 we master core principles and worked problems; Model 3.0 covers deeper mechanisms and board questions.",
+      "speakEn": "In Model 2.0 we master core principles and worked problems; Model 3.0 covers deeper mechanisms and board questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Differential Calculus:",
+       "Core topic",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Left-hand limit (LHL)",
+       "Key principle",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Continuity: lim_{x->a}",
+       "Core mechanism",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 -> 3.0",
+       "Step-by-step",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "pill": "Key Facts & Rules",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Key Facts & Rules",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "DIFFERENTIAL CALCULUS: LIMITS AND CONTINUITY · KEY RULES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Concept",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 70,
+       "text": "Key Rule / Formula",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 70,
+       "text": "Scope",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 688,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "Core Principle",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 108,
+       "text": "Left-hand limit (LHL) =",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 108,
+       "text": "Standard textbook",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 688,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 146,
+       "text": "Continuity: lim_{x->a} f",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 146,
+       "text": "Derivation / Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 688,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "Corollary",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 184,
+       "text": "Intermediate Value Theor",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 184,
+       "text": "Extended rule",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 44,
+       "x2": 248,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 44,
+       "x2": 468,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 62,
+       "r": 9,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 100,
+       "r": 9,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 138,
+       "r": 9,
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Essential definitions and rules in Differential Calculus: Limits and Continuity."
+    },
+    "tip": "Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist",
+    "beats": [
+     {
+      "en": "Review three key pillars of Differential Calculus: Limits and Continuity.",
+      "speakEn": "Review three key pillars of Differential Calculus: Limits and Continuity."
+     },
+     {
+      "en": "First, Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist.",
+      "speakEn": "First, Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist."
+     },
+     {
+      "en": "Second, Continuity: lim_{x->a} f(x) = f(a).",
+      "speakEn": "Second, Continuity: lim_{x->a} f(x) equals f(a)."
+     },
+     {
+      "en": "Third, Intermediate Value Theorem for continuous functions.",
+      "speakEn": "Third, Intermediate Value Theorem for continuous functions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "3 Core Pillars",
+       "Differential Calculu",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Point 1",
+       "Left-hand limit (LHL)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Point 2",
+       "Continuity: lim_{x->a}",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Point 3",
+       "Intermediate Value The",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "pill": "Detailed Breakdown",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Detailed Breakdown",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 40,
+       "text": "DIFFERENTIAL CALCULUS: LIMITS AND CONTINUITY · STRUCTURE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 84,
+       "text": "Stage 1: Base",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 108,
+       "text": "Left-hand limit (LHL) = Right-ha",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 84,
+       "text": "Stage 2: Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 108,
+       "text": "Continuity: lim_{x->a} f(x) = f(",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 156,
+       "text": "Stage 3: Variation",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 180,
+       "text": "Intermediate Value Theorem for c",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 156,
+       "text": "Stage 4: Key Rule",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 180,
+       "text": "lim_{x->0} (sin x)/x = 1 and lim",
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Examine the four structural or procedural stages of Differential Calculus: Limits and Continuity."
+    },
+    "tip": "Continuity: lim_{x->a} f(x) = f(a)",
+    "beats": [
+     {
+      "en": "Let us break Differential Calculus: Limits and Continuity into four clean components.",
+      "speakEn": "Let us break Differential Calculus: Limits and Continuity into four clean components."
+     },
+     {
+      "en": "Component 1 establishes Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist.",
+      "speakEn": "Component 1 establishes Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist."
+     },
+     {
+      "en": "Components 2 and 3 trace Continuity: lim_{x->a} f(x) = f(a) and Intermediate Value Theorem for continuous functions.",
+      "speakEn": "Components 2 and 3 trace Continuity: lim_{x->a} f(x) equals f(a) and Intermediate Value Theorem for continuous functions."
+     },
+     {
+      "en": "Component 4 keeps the boundary check lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1 in view.",
+      "speakEn": "Component 4 keeps the boundary check lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (e^x - 1)/x equals 1 in view."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "4-Part Map",
+       "Differential Calculu",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Part 1",
+       "Left-hand limit (LHL)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Parts 2 & 3",
+       "Continuity: lim_{x->a}",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Part 4 Check",
+       "lim_{x->0} (sin x)/x =",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "pill": "Worked Example 1",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 1",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE · DIFFERENTIAL CALCULUS: LIMITS AND CONTINUITY",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 82,
+       "text": "1. Input",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 122,
+       "text": "Evaluate lim_{x->0} (1",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 178,
+       "y": 116,
+       "x2": 200,
+       "y2": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         200,
+         116
+        ],
+        [
+         191,
+         121
+        ],
+        [
+         191,
+         111
+        ]
+       ],
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 202,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 82,
+       "text": "2. Rule",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 122,
+       "text": "Left-hand limit (LHL)",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 352,
+       "y": 116,
+       "x2": 374,
+       "y2": 116,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         116
+        ],
+        [
+         365,
+         121
+        ],
+        [
+         365,
+         111
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 82,
+       "text": "3. Process",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 122,
+       "text": "Continuity: lim_{x->a}",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 526,
+       "y": 116,
+       "x2": 548,
+       "y2": 116,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         548,
+         116
+        ],
+        [
+         539,
+         121
+        ],
+        [
+         539,
+         111
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 550,
+       "y": 50,
+       "width": 142,
+       "height": 132,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 82,
+       "text": "4. Output",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 122,
+       "text": "Verified result",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Worked Example 1: Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2."
+    },
+    "tip": "State definitions clearly before applying them to the example.",
+    "beats": [
+     {
+      "en": "Apply today's concepts to Worked Example 1: Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2.",
+      "speakEn": "Apply today's concepts to Worked Example 1: Evaluate lim_{x->0} (1 - cos x)/x^2 equals 1/2."
+     },
+     {
+      "en": "Begin by identifying the governing law: Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist.",
+      "speakEn": "Begin by identifying the governing law: Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist."
+     },
+     {
+      "en": "Trace the transformation or logic step by step via Continuity: lim_{x->a} f(x) = f(a).",
+      "speakEn": "Trace the transformation or logic step by step via Continuity: lim_{x->a} f(x) equals f(a)."
+     },
+     {
+      "en": "Verify the final outcome cleanly.",
+      "speakEn": "Verify the final outcome cleanly."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 1",
+       "4-step flow",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Identify Rule",
+       "Left-hand limit (LHL)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Step Through",
+       "Continuity: lim_{x->a}",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Verify Result",
+       "Confirm accuracy",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "pill": "Compare & Contrast",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Compare & Contrast",
+     "marks": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         580,
+         40
+        ],
+        [
+         558,
+         48
+        ],
+        [
+         497,
+         54
+        ],
+        [
+         409,
+         58
+        ],
+        [
+         311,
+         58
+        ],
+        [
+         223,
+         54
+        ],
+        [
+         162,
+         48
+        ],
+        [
+         140,
+         40
+        ],
+        [
+         162,
+         32
+        ],
+        [
+         223,
+         26
+        ],
+        [
+         311,
+         22
+        ],
+        [
+         409,
+         22
+        ],
+        [
+         497,
+         26
+        ],
+        [
+         558,
+         32
+        ]
+       ],
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 46,
+       "text": "DIFFERENTIAL CALCULUS: LIMITS AND CONTINUITY · COMPARISON",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 72,
+       "width": 316,
+       "height": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 98,
+       "text": "Standard Mechanism",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 132,
+       "text": "Left-hand limit (LHL) = Righ",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 162,
+       "text": "Continuity: lim_{x->a} f(x)",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 350,
+       "y": 130,
+       "x2": 374,
+       "y2": 130,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         130
+        ],
+        [
+         365,
+         135
+        ],
+        [
+         365,
+         125
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 72,
+       "width": 312,
+       "height": 116,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 98,
+       "text": "Exception / Special Case",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 132,
+       "text": "Intermediate Value Theorem f",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 162,
+       "text": "Removable vs jump discontinu",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Contrast normal behaviour with key exceptions in Differential Calculus: Limits and Continuity."
+    },
+    "tip": "Removable vs jump discontinuities",
+    "beats": [
+     {
+      "en": "Compare standard patterns and key exceptions in Differential Calculus: Limits and Continuity.",
+      "speakEn": "Compare standard patterns and key exceptions in Differential Calculus: Limits and Continuity."
+     },
+     {
+      "en": "Normally, Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist and Continuity: lim_{x->a} f(x) = f(a) describe the main trend.",
+      "speakEn": "Normally, Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist and Continuity: lim_{x->a} f(x) equals f(a) describe the main trend."
+     },
+     {
+      "en": "In special cases, Intermediate Value Theorem for continuous functions and Removable vs jump discontinuities explain exceptions tested in exams.",
+      "speakEn": "In special cases, Intermediate Value Theorem for continuous functions and Removable vs jump discontinuities explain exceptions tested in exams."
+     },
+     {
+      "en": "Spotting both sides builds crystal-clear understanding.",
+      "speakEn": "Spotting both sides builds crystal-clear understanding."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Compare & Contrast",
+       "Normal vs Exception",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Standard Trend",
+       "Left-hand limit (LHL)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Special Case",
+       "Removable vs jump disc",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Exam Clarity",
+       "Both mastered",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "pill": "Interactive Lab",
+    "kind": "chalkboard",
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Match the key terms and mechanisms of Differential Calculus: Limits and Continuity."
+    },
+    "tip": "Pair every left-hand concept with its exact textbook definition or example.",
+    "beats": [
+     {
+      "en": "Test your mastery of Differential Calculus: Limits and Continuity in this concept matching lab.",
+      "speakEn": "Test your mastery of Differential Calculus: Limits and Continuity in this concept matching lab."
+     },
+     {
+      "en": "Match Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist and Continuity: lim_{x->a} f(x) = f(a) cleanly.",
+      "speakEn": "Match Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist and Continuity: lim_{x->a} f(x) = f(a) cleanly."
+     },
+     {
+      "en": "Connect Intermediate Value Theorem for continuous functions and Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2 accurately.",
+      "speakEn": "Connect Intermediate Value Theorem for continuous functions and Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2 accurately."
+     },
+     {
+      "en": "Confirm all four pairs!",
+      "speakEn": "Confirm all four pairs!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Concept Match",
+       "4 pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Laws 1 & 2",
+       "Match exact",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Scope & Ex",
+       "Verify pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "4/4 Complete",
+       "Next: Ex 2",
+       1400
+      ],
+      "color": "yellow"
+     }
+    ],
+    "visual": {
+     "kind": "concept-map",
+     "title": "Differential Calculus: Limits and Continuity · Concept Matcher",
+     "prompt": "Match each textbook concept on the left with its correct match on the right.",
+     "pairs": [
+      [
+       "Core Principle",
+       "Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist"
+      ],
+      [
+       "Key Mechanism",
+       "Continuity: lim_{x->a} f(x) = f(a)"
+      ],
+      [
+       "Important Rule",
+       "lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1"
+      ],
+      [
+       "Worked Case",
+       "Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2"
+      ]
+     ],
+     "items": [
+      "Interactive Lab"
+     ]
+    }
+   },
+   {
+    "id": "s7",
+    "pill": "Worked Example 2",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 2",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE 2 · STEP BY STEP",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Phase",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 70,
+       "text": "Exact Working",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 692,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "1. Law / Syntax",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 108,
+       "text": "Intermediate Value Theorem for continuous functions",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 692,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "2. Application",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 146,
+       "text": "Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 692,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "3. Verification",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 184,
+       "text": "lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1 (Confirmed)",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 44,
+       "x2": 360,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 102,
+       "x2": 366,
+       "y2": 102,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         102
+        ],
+        [
+         357,
+         107
+        ],
+        [
+         357,
+         97
+        ]
+       ],
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 140,
+       "x2": 366,
+       "y2": 140,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         140
+        ],
+        [
+         357,
+         145
+        ],
+        [
+         357,
+         135
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 178,
+       "x2": 366,
+       "y2": 178,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         178
+        ],
+        [
+         357,
+         183
+        ],
+        [
+         357,
+         173
+        ]
+       ],
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Worked Example 2: Intermediate Value Theorem for continuous functions applied step by step."
+    },
+    "tip": "Include balanced equations, labeled diagrams, or syntax where applicable.",
+    "beats": [
+     {
+      "en": "Work through a second textbook application using Intermediate Value Theorem for continuous functions.",
+      "speakEn": "Work through a second textbook application using Intermediate Value Theorem for continuous functions."
+     },
+     {
+      "en": "Step 1: State Intermediate Value Theorem for continuous functions clearly.",
+      "speakEn": "Step 1: State Intermediate Value Theorem for continuous functions clearly."
+     },
+     {
+      "en": "Step 2: Apply it to Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2.",
+      "speakEn": "Step 2: Apply it to Evaluate lim_{x->0} (1 - cos x)/x^2 equals 1/2."
+     },
+     {
+      "en": "Step 3: Check consistency with lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1.",
+      "speakEn": "Step 3: Check consistency with lim_{x->0} (sin x)/x equals 1 and lim_{x->0} (e^x - 1)/x equals 1."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 2",
+       "3-mark format",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "State Principle",
+       "Intermediate Value The",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Apply Cleanly",
+       "Evaluate lim_{x->0} (1",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Sanity Check",
+       "Matches rule",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "pill": "Model 2.0 Recap",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Model 2.0 Recap",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 22,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 44,
+       "text": "DIFFERENTIAL CALCULUS: LIMITS AND CONTINUITY · MODEL 2.0 SUMMARY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 120,
+       "y": 122,
+       "r": 54,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 120,
+       "y": 126,
+       "text": "Left-hand limit (L",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 176,
+       "y": 122,
+       "x2": 294,
+       "y2": 122,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         294,
+         122
+        ],
+        [
+         285,
+         127
+        ],
+        [
+         285,
+         117
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 360,
+       "y": 122,
+       "r": 54,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "Continuity: lim_{x",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 416,
+       "y": 122,
+       "x2": 534,
+       "y2": 122,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         534,
+         122
+        ],
+        [
+         525,
+         127
+        ],
+        [
+         525,
+         117
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 600,
+       "y": 122,
+       "r": 54,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 600,
+       "y": 126,
+       "text": "Worked Mastery",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Summarize Model 2.0 textbook core of Differential Calculus: Limits and Continuity."
+    },
+    "tip": "lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1",
+    "beats": [
+     {
+      "en": "Summarize the Model 2.0 core of Differential Calculus: Limits and Continuity.",
+      "speakEn": "Summarize the Model 2.0 core of Differential Calculus: Limits and Continuity."
+     },
+     {
+      "en": "Remember Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist as the anchor.",
+      "speakEn": "Remember Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist as the anchor."
+     },
+     {
+      "en": "Keep Continuity: lim_{x->a} f(x) = f(a) and Intermediate Value Theorem for continuous functions sharp for 2-mark and 3-mark answers.",
+      "speakEn": "Keep Continuity: lim_{x->a} f(x) equals f(a) and Intermediate Value Theorem for continuous functions sharp for 2-mark and 3-mark answers."
+     },
+     {
+      "en": "Proceed to Model 3.0 for deeper synthesis and exam mastery.",
+      "speakEn": "Proceed to Model 3.0 for deeper synthesis and exam mastery."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 Recap",
+       "3 core nodes",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Anchor",
+       "Left-hand limit (LHL",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "Continuity: lim_{x->",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Next",
+       "Deep synthesis",
+       1300
+      ]
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "s9",
+    "pill": "Deep Mechanism",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Deep Mechanism",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · DEEPER MECHANISM",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 74,
+       "text": "Core Statement",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 110,
+       "text": "Left-hand limit (LHL) = Right-",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 146,
+       "text": "Continuity: lim_{x->a} f(x) =",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 74,
+       "text": "Underlying Cause (Model 3.0)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 110,
+       "text": "Removable vs jump discontinuit",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 146,
+       "text": "lim_{x->0} (sin x)/x = 1 and l",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 48,
+       "x2": 360,
+       "y2": 190,
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Model 3.0 Deep Insight: Removable vs jump discontinuities."
+    },
+    "tip": "lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1",
+    "beats": [
+     {
+      "en": "In Model 3.0, examine why Removable vs jump discontinuities occurs at a deeper level.",
+      "speakEn": "In Model 3.0, examine why Removable vs jump discontinuities occurs at a deeper level."
+     },
+     {
+      "en": "Rather than memorizing Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist blindly, trace the underlying cause-effect chain.",
+      "speakEn": "Rather than memorizing Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist blindly, trace the underlying cause-effect chain."
+     },
+     {
+      "en": "Understanding Removable vs jump discontinuities helps you explain 'Give Reason' questions with authority.",
+      "speakEn": "Understanding Removable vs jump discontinuities helps you explain 'Give Reason' questions with authority."
+     },
+     {
+      "en": "Compare the basic textbook statement against this deeper insight.",
+      "speakEn": "Compare the basic textbook statement against this deeper insight."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Deep",
+       "Cause & Effect",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Textbook Base",
+       "Left-hand limit (LHL)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Deeper Why",
+       "Removable vs jump disc",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Give Reason Edge",
+       "Full marks",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "pill": "Multi-Step Synthesis",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Multi-Step Synthesis",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · MULTI-STEP SYNTHESIS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Stage",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 72,
+       "text": "Key Action",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 72,
+       "text": "Exam Credit",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 688,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "1. Setup",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 110,
+       "text": "Left-hand limit (LHL)",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 110,
+       "text": "Core definition",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 688,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "2. Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 148,
+       "text": "Continuity: lim_{x->a}",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 148,
+       "text": "Process marks",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 688,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "3. Synthesis",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 186,
+       "text": "Removable vs jump disc",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 186,
+       "text": "Deep reasoning",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 46,
+       "x2": 248,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 46,
+       "x2": 468,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 170,
+       "width": 660,
+       "height": 28,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 358,
+       "y": 189,
+       "text": "Key Takeaway: lim_{x->0} (sin x)/x = 1 and lim_{x->0} (e^x - 1)/x = 1",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Multi-step synthesis combining Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist and Removable vs jump discontinuities."
+    },
+    "tip": "Structure 5-mark answers cleanly with headings and balanced equations/code.",
+    "beats": [
+     {
+      "en": "Tackle a multi-step 5-mark question integrating Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist and Removable vs jump discontinuities.",
+      "speakEn": "Tackle a multi-step 5-mark question integrating Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist and Removable vs jump discontinuities."
+     },
+     {
+      "en": "Step 1: Define the core concept and write Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist.",
+      "speakEn": "Step 1: Define the core concept and write Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist."
+     },
+     {
+      "en": "Step 2: Explain the intermediate transition via Continuity: lim_{x->a} f(x) = f(a).",
+      "speakEn": "Step 2: Explain the intermediate transition via Continuity: lim_{x->a} f(x) equals f(a)."
+     },
+     {
+      "en": "Step 3: Conclude with Removable vs jump discontinuities and real-world impact Control-system stability & signal smoothing.",
+      "speakEn": "Step 3: Conclude with Removable vs jump discontinuities and real-world impact Control-system stability & signal smoothing."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "5-Mark Synthesis",
+       "3 structured steps",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Define Base",
+       "Left-hand limit (LHL)",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "Continuity: lim_{x->a}",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Conclude Impact",
+       "Control-system stabili",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "pill": "Real-World Link",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Real-World Link",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "REAL-WORLD & CAREER BRIDGE",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 80,
+       "text": "Classroom Core",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 126,
+       "text": "Left-hand limit (LHL) = Ri",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 232,
+       "y": 118,
+       "x2": 256,
+       "y2": 118,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         256,
+         118
+        ],
+        [
+         247,
+         123
+        ],
+        [
+         247,
+         113
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 260,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 80,
+       "text": "Deep Mechanism",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "Removable vs jump disconti",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 464,
+       "y": 118,
+       "x2": 488,
+       "y2": 118,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         488,
+         118
+        ],
+        [
+         479,
+         123
+        ],
+        [
+         479,
+         113
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 492,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 80,
+       "text": "Real Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 126,
+       "text": "Control-system stability &",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "Real-world applications of Differential Calculus: Limits and Continuity: Control-system stability & signal smoothing."
+    },
+    "tip": "Control-system stability & signal smoothing",
+    "beats": [
+     {
+      "en": "Connect Differential Calculus: Limits and Continuity to modern industry, medicine, or software engineering.",
+      "speakEn": "Connect Differential Calculus: Limits and Continuity to modern industry, medicine, or software engineering."
+     },
+     {
+      "en": "In real life, Control-system stability & signal smoothing directly applies today's principles.",
+      "speakEn": "In real life, Control-system stability & signal smoothing directly applies today's principles."
+     },
+     {
+      "en": "Linking classroom science or computing to practical systems builds lasting mastery.",
+      "speakEn": "Linking classroom science or computing to practical systems builds lasting mastery."
+     },
+     {
+      "en": "Great preparation for both TN Board and national entrance exams.",
+      "speakEn": "Great preparation for both TN Board and national entrance exams."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Real-World Link",
+       "Control-system stabili",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Industry / Tech",
+       "Direct application",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Stronger Memory",
+       "Purpose-driven",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Entrance Ready",
+       "NEET / JEE / CS",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "pill": "Board Exam Practice",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Board Exam Practice",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "EXAM PRACTICE · DIFFERENTIAL CALCULUS: LIMITS AND CONTINUITY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Exam Question",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 72,
+       "text": "High-Scoring Answer Focus",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 692,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "Explain key concept in Differential Calculus: Limits and Continuity",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 110,
+       "text": "Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 692,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "Solve / Trace example",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 148,
+       "text": "Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 692,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "Give scientific / logical reason",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 186,
+       "text": "Removable vs jump discontinuities",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 46,
+       "x2": 360,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 198,
+       "x2": 692,
+       "y2": 198,
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 11 Maths · Ch 9",
+     "concept": "High-yield TN Class 11 Exam practice for Differential Calculus: Limits and Continuity."
+    },
+    "tip": "Highlight key terms, units, or code keywords clearly.",
+    "beats": [
+     {
+      "en": "Rehearse three high-probability Class 11 exam questions for Differential Calculus: Limits and Continuity.",
+      "speakEn": "Rehearse three high-probability Class 11 exam questions for Differential Calculus: Limits and Continuity."
+     },
+     {
+      "en": "Review the exact definition and rule: Left-hand limit (LHL) = Right-hand limit (RHL) for limit to exist.",
+      "speakEn": "Review the exact definition and rule: Left-hand limit (LHL) equals Right-hand limit (RHL) for limit to exist."
+     },
+     {
+      "en": "Practice the standard worked case: Evaluate lim_{x->0} (1 - cos x)/x^2 = 1/2.",
+      "speakEn": "Practice the standard worked case: Evaluate lim_{x->0} (1 - cos x)/x^2 equals 1/2."
+     },
+     {
+      "en": "Be ready to explain Removable vs jump discontinuities in 'Give Reason' questions.",
+      "speakEn": "Be ready to explain Removable vs jump discontinuities in 'Give Reason' questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Board Exam Prep",
+       "Ch 9",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "2-Mark Core",
+       "Left-hand limit (LHL",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "3-Mark Problem",
+       "Evaluate lim_{x->0}",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Give Reason",
+       "Removable vs jump di",
+       1300
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
