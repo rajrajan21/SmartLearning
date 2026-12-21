@@ -1,0 +1,2585 @@
+{
+ "id": "tn-12-computer-science-importing-cpp-programs-in-python",
+ "model": "3.0",
+ "board": "tn",
+ "classLevel": 12,
+ "subject": "computer-science",
+ "chapter": "importing-cpp-programs-in-python",
+ "title": "Importing C++ Programs in Python",
+ "textbookRef": "Samacheer Kalvi Class 12 Computer Science · Chapter 14: Importing C++ Programs in Python",
+ "levels": {
+  "1": [
+   {
+    "id": "s1",
+    "pill": "Core Foundations",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Core Foundations",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 34,
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 41,
+       "text": "COMPUTER SCIENCE CH 14: IMPORTING C++ PROGRAMS IN PYTHON",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 64,
+       "width": 210,
+       "height": 128,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 86,
+       "text": "Core Idea",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 122,
+       "text": "Importing C++ Programs i",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 133,
+       "y": 152,
+       "text": "sys.argv captures command-",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 242,
+       "y": 128,
+       "x2": 266,
+       "y2": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         266,
+         128
+        ],
+        [
+         257,
+         133
+        ],
+        [
+         257,
+         123
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 270,
+       "y": 64,
+       "width": 200,
+       "height": 128,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 86,
+       "text": "Key Law / Rule",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 122,
+       "text": "getopt.getopt() parses -",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 370,
+       "y": 152,
+       "text": "Python calls compiled C+",
+       "beat": 2,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 474,
+       "y": 128,
+       "x2": 498,
+       "y2": 128,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         498,
+         128
+        ],
+        [
+         489,
+         133
+        ],
+        [
+         489,
+         123
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 502,
+       "y": 64,
+       "width": 192,
+       "height": 128,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 86,
+       "text": "Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 122,
+       "text": "Pass CSV filename from P",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 598,
+       "y": 152,
+       "text": "AI engines, game physics",
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "circle",
+       "x": 133,
+       "y": 174,
+       "r": 5,
+       "beat": 3,
+       "color": "pink"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Wrapping fast C++ logic inside Python using g++ compilation, sys/os/getopt CLI args & MinGW."
+    },
+    "tip": "Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrappers",
+    "beats": [
+     {
+      "en": "Welcome to Class 12 Computer Science Chapter 14: Importing C++ Programs in Python.",
+      "speakEn": "Welcome to Class 12 Computer Science Chapter 14: Importing C plus plus Programs in Python."
+     },
+     {
+      "en": "This chapter explores Wrapping fast C++ logic inside Python using g++ compilation, sys/os/getopt CLI args & MinGW.",
+      "speakEn": "This chapter explores Wrapping fast C plus plus logic inside Python using g plus plus compilation, sys/os/getopt CLI args & MinGW."
+     },
+     {
+      "en": "Anchor your understanding on: Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrappers.",
+      "speakEn": "Anchor your understanding on: Python calls compiled C plus plus executables via os.system() / subprocess or SWIG/Boost wrappers."
+     },
+     {
+      "en": "In Model 2.0 we master core principles and worked problems; Model 3.0 covers deeper mechanisms and board questions.",
+      "speakEn": "In Model 2.0 we master core principles and worked problems; Model 3.0 covers deeper mechanisms and board questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Importing C++ Programs",
+       "Core topic",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "sys.argv captures comm",
+       "Key principle",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "getopt.getopt() parses",
+       "Core mechanism",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 -> 3.0",
+       "Step-by-step",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "pill": "Key Facts & Rules",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Key Facts & Rules",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "IMPORTING C++ PROGRAMS IN PYTHON · KEY RULES",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Concept",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 70,
+       "text": "Key Rule / Formula",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 70,
+       "text": "Scope",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 688,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "Core Principle",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 108,
+       "text": "sys.argv captures comman",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 108,
+       "text": "Standard textbook",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 688,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 146,
+       "text": "getopt.getopt() parses -",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 146,
+       "text": "Reaction / Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 688,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "Corollary",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 184,
+       "text": "Compile C++ via g++ -o p",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 184,
+       "text": "Extended rule",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 44,
+       "x2": 248,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 44,
+       "x2": 468,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 62,
+       "r": 9,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 100,
+       "r": 9,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "circle",
+       "x": 678,
+       "y": 138,
+       "r": 9,
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Essential definitions and rules in Importing C++ Programs in Python."
+    },
+    "tip": "sys.argv captures command-line flags passed to script",
+    "beats": [
+     {
+      "en": "Review three key pillars of Importing C++ Programs in Python.",
+      "speakEn": "Review three key pillars of Importing C plus plus Programs in Python."
+     },
+     {
+      "en": "First, sys.argv captures command-line flags passed to script.",
+      "speakEn": "First, sys.argv captures command-line flags passed to script."
+     },
+     {
+      "en": "Second, getopt.getopt() parses -i input -o output flags.",
+      "speakEn": "Second, getopt.getopt() parses -i input -o output flags."
+     },
+     {
+      "en": "Third, Compile C++ via g++ -o prog prog.cpp.",
+      "speakEn": "Third, Compile C plus plus via g plus plus -o prog prog.cpp."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "3 Core Pillars",
+       "Importing C++ Progra",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Point 1",
+       "sys.argv captures comm",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Point 2",
+       "getopt.getopt() parses",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Point 3",
+       "Compile C++ via g++ -o",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "pill": "Detailed Breakdown",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Detailed Breakdown",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 18,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 40,
+       "text": "IMPORTING C++ PROGRAMS IN PYTHON · STRUCTURE",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 84,
+       "text": "Stage 1: Base",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 108,
+       "text": "sys.argv captures command-line f",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 62,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 84,
+       "text": "Stage 2: Process",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 108,
+       "text": "getopt.getopt() parses -i input",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 156,
+       "text": "Stage 3: Variation",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 180,
+       "text": "Compile C++ via g++ -o prog prog",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 372,
+       "y": 134,
+       "width": 316,
+       "height": 62,
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 156,
+       "text": "Stage 4: Key Rule",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 530,
+       "y": 180,
+       "text": "Python calls compiled C++ execut",
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Examine the four structural or procedural stages of Importing C++ Programs in Python."
+    },
+    "tip": "getopt.getopt() parses -i input -o output flags",
+    "beats": [
+     {
+      "en": "Let us break Importing C++ Programs in Python into four clean components.",
+      "speakEn": "Let us break Importing C plus plus Programs in Python into four clean components."
+     },
+     {
+      "en": "Component 1 establishes sys.argv captures command-line flags passed to script.",
+      "speakEn": "Component 1 establishes sys.argv captures command-line flags passed to script."
+     },
+     {
+      "en": "Components 2 and 3 trace getopt.getopt() parses -i input -o output flags and Compile C++ via g++ -o prog prog.cpp.",
+      "speakEn": "Components 2 and 3 trace getopt.getopt() parses -i input -o output flags and Compile C plus plus via g plus plus -o prog prog.cpp."
+     },
+     {
+      "en": "Component 4 keeps the boundary check Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrappers in view.",
+      "speakEn": "Component 4 keeps the boundary check Python calls compiled C plus plus executables via os.system() / subprocess or SWIG/Boost wrappers in view."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "4-Part Map",
+       "Importing C++ Progra",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Part 1",
+       "sys.argv captures comm",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Parts 2 & 3",
+       "getopt.getopt() parses",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Part 4 Check",
+       "Python calls compiled",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "pill": "Worked Example 1",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 1",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE · IMPORTING C++ PROGRAMS IN PYTHON",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 82,
+       "text": "1. Input",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 102,
+       "y": 122,
+       "text": "Pass CSV filename from",
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 178,
+       "y": 116,
+       "x2": 200,
+       "y2": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         200,
+         116
+        ],
+        [
+         191,
+         121
+        ],
+        [
+         191,
+         111
+        ]
+       ],
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 202,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 82,
+       "text": "2. Rule",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 276,
+       "y": 122,
+       "text": "sys.argv captures comm",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 352,
+       "y": 116,
+       "x2": 374,
+       "y2": 116,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         116
+        ],
+        [
+         365,
+         121
+        ],
+        [
+         365,
+         111
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 50,
+       "width": 148,
+       "height": 132,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 82,
+       "text": "3. Process",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 450,
+       "y": 122,
+       "text": "getopt.getopt() parses",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 526,
+       "y": 116,
+       "x2": 548,
+       "y2": 116,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         548,
+         116
+        ],
+        [
+         539,
+         121
+        ],
+        [
+         539,
+         111
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 550,
+       "y": 50,
+       "width": 142,
+       "height": 132,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 82,
+       "text": "4. Output",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 621,
+       "y": 122,
+       "text": "Verified result",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Worked Example 1: Pass CSV filename from Python to fast C++ binary."
+    },
+    "tip": "State definitions clearly before applying them to the example.",
+    "beats": [
+     {
+      "en": "Apply today's concepts to Worked Example 1: Pass CSV filename from Python to fast C++ binary.",
+      "speakEn": "Apply today's concepts to Worked Example 1: Pass CSV filename from Python to fast C plus plus binary."
+     },
+     {
+      "en": "Begin by identifying the governing law: sys.argv captures command-line flags passed to script.",
+      "speakEn": "Begin by identifying the governing law: sys.argv captures command-line flags passed to script."
+     },
+     {
+      "en": "Trace the transformation or logic step by step via getopt.getopt() parses -i input -o output flags.",
+      "speakEn": "Trace the transformation or logic step by step via getopt.getopt() parses -i input -o output flags."
+     },
+     {
+      "en": "Verify the final outcome cleanly.",
+      "speakEn": "Verify the final outcome cleanly."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 1",
+       "4-step flow",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Identify Rule",
+       "sys.argv captures comm",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Step Through",
+       "getopt.getopt() parses",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Verify Result",
+       "Confirm accuracy",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "pill": "Compare & Contrast",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Compare & Contrast",
+     "marks": [
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         580,
+         40
+        ],
+        [
+         558,
+         48
+        ],
+        [
+         497,
+         54
+        ],
+        [
+         409,
+         58
+        ],
+        [
+         311,
+         58
+        ],
+        [
+         223,
+         54
+        ],
+        [
+         162,
+         48
+        ],
+        [
+         140,
+         40
+        ],
+        [
+         162,
+         32
+        ],
+        [
+         223,
+         26
+        ],
+        [
+         311,
+         22
+        ],
+        [
+         409,
+         22
+        ],
+        [
+         497,
+         26
+        ],
+        [
+         558,
+         32
+        ]
+       ],
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 46,
+       "text": "IMPORTING C++ PROGRAMS IN PYTHON · COMPARISON",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 32,
+       "y": 72,
+       "width": 316,
+       "height": 116,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 98,
+       "text": "Standard Mechanism",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 132,
+       "text": "sys.argv captures command-li",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 190,
+       "y": 162,
+       "text": "getopt.getopt() parses -i in",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 350,
+       "y": 130,
+       "x2": 374,
+       "y2": 130,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         374,
+         130
+        ],
+        [
+         365,
+         135
+        ],
+        [
+         365,
+         125
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 72,
+       "width": 312,
+       "height": 116,
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 98,
+       "text": "Exception / Special Case",
+       "beat": 3,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 132,
+       "text": "Compile C++ via g++ -o prog",
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 532,
+       "y": 162,
+       "text": "Combine Python readability w",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Contrast normal behaviour with key exceptions in Importing C++ Programs in Python."
+    },
+    "tip": "Combine Python readability with C++ execution speed",
+    "beats": [
+     {
+      "en": "Compare standard patterns and key exceptions in Importing C++ Programs in Python.",
+      "speakEn": "Compare standard patterns and key exceptions in Importing C plus plus Programs in Python."
+     },
+     {
+      "en": "Normally, sys.argv captures command-line flags passed to script and getopt.getopt() parses -i input -o output flags describe the main trend.",
+      "speakEn": "Normally, sys.argv captures command-line flags passed to script and getopt.getopt() parses -i input -o output flags describe the main trend."
+     },
+     {
+      "en": "In special cases, Compile C++ via g++ -o prog prog.cpp and Combine Python readability with C++ execution speed explain exceptions tested in exams.",
+      "speakEn": "In special cases, Compile C plus plus via g plus plus -o prog prog.cpp and Combine Python readability with C plus plus execution speed explain exceptions tested in exams."
+     },
+     {
+      "en": "Spotting both sides builds crystal-clear understanding.",
+      "speakEn": "Spotting both sides builds crystal-clear understanding."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Compare & Contrast",
+       "Normal vs Exception",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Standard Trend",
+       "sys.argv captures comm",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Special Case",
+       "Combine Python readabi",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Exam Clarity",
+       "Both mastered",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "pill": "Interactive Lab",
+    "kind": "chalkboard",
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Match the key terms and mechanisms of Importing C++ Programs in Python."
+    },
+    "tip": "Pair every left-hand concept with its exact textbook definition or example.",
+    "beats": [
+     {
+      "en": "Test your mastery of Importing C++ Programs in Python in this concept matching lab.",
+      "speakEn": "Test your mastery of Importing C++ Programs in Python in this concept matching lab."
+     },
+     {
+      "en": "Match sys.argv captures command-line flags passed to script and getopt.getopt() parses -i input -o output flags cleanly.",
+      "speakEn": "Match sys.argv captures command-line flags passed to script and getopt.getopt() parses -i input -o output flags cleanly."
+     },
+     {
+      "en": "Connect Compile C++ via g++ -o prog prog.cpp and Pass CSV filename from Python to fast C++ binary accurately.",
+      "speakEn": "Connect Compile C++ via g++ -o prog prog.cpp and Pass CSV filename from Python to fast C++ binary accurately."
+     },
+     {
+      "en": "Confirm all four pairs!",
+      "speakEn": "Confirm all four pairs!"
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Concept Match",
+       "4 pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Laws 1 & 2",
+       "Match exact",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Scope & Ex",
+       "Verify pairs",
+       1400
+      ],
+      "color": "yellow"
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "4/4 Complete",
+       "Next: Ex 2",
+       1400
+      ],
+      "color": "yellow"
+     }
+    ],
+    "visual": {
+     "kind": "concept-map",
+     "title": "Importing C++ Programs in Python · Concept Matcher",
+     "prompt": "Match each textbook concept on the left with its correct match on the right.",
+     "pairs": [
+      [
+       "Core Principle",
+       "sys.argv captures command-line flags passed to script"
+      ],
+      [
+       "Key Mechanism",
+       "getopt.getopt() parses -i input -o output flags"
+      ],
+      [
+       "Important Rule",
+       "Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrappers"
+      ],
+      [
+       "Worked Case",
+       "Pass CSV filename from Python to fast C++ binary"
+      ]
+     ],
+     "items": [
+      "Interactive Lab"
+     ]
+    }
+   },
+   {
+    "id": "s7",
+    "pill": "Worked Example 2",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Worked Example 2",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "WORKED EXAMPLE 2 · STEP BY STEP",
+       "beat": 0,
+       "color": "cyan"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 44,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 70,
+       "text": "Phase",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 70,
+       "text": "Exact Working",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 82,
+       "x2": 692,
+       "y2": 82,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 108,
+       "text": "1. Law / Syntax",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 108,
+       "text": "Compile C++ via g++ -o prog prog.cpp",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 120,
+       "x2": 692,
+       "y2": 120,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 146,
+       "text": "2. Application",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 146,
+       "text": "Pass CSV filename from Python to fast C++ binary",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 158,
+       "x2": 692,
+       "y2": 158,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 184,
+       "text": "3. Verification",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 184,
+       "text": "Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrap",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 44,
+       "x2": 360,
+       "y2": 196,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 102,
+       "x2": 366,
+       "y2": 102,
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         102
+        ],
+        [
+         357,
+         107
+        ],
+        [
+         357,
+         97
+        ]
+       ],
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 140,
+       "x2": 366,
+       "y2": 140,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         140
+        ],
+        [
+         357,
+         145
+        ],
+        [
+         357,
+         135
+        ]
+       ],
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 342,
+       "y": 178,
+       "x2": 366,
+       "y2": 178,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         366,
+         178
+        ],
+        [
+         357,
+         183
+        ],
+        [
+         357,
+         173
+        ]
+       ],
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Worked Example 2: Compile C++ via g++ -o prog prog.cpp applied step by step."
+    },
+    "tip": "Include balanced equations, labeled diagrams, or syntax where applicable.",
+    "beats": [
+     {
+      "en": "Work through a second textbook application using Compile C++ via g++ -o prog prog.cpp.",
+      "speakEn": "Work through a second textbook application using Compile C plus plus via g plus plus -o prog prog.cpp."
+     },
+     {
+      "en": "Step 1: State Compile C++ via g++ -o prog prog.cpp clearly.",
+      "speakEn": "Step 1: State Compile C plus plus via g plus plus -o prog prog.cpp clearly."
+     },
+     {
+      "en": "Step 2: Apply it to Pass CSV filename from Python to fast C++ binary.",
+      "speakEn": "Step 2: Apply it to Pass CSV filename from Python to fast C plus plus binary."
+     },
+     {
+      "en": "Step 3: Check consistency with Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrappers.",
+      "speakEn": "Step 3: Check consistency with Python calls compiled C plus plus executables via os.system() / subprocess or SWIG/Boost wrappers."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Worked Ex 2",
+       "3-mark format",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "State Principle",
+       "Compile C++ via g++ -o",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Apply Cleanly",
+       "Pass CSV filename from",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Sanity Check",
+       "Matches rule",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "pill": "Model 2.0 Recap",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Model 2.0 Recap",
+     "marks": [
+      {
+       "shape": "rect",
+       "x": 24,
+       "y": 22,
+       "width": 672,
+       "height": 32,
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 44,
+       "text": "IMPORTING C++ PROGRAMS IN PYTHON · MODEL 2.0 SUMMARY",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 120,
+       "y": 122,
+       "r": 54,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 120,
+       "y": 126,
+       "text": "sys.argv captures",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 176,
+       "y": 122,
+       "x2": 294,
+       "y2": 122,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         294,
+         122
+        ],
+        [
+         285,
+         127
+        ],
+        [
+         285,
+         117
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "circle",
+       "x": 360,
+       "y": 122,
+       "r": 54,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "getopt.getopt() pa",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 416,
+       "y": 122,
+       "x2": 534,
+       "y2": 122,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         534,
+         122
+        ],
+        [
+         525,
+         127
+        ],
+        [
+         525,
+         117
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "circle",
+       "x": 600,
+       "y": 122,
+       "r": 54,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 600,
+       "y": 126,
+       "text": "Worked Mastery",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Summarize Model 2.0 textbook core of Importing C++ Programs in Python."
+    },
+    "tip": "Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrappers",
+    "beats": [
+     {
+      "en": "Summarize the Model 2.0 core of Importing C++ Programs in Python.",
+      "speakEn": "Summarize the Model 2.0 core of Importing C plus plus Programs in Python."
+     },
+     {
+      "en": "Remember sys.argv captures command-line flags passed to script as the anchor.",
+      "speakEn": "Remember sys.argv captures command-line flags passed to script as the anchor."
+     },
+     {
+      "en": "Keep getopt.getopt() parses -i input -o output flags and Compile C++ via g++ -o prog prog.cpp sharp for 2-mark and 3-mark answers.",
+      "speakEn": "Keep getopt.getopt() parses -i input -o output flags and Compile C plus plus via g plus plus -o prog prog.cpp sharp for 2-mark and 3-mark answers."
+     },
+     {
+      "en": "Proceed to Model 3.0 for deeper synthesis and exam mastery.",
+      "speakEn": "Proceed to Model 3.0 for deeper synthesis and exam mastery."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 2.0 Recap",
+       "3 core nodes",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Anchor",
+       "sys.argv captures co",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "getopt.getopt() pars",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Next",
+       "Deep synthesis",
+       1300
+      ]
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "s9",
+    "pill": "Deep Mechanism",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Deep Mechanism",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · DEEPER MECHANISM",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 74,
+       "text": "Core Statement",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 110,
+       "text": "sys.argv captures command-line",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 186,
+       "y": 146,
+       "text": "getopt.getopt() parses -i inpu",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 376,
+       "y": 48,
+       "width": 316,
+       "height": 142,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 74,
+       "text": "Underlying Cause (Model 3.0)",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 110,
+       "text": "Combine Python readability wit",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 534,
+       "y": 146,
+       "text": "Python calls compiled C++ exec",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 48,
+       "x2": 360,
+       "y2": 190,
+       "beat": 3,
+       "color": "white"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Model 3.0 Deep Insight: Combine Python readability with C++ execution speed."
+    },
+    "tip": "Python calls compiled C++ executables via os.system() / subprocess or SWIG/Boost wrappers",
+    "beats": [
+     {
+      "en": "In Model 3.0, examine why Combine Python readability with C++ execution speed occurs at a deeper level.",
+      "speakEn": "In Model 3.0, examine why Combine Python readability with C plus plus execution speed occurs at a deeper level."
+     },
+     {
+      "en": "Rather than memorizing sys.argv captures command-line flags passed to script blindly, trace the underlying cause-effect chain.",
+      "speakEn": "Rather than memorizing sys.argv captures command-line flags passed to script blindly, trace the underlying cause-effect chain."
+     },
+     {
+      "en": "Understanding Combine Python readability with C++ execution speed helps you explain 'Give Reason' questions with authority.",
+      "speakEn": "Understanding Combine Python readability with C plus plus execution speed helps you explain 'Give Reason' questions with authority."
+     },
+     {
+      "en": "Compare the basic textbook statement against this deeper insight.",
+      "speakEn": "Compare the basic textbook statement against this deeper insight."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Model 3.0 Deep",
+       "Cause & Effect",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Textbook Base",
+       "sys.argv captures comm",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Deeper Why",
+       "Combine Python readabi",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Give Reason Edge",
+       "Full marks",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "pill": "Multi-Step Synthesis",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Multi-Step Synthesis",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "MODEL 3.0 · MULTI-STEP SYNTHESIS",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 660,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Stage",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 72,
+       "text": "Key Action",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 72,
+       "text": "Exam Credit",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 688,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "1. Setup",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 110,
+       "text": "sys.argv captures comm",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 110,
+       "text": "Core definition",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 688,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "2. Mechanism",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 148,
+       "text": "getopt.getopt() parses",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 148,
+       "text": "Process marks",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 688,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "3. Synthesis",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 256,
+       "y": 186,
+       "text": "Combine Python readabi",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 476,
+       "y": 186,
+       "text": "Deep reasoning",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 248,
+       "y": 46,
+       "x2": 248,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 468,
+       "y": 46,
+       "x2": 468,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 170,
+       "width": 660,
+       "height": 28,
+       "beat": 3,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 358,
+       "y": 189,
+       "text": "Key Takeaway: Python calls compiled C++ executables via os.system() / subp",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Multi-step synthesis combining sys.argv captures command-line flags passed to script and Combine Python readability with C++ execution speed."
+    },
+    "tip": "Structure 5-mark answers cleanly with headings and balanced equations/code.",
+    "beats": [
+     {
+      "en": "Tackle a multi-step 5-mark question integrating sys.argv captures command-line flags passed to script and Combine Python readability with C++ execution speed.",
+      "speakEn": "Tackle a multi-step 5-mark question integrating sys.argv captures command-line flags passed to script and Combine Python readability with C plus plus execution speed."
+     },
+     {
+      "en": "Step 1: Define the core concept and write sys.argv captures command-line flags passed to script.",
+      "speakEn": "Step 1: Define the core concept and write sys.argv captures command-line flags passed to script."
+     },
+     {
+      "en": "Step 2: Explain the intermediate transition via getopt.getopt() parses -i input -o output flags.",
+      "speakEn": "Step 2: Explain the intermediate transition via getopt.getopt() parses -i input -o output flags."
+     },
+     {
+      "en": "Step 3: Conclude with Combine Python readability with C++ execution speed and real-world impact AI engines, game physics & compilers.",
+      "speakEn": "Step 3: Conclude with Combine Python readability with C plus plus execution speed and real-world impact AI engines, game physics & compilers."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "5-Mark Synthesis",
+       "3 structured steps",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Define Base",
+       "sys.argv captures comm",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Mechanism",
+       "getopt.getopt() parses",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Conclude Impact",
+       "AI engines, game physi",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "pill": "Real-World Link",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Real-World Link",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "REAL-WORLD & CAREER BRIDGE",
+       "beat": 0,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 80,
+       "text": "Classroom Core",
+       "beat": 1,
+       "color": "cyan"
+      },
+      {
+       "shape": "label",
+       "x": 128,
+       "y": 126,
+       "text": "sys.argv captures command-",
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 232,
+       "y": 118,
+       "x2": 256,
+       "y2": 118,
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         256,
+         118
+        ],
+        [
+         247,
+         123
+        ],
+        [
+         247,
+         113
+        ]
+       ],
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 260,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 80,
+       "text": "Deep Mechanism",
+       "beat": 2,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 126,
+       "text": "Combine Python readability",
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 464,
+       "y": 118,
+       "x2": 488,
+       "y2": 118,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "polygon",
+       "points": [
+        [
+         488,
+         118
+        ],
+        [
+         479,
+         123
+        ],
+        [
+         479,
+         113
+        ]
+       ],
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "rect",
+       "x": 492,
+       "y": 52,
+       "width": 200,
+       "height": 134,
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 80,
+       "text": "Real Application",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "label",
+       "x": 592,
+       "y": 126,
+       "text": "AI engines, game physics &",
+       "beat": 3,
+       "color": "yellow"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "Real-world applications of Importing C++ Programs in Python: AI engines, game physics & compilers."
+    },
+    "tip": "AI engines, game physics & compilers",
+    "beats": [
+     {
+      "en": "Connect Importing C++ Programs in Python to modern industry, medicine, or software engineering.",
+      "speakEn": "Connect Importing C plus plus Programs in Python to modern industry, medicine, or software engineering."
+     },
+     {
+      "en": "In real life, AI engines, game physics & compilers directly applies today's principles.",
+      "speakEn": "In real life, AI engines, game physics & compilers directly applies today's principles."
+     },
+     {
+      "en": "Linking classroom science or computing to practical systems builds lasting mastery.",
+      "speakEn": "Linking classroom science or computing to practical systems builds lasting mastery."
+     },
+     {
+      "en": "Great preparation for both TN Board and national entrance exams.",
+      "speakEn": "Great preparation for both TN Board and national entrance exams."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Real-World Link",
+       "AI engines, game physi",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "Industry / Tech",
+       "Direct application",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "Stronger Memory",
+       "Purpose-driven",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Entrance Ready",
+       "NEET / JEE / CS",
+       1300
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "pill": "Board Exam Practice",
+    "kind": "chalkboard",
+    "visual": {
+     "kind": "board-scene",
+     "title": "Board Exam Practice",
+     "marks": [
+      {
+       "shape": "label",
+       "x": 360,
+       "y": 28,
+       "text": "BOARD EXAM PRACTICE · IMPORTING C++ PROGRAMS IN PYTHON",
+       "beat": 0,
+       "color": "yellow"
+      },
+      {
+       "shape": "rect",
+       "x": 28,
+       "y": 46,
+       "width": 664,
+       "height": 152,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 72,
+       "text": "Exam Question",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 72,
+       "text": "High-Scoring Answer Focus",
+       "beat": 0,
+       "color": "pink"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 84,
+       "x2": 692,
+       "y2": 84,
+       "beat": 1,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 110,
+       "text": "Explain key concept in Importing C++ Programs in Python",
+       "beat": 1,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 110,
+       "text": "sys.argv captures command-line flags passed to script",
+       "beat": 1,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 122,
+       "x2": 692,
+       "y2": 122,
+       "beat": 2,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 148,
+       "text": "Solve / Trace example",
+       "beat": 2,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 148,
+       "text": "Pass CSV filename from Python to fast C++ binary",
+       "beat": 2,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 160,
+       "x2": 692,
+       "y2": 160,
+       "beat": 3,
+       "color": "white"
+      },
+      {
+       "shape": "label",
+       "x": 36,
+       "y": 186,
+       "text": "Give scientific / logical reason",
+       "beat": 3,
+       "color": "yellow"
+      },
+      {
+       "shape": "label",
+       "x": 368,
+       "y": 186,
+       "text": "Combine Python readability with C++ execution speed",
+       "beat": 3,
+       "color": "green"
+      },
+      {
+       "shape": "line",
+       "x": 360,
+       "y": 46,
+       "x2": 360,
+       "y2": 198,
+       "beat": 0,
+       "color": "white"
+      },
+      {
+       "shape": "line",
+       "x": 28,
+       "y": 198,
+       "x2": 692,
+       "y2": 198,
+       "beat": 3,
+       "color": "cyan"
+      }
+     ]
+    },
+    "textbookBox": {
+     "ref": "Samacheer Kalvi Class 12 Computer Science · Ch 14",
+     "concept": "High-yield TN Class 12 Board Exam practice for Importing C++ Programs in Python."
+    },
+    "tip": "Highlight key terms, units, or code keywords clearly.",
+    "beats": [
+     {
+      "en": "Rehearse three high-probability Class 12 board exam questions for Importing C++ Programs in Python.",
+      "speakEn": "Rehearse three high-probability Class 12 board exam questions for Importing C plus plus Programs in Python."
+     },
+     {
+      "en": "Review the exact definition and rule: sys.argv captures command-line flags passed to script.",
+      "speakEn": "Review the exact definition and rule: sys.argv captures command-line flags passed to script."
+     },
+     {
+      "en": "Practice the standard worked case: Pass CSV filename from Python to fast C++ binary.",
+      "speakEn": "Practice the standard worked case: Pass CSV filename from Python to fast C plus plus binary."
+     },
+     {
+      "en": "Be ready to explain Combine Python readability with C++ execution speed in 'Give Reason' questions.",
+      "speakEn": "Be ready to explain Combine Python readability with C plus plus execution speed in 'Give Reason' questions."
+     }
+    ],
+    "cues": [
+     {
+      "b": 0,
+      "at": 0.14,
+      "type": [
+       "Board Exam Prep",
+       "Ch 14",
+       1300
+      ]
+     },
+     {
+      "b": 1,
+      "at": 0.14,
+      "type": [
+       "2-Mark Core",
+       "sys.argv captures co",
+       1300
+      ]
+     },
+     {
+      "b": 2,
+      "at": 0.14,
+      "type": [
+       "3-Mark Problem",
+       "Pass CSV filename fr",
+       1300
+      ]
+     },
+     {
+      "b": 3,
+      "at": 0.14,
+      "type": [
+       "Give Reason",
+       "Combine Python reada",
+       1300
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
